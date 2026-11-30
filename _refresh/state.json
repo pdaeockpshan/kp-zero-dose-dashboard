@@ -562,12 +562,12 @@
   }
  },
  "last_push": {
-  "at": "2026-11-30T12:55:58+05:00",
-  "chars": 25652612,
-  "internal_md5": "2641fecde6cab4e4226e27012828ec19",
-  "master_md5": "777729fc4fdbb82886cdefe6913f96ca",
-  "note": "Pre-campaign brief counts 37 district rows including BAR SWAT, describes data entry as data updated by districts, and lists districts comma-separated. Timestamp refresh 30-Nov-2026 12:55 PKT",
-  "stamp": "30-Nov-2026 12:55"
+  "at": "2026-11-30T13:00:54+05:00",
+  "chars": 25652637,
+  "internal_md5": "1ca2d3adae8fa21fd4a6cfda521cd99a",
+  "master_md5": "52fbb77dc080cdf85e1b79c62f253a76",
+  "note": "Pushed the hand-edited index.html master to preview / public / internal builds (+25 chars). Timestamp refresh 30-Nov-2026 13:00 PKT",
+  "stamp": "30-Nov-2026 13:00"
  },
  "last_run": {
   "at": "2026-11-30T09:41:52+05:00",
