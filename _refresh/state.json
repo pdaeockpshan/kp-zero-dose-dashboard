@@ -562,12 +562,12 @@
   }
  },
  "last_push": {
-  "at": "2026-11-30T09:50:26+05:00",
-  "chars": 25652767,
-  "internal_md5": "3a8c5e3dd7c248021b79cbbe97695e69",
-  "master_md5": "c27a12c279171239100143b874e923bc",
-  "note": "Data refresh 30-Nov-2026: NEPD (NID Dec-26 readiness) re-extracted from NEAP (71).xls district-wise and NEAP (72).xls UC-wise (both downloaded 30-Nov-2026 09:33): AIC training widened from 14 to 18 of 36 districts, mean 31.2% -> 41.1%, with BATAGRAM, DIRUPPER and HARIPUR joining CHITRALLOWER and MARDAN at 100%; HARIPUR is now the first district with team-composition (UCMO 6.7%, UC secretary 4.4%), adult-vaccination (100%), local-recruitment (100%), government-membership (69.4%) and female-membership (72.6%) figures, while HANGU stays low on each; DPEC/DC/DHO/must unchanged at 31 of 36 districts (83.8% mean), UC-wise 1,289 of 1,402 with a DPEC and 155 UC rows updated. Pre-campaign readiness strip redesigned as six equal cards in a 3x2 grid (2-up at 980px, 1-up at 600px); the district-name list moved from the DPEC card into its tooltip, with the count and 'still to file' on the card face.. Timestamp refresh 30-Nov-2026 09:50 PKT",
-  "stamp": "30-Nov-2026 09:50"
+  "at": "2026-11-30T12:55:58+05:00",
+  "chars": 25652612,
+  "internal_md5": "2641fecde6cab4e4226e27012828ec19",
+  "master_md5": "777729fc4fdbb82886cdefe6913f96ca",
+  "note": "Pre-campaign brief counts 37 district rows including BAR SWAT, describes data entry as data updated by districts, and lists districts comma-separated. Timestamp refresh 30-Nov-2026 12:55 PKT",
+  "stamp": "30-Nov-2026 12:55"
  },
  "last_run": {
   "at": "2026-11-30T09:41:52+05:00",
