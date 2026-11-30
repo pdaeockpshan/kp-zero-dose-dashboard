@@ -351,18 +351,18 @@
    "summary": "SNID Nov-26, 27 districts, DPEC held on time 26, AIC training reported by 27 districts (best 100.0%), teams with a female member reported by 25; UC-wise: SNID Nov-26, 996 UCs, 118 tehsils, DPEC held on time 893, AIC training under way 995 (NEAP (64).xls)"
   },
   "nepd": {
-   "at": "2026-11-27T11:53:34+05:00",
-   "chars": 132989,
-   "file_id": "C:\\Users\\HD\\Downloads\\NEAP (70).xls|1795761911|1858476",
-   "payload_sha1": "5f65eca6d94a09ee",
+   "at": "2026-11-30T09:41:52+05:00",
+   "chars": 133318,
+   "file_id": "C:\\Users\\HD\\Downloads\\NEAP (72).xls|1796013191|1858812",
+   "payload_sha1": "9b372d559606882f",
    "source": {
-    "mtime": 1795761911.680365,
-    "name": "NEAP (70).xls",
-    "path": "C:\\Users\\HD\\Downloads\\NEAP (70).xls",
-    "size": 1858476
+    "mtime": 1796013191.1022398,
+    "name": "NEAP (72).xls",
+    "path": "C:\\Users\\HD\\Downloads\\NEAP (72).xls",
+    "size": 1858812
    },
-   "stamp": "27-Nov-2026 11:53",
-   "summary": "NID Dec-26 grid (start 2026-12-12): 37 portal rows = 36 districts + BAR SWAT, DPEC held in 31 (ABOTABAD, BAJOUR, BANNU, BATAGRAM, CHARSADA, CHITRALLOWER, DIKHAN, DIRLOWER, DIRUPPER, HANGU, HARIPUR, KARAK, KHYBER, KOHAT, KOHISTANUPPER, KURRAM, LAKKIMRWT, MALAKAND, MANSEHRA, MARDAN, MOHMAND, NOWSHERA, ORAKZAI, PESHAWAR, SHANGLA, SWABI, SWAT, TANK, TORGHAR, WAZIR-S Lower, WAZIR-S Upper), AIC training started in 14, teams trained in 0; UC-wise 1402 UCs, DPEC held in 1289 (ABOTABAD 54, BAJOUR 39, BANNU 57, BATAGRAM 20, CHARSADA 49, CHITRALLOWER 14, DIKHAN 53, DIRLOWER 41, DIRUPPER 32, HANGU 19, HARIPUR 45, KARAK 21, KHYBER 53, KOHAT 42, KOHISTANUPPER 15, KURRAM 76, LAKKIMRWT 40, MALAKAND 28, MANSEHRA 59, MARDAN 76, MOHMAND 29, NOWSHERA 49, ORAKZAI 46, PESHAWAR 103, SHANGLA 28, SWABI 56, SWAT 37, TANK 22, TORGHAR 16, WAZIR-S Lower 36, WAZIR-S Upper 34)"
+   "stamp": "27-Nov-2026 12:11",
+   "summary": "NID Dec-26 grid (start 2026-12-12): 37 portal rows = 36 districts + BAR SWAT, DPEC held in 31 (ABOTABAD, BAJOUR, BANNU, BATAGRAM, CHARSADA, CHITRALLOWER, DIKHAN, DIRLOWER, DIRUPPER, HANGU, HARIPUR, KARAK, KHYBER, KOHAT, KOHISTANUPPER, KURRAM, LAKKIMRWT, MALAKAND, MANSEHRA, MARDAN, MOHMAND, NOWSHERA, ORAKZAI, PESHAWAR, SHANGLA, SWABI, SWAT, TANK, TORGHAR, WAZIR-S Lower, WAZIR-S Upper), AIC training started in 18, teams trained in 0; UC-wise 1402 UCs, DPEC held in 1289 (ABOTABAD 54, BAJOUR 39, BANNU 57, BATAGRAM 20, CHARSADA 49, CHITRALLOWER 14, DIKHAN 53, DIRLOWER 41, DIRUPPER 32, HANGU 19, HARIPUR 45, KARAK 21, KHYBER 53, KOHAT 42, KOHISTANUPPER 15, KURRAM 76, LAKKIMRWT 40, MALAKAND 28, MANSEHRA 59, MARDAN 76, MOHMAND 29, NOWSHERA 49, ORAKZAI 46, PESHAWAR 103, SHANGLA 28, SWABI 56, SWAT 37, TANK 22, TORGHAR 16, WAZIR-S Lower 36, WAZIR-S Upper 34)"
   },
   "noc": {
    "at": "2026-10-14T12:23:13+05:00",
@@ -562,19 +562,19 @@
   }
  },
  "last_push": {
-  "at": "2026-11-27T12:11:55+05:00",
-  "chars": 25651740,
-  "internal_md5": "34b9028427bdf60d55c44dc19a347e80",
-  "master_md5": "c52b46700484406b724472e14c890f9f",
-  "note": "Front page: the EOC coordination photograph now carries the hero as the main picture, and the previous hero photograph joins the nine-tile collage at the end, captioned 'Marking a child as vaccinated at the doorstep'.. Timestamp refresh 27-Nov-2026 12:11 PKT",
-  "stamp": "27-Nov-2026 12:11"
+  "at": "2026-11-30T09:50:26+05:00",
+  "chars": 25652767,
+  "internal_md5": "3a8c5e3dd7c248021b79cbbe97695e69",
+  "master_md5": "c27a12c279171239100143b874e923bc",
+  "note": "Data refresh 30-Nov-2026: NEPD (NID Dec-26 readiness) re-extracted from NEAP (71).xls district-wise and NEAP (72).xls UC-wise (both downloaded 30-Nov-2026 09:33): AIC training widened from 14 to 18 of 36 districts, mean 31.2% -> 41.1%, with BATAGRAM, DIRUPPER and HARIPUR joining CHITRALLOWER and MARDAN at 100%; HARIPUR is now the first district with team-composition (UCMO 6.7%, UC secretary 4.4%), adult-vaccination (100%), local-recruitment (100%), government-membership (69.4%) and female-membership (72.6%) figures, while HANGU stays low on each; DPEC/DC/DHO/must unchanged at 31 of 36 districts (83.8% mean), UC-wise 1,289 of 1,402 with a DPEC and 155 UC rows updated. Pre-campaign readiness strip redesigned as six equal cards in a 3x2 grid (2-up at 980px, 1-up at 600px); the district-name list moved from the DPEC card into its tooltip, with the count and 'still to file' on the card face.. Timestamp refresh 30-Nov-2026 09:50 PKT",
+  "stamp": "30-Nov-2026 09:50"
  },
  "last_run": {
-  "at": "2026-11-27T11:53:34+05:00",
+  "at": "2026-11-30T09:41:52+05:00",
   "datasets": [
    "nepd"
   ],
   "dry_run": false,
-  "stamp": "27-Nov-2026 11:53"
+  "stamp": "27-Nov-2026 12:11"
  }
 }
