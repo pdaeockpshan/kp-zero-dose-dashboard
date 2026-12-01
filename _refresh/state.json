@@ -84,6 +84,20 @@
    "stamp": "01-Dec-2026 10:33",
    "summary": "manual inject: Jan 2026 - Oct 2026, Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (48).xls"
   },
+  "epi_nov_part": {
+   "at": "01-Dec-2026T11:53",
+   "chars": 524,
+   "file_id": "manual|Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (49).xls",
+   "payload_sha1": "0873f1e088bf27e5",
+   "source": {
+    "mtime": 1796101860.7507741,
+    "name": "Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (49).xls",
+    "path": "C:\\Users\\HD\\Downloads\\Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (49).xls",
+    "size": 197305
+   },
+   "stamp": "01-Dec-2026 11:53",
+   "summary": "manual in-progress slice: Nov 2026, 2 of 37 districts (BCG 70, Penta-1 72)"
+  },
   "epidrop": {
    "at": "2026-11-05T18:39:03+05:00",
    "chars": 5298,
@@ -99,32 +113,32 @@
    "summary": "manual inject"
   },
   "epim": {
-   "at": "2026-11-05T18:38:45+05:00",
-   "chars": 502584,
-   "file_id": "C:\\Users\\HD\\Downloads\\Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (46).xls|1793884162|7361224",
-   "payload_sha1": "be23899380269507",
+   "at": "01-Dec-2026T12:11",
+   "chars": 503463,
+   "file_id": "manual|Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (51).xls",
+   "payload_sha1": "1e26f5082635a246",
    "source": {
-    "mtime": 1793884162.8517017,
-    "name": "Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (46).xls",
-    "path": "C:\\Users\\HD\\Downloads\\Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (46).xls",
-    "size": 7361224
+    "mtime": 1796108425.9209409,
+    "name": "Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (51).xls",
+    "path": "C:\\Users\\HD\\Downloads\\Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (51).xls",
+    "size": 7392953
    },
-   "stamp": "05-Nov-2026 18:38",
-   "summary": "1702 rows: 1702 rebuilt from 46 monthly exports (46 months) + 0 kept from the embedded payload, 8 extra doses"
+   "stamp": "01-Dec-2026 12:11",
+   "summary": "1704 rows: October 2026 replaced from the complete UC-wise export (37 districts); other months untouched"
   },
   "epiuc": {
-   "at": "2026-11-05T18:38:55+05:00",
-   "chars": 3223887,
-   "file_id": "C:\\Users\\HD\\Downloads\\Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (46).xls|1793884162|7361224",
-   "payload_sha1": "ff402bc7a011b9f5",
+   "at": "01-Dec-2026T12:11",
+   "chars": 3236931,
+   "file_id": "manual|Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (51).xls",
+   "payload_sha1": "ecac1693d07714ca",
    "source": {
-    "mtime": 1793884162.8517017,
-    "name": "Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (46).xls",
-    "path": "C:\\Users\\HD\\Downloads\\Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (46).xls",
-    "size": 7361224
+    "mtime": 1796108425.9209409,
+    "name": "Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (51).xls",
+    "path": "C:\\Users\\HD\\Downloads\\Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (51).xls",
+    "size": 7392953
    },
-   "stamp": "05-Nov-2026 18:38",
-   "summary": "Jan 2023 - Oct 2026 | 34 months x 1459 UCs x 21 fields, extras bcg,opv0,opv1,opv2,opv3,p1,p2,p3,pcv1,pcv2,pcv3,ipv1,ipv2,rota1,rota2,mr1,mr2,tcv,fi, 1171 all-zero UC-dose series; every district-month re-adds to EPIM"
+   "stamp": "01-Dec-2026 12:11",
+   "summary": "2023-01 - 2026-10 | 34 months x 1459 UCs x 21 fields, October column replaced from the complete UC-wise export (Penta-1 99483)"
   },
   "epm": {
    "at": "2026-11-26T10:16:34+05:00",
