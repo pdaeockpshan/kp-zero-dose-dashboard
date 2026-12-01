@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-01T13:07:49+05:00",
+  "at": "2026-12-01T15:11:06+05:00",
   "chars": 25679877,
-  "internal_md5": "9aefc4f055951207a2b3a699e48e98a1",
-  "master_md5": "efe4e3891c742af14c601f6434574c7d",
-  "note": "Added the 9th confirmed 2026 WPV1 case (Khyber, Tora Wela, Landi Kotal, onset 07-Nov-2026) to the register and repointed the confirmed-polio cards at it. Timestamp refresh 01-Dec-2026 13:07 PKT",
-  "stamp": "01-Dec-2026 13:07"
+  "internal_md5": "fdc52c372f77d5e47873c1c3fc9dcd2b",
+  "master_md5": "e885b08c37ece966870931b9e4503d3b",
+  "note": "Surveillance: environmental surveillance refreshed to the November sample round from the EOC environmental-surveillance page (read 01-Dec-2026). KP 2026 is now 374 samples / 44 positive (11.8%, was 340/39 to 31-Oct), equal to the portal province row and to the sum of its 23 district rows; positives moved +1 Bannu (16/22), +3 Peshawar (15/66) and +1 Tank (1/11), every other district held its count with one more November sample added (11 samples at the single-site districts, 22-33 at the larger ones). ESD 2026 pairs replaced, WMETA.es_asof 2026-11-30 and WMETA.ref (the watch-list scoring date and 730-day map anchor) 2026-12-01, so the watch list is re-scored on the new reference. Unchanged on purpose: AFP/WPV (9 confirmed 2026 cases in 4 districts, last onset 08-Nov-2026) and KSOC 2026, including zero-routine-dose 1, because the portal's KSOC computes 0 from blank AFP dose fields while Karak had routine OPV 0 per the case summary. TRIG stays the labelled 05-Nov-2026 snapshot: the portal trigger index tables and its UC widget endpoint no longer agree in scope (ICM 836 as a naive column sum vs 395 distinct UCs), so rebuilding it now would mix grains.. Timestamp refresh 01-Dec-2026 15:11 PKT",
+  "stamp": "01-Dec-2026 15:11"
  },
  "last_run": {
   "at": "2026-12-01T09:21:39+05:00",
