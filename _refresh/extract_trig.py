@@ -29,9 +29,13 @@ reconciled against the MPQA payload we already hold from the portal's own export
 per-district needs-improvement and serious counts must match exactly, which is what
 proves the scrape is the same round and not a stale page.
 
-Payload: {"src","asof","note","t":[{"id","l","camp","rule","cols":[a,b],
+Payload: {"src","asof","note","u","t":[{"id","l","camp","rule","cols":[a,b],
           "tot":[a,b,total,feedback],
           "d":{district:[a,b,total,feedback]}}]}
+
+`u` is the number of distinct UCs carrying at least one of the seven compliance
+triggers (a UC can be flagged by several, so it is the row count of the portal's
+UC-wise view, not the sum of the three tables). The snapshot may omit it.
 """
 import argparse
 import glob
@@ -150,6 +154,8 @@ def main():
         print(str(e))
         return 1
     payload = {'src': snap['src'], 'asof': snap['asof'], 'note': snap['note'], 't': tabs}
+    if snap.get('u'):
+        payload['u'] = snap['u']
     txt = json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     with io.open(a.out, 'w', encoding='utf-8', newline='') as f:
