@@ -71,18 +71,18 @@
    "summary": "37 districts, 1402 UC rows, SNID Sept 2026, 17415 values checked"
   },
   "epi": {
-   "at": "2026-10-23T12:25:12+05:00",
-   "chars": 531995,
-   "file_id": "manual|epi_ytd.json",
-   "payload_sha1": "45e007f2e76149da",
+   "at": "2026-12-01T10:33:00+05:00",
+   "chars": 533936,
+   "file_id": "manual|epi_ytd_oct.json",
+   "payload_sha1": "19c86109012870c4",
    "source": {
-    "mtime": 1792740126.8474238,
-    "name": "epi_ytd.json",
-    "path": "C:\\Users\\HD\\Documents\\kp-zero-dose-dashboard\\_refresh\\out\\epi_ytd.json",
-    "size": 531995
+    "mtime": 1796102281.2058635,
+    "name": "epi_ytd_oct.json",
+    "path": "C:\\Users\\HD\\Documents\\kp-zero-dose-dashboard\\_refresh\\out\\epi_ytd_oct.json",
+    "size": 533936
    },
-   "stamp": "23-Oct-2026 12:25",
-   "summary": "manual inject"
+   "stamp": "01-Dec-2026 10:33",
+   "summary": "manual inject: Jan 2026 - Oct 2026, Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (48).xls"
   },
   "epidrop": {
    "at": "2026-11-05T18:39:03+05:00",
