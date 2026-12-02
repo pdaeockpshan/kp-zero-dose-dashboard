@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-01T16:00:44+05:00",
-  "chars": 25685490,
-  "internal_md5": "9b62c658ec697dcebf6c331b0d408080",
-  "master_md5": "5f5a0c99ac9d124322dc1ef9e33a30d5",
-  "note": "Weekly surveillance report now carries the WPV1/ES position (9 cases, 44 of 374 sewage positives, separate register; weekly-log as-of 18-Nov-2026 unchanged) and pendency paginates; TRIG re-read 30-Nov-2026 and the KSOC 2026 recorded-zero artifact cleared. Timestamp refresh 01-Dec-2026 16:00 PKT",
-  "stamp": "01-Dec-2026 16:00"
+  "at": "2026-12-02T10:24:34+05:00",
+  "chars": 25694185,
+  "internal_md5": "c485830ec793a760d43567b99696ac56",
+  "master_md5": "27cca64e9252e1fb7e4d5af134c2bb5b",
+  "note": "Pushed the hand-edited index.html master to preview / public / internal builds (+0 chars). Timestamp refresh 02-Dec-2026 10:24 PKT",
+  "stamp": "02-Dec-2026 10:24"
  },
  "last_run": {
   "at": "2026-12-02T09:44:29+05:00",
