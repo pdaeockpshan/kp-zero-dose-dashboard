@@ -491,18 +491,18 @@
    "summary": "27 districts, 113 tehsils, 996 UCs, target 4,808,167, day-1 1,459,109"
   },
   "sops": {
-   "at": "2026-11-23T15:11:14+05:00",
-   "chars": 45242,
-   "file_id": "C:\\Users\\HD\\Downloads\\Zero Reporting IDIMS -(2026) (2).xlsx|1795428129|146539",
-   "payload_sha1": "3c2f2362ac1686c8",
+   "at": "2026-12-02T16:04:03+05:00",
+   "chars": 46136,
+   "file_id": "C:\\Users\\HD\\Downloads\\Active-visit (2026) (3).xlsx|1796209315|4788259",
+   "payload_sha1": "28063544b7190603",
    "source": {
-    "mtime": 1795428129.3446836,
-    "name": "Zero Reporting IDIMS -(2026) (2).xlsx",
-    "path": "C:\\Users\\HD\\Downloads\\Zero Reporting IDIMS -(2026) (2).xlsx",
-    "size": 146539
+    "mtime": 1796209315.5888233,
+    "name": "Active-visit (2026) (3).xlsx",
+    "path": "C:\\Users\\HD\\Downloads\\Active-visit (2026) (3).xlsx",
+    "size": 4788259
    },
-   "stamp": "23-Nov-2026 15:11",
-   "summary": "14451 active visits 14,451/15,667 done (92.2%) across 36 districts; 45 zero-report rows over weeks 1-45, 98163/100,101 received (98.1%), 97.4% in time; pendency to 18-Nov-2026: stool 97.5% (4,436/4,551), case validation 3.3% (152/4551), geolocation 99.3%; VPD 2026 wk1-45: 2757 AFP / 17412 measles / 103 NNT in 36 districts; ERC 49 files tracked to 2026-11-18, 23 outstanding; snapshots stool 42, case 53, geo 53"
+   "stamp": "02-Dec-2026 16:04",
+   "summary": "15212 active visits 15,212/16,503 done (92.2%) across 36 districts; 47 zero-report rows over weeks 1-47, 102366/104,912 received (97.6%), 96.9% in time; pendency to 02-Dec-2026: stool 97.4% (4,734/4,861), case validation 3.6% (176/4861), geolocation 99.2%; VPD 2026 wk1-47: 2889 AFP / 18034 measles / 107 NNT in 36 districts; ERC 48 files tracked to 2026-12-02, 26 outstanding; snapshots stool 43, case 54, geo 54"
   },
   "sta": {
    "at": "2026-11-26T10:11:15+05:00",
@@ -519,18 +519,18 @@
    "summary": "sact 2023-09..2026-11->26,854 smon 2023-09..2026-11->11,086"
   },
   "surv": {
-   "at": "2026-11-23T15:10:50+05:00",
-   "chars": 103204,
-   "file_id": "C:\\Users\\HD\\Downloads\\LineList-2023-2024-2025-2026 (2).xlsx|1795428153|9539690",
-   "payload_sha1": "d3d4daad18d49731",
+   "at": "2026-12-02T16:13:31+05:00",
+   "chars": 103308,
+   "file_id": "C:\\Users\\HD\\Downloads\\LineList-2023-2024-2025-2026 (3).xlsx|1796209323|4861811",
+   "payload_sha1": "ca45ef220ff4e9f1",
    "source": {
-    "mtime": 1795428153.351,
-    "name": "LineList-2023-2024-2025-2026 (2).xlsx",
-    "path": "C:\\Users\\HD\\Downloads\\LineList-2023-2024-2025-2026 (2).xlsx",
-    "size": 9539690
+    "mtime": 1796209323.6320057,
+    "name": "LineList-2023-2024-2025-2026 (3).xlsx",
+    "path": "C:\\Users\\HD\\Downloads\\LineList-2023-2024-2025-2026 (3).xlsx",
+    "size": 4861811
    },
-   "stamp": "23-Nov-2026 15:10",
-   "summary": "36 districts, YTD 18-Nov-2026 (NP-AFP 30.1, SA 86.6%, Notif7d 82.0%), 6 division rows, monthly 2019-2026, pendency 18-Nov-2026, line list cases 2023:4934, 2024:5887, 2025:5410, 2026:4733, last EPID KP/30/26/602, 0 non-KP rows skipped"
+   "stamp": "02-Dec-2026 16:13",
+   "summary": "36 districts, YTD 02-Dec-2026 (NP-AFP 30.4, SA 86.6%, Notif7d 81.9%), 6 division rows, monthly 2019-2026, pendency 02-Dec-2026, line list cases 2023:4934, 2024:5887, 2025:5410, 2026:4981, last EPID KP/54/26/083, 0 non-KP rows skipped, carried 2023/2024 from LineList-2023-2024-2025-2026 (2).xlsx"
   },
   "trig": {
    "at": "2026-10-30T09:34:19+05:00",
@@ -576,19 +576,19 @@
   }
  },
  "last_push": {
-  "at": "2026-12-02T10:24:34+05:00",
-  "chars": 25694185,
-  "internal_md5": "c485830ec793a760d43567b99696ac56",
-  "master_md5": "27cca64e9252e1fb7e4d5af134c2bb5b",
-  "note": "Pushed the hand-edited index.html master to preview / public / internal builds (+0 chars). Timestamp refresh 02-Dec-2026 10:24 PKT",
-  "stamp": "02-Dec-2026 10:24"
+  "at": "2026-12-02T16:16:48+05:00",
+  "chars": 25699324,
+  "internal_md5": "424e864084dbd9c6841999ede63bfe9d",
+  "master_md5": "3503ad137086d8dfe0960b5604ad07bb",
+  "note": "Relabelled the AFP line-list last case as a KP-level figure in district-scoped surveillance decks. Timestamp refresh 02-Dec-2026 16:16 PKT",
+  "stamp": "02-Dec-2026 16:16"
  },
  "last_run": {
-  "at": "2026-12-02T15:42:41+05:00",
+  "at": "2026-12-02T16:13:31+05:00",
   "datasets": [
-   "nepd"
+   "surv"
   ],
   "dry_run": false,
-  "stamp": "02-Dec-2026 15:42"
+  "stamp": "02-Dec-2026 16:13"
  }
 }

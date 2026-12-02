@@ -30,7 +30,10 @@ Payload: {"asof":..,"src":..,"llsrc":..,"llasof":..,"lastepid":..,"yrs":[2023..2
           "ind":{"g":[..],"lab":[..],"r":{district|KP|division:{"y":{g:[years]},"v":{g:[vals]}}}},
           "mon":{"y":[2019..2026],"d":{district|KP:[[12 months] per year]}},
           "pen":{"at":..,"k":[..],"d":{district:[..]}},
-          "ll":{"d":{district:{n,zd,d1,d2,d3,du,ad,n7,i48,c3,cp,cw: [4 yearly arrays]}}}}
+          "ll":{"d":{district:{n,zd,d1,d2,d3,du,ad,n7,i48,c3,cp,cw: [4 yearly arrays]}},
+                "cf":[carried years],"cfsrc":previous line-list name}}
+  A closed year whose sheet the newest export no longer ships (e.g. the 02-Dec-2026 export keeps
+  only 2025/2026) is carried forward from the embedded SURVW payload and disclosed in `ll.cf`.
 """
 import argparse
 import datetime
@@ -74,6 +77,18 @@ def num(v):
         return round(float(t), 4) if t else None
     except ValueError:
         return None
+
+
+def dstr(s):
+    """First D-Mon-YYYY in a string, zero-padded; the portal writes 2-Dec-2026, not 02-Dec-2026."""
+    m = re.search(r'(\d{1,2})-([A-Za-z]{3})-(\d{4})', str(s or ''))
+    if not m:
+        return ''
+    try:
+        return datetime.datetime.strptime('%02d-%s-%s' % (int(m.group(1)), m.group(2), m.group(3)),
+                                          '%d-%b-%Y').strftime('%d-%b-%Y')
+    except ValueError:
+        return ''
 
 
 def rows_of(wb, sheet, pad=40):
@@ -249,7 +264,7 @@ def parse_pendency(wb, dists, dkey):
     if last is None:
         raise SystemExit('ERR surv pendency: no "Pendency at" column found')
     subs = [str(c or '').strip() for c in rows[2][last:] if str(c or '').strip()]
-    at = (re.search(r'Pendency at (\d{2}-\w{3}-\d{4})', str(rows[0][last])) or [None, ''])[1]
+    at = dstr(rows[0][last])
     d = {}
     for r in rows[3:]:
         if not nk(r[0]) or nk(r[0]) == 'GRANDTOTAL':
@@ -265,15 +280,42 @@ def parse_pendency(wb, dists, dkey):
 
 # ------------------------------------------------------------- line list
 
-def parse_linelist(path, dkey, dists, years):
+def prev_payload(repo):
+    """The embedded SURVW payload, for carrying years the newest line list no longer ships."""
+    s = srcutil.read_text(os.path.join(repo, 'index.html'))
+    i = s.find('const SURVW = ')
+    if i < 0:
+        return None
+    j = s.find('\n', i)
+    try:
+        return json.loads(s[i + len('const SURVW = '):j].rstrip().rstrip(';'))
+    except ValueError:
+        return None
+
+
+def parse_linelist(path, dkey, dists, years, carry=None):
     import openpyxl
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
     agg = {d: {k: [0] * len(years) for k in LL_KEYS} for d in dists}
-    llasof, lastepid, skip = None, '', 0
+    llasof, lastepid, skip, carried = None, '', 0, []
+    cyrs = list((carry or {}).get('yrs') or [])
     for yi, yr in enumerate(years):
         sheet = '%d Line List' % yr
         if sheet not in wb.sheetnames:
-            raise SystemExit('ERR surv line list sheet %r missing (has %s)' % (sheet, wb.sheetnames))
+            # a closed year dropped from the export: carry its aggregates from the embedded
+            # payload rather than zeroing it (same rule as SOPS Total_Sites).
+            if yr not in cyrs:
+                raise SystemExit('ERR surv line list sheet %r missing (has %s)' % (sheet, wb.sheetnames))
+            cy = cyrs.index(yr)
+            for d in dists:
+                src = ((carry.get('ll') or {}).get('d') or {}).get(d)
+                if not isinstance(src, dict) or any(
+                        not isinstance(src.get(k), list) or len(src[k]) <= cy for k in LL_KEYS):
+                    raise SystemExit('ERR surv line list carry has no %s data for %r' % (yr, d))
+                for k in LL_KEYS:
+                    agg[d][k][yi] = int(src[k][cy])
+            carried.append(yr)
+            continue
         rows = rows_of(wb, sheet)
         h = {}
         for j, c in enumerate(rows[0]):
@@ -338,7 +380,7 @@ def parse_linelist(path, dkey, dists, years):
     empty = [d for d in dists if sum(agg[d]['n']) == 0]
     if empty:
         raise SystemExit('ERR surv line list has no cases for %s' % empty)
-    return agg, llasof, lastepid, skip
+    return agg, llasof, lastepid, skip, carried
 
 
 # ------------------------------------------------------------- main
@@ -362,14 +404,18 @@ def build(weekly, ll, cfg, repo):
                              % (g, max(ys), g, a, b))
 
     yrs = [2023, 2024, 2025, 2026]
-    agg, llasof, lastepid, skip = parse_linelist(ll, dkey, dists, yrs)
+    carry = prev_payload(repo)
+    agg, llasof, lastepid, skip, carried = parse_linelist(ll, dkey, dists, yrs, carry)
     for d in dists:
         n = agg[d]['n']
         for yi in range(len(yrs)):
             if sum(agg[d][k][yi] for k in ('zd', 'd1', 'd2', 'd3', 'du')) != n[yi]:
                 raise SystemExit('ERR surv %s %d dose buckets != cases' % (d, yrs[yi]))
-
-    asof = (re.search(r'(\d{2}-\w{3}-\d{4})', os.path.basename(weekly)) or [None, ''])[1]
+    for yr in carried:
+        yi = yrs.index(yr)
+        if sum(agg[d]['n'][yi] for d in dists) <= 0:
+            raise SystemExit('ERR surv carried %d has no cases' % yr)
+    asof = dstr(os.path.basename(weekly))
     survw = {'asof': asof, 'src': os.path.basename(weekly),
              'llsrc': os.path.basename(ll),
              'llasof': llasof.date().isoformat() if llasof else '',
@@ -377,7 +423,9 @@ def build(weekly, ll, cfg, repo):
              'sm': sm,
              'ind': {'g': IND_G, 'lab': [SM_LAB[SM_K.index(g)] if g in SM_K else
                                         ('Residual weakness #' if g == 'rw' else 'EV + SL %') for g in IND_G], 'r': ind},
-             'mon': mon, 'pen': pen, 'll': {'d': agg}}
+             'mon': mon, 'pen': pen,
+             'll': {'d': agg, 'cf': carried,
+                    'cfsrc': (carry or {}).get('llsrc', '') if carried else ''}}
     yi = max(range(len(mon['y'])), default=0)
     mon26 = [v for v in (mon['d']['KP'][yi] or []) if v is not None]
     mix = ', '.join('%d:%d' % (y, sum(agg[d]['n'][i] for d in dists)) for i, y in enumerate(yrs))
@@ -385,9 +433,12 @@ def build(weekly, ll, cfg, repo):
         raise SystemExit('ERR surv monthly KP %d months look empty (%s)' % (mon['y'][yi], mon26))
     summary = ('%d districts, YTD %s (NP-AFP %.1f, SA %.1f%%, Notif7d %.1f%%), %d division rows, '
                'monthly %d-%d, pendency %s, line list cases %s, last EPID %s, %d non-KP rows skipped'
+               '%s'
                % (len(dists), survw['asof'], sm['kp'][0], sm['kp'][1], sm['kp'][2],
                   sum(1 for k in ind if k in DIVISIONS), min(mon['y']), max(mon['y']),
-                  pen['at'] or '?', mix, lastepid, skip))
+                  pen['at'] or '?', mix, lastepid, skip,
+                  (', carried %s from %s' % ('/'.join(str(y) for y in carried), survw['ll']['cfsrc']))
+                  if carried else ''))
     return survw, summary
 
 
