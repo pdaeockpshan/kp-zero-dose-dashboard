@@ -1154,7 +1154,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 02-Dec-2026 16:16</span>
+  <span class="hupd" id="hUpd">Updated 02-Dec-2026 16:25</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -2071,6 +2071,11 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <div class="tblhdr"><h3 style="margin:0">AFP surveillance indicators — official weekly log</h3><div style="display:flex;gap:10px;align-items:center"><span class="cnt" id="cntSVW"></span><button class="btn" id="btnSVW">Download (CSV)</button></div></div>
 <div class="scroll"><table id="tSVW"></table></div>
 <div class="cap" id="capSVW"></div>
+</div>
+<div class="card" id="svWatch">
+<div class="tblhdr"><h3 style="margin:0">Near-threshold watch list — districts closest to a band line</h3><span class="cnt" id="cntSW"></span></div>
+<div class="scroll"><table id="tSW"></table></div>
+<div class="cap" id="capSW"></div>
 </div>
 <div class="card">
 <div class="tblhdr"><h3 style="margin:0">WPV1 cases by district — stacked by year</h3><div class="pills" id="wpvMy"></div></div>
@@ -12530,6 +12535,19 @@ function renderWpvMon(SC){
  const last=WPVH.filter(inScope).map(r=>String(r.on)).sort().pop();
  el('capwpvM').textContent=fmt(T)+' WPV1 cases in '+SC.name+' in '+yrs.join(', ')+(top&&tot[top]>0?' \u2014 most in '+dnm(top)+' ('+fmt(tot[top])+(othT?'; '+fmt(othT)+' more in other districts':'')+').':'.')+' Most recent case: '+(last?new Date(last+'-15T12:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'\u2014')+'. Districts with no case in the selected years are not shown. Source: EOC WPV case line list (month of onset).';
 }
+const SVWATCH=[['ABOTABAD','n7'],['LAKKIMRWT','n7'],['WAZIR-S Lower','i48'],['HANGU','sa']];
+function renderSvWatch(SC){
+ const tb=document.getElementById('tSW'); if(!tb||typeof SURVW==='undefined'||!SURVW.ind)return;
+ const lab={sa:'Stool adequacy %',n7:'Notified <7 days %',i48:'Investigated <48 h %'},dn=k=>(typeof DNAME==='function'?DNAME(k):k);
+ const gv=(k,g)=>{const r=SURVW.ind.r[k]||{},ys=(r.y&&r.y[g])||[],i=ys.indexOf(2026);return i<0?null:r.v[g][i];};
+ const inScope=k=>SC.key==='KP'||SC.ds.indexOf(k)>=0;
+ const rows=SVWATCH.filter(x=>inScope(x[0])).map(x=>{const v=gv(x[0],x[1]);if(v==null)return null;const line=v>=85?90:80;return{d:x[0],g:x[1],v,line,gap:v-line};}).filter(Boolean).sort((a,b)=>Math.abs(a.gap)-Math.abs(b.gap));
+ const band=v=>v>=90?['#ECFDF5','#047857','Green']:v>=80?['#FEF3C7','#92400E','Amber']:['#FEE2E2','#991B1B','Red'];
+ tb.innerHTML='<thead><tr><th style="text-align:left">District</th><th style="text-align:left">Indicator</th><th>2026</th><th>Line</th><th>Distance</th><th>Band</th></tr></thead><tbody>'+
+  (rows.length?rows.map(r=>{const b=band(r.v),g=Math.abs(r.gap);return '<tr><td style="text-align:left"><b>'+esc(dn(r.d))+'</b></td><td style="text-align:left">'+lab[r.g]+'</td><td><span style="background:'+b[0]+';color:'+b[1]+';padding:1px 7px;border-radius:9px;font-weight:600">'+(Math.round(r.v*10)/10).toFixed(1)+'</span></td><td>'+r.line+'</td><td>'+(g<0.05?'on the line':g.toFixed(1)+' pt '+(r.gap>0?'above':'below'))+'</td><td style="color:'+b[1]+'">'+b[2]+'</td></tr>';}).join(''):'<tr><td colspan="6" style="text-align:left;color:#6B7280">No watched district in this scope.</td></tr>')+'</tbody>';
+ const cnt=document.getElementById('cntSW'); if(cnt)cnt.textContent=rows.length+' of '+SVWATCH.length+' watched districts in this scope · data as of '+(SURVW.asof||'');
+ const cap=document.getElementById('capSW'); if(cap)cap.textContent='Curated watch list: districts on or just above an 80% or 90% line on the three WHO AFP % targets and within one point of it, so they are re-checked every week. Membership is reviewed at each weekly read; values are recomputed from the weekly log on every refresh. Colour bands: green ≥ 90, amber 80–90, red < 80.';
+}
 function renderSurvW(){
  if(typeof SURVW==='undefined'||!SURVW||!SURVW.ind||!Object.keys(SURVW.ind.r||{}).length)return;
  msrmSel();
@@ -12542,6 +12560,7 @@ function renderSurvW(){
  el('tSVW').innerHTML='<thead><tr><th style="text-align:left">Indicator</th>'+YRS.map(y=>'<th>'+y+'</th>').join('')+'</tr></thead><tbody>'+
   SURVW.ind.g.map((g,i)=>'<tr><td style="text-align:left"><b>'+esc(SURVW.ind.lab[i])+'</b></td>'+YRS.map(y=>'<td>'+cell(g,gv(g,y))+'</td>').join('')+'</tr>').join('')+'</tbody>';
  el('capSVW').textContent=(row?'':'No official combined indicator is available for this selection; values are not replaced by KP averages. ')+'Official AFP surveillance indicators for '+SC.name+' from the EOC weekly surveillance log (up to '+(SURVW.asof||'')+'). Colour bands for the three % targets: green \u2265 90, amber 80\u201390, red < 80. Residual weakness is the count of non-polio AFP cases with residual weakness; EV + SL is the combined enterovirus / Sabin-like isolation share.';
+ renderSvWatch(SC);
  renderWpvMon(SC);
  const MM=afpdMonthly(SC.ds),MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
  el('svw1').style.height='360px';

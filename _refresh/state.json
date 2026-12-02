@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-02T16:16:48+05:00",
-  "chars": 25699324,
-  "internal_md5": "424e864084dbd9c6841999ede63bfe9d",
-  "master_md5": "3503ad137086d8dfe0960b5604ad07bb",
-  "note": "Relabelled the AFP line-list last case as a KP-level figure in district-scoped surveillance decks. Timestamp refresh 02-Dec-2026 16:16 PKT",
-  "stamp": "02-Dec-2026 16:16"
+  "at": "2026-12-02T16:25:39+05:00",
+  "chars": 25701847,
+  "internal_md5": "a62b543d9bbf4659f2abb44e60565395",
+  "master_md5": "b03ed9bec83ff2ce17cc4964f03cf327",
+  "note": "Added a scoped near-threshold watch list for Lakki Marwat, Hangu, Abbottabad and Wazir-S Lower under the AFP indicators table. Timestamp refresh 02-Dec-2026 16:25 PKT",
+  "stamp": "02-Dec-2026 16:25"
  },
  "last_run": {
   "at": "2026-12-02T16:13:31+05:00",
