@@ -365,17 +365,17 @@
    "summary": "SNID Nov-26, 27 districts, DPEC held on time 26, AIC training reported by 27 districts (best 100.0%), teams with a female member reported by 25; UC-wise: SNID Nov-26, 996 UCs, 118 tehsils, DPEC held on time 893, AIC training under way 995 (NEAP (64).xls)"
   },
   "nepd": {
-   "at": "2026-12-02T15:42:41+05:00",
-   "chars": 144006,
-   "file_id": "C:\\Users\\HD\\Downloads\\NEAP (74).xls|1796208030|47882",
-   "payload_sha1": "e8d69774aa6d2c23",
+   "at": "2026-12-03T09:18:23+05:00",
+   "chars": 146472,
+   "file_id": "C:\\Users\\HD\\Downloads\\NEAP (74).xls|1796271320|1868163",
+   "payload_sha1": "46ff0b1847adca9a",
    "source": {
-    "mtime": 1796208030.300446,
+    "mtime": 1796271320.2993226,
     "name": "NEAP (74).xls",
     "path": "C:\\Users\\HD\\Downloads\\NEAP (74).xls",
-    "size": 47882
+    "size": 1868163
    },
-   "stamp": "02-Dec-2026 15:42",
+   "stamp": "03-Dec-2026 09:18",
    "summary": "NID Dec-26 grid (start 2026-12-12): 37 portal rows = 36 districts + BAR SWAT, DPEC held in 35 (ABOTABAD, BAJOUR, BANNU, BAR SWAT, BATAGRAM, BUNER, CHARSADA, CHITRALLOWER, CHITRALUPPER, DIKHAN, DIRLOWER, DIRUPPER, HANGU, HARIPUR, KARAK, KHYBER, KOHAT, KOHISTANLOWER, KOHISTANUPPER, KURRAM, LAKKIMRWT, MALAKAND, MANSEHRA, MARDAN, MOHMAND, NOWSHERA, ORAKZAI, PESHAWAR, SHANGLA, SWABI, SWAT, TANK, TORGHAR, WAZIR-S Lower, WAZIR-S Upper), AIC training started in 37, teams trained in 0; UC-wise 1402 UCs, DPEC held in 1366 (ABOTABAD 54, BAJOUR 39, BANNU 57, BAR SWAT 28, BATAGRAM 20, BUNER 29, CHARSADA 49, CHITRALLOWER 14, CHITRALUPPER 10, DIKHAN 53, DIRLOWER 41, DIRUPPER 32, HANGU 19, HARIPUR 45, KARAK 21, KHYBER 53, KOHAT 42, KOHISTANLOWER 10, KOHISTANUPPER 15, KURRAM 76, LAKKIMRWT 40, MALAKAND 28, MANSEHRA 59, MARDAN 76, MOHMAND 29, NOWSHERA 49, ORAKZAI 46, PESHAWAR 103, SHANGLA 28, SWABI 56, SWAT 37, TANK 22, TORGHAR 16, WAZIR-S Lower 36, WAZIR-S Upper 34)"
   },
   "noc": {
@@ -584,11 +584,11 @@
   "stamp": "02-Dec-2026 16:25"
  },
  "last_run": {
-  "at": "2026-12-02T16:13:31+05:00",
+  "at": "2026-12-03T09:18:23+05:00",
   "datasets": [
-   "surv"
+   "nepd"
   ],
   "dry_run": false,
-  "stamp": "02-Dec-2026 16:13"
+  "stamp": "03-Dec-2026 09:18"
  }
 }
