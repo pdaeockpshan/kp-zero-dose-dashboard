@@ -76,6 +76,25 @@ def snd_scope(repo):
     return {r[0] for r in snd['d']}, snd.get('n', '')
 
 
+def round_scope(repo):
+    """(district set, campaign label) of the round the dashboard is preparing for.
+
+    NEPD is the NEAP readiness grid of the upcoming round; when it is embedded, an
+    MPQA intake belongs to that round. SND is the fallback - the last completed
+    round - for a dashboard without a readiness payload."""
+    s = srcutil.read_text(os.path.join(repo, 'index.html'))
+    for const in ('NEPD', 'SND'):
+        i = s.find('const %s = ' % const)
+        if i < 0:
+            continue
+        j = s.find('\n', i)
+        o = json.loads(s[i + len('const %s = ' % const):j].rstrip().rstrip(';'))
+        d = o['d']
+        names = set(d) if isinstance(d, dict) else {r[0] for r in d}
+        return names, o.get('camp') or o.get('n', '')
+    raise SystemExit('ERR neap neither const NEPD nor const SND found in index.html')
+
+
 def cells_html(path):
     s = srcutil.read_text(path)
     trs = re.findall(r'<tr[^>]*>(.*?)</tr>', s, re.S)

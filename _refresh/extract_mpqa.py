@@ -43,9 +43,11 @@ Only the counts are kept - the percentages are recomputed by the dashboard from
 them (the repo convention). The extractor aborts unless, for every row and for the
 Total row, pass + need + serious equals the assessed count, assessed never exceeds
 planned, and the recomputed percentages land on the portal's printed values. The
-portal prints no campaign tag, so the round label is taken from the dashboard's own
-SND scope the same way the NEAP payload does it, and the district names are checked
-against that scope.
+portal prints no campaign tag, so the round label and district set are taken from the
+dashboard's own scope: NEPD (the NEAP readiness payload of the round being prepared)
+when it exists, otherwise SND (the last completed round). The district names are
+checked against that scope, so an export of another round aborts rather than being
+mislabelled.
 
 Exports of this report name from other rounds (2024-10-09 district-wise with
 per-item score columns, 2024-10-14 and 2025-12-12 UC-wise) are refused rather than
@@ -71,7 +73,7 @@ import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import srcutil
-from extract_neap import RENAME, cells_csv, cells_html, snd_scope
+from extract_neap import RENAME, cells_csv, cells_html, round_scope
 
 DS = 'mpqa'
 BAND = ['>=90 Pass', '70-89 Needs improvement', '<70 Serious issues']
@@ -242,7 +244,7 @@ def build(path, repo, uc_path=None):
     if body is None:
         raise SystemExit('ERR mpqa %s is not the district-wise MPQA summary'
                          % os.path.basename(path))
-    scope, camp = snd_scope(repo)
+    scope, camp = round_scope(repo)
     d, tot_row = {}, None
     for r in body:
         prov, dn = r[0].strip(), r[1].strip()

@@ -16,11 +16,12 @@ Reported, desk %, field %, over-all % - and those are the only ones published, s
 formats land in one shape without inventing a crosswalk between item columns.
 
 The agent harvested, per round, the district-wise and UC-wise tables (dataview 2 and 3)
-for 28 rounds - FEB-25, APR-25, MAY-25, SEP-25, OCT-25, DEC-25, FEB-26, APR-26, MAY-26 on
-OLD and SEP-26, NOV-26 on NEW, then a second pass over every OLD-page round back to
-JAN-22 that still returns a table: DEC-24, OCT-24, SEP-24, JUN-24, JAN-24, NOV-23 (the
-plate's NID NOV 2023; the portal also lists a SNID NOV (OBR) 2023 round, empty), OCT-23,
-MAY-23, MAR-23, FEB-23, JAN-23, NOV-22, OCT-22, JUN-22, MAY-22, MAR-22, JAN-22.
+for 29 rounds - DEC-26 (from the live page on 04-Dec-2026, before the round started),
+FEB-25, APR-25, MAY-25, SEP-25, OCT-25, DEC-25, FEB-26, APR-26, MAY-26 on OLD and
+SEP-26, NOV-26 on NEW, then a second pass over every OLD-page round back to JAN-22 that
+still returns a table: DEC-24, OCT-24, SEP-24, JUN-24, JAN-24, NOV-23 (the plate's NID
+NOV 2023; the portal also lists a SNID NOV (OBR) 2023 round, empty), OCT-23, MAY-23,
+MAR-23, FEB-23, JAN-23, NOV-22, OCT-22, JUN-22, MAY-22, MAR-22, JAN-22.
 July/2024, Mar-24, Apr-24, Feb-24, Aug-23 and Jun-23 come back empty and the plate's NID
 AUG 2022 is left out because the portal files that month as "SNID Aug 2022 Phase I", not
 the plate's NID - all of them drop the MPQA columns on the plate. Earlier campaigns too.
@@ -39,8 +40,9 @@ Per round this extractor asserts, and refuses to emit on any mismatch:
 `Cancelled from Planning` (seen in MAY-25, 36 UCs) counts as assigned and not reported,
 and keeps its own state so the UC table can say so instead of calling it "No".
 
-NOV-26 is cross-checked against the existing `const MPQA` payload (27 districts, 381
-assigned UCs) and must match row for row; that payload still drives the pre-campaign card.
+The newest round (DEC-26) is cross-checked against the existing `const MPQA` payload
+and must match row for row; that payload is what drives the pre-campaign card and the
+MPQA trigger table.
 
 Payload: {"src","asof","gen","thr":[90,70],"band","st",
           "r":[{"c":campaign label in INDIC, "q":portal round id, "f":"new"|"old",
@@ -68,6 +70,7 @@ STATE = ['reported', 'partial', 'not reported', 'cancelled from planning']
 SMAP = {'Yes': 0, 'Partial': 1, 'No': 2, 'Cancelled from Planning': 3}
 # portal round id -> (campaign label in INDIC, format)
 ROUNDS = [
+    ('DEC-26-1', 'NID DEC 2026', 'new'),
     ('NOV-26-1', 'SNID Nov 2026', 'new'),
     ('SEP-26-1', 'SNID Sept 2026', 'new'),
     ('MAY-26-1', 'SNID May 2026', 'old'),
@@ -237,12 +240,14 @@ def main():
     codes = {r[3] for r in ind['ucs']}
 
     recs, totals = [], {}
+    current = ROUNDS[0][0]
+    # Rounds newer than the plate (const CIN) carry no campaign row yet: DEC-26 is the
+    # round being prepared, NOV-26 the round just closed. Both are still carried.
+    future = {'DEC-26-1', 'NOV-26-1'}
     for rid, label, fmt in ROUNDS:
         if rid not in got:
             raise SystemExit('ERR mpqah cache has no round %s' % rid)
-        if label not in camps and rid != 'NOV-26-1':
-            # Nov-26 is a future round: no plate row carries it yet, but its MPQA is the
-            # one the pre-campaign card already uses, so it is carried for when it lands
+        if label not in camps and rid not in future:
             raise SystemExit('ERR mpqah %r is not a campaign label in INDIC' % label)
         rec, summary, tot = build_round(rid, label, fmt, got[rid])
         # A round re-cut from a later export carries its own date; the rest keep the harvest date.
@@ -253,25 +258,26 @@ def main():
         recs.append(rec)
         totals[rid] = (rec, match)
 
-    # NOV-26 must reproduce the published payload that drives the pre-campaign card
-    nov, _ = totals['NOV-26-1']
+    # The newest round must reproduce the published payload that drives the pre-campaign
+    # card and the MPQA trigger table.
+    cur, _ = totals[current]
     old_path = os.path.join(cfg['repo'], '_refresh', 'out', 'mpqa.json')
     if os.path.exists(old_path):
         old = json.loads(srcutil.read_text(old_path))
-        if len(nov['d']) != len(old['d']):
-            raise SystemExit('ERR mpqah NOV-26 has %d districts, const MPQA has %d'
-                             % (len(nov['d']), len(old['d'])))
+        if len(cur['d']) != len(old['d']):
+            raise SystemExit('ERR mpqah %s has %d districts, const MPQA has %d'
+                             % (current, len(cur['d']), len(old['d'])))
         for dn, vals in old['d'].items():
             want = [int(x) for x in vals]
-            if nov['d'].get(dn) != want:
-                raise SystemExit('ERR mpqah NOV-26 %s is %s on the portal, %s in const MPQA'
-                                 % (dn, nov['d'].get(dn), want))
-        nov_old_u = len(old.get('u', {}).get('r') or [])
-        if nov_old_u and nov_old_u != len(nov['u']):
-            raise SystemExit('ERR mpqah NOV-26 has %d UCs, const MPQA has %d'
-                             % (len(nov['u']), nov_old_u))
-        print('OK mpqah NOV-26 reproduces const MPQA row for row (%d districts, %d UCs)'
-              % (len(nov['d']), len(nov['u'])))
+            if cur['d'].get(dn) != want:
+                raise SystemExit('ERR mpqah %s %s is %s on the portal, %s in const MPQA'
+                                 % (current, dn, cur['d'].get(dn), want))
+        cur_old_u = len(old.get('u', {}).get('r') or [])
+        if cur_old_u and cur_old_u != len(cur['u']):
+            raise SystemExit('ERR mpqah %s has %d UCs, const MPQA has %d'
+                             % (current, len(cur['u']), cur_old_u))
+        print('OK mpqah %s reproduces const MPQA row for row (%d districts, %d UCs)'
+              % (current, len(cur['d']), len(cur['u'])))
 
     out = {'src': 'EOC MPQA pages (NEW from Sept-2026, OLD before)', 'asof': asof,
            'gen': datetime.datetime.now().strftime('%d-%b-%Y %H:%M'), 'thr': THR,
