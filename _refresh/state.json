@@ -295,31 +295,31 @@
    "summary": "6 campaigns (KP Special Aug 2026, KP Special Aug-Sep 2026, NID Apr 26, NID Feb 26, SNID May 2026, SNID Sept 2026), 149 district rows, 380,380 team visits, 28,797 AIC checklists; unmapped ActivityName: SNID November 2026"
   },
   "mpqa": {
-   "at": "2026-11-01T12:48:17+05:00",
-   "chars": 24870,
-   "file_id": "C:\\Users\\HD\\Downloads\\Micro_Plan_Scoring__2026-11-01_12-45-51.xls|1793519154|1482223",
-   "payload_sha1": "f8865b9b58b0b317",
+   "at": "2026-12-04T09:32:25+05:00",
+   "chars": 29249,
+   "file_id": "manual|mpqa.json",
+   "payload_sha1": "3aa392bf80aa9806",
    "source": {
-    "mtime": 1793519154.6195765,
-    "name": "Micro_Plan_Scoring__2026-11-01_12-45-51.xls",
-    "path": "C:\\Users\\HD\\Downloads\\Micro_Plan_Scoring__2026-11-01_12-45-51.xls",
-    "size": 1482223
+    "mtime": 1796358713.760107,
+    "name": "mpqa.json",
+    "path": "C:\\Users\\HD\\Documents\\kp-zero-dose-dashboard\\_refresh\\out\\mpqa.json",
+    "size": 29249
    },
-   "stamp": "01-Nov-2026 12:48",
-   "summary": "SNID Nov-26, 27 districts, 399 of 402 assigned UCs reported (99.3%) - 341 pass, 53 needs improvement, 5 serious issues, 3 still to report"
+   "stamp": "04-Dec-2026 09:32",
+   "summary": "manual inject"
   },
   "mpqah": {
-   "at": "2026-10-30T09:35:23+05:00",
-   "chars": 193786,
+   "at": "2026-12-04T09:33:51+05:00",
+   "chars": 204010,
    "file_id": "manual|mpqah.json",
-   "payload_sha1": "7ed872532df0a26b",
+   "payload_sha1": "bf965e9ade3753ed",
    "source": {
-    "mtime": 1793334914.0563605,
+    "mtime": 1796358822.1448538,
     "name": "mpqah.json",
     "path": "C:\\Users\\HD\\Documents\\kp-zero-dose-dashboard\\_refresh\\out\\mpqah.json",
-    "size": 193786
+    "size": 204010
    },
-   "stamp": "30-Oct-2026 09:35",
+   "stamp": "04-Dec-2026 09:33",
    "summary": "manual inject"
   },
   "mtm": {
@@ -533,17 +533,17 @@
    "summary": "36 districts, YTD 02-Dec-2026 (NP-AFP 30.4, SA 86.6%, Notif7d 81.9%), 6 division rows, monthly 2019-2026, pendency 02-Dec-2026, line list cases 2023:4934, 2024:5887, 2025:5410, 2026:4981, last EPID KP/54/26/083, 0 non-KP rows skipped, carried 2023/2024 from LineList-2023-2024-2025-2026 (2).xlsx"
   },
   "trig": {
-   "at": "2026-10-30T09:34:19+05:00",
-   "chars": 3441,
+   "at": "2026-12-04T09:40:15+05:00",
+   "chars": 3022,
    "file_id": "manual|trig.json",
-   "payload_sha1": "27f62c5949d82cd1",
+   "payload_sha1": "0eff1cdb311ddf00",
    "source": {
-    "mtime": 1793334646.2768629,
+    "mtime": 1796359141.0378053,
     "name": "trig.json",
     "path": "C:\\Users\\HD\\Documents\\kp-zero-dose-dashboard\\_refresh\\out\\trig.json",
-    "size": 3444
+    "size": 3023
    },
-   "stamp": "30-Oct-2026 09:34",
+   "stamp": "04-Dec-2026 09:40",
    "summary": "manual inject"
   },
   "ucc": {
