@@ -280,6 +280,15 @@ body.zregmod .content .topbar{display:none}
 #p-zreg .zrbar .hmcpop{z-index:80}
 #p-zreg .kpis .kv{font-size:24px}
 #p-zreg .tag.t-none{background:#eef2f7;color:#475569;font-size:10px;padding:1px 6px;vertical-align:middle;margin-left:4px}
+#p-zreg .zrfun{display:flex;align-items:stretch;gap:8px;overflow-x:auto;padding:2px 0 8px}
+#p-zreg .zrst{flex:1 1 0;min-width:148px;border:1px solid var(--color-border);border-radius:10px;padding:9px 11px;background:#fff}
+#p-zreg .zrst .zl{font:600 10.5px var(--font-sans);letter-spacing:.05em;text-transform:uppercase;color:var(--color-text-secondary)}
+#p-zreg .zrst b{display:block;font:600 22px/1.15 var(--font-sans);margin:2px 0 0}
+#p-zreg .zrst i{display:block;height:5px;border-radius:3px;background:#e6ebf2;margin:7px 0 4px;overflow:hidden}
+#p-zreg .zrst i span{display:block;height:100%;border-radius:3px;background:var(--fc)}
+#p-zreg .zrst .zs{font:11px var(--font-sans);color:var(--color-text-muted)}
+#p-zreg .zrar{align-self:center;color:#94a3b8;font-size:15px;line-height:1;flex:0 0 auto}
+@media (max-width:900px){#p-zreg .zrfun{flex-direction:column}#p-zreg .zrar{transform:rotate(90deg);align-self:flex-start;margin-left:18px}}
 #tZReg td:first-child,#tZReg th:first-child{white-space:nowrap}
 @media (max-width:900px){#p-zreg .zrbar .hmcbtn{min-width:0;width:100%}#p-zreg .zrbar .hmcpop{position:static;max-width:none;box-shadow:none}}
 #p-home.pane.on{border-top:0;padding-top:0;background:none}
@@ -1154,7 +1163,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 05-Dec-2026 15:00</span>
+  <span class="hupd" id="hUpd">Updated 05-Dec-2026 15:12</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -1613,6 +1622,11 @@ body.navopen .navtog .car{transform:rotate(180deg)}
  <div class="card"><div class="kl">Covered share</div><div class="kv" id="zrK3">&ndash;</div><div class="ks" id="zrK3s"></div></div>
  <div class="card"><div class="kl">ZD digitized</div><div class="kv" id="zrK4" style="color:#b45309">&ndash;</div><div class="ks" id="zrK4s"></div></div>
  <div class="card"><div class="kl">ZD validated</div><div class="kv" id="zrK5" style="color:#6d28d9">&ndash;</div><div class="ks" id="zrK5s"></div></div>
+</div>
+<div class="card" id="zrFunCard">
+<div class="tblhdr"><h3 style="margin:0">From recorded to reached</h3><span class="cnt" id="zrFunCnt"></span></div>
+<div class="zrfun" id="zrFun"></div>
+<div class="cap" id="zrFunCap">The strip follows the latest round in the selection that carries a covered figure; the cards above sum the whole selection. Each stage keeps its own base and the share is of that base, not of one common cohort: digitization is the Sept-26 linelist-vs-IDIMS exercise, coverage comes from the advance rounds, and validation is the zero-dose validation register. A dash means that source does not cover this round, not a zero. Counts are children.</div>
 </div>
 <div class="card">
 <div class="tblhdr"><h3 style="margin:0">Where the zero-dose burden sits</h3><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="cnt" id="zrMCnt"></span><div class="hmcwrap"><button type="button" class="hmcbtn" id="zrVCB" aria-haspopup="true" aria-expanded="false" title="Pick any set of campaigns for the map and bars alone — the tables above keep the page filters"><span id="zrVCT">Campaigns &middot; follow filters</span><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="hmcpop" id="zrVCP" hidden></div></div><button class="btn pri" id="zrChartPptx">Map &amp; chart (PPTX)</button></span></div>
@@ -24493,6 +24507,23 @@ function scopeText(){
  if(S.camp)p.push(S.camp);
  return p.join(' \u00b7 ');
 }
+function funDraw(fr,multi){
+ var F=$('zrFun');if(!F)return;
+ if(!fr){F.innerHTML='<div class="cap" style="padding:4px 2px">No round in scope.</div>';$('zrFunCnt').textContent='';return;}
+ function st(l,v,base,bu,c,none){
+  var sh=(v!=null&&base!=null&&base>0)?pct(v,base):null;
+  return '<div class="zrst" style="--fc:'+c+'"><span class="zl">'+l+'</span><b>'+(v==null?'–':fN(v))+'</b>'+
+   '<i><span style="width:'+(sh==null?0:Math.max(0,Math.min(100,sh)))+'%"></span></i>'+
+   '<span class="zs">'+(sh==null?none:fP(sh)+' of '+fN(base)+' '+bu)+'</span></div>';
+ }
+ var dig=fr.dUc?fr.dig:null,cov=fr.covUc?fr.cov:null,val=fr.vUc?fr.val:null,conf=fr.vUc?fr.conf:null;
+ F.innerHTML=st('Recorded',fr.rep?fr.rep:null,fr.rep?fr.rep:null,'recorded','#0f5c3e','no recorded rows')+'<span class="zrar">→</span>'+
+  st('Digitized',dig,fr.digRep,'recorded','#64748b','not in the Sept-26 linelist exercise')+'<span class="zrar">→</span>'+
+  st('Covered in round',cov,fr.covRep,'recorded','#1582d8','covered figure not reported for this round')+'<span class="zrar">→</span>'+
+  st('Confirmed vaccinated',conf,val,'assessed','#1e9e48','not in the validation register for this round');
+ var C=$('zrFunCnt');
+ if(C)C.textContent=fr.n+(multi?' · latest round in the selection (the cards above sum every round)'+(val!=null?' · '+fN(conf)+' confirmed of '+fN(val)+' assessed':''):(val!=null?' · '+fN(conf)+' confirmed of '+fN(val)+' assessed':''));
+}
 function draw(){
  var rows=shownRows(),K=visibleKeys();
  var rep=0,cov=0,covUc=0,covRep=0,dig=0,digRep=0,val=0,conf=0;
@@ -24508,6 +24539,10 @@ function draw(){
  $('zrK4s').textContent=dig?'linelist entries of '+fN(digRep)+' recorded':'digitization covers the Sept-26 exercise only';
  $('zrK5').textContent=fN(val);
  $('zrK5s').textContent=val?fN(conf)+' confirmed vaccinated ('+fP(pct(conf,val))+')':'no validation rows in this scope';
+ var fr=null;
+ for(var fi=rows.length-1;fi>=0;fi--){if(rows[fi].covUc){fr=rows[fi];break;}}
+ if(!fr&&rows.length)fr=rows[rows.length-1];
+ funDraw(fr,rows.length>1);
 
  var COLS=[
   {k:'n',l:'Campaign',f:function(r){return '<b>'+esc(r.n)+'</b>'+(r.adv<0?' <span class="tag t-none">validation only</span>':'');}},
