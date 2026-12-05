@@ -275,3 +275,7 @@ Data refresh 04-Dec-2026 09:05 PKT: NEPD re-extracted from NEAP (75).xls, NEAP (
 MPQA: NID Dec-26 micro-plan assessment from the 04-Dec portal exports (district + UC-wise): 276 of 475 assigned UCs reported, 248 pass / 23 need improvement / 5 serious; 199 UCs still to report.
 MPQA history: added the NID DEC 2026 round (DEC-26-1) read from the live MPQA page on 04-Dec-2026 - 37 districts, 475 assigned UCs, 276 reported, 248 pass / 23 need / 5 serious; 29 rounds carried.
 TRIG: NID Dec-26 MPQA read 04-Dec-2026 (28 UCs below 90 in 13 districts, no feedback yet); ICM/admin carried at SNID Nov-26, re-read same day and unchanged.
+Data refresh 05-Dec-2026 14:57 PKT: MPQA payload replaced from mpqa.json (29,345 chars). Timestamp refresh 05-Dec-2026 14:57 PKT.
+Data refresh 05-Dec-2026 14:58 PKT: NEPD payload replaced from nepd.json (153,016 chars). Timestamp refresh 05-Dec-2026 14:58 PKT.
+Data refresh 05-Dec-2026 14:59 PKT: MPQAH payload replaced from mpqah.json (204,368 chars). Timestamp refresh 05-Dec-2026 14:59 PKT.
+Data refresh 05-Dec-2026 15:00 PKT: TRIG payload replaced from trig.json (3,047 chars). Timestamp refresh 05-Dec-2026 15:00 PKT.

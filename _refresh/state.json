@@ -295,31 +295,31 @@
    "summary": "6 campaigns (KP Special Aug 2026, KP Special Aug-Sep 2026, NID Apr 26, NID Feb 26, SNID May 2026, SNID Sept 2026), 149 district rows, 380,380 team visits, 28,797 AIC checklists; unmapped ActivityName: SNID November 2026"
   },
   "mpqa": {
-   "at": "2026-12-04T09:32:25+05:00",
-   "chars": 29249,
+   "at": "2026-12-05T14:57:02+05:00",
+   "chars": 29345,
    "file_id": "manual|mpqa.json",
-   "payload_sha1": "3aa392bf80aa9806",
+   "payload_sha1": "1a332c5eec41ffa9",
    "source": {
-    "mtime": 1796358713.760107,
+    "mtime": 1796464255.7885113,
     "name": "mpqa.json",
     "path": "C:\\Users\\HD\\Documents\\kp-zero-dose-dashboard\\_refresh\\out\\mpqa.json",
-    "size": 29249
+    "size": 29345
    },
-   "stamp": "04-Dec-2026 09:32",
+   "stamp": "05-Dec-2026 14:57",
    "summary": "manual inject"
   },
   "mpqah": {
-   "at": "2026-12-04T09:33:51+05:00",
-   "chars": 204010,
+   "at": "2026-12-05T14:59:06+05:00",
+   "chars": 204368,
    "file_id": "manual|mpqah.json",
-   "payload_sha1": "bf965e9ade3753ed",
+   "payload_sha1": "51f72f0470bb2be5",
    "source": {
-    "mtime": 1796358822.1448538,
+    "mtime": 1796464288.6438074,
     "name": "mpqah.json",
     "path": "C:\\Users\\HD\\Documents\\kp-zero-dose-dashboard\\_refresh\\out\\mpqah.json",
-    "size": 204010
+    "size": 204368
    },
-   "stamp": "04-Dec-2026 09:33",
+   "stamp": "05-Dec-2026 14:59",
    "summary": "manual inject"
   },
   "mtm": {
@@ -365,18 +365,18 @@
    "summary": "SNID Nov-26, 27 districts, DPEC held on time 26, AIC training reported by 27 districts (best 100.0%), teams with a female member reported by 25; UC-wise: SNID Nov-26, 996 UCs, 118 tehsils, DPEC held on time 893, AIC training under way 995 (NEAP (64).xls)"
   },
   "nepd": {
-   "at": "2026-12-04T09:05:07+05:00",
-   "chars": 150483,
-   "file_id": "C:\\Users\\HD\\Downloads\\NEAP (76).xls|1796356954|1870656",
-   "payload_sha1": "50a581e925908543",
+   "at": "2026-12-05T14:58:05+05:00",
+   "chars": 153016,
+   "file_id": "manual|nepd.json",
+   "payload_sha1": "627d25a5725e16b3",
    "source": {
-    "mtime": 1796356954.1547353,
-    "name": "NEAP (76).xls",
-    "path": "C:\\Users\\HD\\Downloads\\NEAP (76).xls",
-    "size": 1870656
+    "mtime": 1796463971.7342632,
+    "name": "nepd.json",
+    "path": "C:\\Users\\HD\\Documents\\kp-zero-dose-dashboard\\_refresh\\out\\nepd.json",
+    "size": 153016
    },
-   "stamp": "04-Dec-2026 09:05",
-   "summary": "NID Dec-26 grid (start 2026-12-12): 37 portal rows = 36 districts + BAR SWAT, DPEC held in 35 (ABOTABAD, BAJOUR, BANNU, BAR SWAT, BATAGRAM, BUNER, CHARSADA, CHITRALLOWER, CHITRALUPPER, DIKHAN, DIRLOWER, DIRUPPER, HANGU, HARIPUR, KARAK, KHYBER, KOHAT, KOHISTANLOWER, KOHISTANUPPER, KURRAM, LAKKIMRWT, MALAKAND, MANSEHRA, MARDAN, MOHMAND, NOWSHERA, ORAKZAI, PESHAWAR, SHANGLA, SWABI, SWAT, TANK, TORGHAR, WAZIR-S Lower, WAZIR-S Upper), AIC training started in 37, teams trained in 5; UC-wise 1402 UCs, DPEC held in 1366 (ABOTABAD 54, BAJOUR 39, BANNU 57, BAR SWAT 28, BATAGRAM 20, BUNER 29, CHARSADA 49, CHITRALLOWER 14, CHITRALUPPER 10, DIKHAN 53, DIRLOWER 41, DIRUPPER 32, HANGU 19, HARIPUR 45, KARAK 21, KHYBER 53, KOHAT 42, KOHISTANLOWER 10, KOHISTANUPPER 15, KURRAM 76, LAKKIMRWT 40, MALAKAND 28, MANSEHRA 59, MARDAN 76, MOHMAND 29, NOWSHERA 49, ORAKZAI 46, PESHAWAR 103, SHANGLA 28, SWABI 56, SWAT 37, TANK 22, TORGHAR 16, WAZIR-S Lower 36, WAZIR-S Upper 34)"
+   "stamp": "05-Dec-2026 14:58",
+   "summary": "manual inject"
   },
   "noc": {
    "at": "2026-10-14T12:23:13+05:00",
@@ -533,17 +533,17 @@
    "summary": "36 districts, YTD 02-Dec-2026 (NP-AFP 30.4, SA 86.6%, Notif7d 81.9%), 6 division rows, monthly 2019-2026, pendency 02-Dec-2026, line list cases 2023:4934, 2024:5887, 2025:5410, 2026:4981, last EPID KP/54/26/083, 0 non-KP rows skipped, carried 2023/2024 from LineList-2023-2024-2025-2026 (2).xlsx"
   },
   "trig": {
-   "at": "2026-12-04T09:40:15+05:00",
-   "chars": 3022,
+   "at": "2026-12-05T15:00:05+05:00",
+   "chars": 3047,
    "file_id": "manual|trig.json",
-   "payload_sha1": "0eff1cdb311ddf00",
+   "payload_sha1": "005816265f71b0c6",
    "source": {
-    "mtime": 1796359141.0378053,
+    "mtime": 1796464753.2861023,
     "name": "trig.json",
     "path": "C:\\Users\\HD\\Documents\\kp-zero-dose-dashboard\\_refresh\\out\\trig.json",
-    "size": 3023
+    "size": 3047
    },
-   "stamp": "04-Dec-2026 09:40",
+   "stamp": "05-Dec-2026 15:00",
    "summary": "manual inject"
   },
   "ucc": {
