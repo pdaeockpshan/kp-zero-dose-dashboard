@@ -288,7 +288,11 @@ body.zregmod .content .topbar{display:none}
 #p-zreg .zrst i span{display:block;height:100%;border-radius:3px;background:var(--fc)}
 #p-zreg .zrst .zs{font:11px var(--font-sans);color:var(--color-text-muted)}
 #p-zreg .zrar{align-self:center;color:#94a3b8;font-size:15px;line-height:1;flex:0 0 auto}
-@media (max-width:900px){#p-zreg .zrfun{flex-direction:column}#p-zreg .zrar{transform:rotate(90deg);align-self:flex-start;margin-left:18px}}
+#p-zreg .p2{padding:5px 7px;line-height:1.15}
+#p-zreg .p2 b{display:block;font:600 14.5px var(--font-sans);color:#0f172a}
+#p-zreg .p2 span{display:block;font:10.5px var(--font-sans);color:#475569}
+#p-zreg #tZP2 th{font-size:11px;line-height:1.25;vertical-align:bottom}
+#p-zreg #tZP2 thead tr:first-child th[colspan]{text-align:center}
 #tZReg td:first-child,#tZReg th:first-child{white-space:nowrap}
 @media (max-width:900px){#p-zreg .zrbar .hmcbtn{min-width:0;width:100%}#p-zreg .zrbar .hmcpop{position:static;max-width:none;box-shadow:none}}
 #p-home.pane.on{border-top:0;padding-top:0;background:none}
@@ -1163,7 +1167,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 05-Dec-2026 15:12</span>
+  <span class="hupd" id="hUpd">Updated 05-Dec-2026 15:25</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -1622,11 +1626,17 @@ body.navopen .navtog .car{transform:rotate(180deg)}
  <div class="card"><div class="kl">Covered share</div><div class="kv" id="zrK3">&ndash;</div><div class="ks" id="zrK3s"></div></div>
  <div class="card"><div class="kl">ZD digitized</div><div class="kv" id="zrK4" style="color:#b45309">&ndash;</div><div class="ks" id="zrK4s"></div></div>
  <div class="card"><div class="kl">ZD validated</div><div class="kv" id="zrK5" style="color:#6d28d9">&ndash;</div><div class="ks" id="zrK5s"></div></div>
+ <div class="card"><div class="kl">Persistently low UCs</div><div class="kv" id="zrK6" style="color:#b91c1c">&ndash;</div><div class="ks" id="zrK6s"></div></div>
 </div>
 <div class="card" id="zrFunCard">
 <div class="tblhdr"><h3 style="margin:0">From recorded to reached</h3><span class="cnt" id="zrFunCnt"></span></div>
 <div class="zrfun" id="zrFun"></div>
 <div class="cap" id="zrFunCap">The strip follows the latest round in the selection that carries a covered figure; the cards above sum the whole selection. Each stage keeps its own base and the share is of that base, not of one common cohort: digitization is the Sept-26 linelist-vs-IDIMS exercise, coverage comes from the advance rounds, and validation is the zero-dose validation register. A dash means that source does not cover this round, not a zero. Counts are children.</div>
+</div>
+<div class="card" id="zrP2Card">
+<div class="tblhdr"><h3 style="margin:0">Persistence by division &mdash; the 2&times;2 of two rounds</h3><span class="cnt" id="zrP2Cnt"></span></div>
+<div class="scroll"><table id="tZP2"></table></div>
+<div class="cap" id="zrP2Cap">Two axes, four cells, one row per division: coverage band in the earlier national or sub-national round (across) against the later one (down), where band is covered &divide; recorded and the line is 80%. Special activities are left out because their UC sets are narrow and do not line up round to round. A UC is comparable only when both rounds carry a recorded and a covered figure for it, so the split runs on the UCs the two rounds share, and a round that covered fewer districts shrinks that shared set. Persistently low (bottom-right, red) means below 80% in both; it is a UC-level proxy because the sources carry no child identifier, so a child cannot be followed from one round to the next. Green = 80% or more in both, amber = recovered, slate = newly below.</div>
 </div>
 <div class="card">
 <div class="tblhdr"><h3 style="margin:0">Where the zero-dose burden sits</h3><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="cnt" id="zrMCnt"></span><div class="hmcwrap"><button type="button" class="hmcbtn" id="zrVCB" aria-haspopup="true" aria-expanded="false" title="Pick any set of campaigns for the map and bars alone — the tables above keep the page filters"><span id="zrVCT">Campaigns &middot; follow filters</span><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="hmcpop" id="zrVCP" hidden></div></div><button class="btn pri" id="zrChartPptx">Map &amp; chart (PPTX)</button></span></div>
@@ -24507,6 +24517,61 @@ function scopeText(){
  if(S.camp)p.push(S.camp);
  return p.join(' \u00b7 ');
 }
+/* ---------- persistence: the 2x2 of the last two covered rounds ---------- */
+function persPair(K){
+ var list=[],stop=Infinity;
+ if(S.camp)ROWS.forEach(function(r){if(r.n===S.camp)stop=r.ord;});
+ ROWS.forEach(function(r){
+  if(!/^(SNID|NID)/i.test(r.n))return;
+  if(S.year&&String(r.y)!==S.year)return;
+  if(r.ord>stop)return;
+  if(agg(r,K).covUc)list.push(r);
+ });
+ return list.length>1?[list[list.length-2],list[list.length-1]]:null;
+}
+function persRows(K,r0,r1){
+ var m0={},m1={};
+ function put(m,r){(r.uc||[]).forEach(function(x){
+  if(!K.has(x.k)||x.cov==null||!(x.rep>0))return;
+  m[x.k]=x.cov*100/x.rep<80;});}
+ put(m0,r0);put(m1,r1);
+ var D={};
+ Object.keys(m1).forEach(function(k){
+  if(!(k in m0))return;
+  var g=UC[k];if(!g)return;
+  var o=D[g.dv]||(D[g.dv]={dv:g.dv,cmp:0,hh:0,rec:0,new1:0,per:0});
+  o.cmp++;
+  if(!m0[k]&&!m1[k])o.hh++;else if(m0[k]&&!m1[k])o.rec++;else if(!m0[k]&&m1[k])o.new1++;else o.per++;
+ });
+ return Object.keys(D).map(function(d){return D[d];}).sort(function(a,b){return b.per-a.per||b.cmp-a.cmp||a.dv.localeCompare(b.dv);});
+}
+function persDraw(){
+ var T=$('tZP2');if(!T)return;
+ var K=visibleKeys(),pair=persPair(K),K6=$('zrK6'),K6s=$('zrK6s');
+ if(!pair){
+  T.innerHTML='<tbody><tr><td class="empty">This selection holds fewer than two rounds with a covered figure, so the two-round split has nothing to compare.</td></tr></tbody>';
+  $('zrP2Cnt').textContent='';
+  if(K6)K6.textContent='\u2013';if(K6s)K6s.textContent='needs two rounds with a covered figure';
+  return;
+ }
+ var r0=pair[0],r1=pair[1],rows=persRows(K,r0,r1),t={cmp:0,hh:0,rec:0,new1:0,per:0};
+ function rshort(n){return String(n).replace(/^SNID\s+/,'').replace(/\s20(\d\d)$/,' $1');}
+ rows.forEach(function(o){t.cmp+=o.cmp;t.hh+=o.hh;t.rec+=o.rec;t.new1+=o.new1;t.per+=o.per;});
+ var BG={hh:'#e6f4ea',rec:'#fdf1df',new1:'#eef2f7',per:'#fdeaea'};
+ function c(n,base,q){return '<td class="n p2" style="background:'+BG[q]+'"><b>'+fN(n)+'</b><span>'+(base?fP(pct(n,base)):'\u2013')+'</span></td>';}
+ var head='<thead><tr><th rowspan="2">Division</th><th rowspan="2" class="n">Comparable UCs</th><th colspan="2">80% or more covered in '+esc(r1.n)+'</th><th colspan="2">Below 80% covered in '+esc(r1.n)+'</th></tr>'+
+  '<tr><th class="n">'+esc(rshort(r0.n))+' \u2265 80%</th><th class="n">'+esc(rshort(r0.n))+' &lt; 80%</th><th class="n">'+esc(rshort(r0.n))+' \u2265 80%</th><th class="n">'+esc(rshort(r0.n))+' &lt; 80%</th></tr></thead>';
+ var body=rows.length?rows.map(function(o){
+  return '<tr><td><b>'+esc(divLabel(o.dv))+'</b></td><td class="n">'+fN(o.cmp)+'</td>'+
+   c(o.hh,o.cmp,'hh')+c(o.rec,o.cmp,'rec')+c(o.new1,o.cmp,'new1')+c(o.per,o.cmp,'per')+'</tr>';
+ }).join(''):'<tr><td colspan="6" class="empty">No UC reports a covered figure in both rounds.</td></tr>';
+ var tl=S.div?divLabel(S.div)+' division':(S.dist.size?'Selection':'All KP');
+ var foot='<tfoot><tr class="tot"><td>'+esc(tl)+'</td><td class="n">'+fN(t.cmp)+'</td>'+c(t.hh,t.cmp,'hh')+c(t.rec,t.cmp,'rec')+c(t.new1,t.cmp,'new1')+c(t.per,t.cmp,'per')+'</tr></tfoot>';
+ T.innerHTML=head+'<tbody>'+body+'</tbody>'+foot;
+ $('zrP2Cnt').textContent=r0.n+' \u2192 '+r1.n+' \u00b7 '+fN(t.cmp)+' UCs comparable in both';
+ if(K6)K6.textContent=fN(t.per);
+ if(K6s)K6s.textContent=t.cmp?fP(pct(t.per,t.cmp))+' of '+fN(t.cmp)+' comparable UCs, below 80% in both':'no UC is comparable across both rounds';
+}
 function funDraw(fr,multi){
  var F=$('zrFun');if(!F)return;
  if(!fr){F.innerHTML='<div class="cap" style="padding:4px 2px">No round in scope.</div>';$('zrFunCnt').textContent='';return;}
@@ -24543,6 +24608,7 @@ function draw(){
  for(var fi=rows.length-1;fi>=0;fi--){if(rows[fi].covUc){fr=rows[fi];break;}}
  if(!fr&&rows.length)fr=rows[rows.length-1];
  funDraw(fr,rows.length>1);
+ persDraw();
 
  var COLS=[
   {k:'n',l:'Campaign',f:function(r){return '<b>'+esc(r.n)+'</b>'+(r.adv<0?' <span class="tag t-none">validation only</span>':'');}},
