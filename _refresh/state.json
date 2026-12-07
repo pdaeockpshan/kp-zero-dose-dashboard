@@ -295,31 +295,31 @@
    "summary": "6 campaigns (KP Special Aug 2026, KP Special Aug-Sep 2026, NID Apr 26, NID Feb 26, SNID May 2026, SNID Sept 2026), 149 district rows, 380,380 team visits, 28,797 AIC checklists; unmapped ActivityName: SNID November 2026"
   },
   "mpqa": {
-   "at": "2026-12-05T14:57:02+05:00",
-   "chars": 29345,
+   "at": "2026-12-07T09:35:08+05:00",
+   "chars": 29419,
    "file_id": "manual|mpqa.json",
-   "payload_sha1": "1a332c5eec41ffa9",
+   "payload_sha1": "dc5f50f41f1171dd",
    "source": {
-    "mtime": 1796464255.7885113,
+    "mtime": 1796617790.840219,
     "name": "mpqa.json",
     "path": "C:\\Users\\HD\\Documents\\kp-zero-dose-dashboard\\_refresh\\out\\mpqa.json",
-    "size": 29345
+    "size": 29419
    },
-   "stamp": "05-Dec-2026 14:57",
+   "stamp": "07-Dec-2026 09:27",
    "summary": "manual inject"
   },
   "mpqah": {
-   "at": "2026-12-05T14:59:06+05:00",
-   "chars": 204368,
+   "at": "2026-12-07T09:35:11+05:00",
+   "chars": 204431,
    "file_id": "manual|mpqah.json",
-   "payload_sha1": "51f72f0470bb2be5",
+   "payload_sha1": "41c3e36d915106b5",
    "source": {
-    "mtime": 1796464288.6438074,
+    "mtime": 1796617853.5102992,
     "name": "mpqah.json",
     "path": "C:\\Users\\HD\\Documents\\kp-zero-dose-dashboard\\_refresh\\out\\mpqah.json",
-    "size": 204368
+    "size": 204431
    },
-   "stamp": "05-Dec-2026 14:59",
+   "stamp": "07-Dec-2026 09:27",
    "summary": "manual inject"
   },
   "mtm": {
@@ -533,17 +533,17 @@
    "summary": "36 districts, YTD 02-Dec-2026 (NP-AFP 30.4, SA 86.6%, Notif7d 81.9%), 6 division rows, monthly 2019-2026, pendency 02-Dec-2026, line list cases 2023:4934, 2024:5887, 2025:5410, 2026:4981, last EPID KP/54/26/083, 0 non-KP rows skipped, carried 2023/2024 from LineList-2023-2024-2025-2026 (2).xlsx"
   },
   "trig": {
-   "at": "2026-12-05T15:00:05+05:00",
-   "chars": 3047,
+   "at": "2026-12-07T09:35:39+05:00",
+   "chars": 2861,
    "file_id": "manual|trig.json",
-   "payload_sha1": "005816265f71b0c6",
+   "payload_sha1": "435d966ff420f3f8",
    "source": {
-    "mtime": 1796464753.2861023,
+    "mtime": 1796618126.3974152,
     "name": "trig.json",
     "path": "C:\\Users\\HD\\Documents\\kp-zero-dose-dashboard\\_refresh\\out\\trig.json",
-    "size": 3047
+    "size": 2861
    },
-   "stamp": "05-Dec-2026 15:00",
+   "stamp": "07-Dec-2026 09:27",
    "summary": "manual inject"
   },
   "ucc": {
