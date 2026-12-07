@@ -279,3 +279,5 @@ MPQAH DEC-26 round moved to the 07-Dec-2026 portal read
 Control-room triggers re-read 07-Dec-2026: NID Dec-26 MPQA 50 flagged
 Surveillance WPV register re-read 07-Dec-2026: 10th KP case BANNU/DIRMA KHEL, onset 13-Nov-2026 (RI 3, IPV 2, SIA 7 - not zero-dose); register 10 cases / 4 districts, 180 entries since 2019
 SNID Nov-26 zero-dose covered close-out 07-Dec-2026 (27 districts, 43,484 recorded / 24,977 covered, 57.4%) added as NOVZD at district grain; the UC-grain 42,653 return is unchanged and scoped views collapse to it
+SNID Nov-26 validation return of 07-Dec-2026 ingested: 781 children on 113 forms in 96 UCs across 12 districts, 773 confirmed vaccinated (99.0%), plus 12 late SNID Sep-26 entries lifting Sept to 3,303; the register now holds 21,709 children / 3,077 forms / 797 UCs / 37 districts / 8 campaigns at 97.2% confirmed
+Control-room triggers: only the NID Dec-26 MPQA trigger is shown; the ICM and admin-coverage chips are left blank because they belong to SNID Nov-26, the previous campaign

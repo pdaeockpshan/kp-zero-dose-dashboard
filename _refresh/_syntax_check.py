@@ -10,9 +10,9 @@ for i, b in enumerate(blocks):
     fn = '_check_%d.js' % i
     open(fn, 'w', encoding='utf-8', newline='').write(b)
     env = dict(os.environ, ELECTRON_RUN_AS_NODE='1')
-    exe = r'C:/Users/HD/AppData/Local/Programs/Qoder/.qoder-versions/0.5.12/Qoder.exe'
+    exe = r'C:/Users/HD/AppData/Local/Programs/Qoder/.qoder-versions/0.6.2/Qoder.exe'
     if not os.path.exists(exe):
-        exe = r'C:/Users/HD/AppData/Local/Programs/Qoder/.qoder-versions/0.4.8/Qoder.exe'
+        exe = r'C:/Users/HD/AppData/Local/Programs/Qoder/.qoder-versions/0.6.2/Qoder.exe'
     r = subprocess.run([exe, '--check', fn], capture_output=True, text=True, env=env)
     print('block', i, 'len', len(b), 'rc', r.returncode)
     if r.returncode:
