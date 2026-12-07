@@ -227,7 +227,7 @@ so neither payload can say on its own whether the current campaign's return exis
 overview therefore carries an explicit switch next to `hAlarm` in the app block:
 
 ```js
-const HZNOVRET={dig:false,val:false};
+const HZNOVRET={dig:true,val:false};
 ```
 
 * `dig` - flip to `true` in the round the SNID Nov-26 IDIMS digitization comparison replaces
@@ -240,3 +240,24 @@ const HZNOVRET={dig:false,val:false};
 
 Both flags apply only to the Nov campaign view (`hzCampaign() === 'N'`); Sept / May / Apr keep
 the figures they had.
+
+## SNID Nov-26 zero-dose covered close-out (district grain)
+
+`ZERO DOSE - SNID Nov 2026.xlsx` (Downloads, read 07-Dec-2026) is a 27-district close-out that
+carries both recorded and covered zero-dose children: 43,484 recorded, 24,977 covered (57.4%).
+It lands as its own payload, `NOVZD`, beside `ADV`; `NOVF` (the 10-Nov EOC close-out) and the
+06-Nov UC-wise return (`novRows`) are untouched.
+
+* Grain is district only. The UC return keeps 42,653 recorded in 996 UCs at UC grain; the
+  close-out is never divided by it, and the two are never plotted as a pair. Chart 1 leaves the
+  Nov covered bar off the axis and states the close-out in its caption instead.
+* `novzdAgg()` returns null whenever a tehsil, UC or search filter is on, so a scoped view shows
+  no close-out figure at all rather than a province total under a narrower label. The ADV page
+  then falls back to the round's own UC-wise return.
+* On the ADV page, when the only selected campaign is SNID Nov-26, the KPI strip, the covered
+  share chart and the district table all read from the close-out; the district table gains a
+  pinned total labelled with its district count and its own covered / recorded denominator.
+* The close-out revises LAKKIMRWT to 2,867 (13 fewer than the 2,880 in the 10-Nov close-out);
+  every other district figure is unchanged. This is recorded in the payload's `note`.
+* Nov-26 validation has not started; the digitization return of 23-Nov-2026 is a separate,
+  9-district IDIMS exercise and is not the close-out's covered figure.
