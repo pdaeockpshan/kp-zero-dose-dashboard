@@ -11,7 +11,7 @@
 --font-sans:'Public Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;--font-mono:Consolas,'SF Mono',Menlo,monospace;--gop-deep:#01411c;--gop-green:#0f5c3e;--gop-bright:#1e9e48;--gop-tint:#eaf4ee;--gop-line:rgba(15,92,62,.18);--radius-sm:6px;--radius-md:10px;--radius-pill:17px}</style>
 </head><body>
 <header class="hdr"><h1>KP Polio and Synergy Dashboard: Reported &amp; Covered · Digitization · Validation · EPI Coverage</h1>
-<div class="sub">KP · <b>ZD Reported &amp; Covered</b>: NID Apr-26 / SNID May-26 / SNID Sept-26 (37 districts) · <b>Digitization</b>: SNID Nov 2026 return of 01-Dec-2026 (421 UCs, 9 districts, 85.5% entered, 9,248 covered) · SNID Sept 2026 linelist vs IDIMS, report of 08-Nov-2026 (97.5% entered), compared with SNID May 2026 (22-Jun-2026) · <b>Validation</b>: 21,709 children validated · 97.2% confirmed vaccinated · 8 campaigns (NID FEB 2026 to SNID Nov 2026) · <b>EPI coverage</b>: KP EPI-MIS, Jan 2026 – Oct 2026 (UC year-to-date to Oct 2026)</div></header>
+<div class="sub">KP · <b>ZD Reported &amp; Covered</b>: NID Apr-26 / SNID May-26 / SNID Sept-26 (37 districts) · <b>Digitization</b>: SNID Nov 2026 return of 01-Dec-2026 (421 UCs, 9 districts, 90.9% digitized in the 08-Dec live linelist, 85.5% entered on the return, 9,248 covered) · SNID Sept 2026 linelist vs IDIMS, report of 08-Nov-2026 (97.5% entered), compared with SNID May 2026 (22-Jun-2026) · <b>Validation</b>: 21,709 children validated · 97.2% confirmed vaccinated · 8 campaigns (NID FEB 2026 to SNID Nov 2026) · <b>EPI coverage</b>: KP EPI-MIS, Jan 2026 – Oct 2026 (UC year-to-date to Oct 2026)</div></header>
 <style>
 *{box-sizing:border-box}
 body{background:var(--color-bg);font-family:var(--font-sans);color:var(--color-text);margin:0;padding:20px 24px 40px}
@@ -1207,7 +1207,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 08-Dec-2026 10:10</span>
+  <span class="hupd" id="hUpd">Updated 08-Dec-2026 15:19</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -1320,11 +1320,11 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <div class="card"><div class="kl">ZD covered · SNID Nov-26 (district close-out)</div><div class="kv" id="s1f" style="color:#0f766e">–</div><div class="ks" id="s1fs"></div></div>
 </div></div>
 
-<div class="sec s2"><div class="sech"><h2><span class="num">2</span>ZD Digitization</h2><span class="cnt">SNID Nov 2026 return in (01-Dec-2026) · 85.5% entered, 9,248 covered · 9 districts · SNID Sept 2026 last complete (97.5% entered)</span><button class="btn" data-go="overview">Detailed analysis →</button></div>
+<div class="sec s2"><div class="sech"><h2><span class="num">2</span>ZD Digitization</h2><span class="cnt">SNID Nov 2026 return in (01-Dec-2026) · 90.9% digitized in the 08-Dec live linelist · 85.5% entered on the return, 9,248 covered · 9 districts · SNID Sept 2026 last complete (97.5% entered)</span><button class="btn" data-go="overview">Detailed analysis →</button></div>
 <div class="kpis">
-<div class="card"><div class="kl">Linelist completion</div><div class="kv" id="s2a">–</div><div class="ks" id="s2as"></div></div>
+<div class="card"><div class="kl">Digitized share</div><div class="kv" id="s2a">–</div><div class="ks" id="s2as"></div></div>
 <div class="card"><div class="kl">Entered / Reported</div><div class="kv" id="s2b" style="font-size:21px">–</div><div class="ks" id="s2bs"></div></div>
-<div class="card"><div class="kl">Children not yet entered</div><div class="kv" id="s2c" style="color:var(--color-error-dark)">–</div><div class="ks">reported − entered · IDIMS</div></div>
+<div class="card"><div class="kl">Children not yet digitized</div><div class="kv" id="s2c" style="color:var(--color-error-dark)">–</div><div class="ks">reported − digitized · IDIMS</div></div>
 <div class="card"><div class="kl">UCs with 0 entries</div><div class="kv" id="s2d">–</div><div class="ks" id="s2ds"></div></div>
 <div class="card"><div class="kl">UCs on follow-up list</div><div class="kv" id="s2e">–</div><div class="ks" id="s2es"></div></div>
 </div></div>
@@ -4209,7 +4209,7 @@ function updateBadges(){
  const zl=zLatest(z), dp=drep?dll/drep*100:null;
  const nRB=(typeof novDigRows==='function')?novDigRows().filter(matchG):[];
  const nrepB=S_(nRB,r=>r.rep), nllB=S_(nRB,r=>r.ll), npB=nrepB?nllB/nrepB*100:null;
- const dpN=npB==null?dp:npB, drepN=nrepB||drep, dllN=nrepB?nllB:dll;
+ const fullB=nrepB>0&&typeof ZDLIVE!=='undefined'&&nrepB===ZDLIVE.rep; const dpN=fullB?(ZDLIVE.ll+ZDLIVE.pers)/ZDLIVE.rep*100:(npB==null?dp:npB), drepN=fullB?ZDLIVE.rep:(nrepB||drep), dllN=fullB?ZDLIVE.ll+ZDLIVE.pers:(nrepB?nllB:dll);
  const tn=(cls,lab,val)=>`<span class="tn ${cls}"><i>${lab}</i>${val}</span>`;
  el('bS').innerHTML=tn('z','Covered',zl.p==null?'–':zl.p.toFixed(1)+'%')+tn('d','Digitized',dpN==null?'–':dpN.toFixed(1)+'%')+tn('v','Vaccinated',v.p==null?'–':v.p.toFixed(1)+'%')+(EPI.length?tn('e','Penta-3',(()=>{const e=aggE(EPI.filter(matchE));return e.p_p3==null?'–':e.p_p3.toFixed(1)+'%';})()):'')+(MIS.length?tn('c','Missed',(()=>{const m=misStats(matchG);return m.stp==null?'–':m.stp.toFixed(1)+'%';})()):'');
  {const eR=EPI.filter(matchE), e=aggE(eR); el('bE1').textContent=e.p_p3==null?'–':`Penta-3 ${e.p_p3.toFixed(1)}%`; el('bE2').textContent=`${eR.filter(r=>/LP|O3|BO/.test(r.fl)).length} UCs`;} el('bE3').textContent=(ESUP.rows||[]).length?`${fk(S_(ESUP.rows,r=>r.f+r.o))} visits`:'–';
@@ -4247,12 +4247,12 @@ function renderSummary(){
  if(el('s1f')){el('s1f').textContent=(nvz&&nvz.cov!=null)?fmt(nvz.cov):'–';el('s1fs').textContent=nvz?((nvz.cov!=null)?('of '+fmt(nvz.rep)+' recorded · '+pc(nvz.p)+' · '+nvz.dists+' districts, 08-Dec close-out'):'no covered figure in the close-out'):'district close-out hidden while a tehsil, UC or search filter is on';}
  // 2. digitization
  if(nR.length||dR.length){
-  const useNov=nR.length>0, rep2=useNov?nrep:drep, ent2=useNov?nll:dll, p2=useNov?np:dp;
+  const useNov=nR.length>0, rep2=useNov?nrep:drep, ent2=useNov?nll:dll, p2=useNov?np:dp; const fullD=useNov&&typeof ZDLIVE!=='undefined'&&nrep===ZDLIVE.rep; const entD=fullD?ZDLIVE.ll+ZDLIVE.pers:ent2, repD=fullD?ZDLIVE.rep:rep2, pD=repD?entD/repD*100:null;
   const ucs2=useNov?nR.length:dR.length, z02=useNov?nz0:dz0, fu2=useNov?nfu:dfu;
-  el('s2a').textContent=pc(p2); el('s2a').style.color=p2>=95?C.high:p2>=80?C.mod:C.crit;
-  el('s2as').textContent=`${ucs2} UCs · target 95%`+(useNov?' · Nov return of 01-Dec-2026':' · SNID Sept 2026');
-  el('s2b').innerHTML=`${fmt(ent2)}<small> / </small>${fmt(rep2)}`; el('s2bs').textContent=useNov?'Linelist entered / IDIMS reported · SNID Nov-26':'Linelist entered / IDIMS reported · SNID Sept-26';
-  el('s2c').textContent=fmt(useNov?S_(nR,gapOf):Math.max(0,drep-dll)); el('s2d').textContent=z02.length; el('s2ds').textContent=fmt(S_(z02,r=>r.rep))+' reported ZDs with no linelist';
+  el('s2a').textContent=pc(pD); el('s2a').style.color=pD>=95?C.high:pD>=80?C.mod:C.crit;
+  el('s2as').textContent=`${ucs2} UCs · target 95%`+(useNov?(fullD?' · Nov return + '+fmt(ZDLIVE.pers)+' persistent Sept records (08-Dec)':' · Nov return of 01-Dec-2026'):' · SNID Sept 2026');
+  el('s2b').innerHTML=`${fmt(entD)}<small> / </small>${fmt(repD)}`; el('s2bs').textContent=useNov?(fullD?'Linelist + persistent / IDIMS reported · SNID Nov-26':'Linelist entered / IDIMS reported · SNID Nov-26'):'Linelist entered / IDIMS reported · SNID Sept-26';
+  el('s2c').textContent=fmt(fullD?repD-entD:(useNov?S_(nR,gapOf):Math.max(0,drep-dll))); el('s2d').textContent=z02.length; el('s2ds').textContent=fmt(S_(z02,r=>r.rep))+' reported ZDs with no linelist';
   el('s2e').textContent=fu2.length; el('s2es').textContent=useNov?(fu2.length-z02.length)+' partially entered · '+z02.length+' with none':`P1 ${dfu.filter(r=>r.pr==='P1').length} · P2 ${dfu.filter(r=>r.pr==='P2').length} · P3 ${dfu.filter(r=>r.pr==='P3').length} · P4 ${dfu.filter(r=>r.pr==='P4').length}`;
  }else{['s2a','s2b','s2c','s2d','s2e'].forEach(i=>{el(i).textContent='–';el(i).style.color='';});el('s2as').textContent='No digitization data for this selection (9 districts only)';['s2bs','s2ds','s2es'].forEach(i=>el(i).textContent='');}
  // 3. validation
@@ -7247,14 +7247,14 @@ el('hF1').innerHTML=`<div class="hf"><b>${fmt(nv.rep)}</b>zero-dose children rec
  }else{
   el('hA2').style.display='';
  const useN=HZNOVRET.dig, RS=useN?novDigRows():DATA;
- const drep=S_(RS,r=>r.rep), dll=S_(RS,r=>r.ll), dp=drep?dll/drep*100:null;
+ const drep=S_(RS,r=>r.rep), dll=S_(RS,r=>r.ll), dp=drep?dll/drep*100:null; const liveN=useN&&typeof ZDLIVE!=='undefined'&&drep===ZDLIVE.rep; const entN=liveN?ZDLIVE.ll+ZDLIVE.pers:dll, repN=liveN?ZDLIVE.rep:drep, gapN=Math.max(0,repN-entN), sinceN=liveN?(ZDLIVE.ll-dll)+ZDLIVE.pers:0;
  const dDl=Object.values(RS.reduce((a,r)=>{(a[r.d]=a[r.d]||{r:0,l:0});a[r.d].r+=r.rep;a[r.d].l+=r.ll;return a;},{}));
  const dD=dDl.filter(x=>x.r&&x.l/x.r*100<90).length, dU=RS.filter(r=>r.rep>0&&r.ll/r.rep*100<80).length, d0=RS.filter(r=>r.rep>0&&r.ll===0).length;
- el('hR2').innerHTML=hRing(dp,'dig',104);
+ el('hR2').innerHTML=hRing(repN?entN/repN*100:null,'dig',104);
  el('hF2').innerHTML=useN
-  ?`<div class="hf"><b>${fmt(dll)}</b>linelisted children entered, of ${fmt(drep)} reported in IDIMS · ${esc(novLabel())} return of ${esc(DNOV.asof)}</div><div class="hf"><b>${fmt(S_(RS,gapOf))}</b>children still to be entered · ${RS.length} UCs, 9 districts</div><div class="hf"><b>+${fmt(ZDLIVE.pers)}</b>persistent ZD children from SNID Sept 2026 in the live tracker · ${fmt(ZDLIVE.ll+ZDLIVE.pers)} digitized and ${fmt(ZDLIVE.cov+ZDLIVE.perscov)} vaccinated in the 08-Dec linelist</div>`
+  ?(liveN?`<div class="hf"><b>${fmt(entN)}</b>children digitized, of ${fmt(repN)} reported in IDIMS · ${fmt(ZDLIVE.ll)} in the 08-Dec linelist + ${fmt(ZDLIVE.pers)} persistent SNID Sept records</div><div class="hf"><b>${fmt(gapN)}</b>children still to be digitized · ${RS.length} UCs, 9 districts</div><div class="hf">${fmt(drep-dll)} outstanding on the 01-Dec return, ${fmt(sinceN)} of them digitized since · live linelist matches the ZD portal of 08-Dec</div>`:`<div class="hf"><b>${fmt(dll)}</b>linelisted children entered, of ${fmt(drep)} reported in IDIMS · ${esc(novLabel())} return of ${esc(DNOV.asof)}</div><div class="hf"><b>${fmt(S_(RS,gapOf))}</b>children still to be entered · ${RS.length} UCs, 9 districts</div>`)
   :`<div class="hf"><b>${fmt(dll)}</b>linelisted children entered, of ${fmt(drep)} reported in IDIMS</div><div class="hf"><b>${fmt(S_(DATA,gapOf))}</b>children still to be entered · ${DATA.length} UCs, 9 districts</div>`;
- hAlarm('hA2','Under-performing',[[dD,'districts',`${dD} districts below 90% digitized`,'overview'],[dU,'UCs',`${dU} UCs below 80% digitized, including ${d0} with no entries at all`,'followup']]);
+ hAlarm('hA2','Under-performing',[[dD,'districts',`${dD} districts below 90% entered on the Nov return`,'overview'],[dU,'UCs',`${dU} UCs below 80% entered on the Nov return, including ${d0} with no entries at all`,'followup']]);
  }
  // 3. validation
  if(hzdAwait('val')){
@@ -19201,8 +19201,8 @@ function novzdAgg(rows){if(typeof novzdFresh!=='function'||!novzdFresh())return 
 function novzdD(){if(novzdD._c)return novzdD._c;const o={};novzdRows().forEach(r=>{const k=String(r.d||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!k)return;const g=o[k]=o[k]||{d:r.d,dv:r.dv,rep:0,cov:0};g.rep+=r.rep||0;g.cov+=(r.cov||0);});Object.keys(o).forEach(k=>{const g=o[k];g.p=g.rep?g.cov/g.rep*100:null;});novzdD._c=o;return o;}
 function novValAgg(){const rs=(typeof VAL!=='undefined'?VAL:[]).filter(r=>r.cp==='SNID Nov 2026');if(!rs.length)return null;let n=0,vy=0,vn=0,f=0;const U=new Set(),DS=new Set();rs.forEach(r=>{n+=r.n||0;vy+=r.vy||0;vn+=r.vn||0;f+=r.f||0;U.add(r.c);DS.add(r.d);});return {n,f,vy,vn,u:U.size,dists:DS.size,p:n?vy/n*100:null};}
 function hzdStrip(){const inZ=ZD.filter(matchG), z=agg(inZ), D=DATA.filter(matchG), dr=S_(D,r=>r.rep), dl=S_(D,r=>r.ll), k=hzCampaign(), V0=k==='N'?VAL.filter(r=>r.cp===HZNOVCP):VAL, v=aggV(V0.filter(matchG));
- const ND=(k==='N'&&HZNOVRET.dig)?novDigAgg(novDigRows().filter(matchG)):null;
- const dig=(k==='N'&&!HZNOVRET.dig)?['Digitized in IDIMS','–','post-campaign digitization return awaited','#6d28d9']:ND?['Digitized in IDIMS',ND.rep?pc(ND.p):'–',ND.rep?`${fmt(ND.ll)} of ${fmt(ND.rep)} entered · ${fmt(Math.max(0,ND.rep-ND.ll))} not entered`:'no IDIMS data in this area','#6d28d9']:['Digitized in IDIMS',D.length?pc(dr?dl/dr*100:null):'–',D.length?`${fmt(dl)} of ${fmt(dr)} entered · ${fmt(Math.max(0,dr-dl))} not entered`:'no IDIMS data for this area (9 districts only)','#6d28d9'];
+ const ND=(k==='N'&&HZNOVRET.dig)?novDigAgg(novDigRows().filter(matchG)):null; const NDlive=!!ND&&typeof ZDLIVE!=='undefined'&&ND.rep===ZDLIVE.rep;
+ const dig=(k==='N'&&!HZNOVRET.dig)?['Digitized in IDIMS','–','post-campaign digitization return awaited','#6d28d9']:ND?['Digitized in IDIMS',ND.rep?pc(NDlive?(ZDLIVE.ll+ZDLIVE.pers)/ZDLIVE.rep*100:ND.p):'–',ND.rep?(NDlive?`${fmt(ZDLIVE.ll+ZDLIVE.pers)} of ${fmt(ZDLIVE.rep)} digitized · ${fmt(ZDLIVE.ll)} linelist + ${fmt(ZDLIVE.pers)} persistent; ${fmt(Math.max(0,ZDLIVE.rep-ZDLIVE.ll-ZDLIVE.pers))} not yet digitized`:`${fmt(ND.ll)} of ${fmt(ND.rep)} entered · ${fmt(Math.max(0,ND.rep-ND.ll))} not entered`):'no IDIMS data in this area','#6d28d9']:['Digitized in IDIMS',D.length?pc(dr?dl/dr*100:null):'–',D.length?`${fmt(dl)} of ${fmt(dr)} entered · ${fmt(Math.max(0,dr-dl))} not entered`:'no IDIMS data for this area (9 districts only)','#6d28d9'];
  const val=(k==='N'&&!HZNOVRET.val)?['Validated vaccinated','–','post-campaign validation return awaited','#15803d']:['Validated vaccinated',v.n?pc(v.p):'–',v.n?`${fmt(v.vy)} of ${fmt(v.n)} children checked · ${fmt(v.vn)} not vaccinated`:'no validation records','#15803d'];
  if(k==='N'){const nv=novSum(),nz=(typeof novzdAgg==='function')?novzdAgg():null;
   hubStrip('hzd',[['Zero dose reported',fmt(nv.rep),esc(novLabel())+' · '+fmt(nv.n)+' UC'+(nv.n===1?'':'s')+' · '+fmt(nv.dists)+' district'+(nv.dists===1?'':'s')],['ZD children covered',nz&&nz.cov!=null?fmt(nz.cov):'–',nz?('of '+fmt(nz.rep)+' recorded · '+pc(nz.p)+' · '+nz.dists+' districts, 08-Dec close-out'):'post-campaign UC-grain return awaited','#0f766e'],['Not covered',nz&&nz.cov!=null?fmt(Math.max(0,nz.rep-nz.cov)):'–',nz?'recorded − covered in the district close-out':'follows the coverage return','#b91c1c'],dig,val],
