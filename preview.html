@@ -1207,7 +1207,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 09-Dec-2026 16:12</span>
+  <span class="hupd" id="hUpd">Updated 09-Dec-2026 16:52</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -1447,9 +1447,9 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <div class="card" style="margin-bottom:14px;border-top:5px solid #0e7490"><h3 style="margin:0">Permanent transit points</h3>
 <div class="bgrid"><div class="bcard" style="--bc:#0e7490;grid-column:1/-1"><b>🛣 PTP brief</b><small>Everything the IDIMS transit point panel supports on its own: the reporting calendar by year, reporting depth by district unit, the district league, the zero-dose signal, the cross-border counts, the post network by status and type, and the same union councils triangulated against the campaign zero-dose data and routine EPI. Follows the reporting period on the PTP tab and the Division / District filters above. About 14 slides.</small>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn pri" id="btnPTPDeck2">▶ Prepare PTP presentation</button><span class="cnt" id="ptDeckStatus2"></span></div></div></div></div>
-<div class="card" style="margin-bottom:14px;border-top:5px solid #0e7490"><h3 style="margin:0">SNID Nov-26 focus brief</h3>
-<div class="bgrid"><div class="bcard" style="--bc:#0e7490;grid-column:1/-1"><b>&#127919; Nov-26 focus brief</b><small>What to put in front of the core team before the round: the district units that two or more independent sources flag - the transit point channel, the last round's zero-dose register and its covered export, routine OPV-3 in the same councils, the combined council risk score and the HRMP spot checks - each with the backlog behind it, the readiness gate still open and the action to take. Then the union councils to brief teams on, the field-check evidence, the data fixes the list depends on, and the sources and limits. Built from the transit point tab, so it follows the Division / District filters and the reporting period there. About 15 slides.</small>
-<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn pri" id="btnFOCDeck2">&#9654; Prepare focus brief</button><span class="cnt" id="focDeckStatus2"></span></div></div></div></div><div class="card" style="margin-bottom:14px;border-top:5px solid #4338ca"><h3 style="margin:0">Pre-campaign daily SITREP</h3><div class="bgrid"><div class="bcard" style="--bc:#4338ca;grid-column:1/-1"><b>📅 Pre-campaign SITREP</b><small>A daily situation report in the house SITREP shape for the live <b>NID Dec-26</b> round: executive summary at a glance, data updates by division, every district against the readiness columns, the countdown calendar against what districts have actually updated, the push list by tier and the decisions asked of the core team. Scoped by the division picker on the Pre-campaign tab. About 8 slides. The closed SNID Nov-26 final SITREP stays on Pre-campaign readiness (all rounds).</small><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn pri" id="btnSITREP2">▶ Prepare SITREP</button><span class="cnt" id="sitStatus2"></span></div></div></div></div><div class="card"><div class="nbar" style="margin:0;align-items:center"><button class="btn pri" id="btnPPT" style="font-size:15px;padding:10px 22px">▶ Prepare presentation</button><span class="cnt" id="pStatus"></span></div>
+<div class="card" style="margin-bottom:14px;border-top:5px solid #0e7490"><h3 style="margin:0" id="focCardHead">SNID Nov-26 focus brief</h3>
+<div class="bgrid"><div class="bcard" style="--bc:#0e7490;grid-column:1/-1"><b id="focCardB">&#127919; SNID Nov-26 focus brief</b><small>What to put in front of the core team before the round: the district units that two or more independent sources flag - the transit point channel, the chosen round's zero-dose register and its covered export (SNID Nov-26 by default), routine OPV-3 in the same councils, the combined council risk score and the HRMP spot checks - each with the backlog behind it, the readiness gate still open and the action to take. Then the union councils to brief teams on, the field-check evidence, the data fixes the list depends on, and the sources and limits. Built from the transit point tab, so it follows the Division / District filters and the reporting period there. About 15 slides.</small>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:8px 10px"><label for="focCampD" style="display:flex;gap:8px;align-items:center;margin:0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0f766e">Campaign<select id="focCampD" title="Which campaign's zero-dose register and covered export feed the focus brief" style="max-width:270px;min-width:210px;font-size:13px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--color-text)"></select></label><button class="btn pri" id="btnFOCDeck2">&#9654; Prepare focus brief</button><span class="cnt" id="focDeckStatus2"></span></div></div></div></div><div class="card" style="margin-bottom:14px;border-top:5px solid #4338ca"><h3 style="margin:0">Pre-campaign daily SITREP</h3><div class="bgrid"><div class="bcard" style="--bc:#4338ca;grid-column:1/-1"><b>📅 Pre-campaign SITREP</b><small>A daily situation report in the house SITREP shape for the live <b>NID Dec-26</b> round: executive summary at a glance, data updates by division, every district against the readiness columns, the countdown calendar against what districts have actually updated, the push list by tier and the decisions asked of the core team. Scoped by the division picker on the Pre-campaign tab. About 8 slides. The closed SNID Nov-26 final SITREP stays on Pre-campaign readiness (all rounds).</small><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn pri" id="btnSITREP2">▶ Prepare SITREP</button><span class="cnt" id="sitStatus2"></span></div></div></div></div><div class="card"><div class="nbar" style="margin:0;align-items:center"><button class="btn pri" id="btnPPT" style="font-size:15px;padding:10px 22px">▶ Prepare presentation</button><span class="cnt" id="pStatus"></span></div>
 <div class="cap">The file downloads as ZD_Update_&lt;area&gt;_&lt;date&gt;.pptx. The first time, the presentation tool loads from the internet (the same way the charts do), so you need to be online.</div></div>
 </section>
 
@@ -3115,7 +3115,7 @@ stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin=
 <div class="cap" id="capPTu"></div>
 </div>
 <div class="card" id="cFOC">
-<div class="tblhdr"><h3 style="margin:0">Where to focus for SNID Nov-26: district units the channels flag</h3><div style="display:flex;gap:10px;align-items:center"><span class="cnt" id="cntFOCd"></span><button class="btn pri" id="btnFOCDeck" title="A stand-alone presentation of these shortlists for the core team">&#9654; Focus deck (pptx)</button><span class="cnt" id="focDeckStatus"></span><button class="btn" id="btnFOCd" title="Every district unit in scope with its channel flags, not only the ones on the shortlist">Download (Excel)</button></div></div>
+<div class="tblhdr"><h3 style="margin:0" id="focHead">Where to focus for SNID Nov-26: district units the channels flag</h3><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label for="focCamp" style="display:flex;gap:7px;align-items:center;margin:0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0e7490">Campaign<select id="focCamp" title="Which campaign's zero-dose register and covered export feed these shortlists" style="max-width:250px;min-width:190px;font-size:12.5px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--color-text)"></select></label><span class="cnt" id="cntFOCd"></span><button class="btn pri" id="btnFOCDeck" title="A stand-alone presentation of these shortlists for the core team">&#9654; Focus deck (pptx)</button><span class="cnt" id="focDeckStatus"></span><button class="btn" id="btnFOCd" title="Every district unit in scope with its channel flags, not only the ones on the shortlist">Download (Excel)</button></div></div>
 <div class="cap" id="focLead" style="margin-top:0"></div>
 <div class="rkpills" id="focPills"></div>
 <div class="scroll"><table id="tFOCd"></table></div>
@@ -10560,6 +10560,9 @@ function renderPTP(){
   let zn=0, zrc=0, zcv=0, znc=0;
   uc.forEach(r=>{const x=IX.z[r[0]]; if(!x||x['r'+LCP]==null)return;
    zn++; if(x['c'+LCP]!=null){zrc+=x['r'+LCP]; zcv+=x['c'+LCP]; znc++;}});
+  let fzn=0, fr=0, fc=0, fzc=0;
+  uc.forEach(r=>{const v=focCR(r[0]); if(!v)return;
+   fzn++; fr+=v.r||0; if(v.c!=null){fc+=v.r||0; fzc+=v.c;}});
   const ER=uc.map(r=>IX.e[r[0]]).filter(Boolean);
   const E=ER.length?aggE(ER):null;
   return{i, raw:PTP.dr[i], dn:PTP.ds[i], dv:PTP.dv[i],
@@ -10571,6 +10574,7 @@ function renderPTP(){
    cin:a[KI.cbu_in]+a[KI.cbo_in], cout:a[KI.cbu_out]+a[KI.cbo_out],
    nbv:a[KI.nbv], expd:a[KI.expd], teams:a[KI.teams], sup:a[KI.sup],
    zn:zn, zrc:zrc, zcv:zcv, znc:znc, zp:zrc?zcv/zrc*100:null,
+   fzn:fzn, fr:fr, fc:fc, fzc:fzc, fzp:fc?fzc/fc*100:null,
    euc:ER.length, ep:E?E['p_opv3']:null};});
  const K=k=>R.reduce((s,x)=>s+(x[k]||0),0);
  const INV=K('inv'), FNP=K('inv')?(function(){let f=0; R.forEach(x=>{f+=(T(x.i,1)[sF]||0);}); return f;})():0;
@@ -12035,7 +12039,7 @@ e=SS.e[i]||[];
    'Campaign reported ('+CAMP[LCP]+')','Campaign covered','Campaign covered %','OPV-3 %'],
   UR.map(x=>[x.dv,x.dn,x.t,x.u,x.c,SLab,x.posts,x.mon,x.rows,x.zd,x.cbu,x.wposts,x.map?'Yes':'No',
    x.zr==null?'':x.zr,x.zc==null?'':x.zc,x.zp==null?'':p1(x.zp),x.ep==null?'':p1(x.ep)]));
- const RF=focDist(R,{one:one,SLab:SLab,camp:CAMP[LCP]}), UF=focUC(UR,{one:one});
+ const RF=focDist(R,{one:one,SLab:SLab,camp:focCampLabel()}), UF=focUC(UR,{one:one,camp:focCampLabel()});
  PTPX={sig:ptpSig(),RF:RF,UF:UF,R:R,UR:UR,DI:DI,SLab:SLab,MDen:MDen,MSl:MSl,MSs:MSs,one:one,mv:mv,yv:yv,nY:nY,REP:REP,INV:INV,FNP:FNP,FPP:FPP,sF:sF};
  drawFOC(PTPX,RF,UF);
 }
@@ -12048,6 +12052,14 @@ e=SS.e[i]||[];
 // can act before the round, and a one-month view would otherwise drop units for a January with no filing.
 var FOCX=null;
 const FOC={min:100,thin:25,cover:50,epi:80,hv:3,zmin:5,cb:5000,ucap:150};
+var FCAM='N';
+const FOCAMPS=[{k:'N',l:'SNID Nov-26'},{k:'S',l:'SNID Sept-26'},{k:'M',l:'SNID May-26'},{k:'A',l:'NID Apr-26'}];
+function focCampLabel(k){const c=FOCAMPS.find(x=>x.k===(k||FCAM));return c?c.l:'SNID Nov-26';}
+function focNovIdx(){if(!focNovIdx._c){const M={};if(typeof novRows==='function')novRows().forEach(r=>{if(r.c)M[r.c]={r:r.rN||0,c:r.cN==null?null:r.cN};});focNovIdx._c=M;}return focNovIdx._c;}
+function focZIdx(){if(!focZIdx._c){const M={};ZD.forEach(r=>{if(r.c)M[r.c]=r;});focZIdx._c=M;}return focZIdx._c;}
+function focCR(code,k){k=k||FCAM;
+ if(k==='N'){const m=focNovIdx()[code];return m?{r:m.r,c:m.c}:null;}
+ const x=focZIdx()[code];if(!x||x['r'+k]==null)return null;return {r:x['r'+k],c:x['c'+k]==null?null:x['c'+k]};}
 function focHv(){const H={};riskAll().forEach(r=>{const g=H[r.d]=H[r.d]||{vh:0,hi:0};
  if(r.tier==='vh')g.vh++;else if(r.tier==='hi')g.hi++;});return H;}
 function focRiskByCode(){const B={};riskAll().forEach(r=>{B[r.c]=r;});return B;}
@@ -12068,15 +12080,15 @@ function focDist(R,C){
   const w=focWin(x.i), h=H[x.raw], sv=S.d[x.raw], rd=focRdy(x.raw);
   const quiet=x.posts>0&&!w.rows, lapsed=x.posts>0&&w.last>=0&&w.last<LY&&!quiet,
    thin=!quiet&&!lapsed&&w.monp<FOC.thin;
-  const gap=Math.max(0,(x.zrc||0)-(x.zcv||0)), ev=[], act=[];
+  const gap=Math.max(0,(x.fr||0)-(x.fzc||0)), ev=[], act=[];
   if(quiet){ev.push(fmt(x.posts)+' transit points listed with nothing filed since '+PTP.yr[0]);
    act.push('restart the IDIMS entry chain at those posts');}
   else if(lapsed){ev.push('transit reporting stopped in '+PTP.yr[w.last]+' ('+fmt(x.posts)+' points still listed)');
    act.push('confirm which points still operate, then restart daily filing');}
   else if(thin){ev.push('filed in only '+pc(w.monp)+' of the month slots the window offers');
    act.push('fix the reporting cadence, because every finding under this row is an undercount');}
-  if(x.zn>=FOC.zmin&&x.zp!=null&&x.zp<FOC.cover){
-   ev.push(fmt(gap)+' of the '+fmt(x.zrc)+' zero-dose children its transit councils reported in '+C.camp+' have no covered figure behind them ('+pc(x.zp)+' covered)');
+  if(x.fzn>=FOC.zmin&&x.fzp!=null&&x.fzp<FOC.cover){
+   ev.push(fmt(gap)+' of the '+fmt(x.fr)+' zero-dose children its transit councils reported in '+C.camp+' have no covered figure behind them ('+pc(x.fzp)+' covered)');
    act.push('put a standing team and a register check on the '+fmt(gap)+' children the round left uncovered');}
   if(x.euc>=FOC.zmin&&x.ep!=null&&x.ep<FOC.epi){
    ev.push('routine OPV-3 '+pc(x.ep)+' across the '+fmt(x.euc)+' transit councils the EPI file carries');
@@ -12088,7 +12100,7 @@ function focDist(R,C){
    ev.push(fmt(Math.round(sv.rate))+' unvaccinated under-5s found per 100 HRMP spot-survey checklists ('+fmt(sv.srv)+' checklists)');
    act.push('survey the same posts a second time during the round');}
   return {i:x.i, raw:x.raw, dn:x.dn, dv:x.dv, posts:x.posts, ucs:x.ucs, onmap:x.onmap, rep:x.rep, ucS:x.ucS,
-   mon:x.mon, monp:w.monp, rows:x.rows, zd:x.zd, zpr:x.zpr, zn:x.zn, zrc:x.zrc, zcv:x.zcv, zp:x.zp, gap:gap,
+   mon:x.mon, monp:w.monp, rows:x.rows, zd:x.zd, zpr:x.zpr, zn:x.fzn, zrc:x.fr, zcv:x.fzc, zp:x.fzp, gap:gap,
    euc:x.euc, ep:x.ep, hv:h?h.vh+h.hi:null, vh:h?h.vh:null, srv:sv?sv.srv:null, srate:sv?sv.rate:null,
    last:w.last, quiet:quiet, lapsed:lapsed, thin:thin, yld:x.rows>=100&&x.zpr!=null&&x.zpr<=S.cap?x.zpr:null,
    rdy:rd?rd.miss:null, scope:focInScope(x.raw), n:ev.length, ev:ev, act:act};})
@@ -12096,12 +12108,14 @@ function focDist(R,C){
 function focUC(UR,C){
  const B=focRiskByCode();
  return UR.map(x=>{
-  const r=B[x.c], gap=Math.max(0,(x.zr||0)-(x.zc||0)), ev=[], act=[];
+  const r=B[x.c], cr=focCR(x.c), zr=cr?cr.r:null, zc=cr?cr.c:null,
+   zp=(cr&&cr.r)?(cr.c==null?null:cr.c/cr.r*100):null,
+   gap=Math.max(0,(zr||0)-(zc||0)), ev=[], act=[];
   if(r&&(r.tier==='vh'||r.tier==='hi')){
    ev.push('combined risk '+pc(r.pct)+' ('+RTL[r.tier][0]+(r.why.length?': '+r.why.slice(0,2).join(', '):'')+')');
    act.push('hold its risk drivers as named targets in the council micro-plan');}
-  if(x.zr!=null&&x.zr>=FOC.zmin&&(x.zc==null||(x.zp!=null&&x.zp<FOC.cover))){
-   ev.push(fmt(x.zr)+' zero-dose reported in '+CAMP[LCP]+' with '+(x.zc==null?'no covered figure filed at all':fmt(x.zc)+' covered, '+pc(x.zp)));
+  if(zr!=null&&zr>=FOC.zmin&&(zc==null||(zp!=null&&zp<FOC.cover))){
+   ev.push(fmt(zr)+' zero-dose reported in '+C.camp+' with '+(zc==null?'no covered figure filed at all':fmt(zc)+' covered, '+pc(zp)));
    act.push('a house-to-house register check on the '+fmt(gap)+' children left uncovered');}
   if(x.ep!=null&&x.ep<FOC.epi){ev.push('routine OPV-3 '+pc(x.ep));
    act.push('line-listing for the routine catch-up');}
@@ -12112,7 +12126,7 @@ function focUC(UR,C){
   if(x.zd>0&&!x.map){ev.push('findings recorded, but the council is not on the KP union-council map');
    act.push('fix the council code before the round, or the micro-plan cannot see it');}
   return {c:x.c, u:x.u, t:x.t, dn:x.dn, dv:x.dv, posts:x.posts, mon:x.mon, rows:x.rows, zd:x.zd,
-   cbu:x.cbu, map:x.map, zr:x.zr, zc:x.zc, zp:x.zp, ep:x.ep, gap:gap, n:ev.length, ev:ev, act:act,
+   cbu:x.cbu, map:x.map, zr:zr, zc:zc, zp:zp, ep:x.ep, gap:gap, n:ev.length, ev:ev, act:act,
    tier:r?r.tier:'', pct:r?r.pct:null, pts:r?r.pts:null, mx:r?r.max:null, cd:r?r.d:''};})
   .sort((a,b)=>b.n-a.n||b.gap-a.gap||b.zd-a.zd);}
 let FOCMIN=2, FUCMIN=2;
@@ -12125,7 +12139,7 @@ function drawFOC(X,RF,UF){
   ug=UF.reduce((s,x)=>s+x.gap,0), ugF=ur.reduce((s,x)=>s+x.gap,0), unm=UF.filter(x=>x.zd>0&&!x.map).length;
  el('focLead').innerHTML='<b>'+fmt(two.length)+' of '+fmt(RF.length)+' district units in scope are flagged by two or more independent channels'+
   (three.length?', '+fmt(three.length)+' of them by three or more':'')+'.</b> The channels are the transit-point panel itself, '+
-  esc(X.camp||CAMP[LCP])+' zero-dose coverage, routine OPV-3 in the same union councils, the combined UC risk score and the HRMP field checks - '+
+  esc(X.camp||focCampLabel())+' zero-dose coverage, routine OPV-3 in the same union councils, the combined UC risk score and the HRMP field checks - '+
   'five sources that count different things, so a unit only appears here when they agree on a gap. '+
   fmt(gapAll)+' zero-dose children reported on transit councils have no covered figure behind them, and '+
   fmt(sil.length)+' units have a transit channel that has never filed, stopped filing, or files in less than a quarter of the months. '+
@@ -12157,7 +12171,8 @@ function drawFOC(X,RF,UF){
  el('capFOCd').textContent='Sorted by channels flagged, then by the number of children the last round reported and did not cover. '+
   'A channel flags a unit on the whole '+PTP.win+' window, so the shortlist does not change with the period above; the report, finding, '+
   'post and council-count columns do follow it, which is why a month view can leave the flags filled while those columns empty. '+
-  'Covered figures are '+esc(CAMP[LCP])+'\u2019s own export, not yet confirmed by a later round. '+
+  'Covered figures are '+esc(X.camp||focCampLabel())+'\u2019s own export, not yet confirmed by a later round. '+
+  'The campaign columns read the round picked in the list above: SNID Nov-26 is that round\u2019s own UC-grain close-out, so a district outside its scope file carries a dash there. '+
   'A unit IDIMS files under a name the campaign data does not use ('+esc(['KOLAIPALAS','CHITRAL','WAZIR-S'].filter(d=>PTP.dr.indexOf(d)>=0).join(', '))+') '+
   'can still be flagged on its own channel and findings, but it carries no risk or readiness cell, because the split cannot be recovered from the name. '+
   'Nov-26 readiness is the four pre-campaign gates the core team still has to close: the DPEC, mandatory members, AIC training and validated micro-plans.';
@@ -12202,7 +12217,7 @@ function drawFOC(X,RF,UF){
   'so they cannot reach a micro-plan until the coding is fixed. The thin-filing and cross-border checks only fire on a whole-window view, because a single month '+
   'cannot show a cadence; posts, months and findings follow the period above, while risk, campaign and routine columns are the published rosters and do not. '+
   'A dash means that source has no row for the council, not that it found nothing. '+
-  'The campaign covered figures are the round\u2019s own export and routine OPV-3 is a cumulative EPI window; neither is a measure of the transit point.';
+  'The campaign covered figures are '+esc(X.camp||focCampLabel())+'\u2019s own export and routine OPV-3 is a cumulative EPI window; neither is a measure of the transit point.';
  el('btnFOCu').onclick=()=>csvDownload('nov26_focus_union_councils_'+_slug()+'.csv',
   ['Division','District','Tehsil','Union council','UC code','Flags (of 6)','Risk tier','Risk score %','Risk points',
    'Points possible','PTPs reporting','Months filed','Reports logged','Zero-dose findings','Cross-border under-10',
@@ -12212,7 +12227,7 @@ function drawFOC(X,RF,UF){
    x.rows,x.zd,x.cbu,x.zr==null?'':x.zr,x.zc==null?'':x.zc,x.gap,x.zp==null?'':p1(x.zp),x.ep==null?'':p1(x.ep),
    x.map?'Yes':'No',x.ev.join(' | '),x.act.join(' | ')]));
  FOCX={sig:X.sig,RF:RF,UF:UF,D:D,U:U,two:two,three:three,sil:sil,gapAll:gapAll,ug:ug,ugF:ugF,ur:ur.length,unm:unm,
-  SLab:X.SLab,camp:CAMP[LCP],one:X.one,MDen:X.MDen,MSl:X.MSl};
+  SLab:X.SLab,camp:focCampLabel(),one:X.one,MDen:X.MDen,MSl:X.MSl};
 }
 function focCtx(){if(typeof PTP==='undefined'||!PTP||!PTP.d||!PTP.d.length)return null;
  if(!FOCX||!PTPX||PTPX.sig!==ptpSig()||FOCX.sig!==ptpSig())renderPTP();
@@ -12466,6 +12481,14 @@ async function runFocusDeck(btn,st){
 }
 const FOC_DECK_BTNS=[['btnFOCDeck','focDeckStatus'],['btnFOCDeck2','focDeckStatus2']];
 FOC_DECK_BTNS.forEach(p=>{const b=el(p[0]); if(b)b.onclick=()=>runFocusDeck(b,el(p[1]));});
+function focCampUI(){const opts=FOCAMPS.map(c=>'<option value="'+c.k+'">'+esc(c.l)+'</option>').join('');
+ ['focCamp','focCampD'].forEach(id=>{const s=el(id);if(!s)return; if(s.options.length!==FOCAMPS.length)s.innerHTML=opts; s.value=FCAM;});
+ const h=el('focHead'); if(h)h.textContent='Where to focus for '+focCampLabel()+': district units the channels flag';
+ const t=el('focCardHead'); if(t)t.textContent=focCampLabel()+' focus brief';
+ const b=el('focCardB'); if(b)b.textContent='🎯 '+focCampLabel()+' focus brief';}
+function focCampSet(k){if(!FOCAMPS.some(c=>c.k===k))return; FCAM=k; FOCX=null; PTPX=null; focCampUI(); if(TAB==='ptp')render();}
+focCampUI();
+['focCamp','focCampD'].forEach(id=>{const s=el(id); if(s)s.onchange=()=>focCampSet(s.value);});
 function renderSurv(){
  const SC=afpdScope(),W=svWin(),PR=svPerRows(),MED=PR.med,B=svPTot(SC.ds);
  svPerCtl();
