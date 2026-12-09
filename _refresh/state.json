@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-09T13:55:43+05:00",
-  "chars": 26815288,
-  "internal_md5": "ae532d85a41d10cb66740fc0321899b5",
-  "master_md5": "e750ceb132feba5b4b506e8db50328ed",
-  "note": "SNID Nov-26 zero dose recorded and covered at UC grain from the 09-Dec-2026 summary coverage export (43,484 / 27,839); digitization 10,528 in 421 UCs; MPQA, history and triggers read 09-Dec. Timestamp refresh 09-Dec-2026 13:55 PKT",
-  "stamp": "09-Dec-2026 13:55"
+  "at": "2026-12-09T19:45:55+05:00",
+  "chars": 26834687,
+  "internal_md5": "c726f2edf29033efae66b08a6f5ae91d",
+  "master_md5": "27ff9bd146c424fe193c245801a60251",
+  "note": "PTP presentation campaign picker: the PTP brief/deck and the PTP tab's campaign columns now follow a Campaign dropdown (SNID Nov-26 default, SNID Sept-26, SNID May-26, NID Apr-26); the Sept view keeps its old hard-wired figures. Timestamp refresh 09-Dec-2026 19:45 PKT",
+  "stamp": "09-Dec-2026 19:45"
  },
  "last_run": {
   "at": "2026-12-09T09:57:08+05:00",
