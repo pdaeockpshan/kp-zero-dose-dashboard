@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-08T15:19:52+05:00",
-  "chars": 26817520,
-  "internal_md5": "66279c22e061e4c803bca0da6cc190ed",
-  "master_md5": "481fd874a5cd8e43622370470df29f3c",
-  "note": "Pushed the hand-edited index.html master to preview / public / internal builds (+1436 chars). Timestamp refresh 08-Dec-2026 15:19 PKT",
-  "stamp": "08-Dec-2026 15:19"
+  "at": "2026-12-09T13:55:43+05:00",
+  "chars": 26815288,
+  "internal_md5": "ae532d85a41d10cb66740fc0321899b5",
+  "master_md5": "e750ceb132feba5b4b506e8db50328ed",
+  "note": "SNID Nov-26 zero dose recorded and covered at UC grain from the 09-Dec-2026 summary coverage export (43,484 / 27,839); digitization 10,528 in 421 UCs; MPQA, history and triggers read 09-Dec. Timestamp refresh 09-Dec-2026 13:55 PKT",
+  "stamp": "09-Dec-2026 13:55"
  },
  "last_run": {
   "at": "2026-12-09T09:57:08+05:00",
