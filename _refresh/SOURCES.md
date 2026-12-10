@@ -239,26 +239,33 @@ const HZNOVRET={dig:true,val:true};
 Both flags apply only to the Nov campaign view (`hzCampaign() === 'N'`); Sept / May / Apr keep
 the figures they had.
 
-## SNID Nov-26 zero-dose covered close-out (district grain)
+## SNID Nov-26 zero-dose covered close-out (UC grain, 10-Dec-2026)
 
-`summary_SNID Nov 2026_2026-12-08_093726.xls` (Downloads, read 08-Dec-2026) is the 27-district
-close-out that carries both recorded and covered zero-dose children: 43,484 recorded, 27,499 covered
-(63.2%). The 07-Dec workbook (`ZERO DOSE - SNID Nov 2026.xlsx`, 24,977 covered) is superseded; the
-recorded column is unchanged in every district.
-It lands as its own payload, `NOVZD`, beside `ADV`; `NOVF` (the 10-Nov EOC close-out) and the
-06-Nov UC-wise return (`novRows`) are untouched.
+`summary_SNID Nov 2026_2026-12-10_115807.xls` (Downloads, read 10-Dec-2026) is the UC-wise return:
+43,484 recorded and 28,624 covered (65.8%) over 996 UCs in 27 districts, with a covered cell on
+every row. It refills `ADV` r[42]; the district export of the same minute
+(`..._2026-12-10_115447.xls`, 43,484 / 28,624 / 27) refreshes the `NOVZD` payload, and the two are
+asserted equal row-for-row. The 09-Dec read carried 27,839 covered; the 10-Dec rise (+785) sits in
+three districts — HANGU +54, CHARSADA +320, NOWSHERA +411 — and is spelled out in `NOVZD.note`.
+The earlier 08-Dec cut (27,499 covered, 63.2%) and the 07-Dec workbook (24,977 covered) are
+superseded; recorded has never moved.
 
-* Grain is district only. The UC return keeps 42,653 recorded in 996 UCs at UC grain; the
-  close-out is never divided by it, and the two are never plotted as a pair. Chart 1 leaves the
-  Nov covered bar off the axis and states the close-out in its caption instead.
-* `novzdAgg()` returns null whenever a tehsil, UC or search filter is on, so a scoped view shows
-  no close-out figure at all rather than a province total under a narrower label. The ADV page
-  then falls back to the round's own UC-wise return.
+* Chart 1 still leaves the Nov covered bar off the axis and states the close-out in its caption.
+* `novzdAgg()` returns null whenever a tehsil, UC or search filter is on, so scoped views use the
+  round's own UC-wise return rather than a province total under a narrower label.
 * On the ADV page, when the only selected campaign is SNID Nov-26, the KPI strip, the covered
-  share chart and the district table all read from the close-out; the district table gains a
-  pinned total labelled with its district count and its own covered / recorded denominator.
-* The 08-Dec cut leaves recorded unchanged in every district and LAKKIMRWT at 2,867 recorded /
-  2,120 covered. Covered rises in 19 districts, largest DIKHAN +552 and Torghar 0 -> 563. This is
-  recorded in the payload's `note`.
+  share chart and the district table read the UC return; the district table keeps its pinned total
+  labelled with its district count and its own covered / recorded denominator.
+* The punch-list for districts with no coverage entry is two fixed cards on the same pane, below
+  the district summary: "Entry trigger — district-wise" and "Entry trigger — UC-wise (SNID Nov-26)".
+  A UC is a gap when its coverage is not entered: **No entry** = 0 recorded and 0 covered (a
+  0/0 UC can be genuinely clear of zero-dose children, so the caption asks the district to
+  confirm); **Covered entered as 0** = children recorded but coverage keyed as zero. The 10-Dec
+  return gives 79 gap UCs in 27 districts — 27 no entry, 52 covered-as-0 — while 917 UCs carry a
+  covered figure; the gap UCs sit in 11 districts. The district table ranks by gap UCs, the UC
+  table lists only gaps with their status, and both carry pinned totals labelled with their
+  district / UC counts. They follow the Division / District / Tehsil and search filters, not the
+  campaign picker (fixed to SNID Nov-26), and the CSV / Excel downloads name the applied scope in
+  the filename.
 * Nov-26 validation is in from the 07-Dec-2026 combined export (781 children, 99.0% confirmed);
   the digitization return of 01-Dec-2026 is a separate, 9-district IDIMS exercise and is not the close-out's covered figure.
