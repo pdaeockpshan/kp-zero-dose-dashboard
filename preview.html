@@ -1207,7 +1207,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 10-Dec-2026 19:08</span>
+  <span class="hupd" id="hUpd">Updated 10-Dec-2026 20:52</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -1436,6 +1436,10 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <div class="bgrid"><div class="bcard" style="--bc:#c2410c;grid-column:1/-1"><b>📋 Post-campaign review</b><small>One campaign from background to results: campaign background and scope, coverage, surveillance updates and zero dose first, then pre-campaign readiness, intra-campaign monitoring (ICM), LQAS, a district scorecard with <b>good / average / poor / needs-focus</b> classes, the performance map, where the data disagrees, and recommended actions. About 15 slides.</small>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="pcrC" aria-label="Campaign"></select><select id="pcrS" aria-label="Area"></select><button class="btn pri" id="btnPCR">Prepare post-campaign review</button></div></div></div>
 <div class="cnt" id="pcrStatus" style="margin-top:8px"></div></div>
+<div class="card" style="margin-bottom:14px;border-top:5px solid #006837"><h3 style="margin:0">Provincial Task Force</h3>
+<div class="bgrid"><div class="bcard" style="--bc:#006837;grid-column:1/-1"><b>🏛 Provincial Task Force presentation</b><small>The Task Force pack in the meeting's own shape: WPV1 and environmental surveillance, then campaign scope and schedule, pre-campaign readiness, MPQA microplan quality and zero-dose gaps, closing with the asks for the forum. Pick the campaign; about 13–15 slides.</small>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="ptfC" aria-label="Campaign"></select><button class="btn pri" id="btnPTF">Prepare Task Force presentation</button></div></div></div>
+<div class="cnt" id="ptfStatus" style="margin-top:8px"></div></div>
 <div class="card" style="margin-bottom:14px"><h3 style="margin:0">Quick briefs</h3>
 <div class="bgrid">
 <div class="bcard" style="--bc:#1e3a8a"><b>🏛 EOC brief</b><small>Whole province: division scorecard, districts needing attention, digitization, validation and routine EPI coverage by district, and decisions requested from EOC.</small><button class="btn" id="btnBEOC">Prepare EOC brief</button></div>
@@ -18709,6 +18713,351 @@ async function runPCR(ci,scope,btn){ const st=el('pcrStatus'); btn=btn||el('btnP
   s.innerHTML='<option value="KP">All KP</option>'+[...new Set(Object.values(D2DV))].sort().map(v=>`<option value="${esc(v)}">${esc(v)} division</option>`).join('')+'<optgroup label="Single district">'+Object.keys(D2DV).sort().map(d=>`<option value="D:${esc(d)}">${esc(DNAME(d))}</option>`).join('')+'</optgroup>';
   el('btnPCR').onclick=()=>runPCR(+c.value,s.value,el('btnPCR'));}
  if(c&&document.activeElement!==c)c.value=String(CQI); if(s&&document.activeElement!==s){if(fDist.value)s.value='D:'+fDist.value; else if(fDiv.value)s.value=fDiv.value;};}}
+
+// ================= PROVINCIAL TASK FORCE PRESENTATION =================
+// The pack follows the Task Force meeting's shape and reads only embedded payloads.
+// Readiness and the activity calendar exist for Dec-26 and Nov-26 only; the older
+// rounds fall back to their results and say so, rather than borrowing another round.
+const PTFCAMPS=[
+ {l:'NID Dec-26',mp:'NID DEC 2026',adv:null,rd:'NEPD',cal:true},
+ {l:'SNID Nov-26',mp:'SNID Nov 2026',adv:42,rd:'NEAP'},
+ {l:'SNID Sept-26',mp:'SNID Sept 2026',adv:41},
+ {l:'SNID May-26',mp:'SNID May 2026',adv:40},
+ {l:'NID Apr-26',mp:'NID APR 2026',adv:39}
+];
+function ptfZoneOf(d){
+ const m=(typeof NRMP!=='undefined'&&NRMP&&NRMP.rows)?NRMP.rows.find(r=>r.src===d):null;
+ if(m&&m.dv)return m.dv;
+ return (typeof D2DV!=='undefined'&&D2DV[d])||'';
+}
+function ptfAdv(ci){
+ const rows=(typeof ADV!=='undefined'&&ADV&&ADV.r&&ADV.r[ci])?ADV.r[ci]:[];
+ const M={}; let rep=0,cov=0,zero=0,noent=0,open=0;
+ rows.forEach(a=>{const u=ADV.u[a[0]]; if(!u)return; const d=ADV.ds[u[0]];
+  const t=M[d]||(M[d]={d,dv:ADV.dv[u[0]]||'',rep:0,cov:0,n:0,zero:0,noent:0,open:0});
+  const r0=a[1]||0, c0=a[2];
+  t.n++; t.rep+=r0; rep+=r0;
+  if(c0==null){t.open++;open++;}
+  else{t.cov+=c0;cov+=c0; if(c0===0&&r0>0){t.zero++;zero++;}}
+  if(r0===0&&(c0==null||c0===0)){t.noent++;noent++;}
+ });
+ return {R:Object.keys(M).map(k=>M[k]).sort((a,b)=>b.rep-a.rep),rep,cov,zero,noent,open,nd:Object.keys(M).length,nuc:rows.length};
+}
+function ptfCollect(i){
+ const C=PTFCAMPS[i]||PTFCAMPS[0];
+ const DT=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+ const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const mlab=m=>MN[+String(m).slice(5,7)-1]+' '+String(m).slice(2,4);
+ // epidemiology
+ const W=(typeof WPV!=='undefined'&&WPV?WPV:[]).filter(w=>String(w.mo||'').slice(0,4)==='2026');
+ const byM={},wd={},zdd={};
+ W.forEach(w=>{byM[w.mo]=(byM[w.mo]||0)+1; const d=w.d||'Unknown'; wd[d]=(wd[d]||0)+1; if(w.zd)zdd[d]=(zdd[d]||0)+1;});
+ const months=Object.keys(byM).sort();
+ const wdRows=Object.keys(wd).map(d=>{const R=W.filter(x=>x.d===d);
+  return {d,w:wd[d],zd:zdd[d]||0,ucs:new Set(R.map(x=>x.c)).size,last:R.map(x=>x.mo).sort().pop()};})
+  .sort((a,b)=>b.w-a.w||a.d.localeCompare(b.d));
+ const ES=(typeof ESD!=='undefined'&&ESD)?ESD:{};
+ const esY=y=>{let sm=0,ps=0; const ds=[];
+  Object.keys(ES).forEach(d=>{const v=ES[d]&&ES[d][y]; if(!v)return; sm+=v[0]||0; ps+=v[1]||0; if(v[1]>0)ds.push([d,v[0]||0,v[1]||0]);});
+  ds.sort((a,b)=>b[2]-a[2]||a[0].localeCompare(b[0]));
+  return {sm,ps,ds,rate:sm?ps/sm*100:null,nd:ds.length};};
+ const es26=esY('2026'),es25=esY('2025'),es24=esY('2024');
+ const evid={};
+ Object.keys(wd).forEach(d=>{const e=evid[d]||(evid[d]={d,w:0,es:0}); e.w=wd[d];});
+ es26.ds.forEach(x=>{const e=evid[x[0]]||(evid[x[0]]={d:x[0],w:0,es:0}); e.es=x[2];});
+ const evRows=Object.keys(evid).map(k=>evid[k]).sort((a,b)=>b.w-a.w||b.es-a.es||a.d.localeCompare(b.d));
+ const both=evRows.filter(e=>e.w>0&&e.es>0).length;
+ // readiness
+ const RD=C.rd==='NEPD'?((typeof NEPD!=='undefined')?NEPD:null):C.rd==='NEAP'?((typeof NEAP!=='undefined')?NEAP:null):null;
+ const rdRows=RD?Object.keys(RD.d).map(d=>({d,v:RD.d[d]})):[];
+ // scope and schedule (Dec only)
+ let NR=null;
+ if(C.cal&&typeof NRMP!=='undefined'&&NRMP&&NRMP.rows){const R=NRMP.rows, sum=k=>R.reduce((a,r)=>a+(+r[k]||0),0);
+  NR={nd:R.length,ndiv:new Set(R.map(r=>r.dv)).size,nteh:sum('teh'),nuc:sum('uc'),tg:sum('tg'),
+   mt:sum('mt'),mtt:sum('mtt'),mtf:sum('mtf'),aic:sum('aic'),ucmo:sum('ucmo'),smt:sum('smt'),cbm:sum('cbm'),veh:sum('veh'),
+   asof:NRMP.asof,src:NRMP.src,start:NRMP.start};}
+ const cal=(C.cal&&typeof NACD!=='undefined'&&NACD&&NACD.camp==='NID Dec-2026')?NACD:null;
+ // results and zero dose
+ const adv=C.adv==null?null:ptfAdv(C.adv);
+ const zci=(typeof ADV!=='undefined'&&ADV&&ADV.r&&ADV.r.length)?ADV.r.length-1:-1;
+ const zd=adv||(zci>=0?ptfAdv(zci):null);
+ const zdLab=adv?C.l:((typeof ADV!=='undefined'&&ADV&&ADV.c&&ADV.c[zci])?ADV.c[zci].n:'the latest close-out');
+ // microplan quality
+ const mpq=(typeof MPQAH!=='undefined'&&MPQAH&&MPQAH.r)?(MPQAH.r.find(q=>q.c===C.mp)||null):null;
+ const trig=(C.adv==null&&typeof TRIG!=='undefined'&&TRIG&&TRIG.t)?(TRIG.t.find(t=>t.id==='mpqa')||null):null;
+ // outline plan and cover chips
+ const outline=C.adv==null
+  ?['Epidemiology \u2014 WPV1, environmental surveillance and the districts with virus evidence',
+    C.l+' \u2014 scope, schedule, pre-campaign readiness and MPQA microplan quality',
+    'Zero dose \u2014 '+zdLab+' close-out carried into this round',
+    'Key asks for the Task Force','Sources and limits']
+  :['Epidemiology \u2014 WPV1, environmental surveillance and the districts with virus evidence',
+    C.l+' \u2014 results at a glance'+(RD?', pre-campaign readiness':''),
+    'Zero dose \u2014 recorded, covered and data-entry gaps','Key asks for the Task Force','Sources and limits'];
+ const chips=C.adv==null
+  ?['Campaign 12\u201318 Dec 2026','bOPV + Vitamin A',(NR?NR.nd+' districts \u00b7 '+fmt(NR.nuc)+' UCs':'37 districts'),(NR?fmt(NR.tg)+' children targeted':'Microplan target')]
+  :['Round closed',(fmt(adv.nuc)+' UC rows \u00b7 '+adv.nd+' districts'),(fmt(adv.rep)+' recorded \u00b7 '+fmt(adv.cov)+' covered'),(adv.rep?(Math.round(adv.cov/adv.rep*1000)/10)+'% covered':'Covered share')];
+ return {C,l:C.l,mpq,trig,RD,rdRows,NR,cal,adv,zd,zdLab,DT,
+  epi:{W,byM,months,wdRows,es24,es25,es26,evRows,both,zdN:W.filter(w=>w.zd).length,latest:months.length?mlab(months[months.length-1]):'\u2013'},
+  outline,chips,slides:(RD?15:13)};
+}
+function ptfAsks(X){
+ const A=[], p1=v=>(v==null||isNaN(v))?'\u2013':(Math.round(v*10)/10).toFixed(1)+'%';
+ const nm=a=>a.slice(0,4).map(r=>r.d).join(', ')+(a.length>4?' and '+(a.length-4)+' more':'');
+ if(X.trig){
+  const tg=X.trig, fb=tg.tot[3]||0, tot=tg.tot[2]||0, out=Object.keys(tg.d||{}).filter(d=>{const v=tg.d[d];return v[3]<v[2];});
+  A.push('MPQA: '+fmt(tot)+' assigned UCs sit below the 90% microplan benchmark ('+fmt(tg.tot[0])+' need improvement, '+fmt(tg.tot[1])+' serious) in '+Object.keys(tg.d||{}).length+' districts. Feedback is filed for '+fmt(fb)+'; close the remaining '+fmt(Math.max(0,tot-fb))+' in '+out.length+' districts before the round opens.');
+ }
+ if(X.RD){
+  const T=X.RD.tot, R=X.rdRows, lowF=R.filter(r=>r.v[12]<50), lowG=R.filter(r=>r.v[11]<50), lowT=R.filter(r=>r.v[7]<95), lowD=R.filter(r=>r.v[0]<100);
+  A.push('Teams: '+p1(T[7])+' trained and '+p1(T[8])+' of microplans validated. '+(lowT.length?nm(lowT)+' are still under 95% trained; ':'')+(lowG.length?nm(lowG)+' have under half of team members government-accountable.':'the government-accountable share is the remaining gap.'));
+  A.push('Female membership is '+p1(T[12])+' province-wide'+(lowF.length?', with '+lowF.length+' districts under 50% ('+nm(lowF)+')':'')+'; fix the shortfall in team composition before deployment.');
+  if(lowD.length)A.push('DPEC was not on time in '+lowD.length+' district'+(lowD.length>1?'s':'')+' ('+nm(lowD)+'); the readiness return should be closed before teams deploy.');
+ }
+ if(X.zd){
+  const Z=X.zd;
+  A.push('Zero dose: '+fmt(Z.zero)+' UCs ended '+X.zdLab+' with recorded children but a zero covered entry, and '+fmt(Z.noent)+' had no entry at all. '+(X.adv?'The lessons list for the next round should start with these UCs.':'Confirm each UC is on the next round\'s follow-up list.'));
+  if(Z.open)A.push(fmt(Z.open)+' UCs have no covered entry in the return; '+(X.adv?'the same blank field in the live return should be chased before the district review.':'obtain them before the district review.'));
+ }
+ if(X.adv){
+  const R=X.adv.R, low=R.filter(r=>r.rep>0).map(r=>Object.assign({},r,{p:r.cov/r.rep*100})).sort((a,b)=>a.p-b.p);
+  if(low.length){const hi=low[low.length-1];
+   A.push('Covered share is '+p1(X.adv.cov/X.adv.rep*100)+' of recorded children; the lowest district is '+low[0].d+' ('+p1(low[0].p)+')'+(hi.p>100.5?', while '+hi.d+' reports '+p1(hi.p)+', more covered than recorded — a return to check at the next DPEC.':' and the highest is '+hi.d+' ('+p1(hi.p)+'). Both are worth a UC-wise explanation at the next DPEC.'));}
+ }
+ if(X.mpq){
+  const t=X.mpq.t, pend=Math.max(0,(t[0]||0)-(t[1]||0));
+  A.push('MPQA sample: '+fmt(t[1])+' of '+fmt(t[0])+' assigned UCs reported and '+fmt(t[2])+' passed 90% ('+p1(t[1]?t[2]/t[1]*100:null)+' of reported). '+(pend?(X.adv?'The sample closed with '+fmt(pend)+' assigned UCs unreported.':'Close the sample before the next round.'):'The assigned sample is complete.'));
+ }
+ return A.slice(0,6);
+}
+async function renderPTFDeck(P,X){
+ const pptx=new P(); pptx.layout='LAYOUT_WIDE'; pptx.title='Provincial Task Force: '+X.l+' \u00b7 '+X.DT; pptx.company='KP Polio and Synergy Dashboard';
+ const DEEP='006837',HEAD='134F5B',TEAL='1F5C61',DARK='123F36',SAND='E8DCC4',GOLD='C3922E',TXT='1F2937',GRY='6B7280',LIGHT='F5F4EF',RED='B91C1C',AMB='B45309',GRN='15803D';
+ const F='Segoe UI'; let pg=0;
+ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const p1=v=>(v==null||isNaN(v))?'\u2013':(Math.round(v*10)/10).toFixed(1)+'%';
+ const mlab=m=>MON[+String(m).slice(5,7)-1]+' '+String(m).slice(2,4);
+ const n0=v=>v==null?'\u2013':fmt(Math.round(v));
+ const cut=(t,n)=>{t=String(t==null?'':t);return t.length>n?t.slice(0,n-1)+'\u2026':t;};
+ const base=(t,sub)=>{const s=pptx.addSlide(); pg++; s.background={color:'FFFFFF'};
+  s.addShape(pptx.ShapeType.rect,{x:0,y:0,w:13.333,h:0.12,fill:{color:DEEP},line:{color:DEEP}});
+  s.addText(t,{x:0.5,y:0.28,w:12.3,h:0.6,fontFace:F,fontSize:24,bold:true,color:DEEP});
+  if(sub)s.addText(sub,{x:0.5,y:0.86,w:12.3,h:0.36,fontFace:F,fontSize:12,color:GRY});
+  s.addShape(pptx.ShapeType.line,{x:0.5,y:6.98,w:12.33,h:0,line:{color:'E5E7EB',width:0.75}});
+  s.addText('Provincial Task Force \u00b7 '+X.l+' \u00b7 '+X.DT,{x:0.5,y:7.02,w:10.5,h:0.3,fontFace:F,fontSize:9,color:GRY});
+  s.addText(String(pg),{x:12.23,y:7.02,w:0.6,h:0.3,fontFace:F,fontSize:9,color:GRY,align:'right'}); return s;};
+ const kpis=(s,it,y)=>{const n=it.length,gp=0.2,w=(12.33-gp*(n-1))/n;
+  it.forEach((k,i)=>{const x=0.5+i*(w+gp);
+   s.addShape(pptx.ShapeType.rect,{x,y,w,h:1.3,fill:{color:'F9FAF7'},line:{color:'E5E7EB',width:0.75}});
+   s.addShape(pptx.ShapeType.rect,{x,y,w,h:0.07,fill:{color:k.c||GOLD},line:{color:k.c||GOLD}});
+   s.addText(k.l.toUpperCase(),{x:x+0.15,y:y+0.14,w:w-0.3,h:0.3,fontFace:F,fontSize:9,bold:true,color:GRY});
+   s.addText(k.v,{x:x+0.15,y:y+0.42,w:w-0.3,h:0.5,fontFace:F,fontSize:22,bold:true,color:k.vc||TXT});
+   if(k.s)s.addText(k.s,{x:x+0.15,y:y+0.92,w:w-0.3,h:0.32,fontFace:F,fontSize:9,color:GRY});});};
+ const note=(s,t,o)=>s.addText(t,{x:o.x,y:o.y,w:o.w,h:o.h||0.5,fontFace:F,fontSize:o.fs||11,color:o.c||GRY,italic:!!o.i,valign:'top'});
+ const bullets=(s,a,o)=>s.addText(a.map(t=>({text:t,options:{bullet:{indent:16},breakLine:true}})),{x:o.x,y:o.y,w:o.w,h:o.h,fontFace:F,fontSize:o.fs||13,color:TXT,valign:'top',paraSpaceAfter:8});
+ const bars=(s,series,labels,o)=>{if(!labels.length){note(s,'No data for this view.',{x:o.x,y:o.y+1.2,w:o.w,fs:12});return;}
+  const fs=labels.length>14?8:10;
+  const op={x:o.x,y:o.y,w:o.w,h:o.h,barDir:o.dir||'bar',chartColors:o.cols||[DEEP],showTitle:true,title:o.title,titleFontSize:12,titleColor:TXT,titleFontFace:F,
+   showValue:!!o.showValue,dataLabelFontSize:fs,dataLabelColor:TXT,dataLabelFormatCode:o.fmt||'0',dataLabelPosition:'outEnd',
+   catAxisLabelFontSize:fs,catAxisLabelFontFace:F,catAxisLabelColor:TXT,catAxisOrientation:o.dir==='col'?'minMax':'maxMin',
+   valAxisLabelFontSize:9,valAxisLabelColor:GRY,valAxisMinVal:0,valGridLine:{color:'E5E7EB',size:0.5},
+   showLegend:series.length>1,legendPos:'b',legendFontSize:9,barGapWidthPct:40};
+  if(o.vt){op.showValAxisTitle=true;op.valAxisTitle=o.vt;op.valAxisTitleFontSize=9;op.valAxisTitleColor=GRY;}
+  s.addChart(pptx.ChartType.bar,series.map(x=>Object.assign({labels},x)),op);};
+ const table=(s,head,rows,o)=>{if(!rows.length){note(s,o.empty||'No data.',{x:o.x,y:o.y,w:o.w,fs:11});return;}
+  const fs=o.fs||9;
+  const hdr=head.map((h,j)=>({text:h,options:{bold:true,color:'FFFFFF',fill:{color:o.col||HEAD},fontSize:fs,align:j?'center':'left',valign:'middle'}}));
+  const body=rows.map((r,i)=>r.map((c,j)=>{const cc=(c&&typeof c==='object')?c:{t:c};
+   return {text:String(cc.t==null?'\u2013':cc.t),options:{fontSize:fs,bold:!!cc.b,color:cc.c?cc.c[1]:TXT,fill:{color:cc.c?cc.c[0]:(i%2?'FFFFFF':LIGHT)},align:j&&!o.left?'center':'left',valign:'middle'}};}));
+  s.addTable([hdr,...body],{x:o.x,y:o.y,w:o.w,colW:o.colW,fontFace:F,rowH:[0.34,...rows.map(()=>o.rh||0.27)],border:{type:'solid',pt:0.5,color:'E5E7EB'},autoPage:false,margin:0.04});};
+
+ // 1 cover
+ {const s=pptx.addSlide(); pg++; s.background={color:DEEP};
+  s.addShape(pptx.ShapeType.rect,{x:0.8,y:1.05,w:1.6,h:0.06,fill:{color:GOLD},line:{color:GOLD}});
+  s.addText('PROVINCIAL TASK FORCE MEETING',{x:0.8,y:1.25,w:11.7,h:0.4,fontFace:F,fontSize:15,bold:true,color:SAND,charSpacing:3});
+  s.addText(X.l,{x:0.8,y:1.8,w:11.7,h:1.1,fontFace:F,fontSize:48,bold:true,color:'FFFFFF'});
+  s.addText('Khyber Pakhtunkhwa Polio Eradication Programme',{x:0.8,y:2.95,w:11.7,h:0.5,fontFace:F,fontSize:22,color:'D1FAE5'});
+  s.addText(X.C.adv==null?'Pre-campaign pack \u00b7 figures as embedded in the dashboard':'Post-round pack \u00b7 figures as embedded in the dashboard',{x:0.8,y:3.6,w:11.7,h:0.4,fontFace:F,fontSize:14,color:SAND});
+  X.chips.forEach((t,i)=>{const x=0.8+i*2.95;
+   s.addShape(pptx.ShapeType.rect,{x,y:4.5,w:2.75,h:0.95,fill:{color:'0B4F35'},line:{color:'2F7A5D',width:1}});
+   s.addText(t,{x:x+0.15,y:4.5,w:2.45,h:0.95,fontFace:F,fontSize:12,bold:true,color:'FFFFFF',valign:'middle'});});
+  s.addText('Prepared '+X.DT+' \u00b7 no child, staff or official names are included',{x:0.8,y:6.55,w:11.7,h:0.4,fontFace:F,fontSize:10,color:SAND});}
+
+ // 2 outline
+ {const s=base('Outline','What this pack covers');
+  X.outline.forEach((t,i)=>{const y=1.55+i*0.92;
+   s.addShape(pptx.ShapeType.ellipse,{x:0.7,y:y,w:0.5,h:0.5,fill:{color:GOLD},line:{color:GOLD}});
+   s.addText(String(i+1),{x:0.7,y:y,w:0.5,h:0.5,fontFace:F,fontSize:16,bold:true,color:'FFFFFF',align:'center',valign:'middle'});
+   s.addText(t,{x:1.45,y:y-0.03,w:11.0,h:0.6,fontFace:F,fontSize:15,color:TXT});});
+  note(s,'About '+X.slides+' slides \u00b7 every total names the level it was summed at \u00b7 prepared '+X.DT,{x:0.7,y:6.35,w:11.9,h:0.4,fs:10,i:true});}
+
+ // 3 epidemiology divider
+ {const s=pptx.addSlide(); pg++; s.background={color:DARK};
+  s.addShape(pptx.ShapeType.rect,{x:0.8,y:2.5,w:1.6,h:0.06,fill:{color:GOLD},line:{color:GOLD}});
+  s.addText('Epidemiology',{x:0.8,y:2.65,w:11.7,h:0.9,fontFace:F,fontSize:40,bold:true,color:'FFFFFF'});
+  s.addText('Where poliovirus is and how well we would detect it',{x:0.8,y:3.55,w:11.0,h:0.6,fontFace:F,fontSize:16,color:SAND});}
+
+ // 4 WPV1
+ {const s=base('WPV1 in 2026','Confirmed cases by district and month \u00b7 register read '+X.DT);
+  kpis(s,[{l:'Confirmed WPV1',v:n0(X.epi.W.length),s:'cases with a 2026 onset',vc:X.epi.W.length?RED:GRN},
+   {l:'Districts affected',v:n0(X.epi.wdRows.length),s:'with at least one case',vc:AMB},
+   {l:'Zero-dose AFP',v:n0(X.epi.zdN),s:'cases in zero-dose children',vc:RED},
+   {l:'Latest onset',v:X.epi.latest,s:'month of the newest case'}],1.3);
+  bars(s,[{name:'Cases',values:X.epi.months.map(m=>X.epi.byM[m])}],X.epi.months.map(mlab),
+   {x:0.5,y:2.85,w:6.3,h:3.45,dir:'col',title:'Confirmed WPV1 by onset month, 2026',fmt:'#,##0',vt:'Cases',showValue:true});
+  table(s,['District','Cases','UCs','ZD AFP','Latest'],X.epi.wdRows.map(r=>[{t:r.d,b:true},r.w,r.ucs,r.zd,mlab(r.last)]),
+   {x:6.95,y:2.95,w:5.85,colW:[2.05,0.9,0.8,0.9,1.2],rh:0.32,fs:10});
+  note(s,'Counts are confirmed WPV1 cases with a 2026 onset in the dashboard register; they are cases, not children surveyed. Zero-dose means the child had no routine OPV dose before onset.',{x:0.5,y:6.55,w:12.3,h:0.4,fs:9,i:true});}
+
+ // 5 environmental surveillance
+ {const s=base('Environmental surveillance in 2026','Positive sewage samples by district \u00b7 positivity against 2024 and 2025');
+  kpis(s,[{l:'Samples tested',v:n0(X.epi.es26.sm),s:'2026 samples in the ES payload'},
+   {l:'Positive samples',v:n0(X.epi.es26.ps),vc:RED},
+   {l:'Positivity',v:p1(X.epi.es26.rate),s:'positive \u00f7 samples',vc:AMB},
+   {l:'Districts positive',v:n0(X.epi.es26.nd),s:'with at least one positive sample'}],1.3);
+  bars(s,[{name:'Positivity %',values:[X.epi.es24.rate,X.epi.es25.rate,X.epi.es26.rate]}],['2024','2025','2026'],
+   {x:0.5,y:2.85,w:4.5,h:3.45,dir:'col',title:'Sewage positivity by year',fmt:'0.0"%"',vt:'Positivity (%)',showValue:true,cols:[TEAL]});
+  table(s,['District','Samples','Positive','Share'],X.epi.es26.ds.slice(0,10).map(r=>[{t:r[0],b:true},r[1],r[2],r[1]?(Math.round(r[2]/r[1]*1000)/10)+'%':'\u2013']),
+   {x:5.2,y:2.95,w:7.6,colW:[3.2,1.4,1.4,1.4],rh:0.31,fs:10,empty:'No positive environmental samples in 2026.'});
+  note(s,'Positivity is positive samples \u00f7 samples tested, not the share of children infected. The 2026 series covers samples entered through the ES payload\'s latest round.',{x:0.5,y:6.55,w:12.3,h:0.4,fs:9,i:true});}
+
+ // 6 districts with evidence
+ {const s=base('Districts with poliovirus evidence in 2026','A confirmed case and a positive sewage sample are different signals and are not added together');
+  kpis(s,[{l:'Districts with evidence',v:n0(X.epi.evRows.length),s:'case or positive sewage'},
+   {l:'Case districts',v:n0(X.epi.wdRows.length),s:'confirmed WPV1'},
+   {l:'Sewage-positive districts',v:n0(X.epi.es26.nd)},
+   {l:'Both signals',v:n0(X.epi.both),s:'case and positive sewage'}],1.3);
+  const ev=X.epi.evRows.slice(0,12).map(r=>[{t:r.d,b:true},r.w||'\u2013',r.es||'\u2013',(r.w&&r.es)?'Case + sewage':(r.w?'Case only':'Sewage only')]);
+  table(s,['District','WPV1 cases','ES positives','Reading'],ev,{x:0.5,y:2.95,w:12.3,colW:[3.3,1.8,1.8,3.0],rh:0.3,fs:10,left:true});
+  if(X.epi.evRows.length>12)note(s,'Top 12 districts shown; '+(X.epi.evRows.length-12)+' more in the dashboard surveillance page.',{x:0.5,y:6.3,w:12.3,h:0.3,fs:9,i:true});}
+
+ // 7 campaign divider
+ {const s=pptx.addSlide(); pg++; s.background={color:DARK};
+  s.addShape(pptx.ShapeType.rect,{x:0.8,y:2.5,w:1.6,h:0.06,fill:{color:GOLD},line:{color:GOLD}});
+  s.addText(X.l,{x:0.8,y:2.65,w:11.7,h:0.9,fontFace:F,fontSize:40,bold:true,color:'FFFFFF'});
+  s.addText(X.C.adv==null?'Scope, schedule, readiness and microplan quality before the round':(X.RD?'Results, readiness and microplan quality after the round':'Results and microplan quality after the round'),{x:0.8,y:3.55,w:11.2,h:0.6,fontFace:F,fontSize:16,color:SAND});}
+
+ // 8a scope and schedule (Dec)
+ if(X.NR){
+  const s=base('Campaign scope and schedule','NID Dec-26 \u00b7 microplan as of '+X.NR.asof+' \u00b7 campaign 12\u201318 Dec 2026');
+  kpis(s,[{l:'Divisions',v:n0(X.NR.ndiv)},{l:'Districts',v:n0(X.NR.nd)},{l:'Tehsils',v:n0(X.NR.nteh)},{l:'Union councils',v:n0(X.NR.nuc)},{l:'Children targeted',v:n0(X.NR.tg),s:'microplan total, all districts'}],1.3);
+  table(s,['Resource','Total'], [['Mobile teams',fmt(X.NR.mt)],['Transit / school teams',fmt(X.NR.mtt)],['Fixed teams',fmt(X.NR.mtf)],['AICs',fmt(X.NR.aic)],['UCMOs',fmt(X.NR.ucmo)],['SMT teams',fmt(X.NR.smt)],['CBV members',fmt(X.NR.cbm)],['Vehicles / boats',fmt(X.NR.veh)]],
+   {x:0.5,y:2.85,w:5.6,colW:[3.4,2.2],rh:0.33,fs:11,left:true});
+  const ev=X.cal?X.cal.a.filter(a=>a.s>='2026-12-02'&&a.s<='2026-12-29'&&[8,11,12,17,19,22,27].indexOf(a.n)>=0).map(a=>{const d=x=>{const b=x.split('-');return b[2]+' '+MON[+b[1]-1];};
+    return [a.t,d(a.s)+(a.e!==a.s?' \u2013 '+d(a.e):'')];}):[];
+  table(s,['Milestone','Date'],ev.length?ev:[['Campaign implementation','12 \u2013 18 Dec']],{x:6.3,y:2.85,w:6.5,colW:[4.0,2.5],rh:0.45,fs:10,left:true});
+  note(s,'Scope is the RMP microplan (KP RMP Dec.xlsx, '+X.NR.asof+'); the target is the microplan\u2019s own total, not a population estimate. Dates are from the NID Dec-2026 activity calendar; 25 Dec is a holiday.',{x:0.5,y:6.5,w:12.3,h:0.5,fs:9,i:true});}
+ // 8b results at a glance (closed rounds)
+ if(X.adv){
+  const A=X.adv, s=base('Results at a glance','Recorded and covered zero-dose children \u00b7 '+fmt(A.nuc)+' UC rows in '+A.nd+' districts');
+  kpis(s,[{l:'Districts',v:n0(A.nd)},{l:'UC rows',v:n0(A.nuc)},{l:'Recorded',v:n0(A.rep),s:'zero-dose children at UC grain'},{l:'Covered',v:n0(A.cov),s:'with a covered entry',vc:TEAL},{l:'Covered share',v:p1(A.rep?A.cov/A.rep*100:null),s:'covered \u00f7 recorded',vc:GRN}],1.3);
+  const top=A.R.slice(0,10);
+  bars(s,[{name:'Recorded',values:top.map(r=>r.rep)},{name:'Covered',values:top.map(r=>r.cov)}],top.map(r=>r.d),
+   {x:0.5,y:2.85,w:7.6,h:4.0,dir:'bar',title:'Top 10 districts by recorded children',fmt:'#,##0',cols:[TEAL,GRN]});
+  const low=A.R.filter(r=>r.rep>0).map(r=>Object.assign({},r,{p:r.cov/r.rep*100})).sort((a,b)=>a.p-b.p).slice(0,6);
+  table(s,['District','Recorded','Covered','Share'],low.map(r=>[{t:r.d,b:true},fmt(r.rep),fmt(r.cov),p1(r.p)]),
+   {x:8.35,y:2.95,w:4.45,colW:[1.8,0.9,0.9,0.85],rh:0.33,fs:9,empty:'No district rows.'});
+  note(s,'Lowest covered shares shown at right; the chart carries the largest recorded counts. The total is the sum of '+fmt(A.nuc)+' UC rows, labelled at district grain.',{x:0.5,y:6.5,w:12.3,h:0.4,fs:9,i:true});}
+
+ // 9 readiness
+ if(X.RD){
+  const s=base('Pre-campaign readiness','District-reported preparation for '+X.RD.camp+' \u00b7 NEAP export as of '+X.RD.asof);
+  const T=X.RD.tot;
+  kpis(s,[{l:'DPEC on time',v:p1(T[0]),vc:T[0]>=95?GRN:AMB},{l:'Teams trained',v:p1(T[7]),vc:T[7]>=95?GRN:AMB},
+   {l:'Microplans validated',v:p1(T[8]),vc:T[8]>=95?GRN:AMB},{l:'Female member',v:p1(T[12]),s:'of team members',vc:T[12]>=50?AMB:RED},
+   {l:'Govt accountable',v:p1(T[11]),s:'of team members',vc:T[11]>=50?AMB:RED}],1.3);
+  const low=X.rdRows.slice().sort((a,b)=>a.v[12]-b.v[12]||a.v[11]-b.v[11]).slice(0,10);
+  const inacc=low.some(r=>+r.v[13]>0);
+  const head=['District','Teams trained','Microplans','Female','Govt acc.'].concat(inacc?['Inaccessible']:[]);
+  table(s,head,low.map(r=>[{t:(typeof DNAME==='function'?DNAME(r.d):r.d),b:true},p1(r.v[7]),p1(r.v[8]),p1(r.v[12]),p1(r.v[11])].concat(inacc?[fmt(r.v[13])]:[])),
+   {x:0.5,y:2.95,w:12.3,colW:inacc?[3.0,1.7,1.7,1.5,1.5,1.9]:[3.4,1.9,1.9,1.7,1.7],rh:0.31,fs:10,empty:'No readiness rows for this round.'});
+  note(s,'Percentages are district-reported shares in the NEAP pre-campaign export, as of '+X.RD.asof+'; a reported count above its plan shows above 100%.'+(inacc?' Inaccessible counts are the export\u2019s own flag, not an access assessment by this pack.':''),{x:0.5,y:6.45,w:12.3,h:0.5,fs:9,i:true});}
+
+ // 10 readiness by division
+ if(X.RD){
+  const s=base('Readiness by division','Division mean of its districts \u00b7 '+X.RD.camp);
+  const M={};
+  X.rdRows.forEach(r=>{const z=ptfZoneOf(r.d)||'Other'; const t=M[z]||(M[z]={z,n:0,v:[0,0,0,0,0]});
+   t.n++; [0,7,8,11,12].forEach((ix,j)=>{t.v[j]+=(+r.v[ix]||0);});});
+  const rows=Object.keys(M).map(k=>{const t=M[k]; return {z:t.z,n:t.n,v:t.v.map(x=>x/t.n)};}).sort((a,b)=>a.z.localeCompare(b.z));
+  table(s,['Division','Districts','DPEC','Teams trained','Microplans','Female','Govt acc.'],rows.map(r=>[{t:r.z,b:true},r.n,p1(r.v[0]),p1(r.v[1]),p1(r.v[2]),p1(r.v[4]),p1(r.v[3])]),
+   {x:0.5,y:1.45,w:12.3,colW:[2.6,1.3,1.5,1.7,1.6,1.5,1.6],rh:0.36,fs:11,left:true});
+  note(s,'Each division value is the unweighted mean of its districts\u2019 percentages, so a small district counts as much as a large one. Use the district table on the previous slide for names.',{x:0.5,y:4.4,w:12.3,h:0.5,fs:10,i:true});}
+
+ // 11 MPQA
+ if(X.mpq){
+  const s=base('Microplan quality (MPQA)','A targeted sample of assigned UCs \u00b7 '+X.mpq.c+' \u00b7 harvested '+(X.mpq.a||''));
+  const T=X.mpq.t, tAss=T[0]||0,tRep=T[1]||0,tPass=T[2]||0,tNI=T[3]||0,tSI=T[4]||0;
+  const FB=X.trig?X.trig.tot[3]:null;
+  kpis(s,[{l:'Assigned UCs',v:n0(tAss),s:'Federal office sample'},{l:'Reported',v:p1(tAss?tRep/tAss*100:null),s:fmt(tRep)+' of '+fmt(tAss)},
+   {l:'Pass 90+',v:p1(tRep?tPass/tRep*100:null),s:fmt(tPass)+' of reported',vc:(tRep?tPass/tRep*100:0)>=90?GRN:AMB},
+   {l:'Flagged UCs',v:n0(tNI+tSI),s:fmt(tNI)+' need improvement \u00b7 '+fmt(tSI)+' serious',vc:RED},
+   X.trig?{l:'Feedback filed',v:n0(FB),s:'of '+fmt(tNI+tSI)+' flagged',vc:FB>=tNI+tSI?GRN:AMB}:{l:'Still to report',v:n0(tAss-tRep),s:'assigned UCs',vc:(tAss-tRep)?AMB:GRN}],1.3);
+  const rows=Object.keys(X.mpq.d||{}).map(d=>{const v=X.mpq.d[d], t=X.trig&&X.trig.d?X.trig.d[d]:null;
+   return {d,pl:v[0],sc:v[1],ps:v[2],ni:v[3],si:v[4],fb:t?t[3]:null,tot:t?t[2]:null};})
+   .filter(r=>r.ni>0||r.si>0).sort((a,b)=>b.si-a.si||b.ni-a.ni||a.d.localeCompare(b.d));
+  const head=['District','Assigned','Reported','Pass 90+','Needs improvement','Serious'].concat(X.trig?['Feedback']:[]);
+  const body=rows.slice(0,10).map(r=>[{t:(typeof DNAME==='function'?DNAME(r.d):r.d),b:true},r.pl,r.sc,r.ps,r.ni,r.si].concat(X.trig?[(r.fb==null?'\u2013':fmt(r.fb)+' / '+fmt(r.tot))]:[]));
+  table(s,head,body,{x:0.5,y:2.95,w:12.3,colW:X.trig?[2.9,1.3,1.3,1.3,2.0,1.4,2.1]:[3.3,1.5,1.5,1.5,2.3,1.7],rh:0.3,fs:9,empty:'No district in this round scored below 90 on the assigned sample.'});
+  if(rows.length>10)note(s,'Top 10 flagged districts shown; '+(rows.length-10)+' more in the dashboard micro-plan page.',{x:0.5,y:6.32,w:12.3,h:0.22,fs:8,i:true});
+  note(s,'MPQA is the Federal office\u2019s targeted sample of UCs, not every UC and not coverage; pass and issue shares are of reported UCs only. Source: EOC Micro Plan Scoring, round '+X.mpq.q+'.',{x:0.5,y:6.55,w:12.3,h:0.45,fs:9,i:true});}
+
+ // 12 zero dose
+ if(X.zd){
+  const Z=X.zd, s=base('Zero dose: recorded, covered and entry gaps',(X.C.adv==null?'Latest close-out: '+X.zdLab:'Round close-out: '+X.zdLab)+' \u00b7 '+fmt(Z.nuc)+' UC rows, '+Z.nd+' districts');
+  kpis(s,[{l:'Recorded',v:n0(Z.rep),s:'zero-dose children'},{l:'Covered',v:n0(Z.cov),s:'with a covered entry',vc:TEAL},
+   {l:'Covered share',v:p1(Z.rep?Z.cov/Z.rep*100:null),s:'covered \u00f7 recorded',vc:GRN},
+   {l:'Zero-covered UCs',v:n0(Z.zero),s:'recorded but covered = 0',vc:RED},
+   {l:'No-entry UCs',v:n0(Z.noent),s:'0 recorded and 0 covered',vc:RED}],1.3);
+  const top=Z.R.slice(0,10);
+  bars(s,[{name:'Recorded',values:top.map(r=>r.rep)},{name:'Covered',values:top.map(r=>r.cov)}],top.map(r=>r.d),
+   {x:0.5,y:2.85,w:7.6,h:4.0,dir:'bar',title:'Top 10 districts by recorded children',fmt:'#,##0',cols:[TEAL,GRN]});
+  table(s,['District','Recorded','Covered','Share','Zero-cov','No entry'],top.slice(0,8).map(r=>[{t:r.d,b:true},fmt(r.rep),fmt(r.cov),p1(r.rep?r.cov/r.rep*100:null),r.zero,r.noent]),
+   {x:8.35,y:2.95,w:4.45,colW:[1.7,0.8,0.8,0.7,0.8,0.8],rh:0.33,fs:8,empty:'No district rows.'});
+  note(s,'Totals sum '+fmt(Z.nuc)+' UC rows to district grain. \'Zero-covered\' = children recorded with a covered entry of 0; \'no entry\' = 0 recorded and 0 covered. Both are data-entry signals, not coverage.'+(X.C.adv==null?' This is the last closed round, carried as the backlog into the upcoming campaign.':''),{x:0.5,y:6.5,w:12.3,h:0.5,fs:9,i:true});}
+
+ // 13 key asks
+ {const s=base('Key asks for the Task Force','Derived from the indicators in this pack'); const A=ptfAsks(X);
+  bullets(s,A.length?A:['No outstanding issue is flagged by the embedded payloads.'],{x:0.5,y:1.4,w:12.3,h:5.4,fs:A.length>5?12:14});}
+
+ // 14 thanks
+ {const s=pptx.addSlide(); pg++; s.background={color:DEEP};
+  s.addShape(pptx.ShapeType.rect,{x:0.8,y:2.55,w:1.6,h:0.06,fill:{color:GOLD},line:{color:GOLD}});
+  s.addText('Thank you',{x:0.8,y:2.7,w:11.7,h:0.9,fontFace:F,fontSize:44,bold:true,color:'FFFFFF'});
+  s.addText('Provincial Task Force \u00b7 '+X.l,{x:0.8,y:3.7,w:11.7,h:0.5,fontFace:F,fontSize:20,color:SAND});
+  s.addText(X.DT,{x:0.8,y:4.3,w:11.7,h:0.4,fontFace:F,fontSize:14,color:'D1FAE5'});}
+
+ // 15 sources and limits
+ {const s=base('Sources and limits','Everything in this pack derives from a dashboard payload read '+X.DT);
+  const src=['Polio epidemiology: WPV register, '+X.epi.W.length+' confirmed WPV1 with 2026 onsets; environmental surveillance payload through the latest 2026 round.',
+   'Campaign scope: '+(X.NR?'KP RMP microplan ('+X.NR.src+', '+X.NR.asof+') and the NID Dec-2026 activity calendar.':'the advance/close-out UC return embedded in the dashboard, read '+X.DT+'.'),
+   'Readiness: '+(X.RD?('NEAP pre-campaign export, as of '+X.RD.asof+'.'):'not carried for this archived round; only Dec-26 and Nov-26 have their own readiness payload.'),
+   'MPQA: EOC Micro Plan Scoring, round '+(X.mpq?X.mpq.q:'not available')+(X.mpq?' (harvested '+X.mpq.a+').':'.'),
+   'Zero dose: UC-wise close-out for '+X.zdLab+', read '+X.DT+'; totals sum UC rows to district grain.'];
+  bullets(s,src,{x:0.5,y:1.4,w:12.3,h:2.9,fs:11.5});
+  note(s,'Limits',{x:0.5,y:4.35,w:12.3,h:0.3,fs:12,c:TXT});
+  bullets(s,['MPQA is a targeted sample of assigned UCs; pass and issue shares are not a province-wide quality or coverage rate.',
+   'Readiness percentages are district-reported shares, and the division view is an unweighted mean of those districts.',
+   'No child, staff or official names are used; child-level linelists were not read for this pack. Figures are rounded as shown, and percentages use the denominator named on each slide.'],{x:0.5,y:4.7,w:12.3,h:1.9,fs:11});}
+ return pptx;
+}
+async function runPTFDeck(i,btn){
+ const st=el('ptfStatus'); btn=btn||el('btnPTF'); if(btn)btn.disabled=true; if(st)st.textContent='Preparing the Task Force presentation\u2026';
+ try{
+  await loadPptx();
+  const X=ptfCollect(+i||0);
+  const pptx=await renderPTFDeck(window.PptxGenJS,X);
+  const fn=('PTF_'+X.l).replace(/[^A-Za-z0-9]+/g,'_')+'_'+new Date().toISOString().slice(0,10)+'.pptx';
+  await saveDeck(pptx,fn);
+  if(st)st.textContent='Downloaded '+fn; toast('Task Force presentation ready');
+ }catch(e){console.error(e);
+  if(st)st.textContent=(e&&e.message==='load')?'Could not load the presentation tool. Check your internet connection and try again.':'Could not create the pack: '+((e&&e.message)||e);
+  toast('Task Force pack failed');
+ }finally{if(btn)btn.disabled=false;}}
+{const _rptf=renderPresent; renderPresent=function(){_rptf();
+ const c=el('ptfC');
+ if(c&&!c.options.length){c.innerHTML=PTFCAMPS.map((x,i)=>'<option value="'+i+'">'+esc(x.l)+'</option>').join('');
+  el('btnPTF').onclick=()=>runPTFDeck(+c.value,el('btnPTF'));}}}
 
 {const _rd2=render; render=function(){_rd2(); document.querySelectorAll('.pane.on .hubchips [data-hl]').forEach(b=>b.onclick=()=>setTab(b.dataset.hl));};}
 
