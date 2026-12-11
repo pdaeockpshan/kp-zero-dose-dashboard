@@ -303,3 +303,4 @@ Data refresh 10-Dec-2026 19:08 PKT: NEPD re-extracted from NEAP (88).xls, NEAP (
 Add the Provincial Task Force presentation (campaign dropdown, 13-15 slides) to the Presentations pane. Timestamp refresh 10-Dec-2026 20:52 PKT
 NEPD re-extracted from NEAP (89) district + (90) UC: KOLAIPALAS and TANK teams-trained rows corrected (no other readiness movement)
 Refresh NEPD from NEAP (89)/(90); MPQA + trigger feedback re-read 11-Dec-2026 (Peshawar 52 assessed / 47 passed), ICM/admin unchanged from the Nov close. Timestamp refresh 11-Dec-2026 09:27 PKT
+Map: ADV campaign history (SNID Nov 2026 + previous rounds) and multi-indicator compare. Timestamp refresh 11-Dec-2026 10:51 PKT

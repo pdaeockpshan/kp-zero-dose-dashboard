@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-11T09:27:11+05:00",
-  "chars": 26873077,
-  "internal_md5": "1ee42d651297bb29e1717f8ced14de48",
-  "master_md5": "d43dd0b10f90a10647312af5ffc77017",
-  "note": "Refresh NEPD from NEAP (89)/(90); MPQA + trigger feedback re-read 11-Dec-2026 (Peshawar 52 assessed / 47 passed), ICM/admin unchanged from the Nov close. Timestamp refresh 11-Dec-2026 09:27 PKT",
-  "stamp": "11-Dec-2026 09:27"
+  "at": "2026-12-11T10:51:15+05:00",
+  "chars": 26877838,
+  "internal_md5": "68e57f9fd1a243a0e13e65ef80e0554f",
+  "master_md5": "e0dc164093d4ecae6ff7a62968cd88d9",
+  "note": "Map: ADV campaign history (SNID Nov 2026 + previous rounds) and multi-indicator compare. Timestamp refresh 11-Dec-2026 10:51 PKT",
+  "stamp": "11-Dec-2026 10:51"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",
