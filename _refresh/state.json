@@ -365,17 +365,17 @@
    "summary": "SNID Nov-26, 27 districts, DPEC held on time 26, AIC training reported by 27 districts (best 100.0%), teams with a female member reported by 25; UC-wise: SNID Nov-26, 996 UCs, 118 tehsils, DPEC held on time 893, AIC training under way 995 (NEAP (64).xls)"
   },
   "nepd": {
-   "at": "2026-12-10T19:08:51+05:00",
-   "chars": 156098,
-   "file_id": "C:\\Users\\HD\\Downloads\\NEAP (88).xls|1796910592|48005",
-   "payload_sha1": "a0f4c1e7b4044ff5",
+   "at": "2026-12-11T09:25:22+05:00",
+   "chars": 156100,
+   "file_id": "C:\\Users\\HD\\Downloads\\NEAP (90).xls|1796962554|1875183",
+   "payload_sha1": "54c74643fc079eaf",
    "source": {
-    "mtime": 1796910592.7989516,
-    "name": "NEAP (88).xls",
-    "path": "C:\\Users\\HD\\Downloads\\NEAP (88).xls",
-    "size": 48005
+    "mtime": 1796962554.5071328,
+    "name": "NEAP (90).xls",
+    "path": "C:\\Users\\HD\\Downloads\\NEAP (90).xls",
+    "size": 1875183
    },
-   "stamp": "10-Dec-2026 19:08",
+   "stamp": "10-Dec-2026 20:52",
    "summary": "NID Dec-26 grid (start 2026-12-12): 37 portal rows = 36 districts + BAR SWAT, DPEC held in 35 (ABOTABAD, BAJOUR, BANNU, BAR SWAT, BATAGRAM, BUNER, CHARSADA, CHITRALLOWER, CHITRALUPPER, DIKHAN, DIRLOWER, DIRUPPER, HANGU, HARIPUR, KARAK, KHYBER, KOHAT, KOHISTANLOWER, KOHISTANUPPER, KURRAM, LAKKIMRWT, MALAKAND, MANSEHRA, MARDAN, MOHMAND, NOWSHERA, ORAKZAI, PESHAWAR, SHANGLA, SWABI, SWAT, TANK, TORGHAR, WAZIR-S Lower, WAZIR-S Upper), AIC training started in 37, teams trained in 37; UC-wise 1402 UCs, DPEC held in 1366 (ABOTABAD 54, BAJOUR 39, BANNU 57, BAR SWAT 28, BATAGRAM 20, BUNER 29, CHARSADA 49, CHITRALLOWER 14, CHITRALUPPER 10, DIKHAN 53, DIRLOWER 41, DIRUPPER 32, HANGU 19, HARIPUR 45, KARAK 21, KHYBER 53, KOHAT 42, KOHISTANLOWER 10, KOHISTANUPPER 15, KURRAM 76, LAKKIMRWT 40, MALAKAND 28, MANSEHRA 59, MARDAN 76, MOHMAND 29, NOWSHERA 49, ORAKZAI 46, PESHAWAR 103, SHANGLA 28, SWABI 56, SWAT 37, TANK 22, TORGHAR 16, WAZIR-S Lower 36, WAZIR-S Upper 34)"
   },
   "noc": {
@@ -576,19 +576,19 @@
   }
  },
  "last_push": {
-  "at": "2026-12-10T20:52:23+05:00",
-  "chars": 26873200,
-  "internal_md5": "177a3ef83244afa5a1c9cca6121fb157",
-  "master_md5": "79a7fe75ef752758f30fd2d4e4b732a8",
-  "note": "Add the Provincial Task Force presentation (campaign dropdown, 13-15 slides) to the Presentations pane. Timestamp refresh 10-Dec-2026 20:52 PKT",
-  "stamp": "10-Dec-2026 20:52"
+  "at": "2026-12-11T09:27:11+05:00",
+  "chars": 26873077,
+  "internal_md5": "1ee42d651297bb29e1717f8ced14de48",
+  "master_md5": "d43dd0b10f90a10647312af5ffc77017",
+  "note": "Refresh NEPD from NEAP (89)/(90); MPQA + trigger feedback re-read 11-Dec-2026 (Peshawar 52 assessed / 47 passed), ICM/admin unchanged from the Nov close. Timestamp refresh 11-Dec-2026 09:27 PKT",
+  "stamp": "11-Dec-2026 09:27"
  },
  "last_run": {
-  "at": "2026-12-10T19:08:51+05:00",
+  "at": "2026-12-11T09:25:22+05:00",
   "datasets": [
    "nepd"
   ],
   "dry_run": false,
-  "stamp": "10-Dec-2026 19:08"
+  "stamp": "10-Dec-2026 20:52"
  }
 }
