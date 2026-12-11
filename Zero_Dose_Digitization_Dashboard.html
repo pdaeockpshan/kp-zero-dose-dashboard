@@ -1217,7 +1217,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 11-Dec-2026 10:51</span>
+  <span class="hupd" id="hUpd">Updated 11-Dec-2026 11:03</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -7135,38 +7135,40 @@ function hmData(m){
   const G={};ci.forEach(i=>Object.entries(hmAdvDist(i)).forEach(([d,t])=>{const g=G[d]||(G[d]={r:0,c:0,u:0});g.c+=t.c;g.r+=t.r;g.u+=t.u;}));
   const nm=ci.length===1?ADV.c[ci[0]].n:ci.length+' campaigns combined';
   Object.entries(G).forEach(([d,g])=>{o[d]={p:g.r?g.c/g.r*100:null,s:`${fmt(g.c)} covered of ${fmt(g.r)} reported \u00b7 ${nm}`};});}
- else if(m==='dig'){const ks=sel.filter(k=>k==='S'||k==='M');const G={};
+ else if(m==='dig'){const ks=sel.filter(k=>k==='S'||k==='M');if(!ks.length)return o;const G={};
   DATA.forEach(r=>{const g=G[r.d]=G[r.d]||{r:0,l:0,u:0};ks.forEach(k=>{if(k==='S'){g.r+=r.rep||0;g.l+=r.ll||0;}else{g.r+=r.rp||0;g.l+=r.lp||0;}});g.u++;});
   Object.entries(G).forEach(([k,g])=>{o[k]={p:g.r?g.l/g.r*100:null,s:`${fmt(g.l)} entered of ${fmt(g.r)} reported \u00b7 ${g.u} UCs${ks.length>1?' \u00b7 combined':''}`};});}
- else if(m==='vac'){const set=new Set(sel);const rows=set.size?VAL.filter(r=>set.has(r.cp)):VAL;
+ else if(m==='vac'){const set=new Set(sel);if(!set.size)return o;const rows=VAL.filter(r=>set.has(r.cp));
   groupV(rows,'d').forEach(x=>{o[x.k]={p:x.p,s:`${fmt(x.vy)} of ${fmt(x.n)} validated children vaccinated \u00b7 ${fmt(x.vn)} not`};});}
  else {const a=EAGK[HMA]||EAG[0]; if(a)groupE(EPI,'d').forEach(x=>{o[x.k]={p:x['p_'+a.k],s:`${fmt(x[a.k])} doses of ${fmt(eTg(x,a))} ${a.t==='n'?'newborns':'surviving infants'} \u00b7 ${EPER}`};});}
  return o;
 }
 function hmCampOpts(){if(HMM==='cov'){const o=[];for(let i=ADV.c.length-1;i>=0;i--){const g=hmAdvDist(i),ks=Object.keys(g);if(!ks.length)continue;let rp=0;ks.forEach(k=>rp+=g[k].r);if(!rp)continue;const c=ADV.c[i];o.push(['c'+i,c.n,String(c.y)]);}return o;}if(HMM==='dig'){const o=[['S',CAMP.S]];if(DATA.some(r=>r.rp!=null))o.push(['M',CAMP.M]);return o;}if(HMM==='vac'){return VCAMP.map(c=>[c.l,c.l]);}return null;}
 function hmCampDefault(m){const o=hmCampOpts();if(!o||!o.length)return null;const cur=HMCamp[m];
- if(Array.isArray(cur)&&cur.length&&cur.every(k=>o.some(x=>x[0]===k)))return cur.slice();
- if(m==='cov')return [o[0][0]];if(m==='dig')return ['S'];if(m==='vac')return o.map(x=>x[0]);return [o[0][0]];}
-function hmCampLabelText(k,o){if(!Array.isArray(k)||!k.length)return '\u2013';const m=HMM;
- if(o&&o.length>1&&k.length===o.length)return 'Combined (all '+o.length+')';
+ if(Array.isArray(cur)&&cur.every(k=>o.some(x=>x[0]===k)))return cur.slice();
+ if(m==='cov')return [o[0][0]];if(m==='dig')return ['S'];if(m==='vac')return [o[o.length-1][0]];return [o[0][0]];}
+function hmCampLabelText(k,o){if(!Array.isArray(k)||!k.length)return 'None selected';const m=HMM;
+ if(o&&o.length>1&&k.length===o.length)return 'All campaigns';
  const names=k.map(hmCampName);
- if(names.length>2)return names.length+' campaigns combined';return names.join(' + ');}
+ if(names.length>2)return names.length+' campaigns';return names.join(' + ');}
 function hmCampLabel(){const k=HMCamp[HMM];if(!Array.isArray(k)||!k.length)return '';const o=hmCampOpts()||[];
- if(o.length>1&&k.length===o.length)return 'Combined (all campaigns)';
- const names=k.map(hmCampName);return names.join(' + ');}
+ if(o.length>1&&k.length===o.length)return 'All campaigns (combined)';
+ const names=k.map(hmCampName);return names.length>2?names.length+' campaigns (combined)':names.join(' + ');}
 function renderHMC(){const w=el('hMCw'),b=el('hMC'),p=el('hMCp'),t=el('hMCt');if(!w||!b||!p||!t)return;
  const o=hmCampOpts();if(!o||!o.length){w.classList.remove('on');return;}
  const cur=hmCampDefault(HMM);HMCamp[HMM]=cur;const set=new Set(cur),multi=o.length>1;
  t.textContent=hmCampLabelText(cur,o);
- let html=multi?'<div class="hmcacts"><button type="button" data-a="all">All (combined)</button><button type="button" data-a="none">Clear</button></div>':'';
- let yr='';o.forEach(x=>{if(x[2]&&x[2]!==yr){html+='<div class="hmcgrp">'+esc(x[2])+'</div>';yr=x[2];}
-  html+='<label class="hmcopt"><input type="checkbox" value="'+esc(x[0])+'"'+(set.has(x[0])?' checked':'')+'><span>'+esc(x[1])+'</span></label>';});
- p.innerHTML=html;
- const sync=()=>{let ks=[...p.querySelectorAll('input:checked')].map(i=>i.value);
-  if(!ks.length){ks=o.map(x=>x[0]);p.querySelectorAll('input').forEach(i=>i.checked=true);}
-  HMCamp[HMM]=ks;t.textContent=hmCampLabelText(ks,o);renderHomeMap();};
- p.querySelectorAll('input').forEach(i=>i.onchange=sync);
- p.querySelectorAll('.hmcacts button').forEach(btn=>btn.onclick=()=>{const all=btn.dataset.a==='all';p.querySelectorAll('input').forEach(i=>i.checked=all);sync();});
+ const key=HMM+'|'+o.map(x=>x[0]+':'+x[1]).join('|');
+ if(p._key!==key){p._key=key;
+  let html=multi?'<div class="hmcacts"><button type="button" data-a="all">All campaigns</button><button type="button" data-a="none">Clear</button></div>':'';
+  let yr='';o.forEach(x=>{if(x[2]&&x[2]!==yr){html+='<div class="hmcgrp">'+esc(x[2])+'</div>';yr=x[2];}
+   html+='<label class="hmcopt"><input type="checkbox" value="'+esc(x[0])+'"'+(set.has(x[0])?' checked':'')+'><span>'+esc(x[1])+'</span></label>';});
+  p.innerHTML=html;
+  const sync=()=>{const ks=[...p.querySelectorAll('input:checked')].map(i=>i.value);
+   HMCamp[HMM]=ks;t.textContent=hmCampLabelText(ks,o);renderHomeMap();};
+  p.querySelectorAll('input').forEach(i=>i.onchange=sync);
+  p.querySelectorAll('.hmcacts button').forEach(btn=>btn.onclick=()=>{const all=btn.dataset.a==='all';p.querySelectorAll('input').forEach(i=>i.checked=all);sync();});
+ } else {p.querySelectorAll('input').forEach(i=>{i.checked=set.has(i.value);});}
  if(!b._wired){b._wired=true;
   b.onclick=e=>{e.stopPropagation();const open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',String(!open));};
   p.addEventListener('click',e=>e.stopPropagation());
@@ -18590,10 +18592,24 @@ function hmGridRender(){const grid=el('hmGrid'),body=el('hmBody');if(!grid||!bod
   cs.appendChild(svg);cell.appendChild(hd);cell.appendChild(cs);cell.appendChild(lg);grid.appendChild(cell);});
  HMM=keep.m;HMA=keep.a;if(el('hMF'))el('hMF').value=keep.f;
  renderHMC();if(_hmOne)_hmOne();hmSelSync();hmLabels();}
+function hmCampGrid(){const o=hmCampOpts(),ks=HMCamp[HMM];return !!(o&&o.length>1&&Array.isArray(ks)&&ks.length>1&&HMCmp.length<2);}
+function hmCampGridRender(){const grid=el('hmGrid'),body=el('hmBody');if(!grid||!body)return;
+ const keys=HMCamp[HMM].slice();
+ const keep={m:HMM,a:HMA,f:(el('hMF')||{}).value||'n'};
+ grid.hidden=false;grid.innerHTML='';body.style.display='none';
+ keys.forEach(k=>{HMCamp[HMM]=[k];if(_hmOne)_hmOne();hmSelSync();hmLabels();
+  const cell=document.createElement('div'),hd=document.createElement('div'),cs=document.createElement('div'),lg=document.createElement('div');
+  cell.className='hmcell';hd.className='hmchd';cs.className='hmcs';lg.className='hmleg';
+  hd.innerHTML=el('hMTtl').innerHTML;lg.innerHTML=el('hMLeg').innerHTML;
+  const svg=el('hMap').cloneNode(true);svg.removeAttribute('id');svg.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));svg.classList.remove('hov');svg.querySelectorAll('.hl').forEach(n=>n.classList.remove('hl'));
+  cs.appendChild(svg);cell.appendChild(hd);cell.appendChild(cs);cell.appendChild(lg);grid.appendChild(cell);});
+ HMM=keep.m;HMA=keep.a;if(el('hMF'))el('hMF').value=keep.f;HMCamp[HMM]=keys;
+ renderHMC();if(_hmOne)_hmOne();hmSelSync();hmLabels();}
 {const _rhm=renderHomeMap;
  _hmOne=()=>{if(HMNEW[HMM]){const g0=el('hMap').querySelector('#hMk');if(g0)g0.remove();try{el('hMAw').classList.remove('on');el('hMFw').classList.remove('on');}catch(e){}HMNEW[HMM]();}else _rhm();};
  renderHomeMap=function(){if(!el('hMap'))return;hmSelInit();renderHMC();hmCmpInit();
   if(HMCmp.length>1){hmGridRender();return;}
+  if(hmCampGrid()){hmCampGridRender();return;}
   const g=el('hmGrid');if(g){g.hidden=true;g.innerHTML='';}
   const bd=el('hmBody');if(bd)bd.style.display='';
   _hmOne();hmSelSync();hmLabels();};}
