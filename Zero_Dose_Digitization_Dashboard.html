@@ -1217,7 +1217,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 11-Dec-2026 11:03</span>
+  <span class="hupd" id="hUpd">Updated 11-Dec-2026 14:06</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -19132,15 +19132,28 @@ const GP_T={P1:['Priority 1','p1','#7f1d1d'],P2:['Priority 2','p2','#dc2626'],P3
 const GP_L=[['st','Still missed after campaign','#7c2d12'],['zu','Zero-dose not yet covered','#0f766e'],['nr','Never received Penta-1','#1d4ed8'],['dd','Did not complete Penta-3','#60a5fa'],['rf','Still refusing','#b91c1c']];
 let _GP=null, GPF='p12';
 const gpB=(v,r,a)=>v==null?null:v>=r?'r':v>=a?'a':'g';
+// ---------- SNID Nov 2026 campaign layer for the immunity gap ----------
+const IGNC=()=>(typeof NOVUC!=='undefined'&&NOVUC&&NOVUC.l)?NOVUC.l:'SNID Nov 2026';
+let _IGNU=null;
+function ignUC(){ if(_IGNU)return _IGNU;
+ const K=(typeof NOVUC!=='undefined'&&NOVUC&&NOVUC.k)?NOVUC.k:[], ix=k=>K.indexOf(k), iD=ix('d'),iU=ix('u'),iT=ix('tg'),iA=ix('sna'),iF=ix('srf'),iL=ix('slo');
+ const nk=s=>String(s==null?'':s).toUpperCase().replace(/[^A-Z0-9]/g,''), C={}; ZD.forEach(z=>{C[z.d+'|'+nk(z.u)]=z.c;});
+ const o={}; ((typeof NOVUC!=='undefined'&&NOVUC&&NOVUC.r)?NOVUC.r:[]).forEach(t=>{const c=C[t[iD]+'|'+nk(t[iU])]; if(!c)return;
+  const tg=t[iT]||0, st=(t[iA]||0)+(t[iF]||0)+(t[iL]||0), rf=t[iF]||0; o[c]={cp:IGNC(),tg,st,stp:tg?st/tg*100:null,srf:rf,srp:tg?rf/tg*100:null};});
+ _IGNU=o; return o;}
+let _IGNZ=null;
+function ignZD(){ if(_IGNZ)return _IGNZ; const o={};
+ novRows().forEach(r=>{if(r.cN==null||r.c==null)return; const g=o[r.c]=o[r.c]||{r:0,c:0}; g.r+=r.rN||0; g.c+=r.cN;});
+ _IGNZ=o; return o;}
 function gapAll(){ if(_GP)return _GP;
  const ZC=new Set(ZD.map(z=>z.c)), ee={}; EPI.forEach(r=>{if(!r.c||!ZC.has(r.c))return; const g=ee[r.c]=ee[r.c]||{s:0,p1:0,p3:0,mr1:0,mr2:0}; g.s+=r.s||0; g.p1+=r.p1||0; g.p3+=r.p3||0; g.mr1+=r.mr1||0; g.mr2+=r.mr2||0;});
- const MU=misUC(), CURC=(MISM.camps||[])[0]||'', W={}; watchAll().forEach(r=>W[r.c]=r); const WD={}; watchD().forEach(x=>WD[x.d]=x);
- const cK=SCOV?'S':ZD.some(r=>r.cM!=null)?'M':'A';
- _GP=ZD.map(z=>{const c=z.c, e=ee[c], m0=MU[c], m=m0&&m0.cp===CURC?m0:null, w=W[c], o={dv:z.dv,d:z.d,t:z.t,u:z.u,c,B:{},mcp:m0?m0.cp:null};
+ const MU=misUC(), W={}; watchAll().forEach(r=>W[r.c]=r); const WD={}; watchD().forEach(x=>WD[x.d]=x);
+ const NU=ignUC(), NZ=ignZD();
+ _GP=ZD.map(z=>{const c=z.c, e=ee[c], m0=MU[c], n0=NU[c], nz=NZ[c], w=W[c], o={dv:z.dv,d:z.d,t:z.t,u:z.u,c,B:{},mcp:n0?n0.cp:(m0?m0.cp:null)};
   if(e&&e.s>0){o.s=e.s; o.p1c=e.p1/e.s*100; o.ov=o.p1c>110; o.nr=Math.max(0,e.s-e.p1); o.nrp=Math.max(0,100-o.p1c); o.dd=Math.max(0,e.p1-e.p3); o.ddp=e.p1?o.dd/e.p1*100:null; o.mdd=Math.max(0,e.mr1-e.mr2);
    o.B.nr=o.ov?null:gpB(o.nrp,20,10); o.B.dd=e.p1>=20?gpB(o.ddp,15,8):null;}
-  if(m&&m.tg){o.st=m.st; o.stp=m.stp; o.rf=m.srf; o.rfp=m.srp; o.tg=m.tg; o.cp=m.cp; o.B.st=gpB(o.stp,4,2); o.B.rf=gpB(o.rfp,1,0.5);}
-  const zr=z['r'+cK], zc=z['c'+cK]; if(zc!=null){o.zr=zr||0; o.zc=zc; o.zu=Math.max(0,(zr||0)-zc); o.zup=zr?o.zu/zr*100:null; o.B.zu=zr>=5?gpB(o.zup,20,10):null;}
+  if(n0&&n0.tg){o.st=n0.st; o.stp=n0.stp; o.rf=n0.srf; o.rfp=n0.srp; o.tg=n0.tg; o.cp=n0.cp; o.B.st=gpB(o.stp,4,2); o.B.rf=gpB(o.rfp,1,0.5);}
+  if(nz){const zr=nz.r||0, zc=nz.c; o.zr=zr; o.zc=zc; o.zu=Math.max(0,zr-zc); o.zup=zr?o.zu/zr*100:null; o.B.zu=zr>=5?gpB(o.zup,20,10):null;}
   const bs=Object.values(o.B).filter(Boolean); o.nl=bs.length; o.gi=o.nl>=2?bs.reduce((a,b)=>a+(b==='r'?2:b==='a'?1:0),0)/(2*o.nl)*100:null;
   o.w=!!(w&&w.w); o.wrk=w?w.rk:null; o.wsc=w?w.sc:null; o.wd=!!(WD[z.d]&&WD[z.d].w); const risk=o.w||o.wd;
   o.tier=o.gi==null?'ND':o.gi>=50&&risk?'P1':(o.gi>=50||(o.gi>=25&&risk))?'P2':o.gi>=25?'P3':'LO';
@@ -19155,29 +19168,31 @@ function gapStats(inS,inE){const U=gapAll().filter(inS), S={U,n:U.length,st:0,rf
  const tg=U.reduce((a,r)=>a+(r.tg||0),0); S.stp=tg?S.st/tg*100:null; S.rfp=tg?S.rf/tg*100:null;
  const zr=U.reduce((a,r)=>a+(r.zr||0),0); S.zup=zr?S.zu/zr*100:null; S.ep1=E.s?E.p1/E.s*100:null;
  const zc=U.reduce((a,r)=>a+(r.zc||0),0);
- S.zrT=zr; S.zun=zr?Math.max(0,zr-zc):null; S.zunp=zr?S.zun/zr*100:null; S.old=U.filter(r=>r.mcp&&r.mcp!==((MISM.camps||[])[0]||'')).length;
+ S.zrT=zr; S.zun=zr?Math.max(0,zr-zc):null; S.zunp=zr?S.zun/zr*100:null; S.old=U.filter(r=>r.mcp&&r.mcp!==IGNC()).length;
+ S.campN=U.filter(r=>r.st!=null||r.zc!=null).length;
  const srt=U.filter(r=>r.st).sort((a,b)=>b.st-a.st); let cum=0; S.h50=null; srt.forEach((r,i)=>{cum+=r.st; if(S.h50==null&&S.st&&cum>=S.st/2)S.h50=i+1;});
- const G={}; U.forEach(r=>{const g=G[r.d]=G[r.d]||{k:r.d,st:0,zu:0,rf:0,P1:0,P2:0,P3:0,n:0}; g.n++; g.st+=r.st||0; g.zu+=r.zu||0; g.rf+=r.rf||0; if(r.tier in g)g[r.tier]++;});
+ const G={}; U.forEach(r=>{const g=G[r.d]=G[r.d]||{k:r.d,st:0,zu:0,zr:0,zc:0,rf:0,P1:0,P2:0,P3:0,n:0,camp:0}; g.n++; g.st+=r.st||0; g.zu+=r.zu||0; g.zr+=r.zr||0; g.zc+=r.zc||0; g.rf+=r.rf||0; if(r.st!=null||r.zc!=null)g.camp++; if(r.tier in g)g[r.tier]++;});
  const GE={}; EPI.forEach(r=>{if(!(inE||(()=>true))(r)||!r.s)return; const g=GE[r.d]=GE[r.d]||{nr:0,dd:0}; g.nr+=Math.max(0,r.s-(r.p1||0)); g.dd+=Math.max(0,(r.p1||0)-(r.p3||0));});
  S.G=Object.values(G).map(g=>Object.assign(g,GE[g.k]||{nr:0,dd:0})); return S;}
 const GP_EPI_PERIOD=EPER+' YTD';
 const gpInE=()=>matchG;
 Object.assign(KX,{gp1:['users',null,'mis'],gp2:['users',null,'zov'],gp3:['syringe',null,'eov'],gp4:['syringe',null,'efu'],gp5:['ban',null,'mis']});
 TABICO.gap='search';
-function renderGap(){ const S=gapStats(matchG,gpInE()), mc=(MISM.camps||[])[0]||'', cK=SCOV?'S':ZD.some(r=>r.cM!=null)?'M':'A';
- el('gpHint').innerHTML=`Five layers of susceptible children, each from a different source. <b>A child can sit in more than one layer, so the layers are shown side by side and not added up.</b> Each UC gets a gap index (share of its layers in red or amber) and is ranked with its polio risk from the watch list. Follows the division / district / tehsil filter and search.${S.old?` <b>${S.old} UCs have no ${esc(mc)} row in the coverage summary</b> (their latest row is an earlier round), so they carry no campaign layer here; adding those older figures would lift the missed and refusal totals by counts that belong to a different campaign.`:''}`;
- el('gp1').textContent=fmt(S.st); el('gp1s').textContent=`${pc(S.stp)} of target · ${esc(mc)} · ${S.h50||'–'} UCs hold half`;
- el('gp2').textContent=fmt(S.zun); el('gp2s').textContent=`${pc(S.zunp)} of the ${fmt(S.zrT)} zero-dose children the same UCs reported in ${esc(CAMP[cK])} were not covered`;
+function renderGap(){ const S=gapStats(matchG,gpInE()), mc=IGNC(), NZ=novAgg(novRows().filter(matchG));
+ el('gpHint').innerHTML=`Five layers of susceptible children, each from a different source. <b>A child can sit in more than one layer, so the layers are shown side by side and not added up.</b> Each UC gets a gap index (share of its layers in red or amber) and is ranked with its polio risk from the watch list. Follows the division / district / tehsil filter and search.${S.old?` <b>${S.old} UCs have no ${esc(mc)} UC-wise summary row</b> (their latest row is an earlier round), so they carry no campaign layer here; adding those older figures would lift the missed and refusal totals by counts that belong to a different campaign.`:''}${S.campN?'':` <b>No ${esc(mc)} campaign rows in this selection</b>, so the campaign and covered layers are blank; the routine layers still follow the filters.`}`;
+ el('gp1').textContent=S.campN?fmt(S.st):'–'; el('gp1s').textContent=S.campN?`${pc(S.stp)} of the UC target · ${esc(mc)} · ${S.h50||'–'} UCs hold half`:`no ${esc(mc)} campaign rows in this selection`;
+ el('gp2').textContent=S.zun==null?'–':fmt(S.zun); el('gp2s').textContent=S.zun==null?'no zero-dose covered return for these UCs':`${pc(S.zunp)} of the ${fmt(S.zrT)} zero-dose children the same UCs reported in ${esc(mc)} were not covered`;
  el('gp3').textContent=fmt(S.nr); el('gp3s').textContent=`target minus Penta-1 doses · ${esc(GP_EPI_PERIOD)} · Penta-1 ${pc(S.ep1)}`;
  el('gp4').textContent=fmt(S.dd); el('gp4s').textContent=`Penta-1 minus Penta-3 doses · ${fmt(S.mdd)} MR-1 minus MR-2 doses · estimates, not linked children`;
- el('gp5').textContent=fmt(S.rf); el('gp5s').textContent=`${S.rfp==null?'–':S.rfp.toFixed(2)+'%'} of target still refusing after catch-up`;
+ el('gp5').textContent=S.campN?fmt(S.rf):'–'; el('gp5s').textContent=S.campN?`${S.rfp==null?'–':S.rfp.toFixed(2)+'%'} of the UC target still refusing after catch-up`:'no campaign rows to read refusals from';
  el('capGpM').innerHTML=`Each UC's layers are scored red (2) / amber (1) / green (0): still missed ≥4% / ≥2% of target, zero-dose not covered ≥20% / ≥10% of reported, never got Penta-1 ≥20% / ≥10% of target, Penta-1→3 dropout ≥15% / ≥8%, still refusing ≥1% / ≥0.5%. <b>Gap index</b> = points ÷ points possible (at least 2 layers). <b>Priority 1</b>: gap index 50%+ and the UC is on the polio watch list or in a watch district. <b>Priority 2</b>: gap index 50%+, or 25%+ with polio risk. <b>Priority 3</b>: gap index 25%+. UCs where routine coverage is over 110% of target are not scored on the routine layer (target probably too low).`;
  el('gpBoxes').innerHTML=['P1','P2','P3','LO'].map(k=>{const L=S.T[k]; return `<div class="pcbox" style="--pc:${GP_T[k][2]}"><h4>${GP_T[k][0]}</h4><div class="pn">${fmt(L.length)}</div><div class="pl">${L.length?fmt(L.reduce((a,r)=>a+r.cg,0))+' children still missed or ZD not covered'+(k==='P1'?': '+L.slice().sort((a,b)=>b.gi-a.gi||b.cg-a.cg).slice(0,4).map(r=>esc(r.u)+' ('+esc(r.d)+')').join(', '):''):'None'}</div></div>`;}).join('');
  const G=S.G.slice().sort((a,b)=>(b.st+b.zu)-(a.st+a.zu)).slice(0,20);
  el('cgp1').style.height=Math.max(340,G.length*24+120)+'px';
  HC('cgp1',{chart:{type:'bar'},title:{text:'Susceptible children by district and layer'},subtitle:{text:'Top 20 districts by children still missed + zero-dose not covered · layers can overlap'},xAxis:{categories:G.map(g=>g.k)},yAxis:{title:{text:'Children (count)'}},tooltip:{shared:true},plotOptions:{bar:{grouping:true,groupPadding:0.12,pointPadding:0.02}},
   series:[['st','Still missed after campaign','#7c2d12'],['zu','Zero-dose not yet covered','#0f766e'],['nr','Never received Penta-1','#1d4ed8'],['dd','Did not complete Penta-3','#93c5fd']].map(([k,n,c])=>({name:n,color:c,data:G.map(g=>g[k]||0)}))});
- el('capgp1').textContent=G.length?`${G[0].k} has the most children still missed (${fmt(G[0].st)}). Routine layers are target/dose estimates (${GP_EPI_PERIOD} EPI-MIS); campaign layers are ${mc}. UC AFP risk uses the ${AMETA.asof} snapshot.`:'';
+ const g0=S.campN&&G.length?`${G[0].k} has the most children still missed (${fmt(G[0].st)}). `:'';
+ el('capgp1').textContent=G.length?g0+`Routine layers are target/dose estimates (${GP_EPI_PERIOD} EPI-MIS); campaign layers are ${mc}, the UC-wise summary read 11-Nov-2026 (${fmt(S.campN)} UCs in this selection). UC AFP risk uses the ${AMETA.asof} snapshot.`:'';
  const P=S.G.filter(g=>g.P1||g.P2).sort((a,b)=>(b.P1*2+b.P2)-(a.P1*2+a.P2)).slice(0,20);
  el('cgp2').style.height=Math.max(340,P.length*24+120)+'px';
  HC('cgp2',{chart:{type:'bar'},title:{text:'Priority UCs by district'},subtitle:{text:'Priority 1 = big gap + polio risk'},xAxis:{categories:P.map(g=>g.k)},yAxis:{title:{text:'UCs (count)'},allowDecimals:false},plotOptions:{bar:{stacking:'normal'}},tooltip:{shared:true},
@@ -19199,7 +19214,7 @@ function renderGap(){ const S=gapStats(matchG,gpInE()), mc=(MISM.camps||[])[0]||
   {k:'tier',l:'Priority',sv:x=>['P1','P2','P3','LO','ND'].indexOf(x.tier),f:x=>`<span class="gptag ${GP_T[x.tier][1]}">${GP_T[x.tier][0]}</span>`},
   {k:'why',l:'Why',ns:1,f:x=>esc(x.why.join(' · '))}],rows,'tier',1);
  el('cntGP').textContent=fmt(rows.length)+' UCs';
- el('capGP').textContent=`Sources: campaign coverage summary (${mc}: still away + still refusing + left over after catch-up), EOC zero dose reported vs covered (${CAMP[cK]}), KP EPI-MIS ${esc(EPIYTD.got||'')}; UCs matched to polio UC codes. ${fmt(S.eov)} EPI-MIS UCs report Penta-1 over 110% of target, so their routine gap is probably understated. Counts are estimates of children, not a list of named children.`;
+ el('capGP').textContent=`Sources: campaign coverage summary (${mc}: still away + still refusing + left over after catch-up), EOC zero dose reported vs covered (${mc}, 10-Dec-2026 UC covered export${NZ&&NZ.cov!=null?'; '+fmt(NZ.cov)+' of '+fmt(NZ.rc)+' recorded':''}), KP EPI-MIS ${esc(EPIYTD.got||'')}; UCs matched to polio UC codes. ${fmt(S.eov)} EPI-MIS UCs report Penta-1 over 110% of target, so their routine gap is probably understated. Counts are estimates of children, not a list of named children.`;
  el('btnGPcsv').onclick=()=>csvDownload('Immunity_gap_UCs_'+_slug()+'.csv',['District','Division','Tehsil','UC','UC code','Still missed','Still missed % target','ZD reported','ZD not covered','Never Penta-1','Never Penta-1 % target','Penta-1 over 110%','Penta dropout','Penta dropout %','MR dropout','Still refusing','Gap index %','Watch list rank','On watch list','Watch district','Priority','Why'],
   S.U.map(r=>[r.d,r.dv,r.t,r.u,r.c,r.st,rnd(r.stp),r.zr,r.zu,r.nr,rnd(r.nrp),r.ov?'Yes':'',r.dd,rnd(r.ddp),r.mdd,r.rf,rnd(r.gi,0),r.wrk,r.w?'Yes':'',r.wd?'Yes':'',GP_T[r.tier][0],r.why.join('; ')]));
 }
@@ -19208,14 +19223,14 @@ function gapBadge(){const b=el('bGP'); if(!b)return; const S=gapStats(matchG,gpI
 
 // ---- Home: three questions ----
 function renderHomeQ(){ if(!el('hQ1b'))return; const P=el('p-home');
- const S=gapStats(()=>true,()=>true), mc=(MISM.camps||[])[0]||'', cK=SCOV?'S':ZD.some(r=>r.cM!=null)?'M':'A';
+ const S=gapStats(()=>true,()=>true), mc=IGNC();
  const NVr=(typeof ADV!=='undefined'&&ADV&&ADV.r&&ADV.r.length)?ADV.r[ADV.r.length-1]:null,NVn=NVr?NVr.length:0,NVrep=NVr?NVr.reduce((a,x)=>a+(x[1]||0),0):0,NVopen=!!NVr&&!NVr.some(x=>x[2]!=null),NVlbl=(typeof ADV!=='undefined'&&ADV&&ADV.c&&ADV.c.length)?ADV.c[ADV.c.length-1].n:'SNID Nov 2026';
  const NVs=(typeof NOVF!=='undefined'&&NOVF&&NOVF.tot&&NOVF.k)?(()=>{const g=k=>NOVF.tot[NOVF.k.indexOf(k)-3];return {stl:g('stl'),stp:g('stp'),tgt:g('tgt'),sna:g('sna'),srf:g('srf'),slo:g('slo')};})():null;
  const NZd=(typeof novzdAgg==='function')?novzdAgg():null;
  const NVsm=NVs?'Its own still-missed return is in: <b>'+fmt(NVs.stl)+'</b> ('+pc(NVs.stp)+' of the '+fmt(NVs.tgt)+' household target); the zero-dose covered figure is its own UC-wise return'+(NZd?(' ('+fmt(NZd.cov)+' of '+fmt(NZd.rep)+' recorded, '+pc(NZd.p)+', '+NZd.dists+' districts, 10-Dec return, self-reported)'):'')+', and the SNID Nov-26 validation return of 07-Dec-2026 is in':'LQAS and the SNID Nov-26 validation return of 07-Dec-2026 are in; recorded and covered come from the 10-Dec-2026 UC-wise summary coverage export, self-reported';
  el('hQ1b').innerHTML=(NVrep)?`<b>${fmt(NVrep)}</b><span>zero-dose children recorded in ${esc(NVlbl)} (${fmt(NVn)} UCs) — the round has concluded. ${NVsm}</span>`:`<b>${fmt(S.st)}</b><span>children still missed after ${esc(mc)} (${pc(S.stp)} of target)</span>`;
  el('hQ1f').innerHTML=`<div><b>${fmt(S.T.P1.length)} Priority 1 UCs</b> (big gap + polio risk) in ${new Set(S.T.P1.map(r=>r.d)).size} districts · ${S.h50||'–'} UCs hold half of the ${esc(mc)} missed children</div>`+
-  `<div><b>${fmt(S.zun)}</b> zero-dose children reported but not covered in ${esc(CAMP[cK])} · <b>${fmt(S.nr)}</b> estimated Penta-1 gap · <b>${fmt(S.dd)}</b> estimated Penta-1–3 dose gap · <b>${fmt(S.rf)}</b> still refusing${S.old?` · ${S.old} UCs on earlier rounds excluded`:''}</div><div>Routine figures are target/dose proxies, not linked children (${esc(GP_EPI_PERIOD)}). ${esc(NVlbl)} concluded with ${fmt(NVrep)} zero-dose children recorded and its covered figure is its own 10-Dec-2026 UC-wise return${NVs?' — its own still-missed return is '+fmt(NVs.stl)+' ('+fmt(NVs.sna)+' not available, '+fmt(NVs.srf)+' refusals, '+fmt(NVs.slo)+' left over from earlier rounds, against a '+fmt(NVs.tgt)+' household target)':''}. LQAS and the SNID Nov-26 validation return of 07-Dec-2026 are in; the UC-grain covered return has not followed. UC AFP risk signals retain the ${esc(AMETA.asof)} snapshot, not the current master cohort.</div>`;
+  `<div><b>${fmt(S.zun)}</b> zero-dose children reported but not covered in ${esc(mc)} · <b>${fmt(S.nr)}</b> estimated Penta-1 gap · <b>${fmt(S.dd)}</b> estimated Penta-1–3 dose gap · <b>${fmt(S.rf)}</b> still refusing${S.old?` · ${S.old} UCs outside this round excluded`:''}</div><div>Routine figures are target/dose proxies, not linked children (${esc(GP_EPI_PERIOD)}). ${esc(NVlbl)} concluded with ${fmt(NVrep)} zero-dose children recorded and its covered figure is its own 10-Dec-2026 UC-wise return${NVs?' — its own still-missed return is '+fmt(NVs.stl)+' ('+fmt(NVs.sna)+' not available, '+fmt(NVs.srf)+' refusals, '+fmt(NVs.slo)+' left over from earlier rounds, against a '+fmt(NVs.tgt)+' household target)':''}. LQAS and the SNID Nov-26 validation return of 07-Dec-2026 are in; the UC-grain covered figure is the 10-Dec-2026 summary coverage export. UC AFP risk signals retain the ${esc(AMETA.asof)} snapshot, not the current master cohort.</div>`;
  hAlarm('hQ1a','Alarm',[[S.T.P1.length,'Priority 1 UCs','Gap index 50%+ and on the polio watch list or in a watch district','gap'],[S.T.P2.length,'Priority 2 UCs','Gap index 50%+, or 25%+ with polio risk','gap']]);
  // why
  const XD=cqDist(0), X=cqSum(XD.R), mi=X.i_mi||0, lt=X.l_tt||0;
@@ -19228,6 +19243,7 @@ function renderHomeQ(){ if(!el('hQ1b'))return; const P=el('p-home');
   (team!=null&&iteam!=null&&Math.abs(team-iteam)>=20?`<div style="color:#92400e"><b>The two sources disagree:</b> team-related ${Math.round(team)}% in LQAS vs ${Math.round(iteam)}% in ICM.</div>`:'');
  // closed?
  const MS=misStats(()=>true,'d'), cs=MS.camps.map(c=>({l:c.l,p:c.tg?c.st/c.tg*100:null})).filter(c=>c.p!=null).reverse();
+ if(S.campN)cs.push({l:mc,p:S.stp});
  const LC=(LQM.camps||[]).map((l,i)=>{const L=LQR.filter(x=>x.ci===i); return {l,n:L.length,p:L.length?L.filter(x=>x.r==='P').length/L.length*100:null};}).filter(c=>c.n>=20).slice(0,3).reverse();
  const z=agg(ZD), z0=z['p'+CPS[0]], z1=ucLatest(z);
  const last=cs[cs.length-1], first=cs[0], sg=[];
@@ -19238,7 +19254,7 @@ function renderHomeQ(){ if(!el('hQ1b'))return; const P=el('p-home');
  el('hQ3b').innerHTML=vd?`<b style="color:${vd[1]}">${vd[0]}</b><span>${up} of ${sg.length} signals improving, ${dn} getting worse · not yet a UC-level closure measure</span>`:'<b>–</b><span>not enough campaigns yet</span>';
  el('hQ3f').innerHTML=`<div class="qtr"><span>Still missed after catch-up (% of UC target)</span><span>${cs.map(c=>`${esc(c.l)} <b>${pc(c.p)}</b>`).join(' → ')}</span>`+
   `<span>LQAS lots passed</span><span>${LC.map(c=>`${esc(c.l)} <b>${pc(c.p)}</b>`).join(' → ')||'–'}</span>`+
-  `<span>Zero-dose children covered, per campaign</span><span>${CPS.map(k=>`${esc(CAMP[k])} <b>${pc(z['p'+k])}</b>`).join(' → ')}</span>`+
+  `<span>Zero-dose children covered, per campaign</span><span>${CPS.map(k=>`${esc(CAMP[k])} <b>${pc(z['p'+k])}</b>`).concat([`${esc(mc)} <b>${pc(novAgg(novRows().filter(matchG)).p)}</b>`]).join(' → ')}</span>`+
   `<span>${esc(NVlbl)}</span><span><b>${fmt(NVrep)}</b> recorded · <b>${NVs?fmt(NVs.stl):'–'}</b> still missed (${NVs?pc(NVs.stp):'–'} of household target) · LQAS and validation in; covered in the 10-Dec UC return</span>`+
   `<span>Polio cases 2026</span><span><b style="color:${WPV.length?'#b91c1c':'#15803d'}">${WPV.length}</b> WPV1 · last onset ${esc(AMETA.wlast||AMETA.last||((WPV.slice().sort((a,b)=>String(b.on).localeCompare(String(a.on)))[0]||{}).mo||'–'))}</span></div>`;
  P.querySelectorAll('.hq').forEach(h=>{h.onclick=()=>setTab(h.dataset.go); h.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();setTab(h.dataset.go);}}; h.querySelectorAll('[data-hgo]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();setTab(b.dataset.hgo);});});
@@ -19261,7 +19277,7 @@ Object.assign(HMNEW,{
  gapn(){const S=gapStats(()=>true,()=>true), G={}; S.G.forEach(g=>G[g.k]=g); const v=x=>x?x.st+x.zu:null;
   const bd=x=>v(x)==null?'n':v(x)>=8000?'r':v(x)>=3000?'a':'g';
   hmGen({go:'gap',cols:{g:'#fde7d9',a:'#f97316',r:'#7c2d12',n:'#e5e7eb'},val:d=>G[d],band:bd,tip:(d,x)=>x?`<span class="v" style="color:#fdba74">${fmt(v(x))} children</span><br>${fmt(x.st)} still missed after the campaign + ${fmt(x.zu)} zero-dose not covered`:'No data',
-   title:`Susceptible children: campaign layers<small>Still missed after ${esc((MISM.camps||[])[0]||'')} + zero-dose children not yet covered (count; may overlap)</small>`,
+   title:`Susceptible children: campaign layers<small>Still missed after ${esc(IGNC())} + zero-dose children not yet covered in the same round (count; may overlap)</small>`,
    legend:[['r','8,000 or more'],['a','3,000–8,000'],['g','Under 3,000'],['n','No data']],listTitle:'Most susceptible children',
    list:S.G.slice().sort((a,b)=>v(b)-v(a)).map(g=>[g.k,fmt(v(g)),bd(g)])});},
  gapr(){const G={}; groupE(EPI,'d').forEach(g=>{const nr=g.rows.reduce((a,r)=>a+Math.max(0,(r.s||0)-(r.p1||0)),0); G[g.k]={nr,s:g.s,p:g.s?nr/g.s*100:null,p1:g.p_p1};});
@@ -19383,15 +19399,15 @@ const CL_FS={st:'Still missed',lq:'LQAS',zc:'ZD covered',p3:'Penta-3'};
 const lqRank=r=>r==='P'?2:r==='I'?1:r==='F'?0:null;
 let _CL=null, IGF='ro';
 function closeAll(){ if(_CL)return _CL;
- const camps=(MISM.camps||[]).map((l,k)=>({k,l,key:CQK(l)}));
- camps.forEach(c=>{c.li=(LQM.camps||[]).findIndex(l=>CQK(l)===c.key); c.zk=Object.keys(CAMP).find(k=>CQK(CAMP[k])===c.key)||null;});
+ const camps=[{k:-1,l:IGNC(),nov:true}].concat((MISM.camps||[]).map((l,k)=>({k,l})));
+ camps.forEach(c=>{c.li=(LQM.camps||[]).findIndex(l=>CQK(l)===CQK(c.l)); c.zk=c.nov?null:(Object.keys(CAMP).find(k=>CQK(CAMP[k])===CQK(c.l))||null);});
  const LQ={}; LQR.forEach(x=>{(LQ[x.c]=LQ[x.c]||{})[x.ci]=x.r;});
  const ee={}; EPI.forEach(r=>{if(!r.c)return; const g=ee[r.c]=ee[r.c]||{s:0,p3:0,complete:true}; g.s+=r.s||0; g.p3+=r.p3||0; g.complete=g.complete&&r.s!=null&&r.p3!=null;});
- const MU=misUC(), GP={}; gapAll().forEach(g=>GP[g.c]=g);
+ const MU=misUC(), NU=ignUC(), NZ=ignZD(), GP={}; gapAll().forEach(g=>GP[g.c]=g);
  _CL=ZD.map(z=>{const c=z.c, m=MU[c], e=ee[c], p3=e&&e.complete&&e.s>=20?e.p3*100/e.s:null, evidence=p3==null?'Penta-3 unavailable or target under 20':p3>110?'Penta-3 over 110%; verify target':'';
-  const R=camps.map(cp=>{const h=m&&m.hist?m.hist[cp.k]:null, o={l:cp.l};
-   o.stp=h&&h.tg?h.st/h.tg*100:null; o.lq=cp.li>=0&&LQ[c]&&LQ[c][cp.li]?LQ[c][cp.li]:null;
-   const r=cp.zk?z['r'+cp.zk]:null, cc=cp.zk?z['c'+cp.zk]:null; o.zc=r>=5&&cc!=null?cc/r*100:null;
+  const R=camps.map(cp=>{const o={l:cp.l};
+   if(cp.nov){const n0=NU[c], nz=NZ[c]; o.stp=n0&&n0.tg?n0.stp:null; o.lq=cp.li>=0&&LQ[c]&&LQ[c][cp.li]!=null?LQ[c][cp.li]:null; o.zc=nz&&nz.r>=5?nz.c/nz.r*100:null;}
+   else{const h=m&&m.hist?m.hist[cp.k]:null; o.stp=h&&h.tg?h.st/h.tg*100:null; o.lq=cp.li>=0&&LQ[c]&&LQ[c][cp.li]!=null?LQ[c][cp.li]:null; const r=cp.zk?z['r'+cp.zk]:null, cc=cp.zk?z['c'+cp.zk]:null; o.zc=r>=5&&cc!=null?cc/r*100:null;}
    o.fail=[]; if(o.stp!=null&&o.stp>=2)o.fail.push('st'); if(o.lq&&o.lq!=='P')o.fail.push('lq'); if(o.zc!=null&&o.zc<90)o.fail.push('zc'); if(p3!=null&&p3<90)o.fail.push('p3');
    o.ok=o.stp==null||evidence?null:o.fail.length===0; return o;}).reverse();
   const S=R.filter(x=>x.ok!=null), n=S.length, last=S[n-1], prev=S[n-2]; let st='nd', imp=0, why=[];
@@ -19408,23 +19424,23 @@ function closeAll(){ if(_CL)return _CL;
  return _CL;}
 function closeStats(inS){const U=closeAll().filter(inS), C={cl:0,cg:0,op:0,ro:0,nd:0}, F={st:0,lq:0,zc:0,p3:0}, G={};
  U.forEach(r=>{C[r.st]++; if(r.st==='op'||r.st==='ro')r.why.forEach(k=>F[k]++); const g=G[r.d]=G[r.d]||{k:r.d,cl:0,cg:0,op:0,ro:0,nd:0,n:0}; g[r.st]++; g.n++;});
- const wd=U.filter(r=>r.st!=='nd').length, camps=(MISM.camps||[]).slice().reverse();
+ const wd=U.filter(r=>r.st!=='nd').length, camps=[IGNC()].concat(MISM.camps||[]).slice().reverse();
  const per=camps.map((l,i)=>{let a=0,b=0; U.forEach(r=>{const x=r.R[i]; if(x&&x.ok!=null){b++; if(x.ok)a++;}}); return {l,ok:a,n:b,p:b?a/b*100:null};});
  const top=Object.entries(F).sort((a,b)=>b[1]-a[1])[0];
  return {U,C,F,G:Object.values(G),wd,per,top,pc:wd?C.cl/wd*100:null};}
 Object.assign(KX,{ig1:['check',null,null],ig2:['trend',null,null],ig3:['alert',null,null],ig4:['tdown',null,null],ig5:['flag',null,null]});
 TABICO.closed='check';
-function igChain(inS,inE){const z=agg(ZD.filter(inS)), cK=SCOV?'S':ZD.some(r=>r.cM!=null)?'M':'A', D=DATA.filter(inS), dr=sum_(D,r=>r.rep), dl=sum_(D,r=>r.ll), v=aggV(VAL.filter(inS)), e=aggE(EPI.filter(inE));
- return [['Zero-dose children reported, and covered',z['p'+cK],`${fmt(z['c'+cK]||0)} of ${fmt(z['rc'+cK]||0)} reported in ${CAMP[cK]}`,'#0f766e'],
-  ['Recorded in IDIMS (linelist)',dr?dl/dr*100:null,`${fmt(dl)} of ${fmt(dr)} · ${CAMP.S} · ${new Set(D.map(r=>r.d)).size} districts`,'#6d28d9'],
-  ['Validated as vaccinated',v.p,`${fmt(v.vy)} of ${fmt(v.n)} children checked`,'#15803d'],
+function igChain(inS,inE){const nv=novAgg(novRows().filter(inS)), nd=novDigAgg(novDigRows().filter(inS)), v=aggV(VAL.filter(r=>inS(r)&&r.cp===IGNC())), e=aggE(EPI.filter(inE));
+ return [['Zero-dose children reported, and covered',nv.p,`${fmt(nv.cov||0)} of ${fmt(nv.rc)} recorded in ${IGNC()}`,'#0f766e'],
+  ['Recorded in IDIMS (linelist)',nd.rep?nd.ll/nd.rep*100:null,`${fmt(nd.ll)} of ${fmt(nd.rep)} · ${IGNC()} · ${nd.dists} districts`,'#6d28d9'],
+  ['Validated as vaccinated',v.p,`${fmt(v.vy)} of ${fmt(v.n)} children checked in ${IGNC()}`,'#15803d'],
   ['Reported covered by the EPI technician',v.pe,'of validated children','#1d4ed8'],
   ['Found in the EPI permanent register',v.pr,'of validated children','#1d4ed8'],
   ['Routine Penta-3 coverage in the same area',e.p_p3,`${GP_EPI_PERIOD} · EPI-MIS`,'#60a5fa']];}
 function igOutcomes(){const Y={}; WPVH.forEach(x=>{const y=String(x.on).slice(0,4); Y[y]=(Y[y]||0)+1;}); const ys=Object.keys(Y).sort().filter(y=>+y>=2019);
  const E={}; Object.values(ESD).forEach(d=>Object.entries(d).forEach(([y,v])=>{const g=E[y]=E[y]||[0,0]; g[0]+=v[0]; g[1]+=v[1];}));
  return {ys,Y,E,es:Object.keys(E).sort()};}
-function renderClosed(){ const S=closeStats(matchG), C=S.C, wd=S.wd||1, inE=gpInE(), mc=(MISM.camps||[]).slice().reverse();
+function renderClosed(){ const S=closeStats(matchG), C=S.C, wd=S.wd||1, inE=gpInE(), mc=[IGNC()].concat(MISM.camps||[]).slice().reverse();
  el('igHint').innerHTML=`A UC's gap is <b>closed</b> when it meets every condition in <b>two campaigns in a row</b> (the campaigns it took part in): children still missed under 2% of target, its LQAS lot passed (where assessed), at least 90% of its zero-dose children covered against the list reported in that campaign (where reported) and routine Penta-3 between 90% and 110%, with a target of at least 20. <b>Closing</b> = not yet closed but improving on at least 2 indicators (still missed down 0.5+ points, LQAS result better, zero-dose covered up 5+ points). A UC that met every condition in the latest campaign only is still <b>Open</b> until it meets them again next round. <b>Reopened</b> = was closed and now fails. <b>Open</b> = other evaluable UCs. <b>Incomplete evidence</b> = missing routine data, target under 20, Penta-3 over 110%, or no campaign participation data: ${fmt(C.nd)} UCs excluded from the closure-rate denominator. Campaigns: ${mc.map(esc).join(' → ')}. Follows the filters.`;
  el('ig1').textContent=fmt(C.cl); el('ig1s').textContent=`${pc(S.pc)} of ${fmt(S.wd)} evaluable UCs · ${fmt(C.nd)} incomplete`;
  el('ig2').textContent=fmt(C.cg); el('ig2s').textContent=`${pc(S.wd?C.cg/S.wd*100:null)} · improving on 2+ indicators`;
@@ -19437,8 +19453,8 @@ function renderClosed(){ const S=closeStats(matchG), C=S.C, wd=S.wd||1, inE=gpIn
   series:['ro','op','cg','cl','nd'].map(k=>({name:CL_ST[k][0],color:CL_ST[k][1],data:G.map(g=>g[k]||0)}))});
  el('capig1').textContent=G.length?`${G[0].k} has the most open or reopened UCs (${G[0].op+G[0].ro}).`:'';
  const LC=(LQM.camps||[]).map((l,i)=>{const L=LQR.filter(x=>x.ci===i&&matchG(x)); return {l,key:CQK(l),p:L.length>=10?L.filter(x=>x.r==='P').length/L.length*100:null};});
- const MS=misStats(matchG,'d'), stc=MS.camps.slice().reverse().map(c=>c.tg?c.st/c.tg*100:null);
- const zz=agg(ZD.filter(matchG)), zc={[CQK(CAMP.A)]:zz.pA,[CQK(CAMP.M)]:zz.pM,[CQK(CAMP.S)]:zz.pS};
+ const MS=misStats(matchG,'d'), stc=MS.camps.slice().reverse().map(c=>c.tg?c.st/c.tg*100:null), NG=gapStats(matchG,inE); if(NG.campN)stc.push(NG.stp);
+ const zz=agg(ZD.filter(matchG)), zc={[CQK(CAMP.A)]:zz.pA,[CQK(CAMP.M)]:zz.pM,[CQK(CAMP.S)]:zz.pS,[CQK(IGNC())]:novAgg(novRows().filter(matchG)).p};
  const cats=mc;
  HC('cig2',{title:{text:'Is the gap closing? KP signals by campaign'},subtitle:{text:'Higher is better except "still missed"'},xAxis:{categories:cats},yAxis:[{title:{text:'% (UCs meeting rule, LQAS passed, ZD covered)'},max:100},{title:{text:'Still missed (% of target)'},opposite:true,min:0}],tooltip:{shared:true,valueDecimals:1,valueSuffix:'%'},
   series:[{name:'UCs meeting the closure rule',type:'column',color:'#15803d',data:S.per.map(x=>x.p==null?null:+x.p.toFixed(1))},
@@ -19468,7 +19484,8 @@ function renderClosed(){ const S=closeStats(matchG), C=S.C, wd=S.wd||1, inE=gpIn
   {k:'why',l:'Blocker / evidence',ns:1,f:x=>x.st==='cl'?'–':esc(x.evidence||x.why.map(k=>CL_F[k]).join(' · '))},
   {k:'tier',l:'Gap priority',sv:x=>['P1','P2','P3','LO','ND'].indexOf(x.tier),f:x=>`<span class="gptag ${GP_T[x.tier][1]}">${GP_T[x.tier][0]}</span>`}],rows,'tier',1);
  el('cntIG').textContent=fmt(rows.length)+' UCs';
- el('capIG').textContent=`Penta-3 uses the same EPI-MIS snapshot in every campaign (${GP_EPI_PERIOD}), not campaign-specific routine measurements. A UC below 90% cannot close; missing Penta-3, a target under 20 or coverage over 110% is incomplete evidence, not a pass. `+(SCOV?'Zero-dose coverage now includes '+CAMP.S+' (the covered count from that campaign\'s own UC-wise zero-dose covered export, measured against its recorded counts; 323 UCs report more covered than recorded, 286 of them above 110%, and are held as Verify).':CAMP.S+' zero-dose coverage is not reported yet, so the latest campaign is judged without it.')+` "Closed" is a programme measure, not measured immunity.`;
+ const NVOV=novRows().filter(matchG).filter(r=>r.cN!=null&&r.rN&&r.cN>r.rN), NV110=NVOV.filter(r=>r.cN>r.rN*1.1).length;
+ el('capIG').textContent=`Penta-3 uses the same EPI-MIS snapshot in every campaign (${GP_EPI_PERIOD}), not campaign-specific routine measurements. A UC below 90% cannot close; missing Penta-3, a target under 20 or coverage over 110% is incomplete evidence, not a pass. Zero-dose coverage now includes ${IGNC()} (the covered count from that round's own UC-wise covered export, measured against its recorded counts; ${fmt(NVOV.length)} UCs report more covered than recorded, ${NV110} of them above 110%, and are flagged for verification). "Closed" is a programme measure, not measured immunity.`;
  el('btnIGcsv').onclick=()=>csvDownload('Immunity_gap_closure_'+_slug()+'.csv',['District','Division','Tehsil','UC','UC code','Status',...mc.flatMap(l=>[l+' met rule',l+' still missed %',l+' LQAS',l+' ZD covered %']),'Penta-3 %','Blocker / evidence','Gap priority'],
   S.U.map(r=>[r.d,r.dv,r.t,r.u,r.c,CL_ST[r.st][0],...r.R.flatMap(x=>[x.ok==null?(x.stp==null?'No participation data':r.evidence):x.ok?'Yes':'No',rnd(x.stp,2),x.lq?lqR[x.lq]:'',rnd(x.zc)]),rnd(r.p3),r.evidence||r.why.map(k=>CL_F[k]).join('; '),GP_T[r.tier][0]]));
 }
@@ -19476,8 +19493,8 @@ function closeBadge(){const b=el('bIGC'); if(!b)return; try{const S=closeStats(m
 {const _rd=render; render=function(){_rd(); closeBadge();};}
 {const _q=renderHomeQ; renderHomeQ=function(){_q(); try{const S=closeStats(()=>true), wd=S.wd||1, C=S.C;
  const bar=`<div class="qbar">${['cl','cg','op','ro','nd'].map(k=>`<i style="width:${C[k]/(S.U.length||1)*100}%;background:${CL_ST[k][1]}" title="${CL_ST[k][0]}: ${fmt(C[k])}"></i>`).join('')}</div><div class="qleg">${['cl','cg','op','ro','nd'].map(k=>`<span><i style="background:${CL_ST[k][1]}"></i>${CL_ST[k][0]} ${fmt(C[k])}</span>`).join('')}</div>`;
- const old=el('hQ3b').innerHTML; el('hQ3b').innerHTML=`<b>${pc(S.pc)}</b><span>of evaluable UCs had closed the gap by ${esc((MISM.camps||[])[0]||'the last validated round')} (${fmt(C.cl)} of ${fmt(S.wd)}) · ${fmt(C.nd)} with incomplete evidence · ${fmt(C.ro)} reopened; SNID Nov-26 is not yet in this check, and its covered return is read at UC grain from the 10-Dec-2026 summary coverage export</span>`;
- el('hQ3f').insertAdjacentHTML('afterbegin',bar+`<div>KP signals: ${old.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').replace(/·\s*not yet a UC-level closure measure/,'').trim()}. Nov's own still-missed return is on the household target and is shown separately, not folded into these signals.</div>`+(S.top&&S.top[1]?`<div>Main thing keeping UCs open: <b>${esc(CL_F[S.top[0]])}</b> (${fmt(S.top[1])} UCs)</div>`:''));}catch(e){console.warn('closed home',e);}};}
+ const old=el('hQ3b').innerHTML; el('hQ3b').innerHTML=`<b>${pc(S.pc)}</b><span>of evaluable UCs had closed the gap by ${esc(IGNC())} (${fmt(C.cl)} of ${fmt(S.wd)}) · ${fmt(C.nd)} with incomplete evidence · ${fmt(C.ro)} reopened; the newest check uses ${esc(IGNC())} UC-wise still-missed and covered returns</span>`;
+ el('hQ3f').insertAdjacentHTML('afterbegin',bar+`<div>KP signals: ${old.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').replace(/·\s*not yet a UC-level closure measure/,'').trim()}. The signals use each campaign's UC-wise return; Nov's household still-missed return is a separate measure, reported in the first answer.</div>`+(S.top&&S.top[1]?`<div>Main thing keeping UCs open: <b>${esc(CL_F[S.top[0]])}</b> (${fmt(S.top[1])} UCs)</div>`:''));}catch(e){console.warn('closed home',e);}};}
 Object.assign(HMNEW,{closed(){const S=closeStats(()=>true), G={}; S.G.forEach(g=>{g.wd=g.n-g.nd; g.p=g.wd?g.cl/g.wd*100:null; G[g.k]=g;});
  const bd=x=>!x||x.p==null?'n':x.p>=50?'g':x.p>=20?'a':'r';
  hmGen({go:'closed',cols:HMG,val:d=>G[d],band:bd,tip:(d,x)=>x?`<span class="v" style="color:#86efac">${pc(x.p)} of evaluable UCs closed</span><br>${x.cl} closed · ${x.cg} closing · ${x.op} open · ${x.ro} reopened · ${x.nd} incomplete`:'No data',
@@ -19510,7 +19527,7 @@ function pptKit(pptx,col,foot){const GRY='6B7280',TXT='1F2937',F='Segoe UI'; let
  return K;}
 function igbCollect(scope){const dk=scope&&scope.indexOf('D:')===0?scope.slice(2):null; const inS=dk?(r=>r.d===dk):scope==='KP'?()=>true:(r=>r.dv===scope), inD=dk?(d=>d===dk):scope==='KP'?()=>true:(d=>D2DV[d]===scope);
  const G=gapStats(inS,inS), W=whyDist(0), WR=W.R.filter(r=>inD(r.d)), WK=whyTot(W.X.R.filter(r=>inD(r.d))), CS=closeStats(inS), X=cqSum(cqDist(0).R.filter(r=>inD(r.d)));
- return {scope,scopeL:dk?DNAME(dk)+' district':scope==='KP'?'Khyber Pakhtunkhwa':scope+' division',inS,inD,G,W,WR,WK,CS,X,chain:igChain(inS,inS),O:igOutcomes(),wpv:WPV.filter(w=>inD(w.d)),mc:(MISM.camps||[])[0]||'',
+ return {scope,scopeL:dk?DNAME(dk)+' district':scope==='KP'?'Khyber Pakhtunkhwa':scope+' division',inS,inD,G,W,WR,WK,CS,X,chain:igChain(inS,inS),O:igOutcomes(),wpv:WPV.filter(w=>inD(w.d)),mc:IGNC(),
   date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};}
 function igbActions(B){const A=[], G=B.G, nm=a=>a.slice(0,4).join(', ')+(a.length>4?' and '+(a.length-4)+' more':'');
  const p1=G.G.filter(g=>g.P1).sort((a,b)=>b.P1-a.P1);
@@ -19538,7 +19555,7 @@ async function renderIGB(P,B){const pptx=new P(); pptx.layout='LAYOUT_WIDE'; ppt
   s.addText('Prepared '+B.date+' · Sources: EOC portal (campaigns, ICM, LQAS, surveillance), SMC Tracker / IDIMS, KP EPI-MIS',{x:0.8,y:6.55,w:11.7,h:0.4,fontFace:F,fontSize:10,color:'FED7AA'});}
  // 2 three answers
  {const s=K.base('The three answers',B.mc+' and earlier campaigns'), WK=B.WK, so={}; B.WR.forEach(r=>{if(r.so&&r.so!=='mob')so[r.so]=(so[r.so]||0)+1;});
-  const cols=[['WHERE','BE123C',p1(G.stp).replace('–','–')+' still missed',[`${n0(G.st)} children still missed after ${B.mc}`,`${fmt(G.T.P1.length)} Priority 1 UCs (big gap + polio risk), ${fmt(G.T.P2.length)} Priority 2`,`${n0(G.zu)} zero-dose children not yet covered`,`${n0(G.nr)} estimated Penta-1 gap · ${n0(G.dd)} estimated Penta-1–3 dose gap`]],
+  const cols=[['WHERE','BE123C',(G.campN?p1(G.stp):'–')+' still missed',[G.campN?`${n0(G.st)} children still missed after ${B.mc} (${p1(G.stp)} of the UC target)`:`No ${B.mc} campaign rows in this area`,G.campN?`${n0(G.zun)} zero-dose children not yet covered`:'No zero-dose covered return in this area',`${fmt(G.T.P1.length)} Priority 1 UCs (big gap + polio risk), ${fmt(G.T.P2.length)} Priority 2`,`${n0(G.nr)} estimated Penta-1 gap · ${n0(G.dd)} estimated Penta-1–3 dose gap`]],
    ['WHY','B45309',WK.B?Math.round(WK.B[WK.B.top])+'% '+WCK[WK.B.top][1].split(' (')[0].toLowerCase():'–',[WK.B?`Away / migrant / newborn ${Math.round(WK.B.mob)}% · team ${Math.round(WK.B.team)}% · refusals ${Math.round(WK.B.dem)}% · access ${Math.round(WK.B.acc)}%`:'No data',
      `Stand-out causes: ${Object.entries(so).map(([k,v])=>WCK[k][1].split(' (')[0].toLowerCase()+' in '+v).join(', ')||'none'} districts`,
      WK.N.lq&&WK.N.icm?`LQAS finds ${Math.round(WK.N.lq.acc+WK.N.lq.team)}% team-related misses vs ${Math.round(WK.N.icm.acc+WK.N.icm.team)}% by ICM monitors`:'',`${B.WR.filter(r=>r.dbad).length} districts with a data problem to verify first`].filter(Boolean)],
@@ -19548,9 +19565,9 @@ async function renderIGB(P,B){const pptx=new P(); pptx.layout='LAYOUT_WIDE'; ppt
    K.bullets(s,L,{x:x+0.15,y:2.85,w:3.7,h:3.8,fs:12});});}
  // 3 where
  {const s=K.base('① Where are the susceptible children?','Five layers, each from a different source · a child can be in more than one layer');
-  K.kpis(s,[{l:'Still missed',v:n0(G.st),s:p1(G.stp)+' of target · '+B.mc,c:BR},{l:'ZD not covered',v:n0(G.zu),s:'reported, not covered in that campaign',c:'0F766E'},{l:'Penta-1 gap estimate',v:n0(G.nr),s:GP_EPI_PERIOD,c:'1D4ED8'},{l:'Penta-1–3 dose gap',v:n0(G.dd),s:'dose difference, not linked children',c:'1D4ED8'},{l:'Still refusing',v:n0(G.rf),s:'after catch-up',c:RED}],1.35);
-  const D=G.G.slice().sort((a,b)=>(b.st+b.zu)-(a.st+a.zu)).slice(0,10);
-  K.table(s,['District','Still missed','ZD not covered','Never Penta-1','No Penta-3','Refusing','Priority 1 UCs','Priority 2 UCs'],D.map(g=>[{t:g.k,b:true},fmt(g.st),fmt(g.zu),fmt(g.nr||0),fmt(g.dd||0),fmt(g.rf),{t:g.P1,b:true,c:g.P1?['FEE2E2','991B1B']:null},g.P2]),{x:0.5,y:2.9,w:12.3,colW:[2.4,1.4,1.5,1.5,1.4,1.3,1.4,1.4],rh:0.33,fs:10});
+  K.kpis(s,[{l:'Still missed',v:G.campN?n0(G.st):'–',s:G.campN?p1(G.stp)+' of the UC target · '+B.mc:'no campaign rows',c:BR},{l:'ZD not covered',v:G.campN?n0(G.zun):'–',s:G.campN?'reported, not covered in '+B.mc:'no covered return',c:'0F766E'},{l:'Penta-1 gap estimate',v:n0(G.nr),s:GP_EPI_PERIOD,c:'1D4ED8'},{l:'Penta-1–3 dose gap',v:n0(G.dd),s:'dose difference, not linked children',c:'1D4ED8'},{l:'Still refusing',v:G.campN?n0(G.rf):'–',s:'after catch-up',c:RED}],1.35);
+  const D=G.G.filter(g=>g.camp).sort((a,b)=>(b.st+b.zu)-(a.st+a.zu)).slice(0,10);
+  K.table(s,['District','Still missed','ZD not covered','Never Penta-1','No Penta-3','Refusing','Priority 1 UCs','Priority 2 UCs'],D.map(g=>[{t:g.k,b:true},fmt(g.st),fmt(Math.max(0,(g.zr||0)-(g.zc||0))),fmt(g.nr||0),fmt(g.dd||0),fmt(g.rf),{t:g.P1,b:true,c:g.P1?['FEE2E2','991B1B']:null},g.P2]),{x:0.5,y:2.9,w:12.3,colW:[2.4,1.4,1.5,1.5,1.4,1.3,1.4,1.4],rh:0.33,fs:10,empty:'No SNID Nov 2026 campaign rows in this area.'});
   K.note(s,'Districts with the most children still missed after the campaign plus zero-dose children not yet covered. Routine layers are EPI-MIS target/dose estimates, not linked children; over-target values need review.',{x:0.5,y:6.55,w:12.3,h:0.35,fs:9});}
  // 4 priority UCs
  {const s=K.base('① Priority 1 UCs: biggest gap where polio risk is highest','Gap index 50%+ and on the polio watch list or in a watch district');
@@ -19579,10 +19596,10 @@ async function renderIGB(P,B){const pptx=new P(); pptx.layout='LAYOUT_WIDE'; ppt
   const F=Object.entries(CS.F).sort((a,b)=>b[1]-a[1]); K.bullets(s,['What keeps open and reopened UCs from closing:',...F.map(([k,v])=>`${CL_F[k]}: ${fmt(v)} UCs`)],{x:8.2,y:2.95,w:4.6,h:3.9,fs:12});}
  // 8 trend + chain
  {const s=K.base('③ Is it closing over time?','Signals by campaign and the follow-through of zero-dose children');
-  K.table(s,['Campaign','UCs meeting the rule','UCs assessed'],CS.per.map(x=>[{t:x.l,b:true},{t:p1(x.p),b:true},fmt(x.n)]),{x:0.5,y:1.35,w:5.6,colW:[2.2,1.9,1.5],rh:0.36,fs:10});
-  K.note(s,'Each campaign covers different UCs (SNIDs are partial), so compare with care.',{x:0.5,y:2.95,w:5.6,h:0.3,fs:9});
+  K.table(s,['Campaign','UCs meeting the rule','UCs assessed'],CS.per.map(x=>[{t:x.l,b:true},{t:p1(x.p),b:true},fmt(x.n)]),{x:0.5,y:1.35,w:5.6,colW:[2.2,1.9,1.5],rh:0.3,fs:10});
+  K.note(s,'Each campaign covers different UCs (SNIDs are partial), so compare with care.',{x:0.5,y:3.0,w:5.6,h:0.3,fs:9});
   K.bars(s,B.chain.map(c=>cut(c[0],38)),[['%',B.chain.map(c=>c[1]==null?0:Math.round(c[1]*10)/10)]],{x:6.4,y:1.3,w:6.4,h:5.5,title:'Follow-through of zero-dose children (%)',cols:['0F766E'],max:100,fmt:'0.0',vt:'%'});
-  const X=B.X; K.bullets(s,[`Still missed after catch-up (latest): ${p1(X.stp)} of target`,`LQAS lots passed: ${p1(X.lqp)}`,`ICM recall coverage: ${p1(X.rec)}`],{x:0.5,y:3.4,w:5.6,h:2,fs:12});
+  const X=B.X; K.bullets(s,[`Still missed after ${B.mc}: ${G.campN?p1(G.stp):'–'} of the UC target`,`LQAS lots passed: ${p1(X.lqp)}`,`ICM recall coverage: ${p1(X.rec)}`],{x:0.5,y:3.4,w:5.6,h:2,fs:12});
   K.note(s,'Each follow-through step has its own campaign and denominator; it is a chain of checks, not one group of children.',{x:6.4,y:6.62,w:6.4,h:0.3,fs:8});}
  // 9 outcomes
  {const s=K.base('③ Outcome checks','Fewer polio cases and less virus in sewage are the real test'); const O=B.O;
@@ -19596,7 +19613,7 @@ async function renderIGB(P,B){const pptx=new P(); pptx.layout='LAYOUT_WIDE'; ppt
   K.bullets(s,['Where: per UC, five layers (still missed after the campaign, zero-dose not covered, never Penta-1, Penta-1→3 dropout, still refusing) scored red/amber/green; gap index = points ÷ points possible. Priority 1 = gap index 50%+ with polio risk (watch list UC or watch district).',
    'Why: reasons from ICM monitors (40%), LQAS (40%) and admin data after catch-up (20%) grouped into access, team, demand and mobility; the stand-out cause (5+ points above KP) sets the fix. Data problems are flagged separately.',
    'Closed: every condition met in two campaigns in a row: still missed under 2% of target, LQAS passed (where assessed), 90%+ zero-dose covered (where reported), Penta-3 90–110% with target 20+. Missing routine data, target under 20 or Penta-3 over 110% = incomplete evidence, excluded from rates. Closing = not yet closed but improving on at least 2 indicators (still missed down 0.5+ pts, LQAS result better, ZD covered up 5+ pts). Reopened = was closed, now fails.',
-   `Limits: target/dose estimates, not linked children. Routine snapshot (${GP_EPI_PERIOD}) is reused across campaigns, not historical routine measurements. UC AFP risk: ${AMETA.asof} snapshot. Only 3 campaigns; SNIDs are partial. September ZD follow-up is unreported. "Closed" is a programme measure, not measured immunity.`],{x:0.5,y:1.35,w:12.3,h:5.5,fs:13});}
+   `Limits: target/dose estimates, not linked children. Routine snapshot (${GP_EPI_PERIOD}) is reused across campaigns, not historical routine measurements. UC AFP risk: ${AMETA.asof} snapshot. Four campaigns; SNIDs are partial. Nov: still missed is the 11-Nov UC summary, covered the 10-Dec export; linelist ${novDigAgg().n} UCs/${novDigAgg().dists} districts, validation ${novValAgg()?novValAgg().u+' UCs/'+novValAgg().dists+' districts':'none'}. "Closed" is a programme measure, not measured immunity.`],{x:0.5,y:1.35,w:12.3,h:5.5,fs:13});}
  return pptx;}
 async function runIGB(scope,btn){const st=el('igbStatus'); btn.disabled=true; st.textContent='Preparing the immunity gap brief…';
  try{await loadPptx(); const B=igbCollect(scope), pptx=await renderIGB(window.PptxGenJS,B);

@@ -299,3 +299,4 @@ NEPD re-extracted from NEAP (89) district + (90) UC: KOLAIPALAS and TANK teams-t
 Refresh NEPD from NEAP (89)/(90); MPQA + trigger feedback re-read 11-Dec-2026 (Peshawar 52 assessed / 47 passed), ICM/admin unchanged from the Nov close. Timestamp refresh 11-Dec-2026 09:27 PKT
 Map: ADV campaign history (SNID Nov 2026 + previous rounds) and multi-indicator compare. Timestamp refresh 11-Dec-2026 10:51 PKT
 Map: campaign Clear clears, and each selected campaign draws its own map. Timestamp refresh 11-Dec-2026 11:03 PKT
+Immunity gap retargeted to SNID Nov-26 (11-Nov UC summary + 10-Dec UC covered export): Where, Closed, follow-through, home Q1/Q3 and the leadership brief; closure history keyed by campaign position; deck zero-dose total = reported minus covered. Timestamp refresh 11-Dec-2026 14:06 PKT

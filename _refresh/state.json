@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-11T11:03:25+05:00",
-  "chars": 26879275,
-  "internal_md5": "f4e2aeaf3af25237590115f42a4ae58d",
-  "master_md5": "a588ef51a53da0a6c2e7cd2c45f57829",
-  "note": "Map: campaign Clear clears, and each selected campaign draws its own map. Timestamp refresh 11-Dec-2026 11:03 PKT",
-  "stamp": "11-Dec-2026 11:03"
+  "at": "2026-12-11T14:06:37+05:00",
+  "chars": 26881761,
+  "internal_md5": "016ae974b60e27637dea12e0a19a41b3",
+  "master_md5": "5731748561362f5002108455f276cc9f",
+  "note": "Immunity gap retargeted to SNID Nov-26 (11-Nov UC summary + 10-Dec UC covered export): Where, Closed, follow-through, home Q1/Q3 and the leadership brief; closure history keyed by campaign position; deck zero-dose total = reported minus covered. Timestamp refresh 11-Dec-2026 14:06 PKT",
+  "stamp": "11-Dec-2026 14:06"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",
