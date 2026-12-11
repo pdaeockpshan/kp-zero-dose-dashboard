@@ -307,3 +307,4 @@ Map: ADV campaign history (SNID Nov 2026 + previous rounds) and multi-indicator 
 Map: campaign Clear clears, and each selected campaign draws its own map. Timestamp refresh 11-Dec-2026 11:03 PKT
 Immunity gap retargeted to SNID Nov-26 (11-Nov UC summary + 10-Dec UC covered export): Where, Closed, follow-through, home Q1/Q3 and the leadership brief; closure history keyed by campaign position; deck zero-dose total = reported minus covered. Timestamp refresh 11-Dec-2026 14:06 PKT
 EPI refresh 11-Dec: Nov EPI snapshot (37 districts, 96,072 BCG), Nov dropout report, RCA to Nov, supervisory fixed/outreach/mobile checklists. Timestamp refresh 11-Dec-2026 16:06 PKT
+EPI: promote Nov 2026 to a complete month (Jan-Nov 2026 YTD), newest-first month picker. Timestamp refresh 11-Dec-2026 16:31 PKT
