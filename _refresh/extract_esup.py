@@ -2,8 +2,8 @@
 Supervisory_Checklist_Report exports.
 
 Every Supervisory_Checklist_Report*.xls under the configured roots is loaded; each
-export covers its own date range and one visit type - the 2026 round arrives as two
-files (fixed-site and outreach) - so the newest file wins per
+export covers its own date range and one visit type - the Nov-2026 round arrives as
+three files (fixed-site, outreach and mobile) - so the newest file wins per
 (month, district, site type). Rows are visit-level checklists (~130 yes/no items);
 this extractor keeps only the visit count, a curated set of quality indicators
 (yes / answered per item) and the monitor's organisation and designation labels,
@@ -223,7 +223,7 @@ def parse_file(rec, edn_ok):
             raise SystemExit('ERR %s district %r not in the dashboard EPI mapping (%s)'
                              % (DS, d, rec['name']))
         site = (cells[ix[SITE_COL]] or '').strip().lower()
-        if site not in ('fixed', 'outreach'):
+        if site not in ('fixed', 'outreach', 'mobile'):
             junk += 1
             continue
         mo = dm.group(1)
@@ -233,7 +233,7 @@ def parse_file(rec, edn_ok):
             lab = norm_label(cells[ix['ag']], AGMAP, '(not stated)')
             r[2][lab] = r[2].get(lab, 0) + 1
         if 'dg' in ix:
-            lab = norm_label(cells[ix['dg']], DGMAP, '(not stated)')
+            lab = norm_label(cells[ix['dg']], {}, '(not stated)')
             r[3][lab] = r[3].get(lab, 0) + 1
         for key, col in ix.items():
             if key in (SITE_COL, DT_COL, 'ag', 'dg'):
@@ -278,23 +278,21 @@ def build(cfg):
         raise SystemExit('ERR %s no rows parsed' % DS)
 
     agg = {}
+    sidx = {'fixed': 0, 'outreach': 1, 'mobile': 2}
     for (mo, dn, site), (nv, inds, ags, dgs) in by.items():
         r = agg.setdefault((mo, dn), {'ed': next(k for k in edm if k.lower() == dn),
-                                      'f': 0, 'o': 0, 'i': {}, 'ag': {}, 'dg': {}})
-        if site == 'fixed':
-            r['f'] += nv
-        else:
-            r['o'] += nv
+                                      'f': 0, 'o': 0, 'm': 0, 'i': {}, 'ag': {}, 'dg': {}})
+        r[('f', 'o', 'm')[sidx[site]]] += nv
         for key, (y, n) in inds.items():
             o = r['i'].setdefault(key, [0, 0])
             o[0] += y
             o[1] += n
         for lab, cnt in ags.items():
-            o = r['ag'].setdefault(canon_ag(lab), [0, 0])
-            o[0 if site == 'fixed' else 1] += cnt
+            o = r['ag'].setdefault(canon_ag(lab), [0, 0, 0])
+            o[sidx[site]] += cnt
         for lab, cnt in dgs.items():
-            o = r['dg'].setdefault(canon_dg(lab), [0, 0])
-            o[0 if site == 'fixed' else 1] += cnt
+            o = r['dg'].setdefault(canon_dg(lab), [0, 0, 0])
+            o[sidx[site]] += cnt
     out_rows = []
     for (mo, dn) in sorted(agg):
         r = agg[(mo, dn)]
@@ -302,6 +300,8 @@ def build(cfg):
         row = {'mo': mo, 'ed': r['ed'], 'ds': ds, 'dv': dv,
                'f': r['f'], 'o': r['o'],
                'i': {k: v for k, v in sorted(r['i'].items())}}
+        if r['m']:
+            row['m'] = r['m']
         if r['ag']:
             row['ag'] = {k: v for k, v in sorted(r['ag'].items(), key=lambda x: -sum(x[1]))}
         if r['dg']:
@@ -309,6 +309,7 @@ def build(cfg):
         out_rows.append(row)
     nf = sum(r['f'] for r in out_rows)
     no = sum(r['o'] for r in out_rows)
+    nm = sum(r.get('m', 0) for r in out_rows)
     asof = None
     for rec in files:
         pr = period(rec)
@@ -317,8 +318,8 @@ def build(cfg):
     if not asof:  # these exports carry no From/To header - use the newest file's date
         import datetime
         asof = datetime.date.fromtimestamp(files[0]['mtime']).isoformat()
-    summary = ('%d fixed + %d outreach visits, %d districts, %s..%s (%d files: %s)'
-               % (nf, no, len({r['ed'] for r in out_rows}),
+    summary = ('%d fixed + %d outreach + %d mobile visits, %d districts, %s..%s (%d files: %s)'
+               % (nf, no, nm, len({r['ed'] for r in out_rows}),
                   out_rows[0]['mo'], out_rows[-1]['mo'], len(used), used[0]))
     out = {'src': 'EPI-MIS supervisory checklists (%d files: %s)' % (len(used), ', '.join(used)),
            'asof': asof, 'ind': [k for k, _ in IND],
