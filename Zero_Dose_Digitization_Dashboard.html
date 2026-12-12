@@ -1218,7 +1218,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 12-Dec-2026 23:52</span>
+  <span class="hupd" id="hUpd">Updated 13-Dec-2026 00:06</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -27214,7 +27214,8 @@ function cdReadTable(tb){
   out.push(t);for(let k=1;k<n;k++)out.push('');
  });return out;};
  const hrows=tb.tHead?[].slice.call(tb.tHead.rows):[];
- const H=hrows.length?hrows[0].map((_,i)=>hrows.map(r=>{const c=r.cells[i];return c?(c.textContent||'').replace(/\s+/g,' ').trim():'';}).filter(Boolean).join(' ')):[];
+ let nh=0;hrows.forEach(r=>{if(r.cells.length>nh)nh=r.cells.length;});
+ const H=hrows.length?Array.from({length:nh},(_,i)=>hrows.map(r=>{const c=r.cells[i];return c?(c.textContent||'').replace(/\s+/g,' ').trim():'';}).filter(Boolean).join(' ')):[];
  const R=[];
  if(tb.tBodies[0])[].slice.call(tb.tBodies[0].rows).forEach(tr=>R.push(grab(tr)));
  if(tb.tFoot)[].slice.call(tb.tFoot.rows).forEach(tr=>R.push(grab(tr)));
@@ -27307,7 +27308,7 @@ async function cdChartExport(id,stem,k){
   const ar=im.h/im.w;let W=12.3,Hh=W*ar;if(Hh>5.55){Hh=5.55;W=Hh/ar;}
   s.addImage({data:im.url,x:(13.333-W)/2,y:1.32,w:W,h:Hh});
   s.addText('KP Polio and Synergy Dashboard \u00b7 Daily analysis \u00b7 read '+CDLIVE.read,{x:0.5,y:7.08,w:12,h:0.3,fontFace:'Segoe UI',fontSize:10,color:'6B7280'});
-  await p.write({fileName:cdFileStem(stem)+'.pptx'});toast('PPTX downloaded');
+  await p.writeFile({fileName:cdFileStem(stem)+'.pptx'});toast('PPTX downloaded');
  }catch(e){console.warn(e);toast('Could not export this chart ('+((e&&e.message)||'error')+')');}
 }
 
@@ -27923,7 +27924,7 @@ async function cdWorkbook(){
 }
 
 /* ---------- charts as images ---------- */
-async function cdChartImg(id){
+async function cdChartImgEl(id){
  const ch=(Highcharts.charts||[]).find(z=>z&&z.renderTo===el(id));
  if(!ch)return null;
  try{const S=window.SYN;return S&&S.chartImg?await S.chartImg(ch,'png'):null;}catch(e){return null;}
@@ -28000,7 +28001,7 @@ async function cdDeck(){
   }
   // 4-5 charts
   for(const pair of [['cd1','Worst districts, in view'],['cd2','Why children are still missed']]){
-   const im=await cdChartImg(pair[0]);if(!im)continue;
+   const im=await cdChartImgEl(pair[0]);if(!im)continue;
    sl=p.addSlide();sl.background={color:'FFFFFF'};head(sl,pair[1],cdScopeLabel());
    const ar=im.h/im.w;let W=12.2,H=W*ar;if(H>5.5){H=5.5;W=H/ar;}
    sl.addImage({data:im.url,x:(13.333-W)/2,y:1.35,w:W,h:H});
