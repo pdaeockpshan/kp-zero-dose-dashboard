@@ -1217,7 +1217,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 12-Dec-2026 15:19</span>
+  <span class="hupd" id="hUpd">Updated 12-Dec-2026 15:43</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -9268,13 +9268,33 @@ Object.assign(KX,{sv1:['shield',null,null],sv2:['alert',null,null],sv3:['list',n
 let CHS=null,CHSM=null;
 const CHM=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const chShort=c=>String(c.y).slice(2)+(CHM[c.m]||'')+(c.t==='CR'?' CR':c.t==='OBR'?' OBR':'');
+// NID Dec-26 is still filing: its campaign entry is derived from the day-by-day coverage
+// feed (NDCOV) so each refresh of that feed lands here without copying the figures.
+(function(){
+ if(typeof NDCOV==='undefined'||!NDCOV.d||!NDCOV.d.length)return;
+ if(CHD.c.some(function(c){return c.part;}))return;
+ var k=function(s){return String(s).toUpperCase().replace(/[^A-Z]/g,'');},ix={};
+ CAN.ds.forEach(function(d,i){ix[k(d)]=i;});
+ var rows=[],seen={};
+ NDCOV.d.forEach(function(r){
+  var di=ix[k(r[0])];if(di==null||seen[di])return;seen[di]=1;
+  var a=[];for(var j=0;j<33;j++)a.push(0);
+  a[0]=di;a[1]=r[3];a[2]=r[4];rows.push(a);});
+ if(!rows.length)return;
+ rows.sort(function(a,b){return a[0]-b[0];});
+ CHD.c.push({y:2026,m:12,n:'NID DEC 2026',t:'NID',v:'bOPV',r:[],part:1,
+  filed:NDCOV.d.filter(function(r){return r[4]>0;}).length,districts:NDCOV.d.length,
+  asof:NDCOV.asof,read:NDCOV.read});
+ CAN.d.push(rows);
+})();
 function chSel(){
  const p=el('fCHCp'),b=el('fCHCb');
- if(CHS==null||CHS<0||CHS>=CHD.c.length)CHS=CHD.c.length-1;
+ if(CHS==null){CHS=CHD.c.length-1;for(let i=CHD.c.length-1;i>=0;i--){if(!CHD.c[i].part){CHS=i;break;}}}
+ if(CHS<0||CHS>=CHD.c.length)CHS=CHD.c.length-1;
  if(!p.dataset.built){
   p.innerHTML='<div class="hmcacts"><button type="button" data-a="all">All '+CHD.c.length+'</button><button type="button" data-a="none">Clear</button></div>'
   +'<div class="hmcacts" style="border-bottom:0;margin-bottom:2px">'+[...new Set(CHD.c.map(c=>c.y))].map(y=>'<button type="button" data-a="y'+y+'">'+y+'</button>').join('')+'</div>'
-  +CHD.c.map((c,i)=>({c:c,i:i})).reverse().map(x=>'<label class="hmcopt"><input type="checkbox" value="'+x.i+'"><span>'+esc(x.c.n)+'</span></label>').join('');
+  +CHD.c.map((c,i)=>({c:c,i:i})).reverse().map(x=>'<label class="hmcopt"><input type="checkbox" value="'+x.i+'"><span>'+esc(x.c.n)+(x.c.part?' \u2014 in progress':'')+'</span></label>').join('');
   p.dataset.built='1';
   p.addEventListener('change',e=>{if(e.target&&e.target.type==='checkbox'){const bx=[...p.querySelectorAll('input[type=checkbox]')];
    CHSM=bx.filter(x=>x.checked).map(x=>+x.value).sort((a,z)=>a-z);if(!CHSM.length)CHSM=null;renderCH();}});
@@ -9336,14 +9356,14 @@ function chRows(sel,qq){ let R=[];
  return R;}
 const CHLTH=5;
 function chLeague(sel){ const per={};
- sel.forEach(ci=>{ const c=CHD.c[ci];
+ sel.forEach(ci=>{ const c=CHD.c[ci]; if(c.part)return;
   (CAN.d[ci]||[]).forEach(r=>{ if(!chVis(r[0])||r[1]<1000)return;
    const g=per[r[0]]||(per[r[0]]={di:r[0],n:0,abv:0,sum:0,worst:0,wc:''});
    g.n++; const p=r[5]/r[1]*100; g.sum+=p; if(p>g.worst){g.worst=p;g.wc=chShort(c);} if(p>=CHLTH)g.abv++; });});
  return Object.keys(per).map(k=>{const g=per[k];
   return{di:g.di,d:CAN.ds[g.di],dv:CHD.dv[g.di],n:g.n,abv:g.abv,avg:g.n?g.sum/g.n:null,worst:g.worst,wc:g.wc};});}
 function chLeagueU(sel){ const per={};
- sel.forEach(ci=>{ const c=CHD.c[ci];
+ sel.forEach(ci=>{ const c=CHD.c[ci]; if(c.part)return;
   CHD.c[ci].r.forEach(r=>{ const un=CHD.u[r[0]]; if(!chVis(un[1])||r[1]<1000)return;
    const g=per[r[0]]||(per[r[0]]={u:un[0],di:un[1],n:0,abv:0,sum:0,worst:0,wc:''});
    g.n++; const p=r[5]/r[1]*100; g.sum+=p; if(p>g.worst){g.worst=p;g.wc=chShort(c);} if(p>=CHLTH)g.abv++; });});
@@ -9363,8 +9383,10 @@ function renderCH(){
  const {Ds,A,have}=chAgg(sel),empty=!Ds.length;
  const nt=[];if(fTeh.value)nt.push('tehsil filter not applied \u2014 historical data has no tehsil split');if(fUC.value)nt.push('UC filter not applied \u2014 historical data lists UC names, not current codes');
  if(multi)nt.unshift(sel.length+' campaigns compiled');
+ if(cps.part&&!multi)nt.unshift('NID DEC 2026 is in progress \u2014 only the district coverage feed has opened ('+cps.filed+' of '+cps.districts+' districts filed a vaccination figure as of '+cps.read+'); missed-child, same-day and monitoring figures are not reported yet');
+ else if(multi&&sel.some(i=>CHD.c[i].part))nt.push('NID DEC 2026 contributes coverage only \u2014 its missed-child and monitoring feeds have not opened');
  el('chNote').textContent=nt.join(' \u00b7 ');
- el('chHint').innerHTML='<b>One template for every campaign since 2017.</b> Target \u2192 vaccinated \u2192 coverage % \u2192 recorded missed (NA + refusals) \u2192 missed children covered (same-day and ICM-found) \u2192 still missed with the NA / refusal split \u2192 the monitoring ladder: ICM recall %, market survey, PCM, PCHS and LQAS. Pick one campaign or compile many with the campaign picker \u2014 every KPI, chart and table follows the selection on top of the division and district filters. Recovered from the UC-wise campaign database (joint spotting workbook); earlier years use the pre-merger UC lists and a combined South Waziristan, coverage above 100% usually means the target was out of date, and a monitoring column shows \u2013 where that feed did not run for the campaign.';
+ el('chHint').innerHTML='<b>One template for every campaign since 2017.</b> Target \u2192 vaccinated \u2192 coverage % \u2192 recorded missed (NA + refusals) \u2192 missed children covered (same-day and ICM-found) \u2192 still missed with the NA / refusal split \u2192 the monitoring ladder: ICM recall %, market survey, PCM, PCHS and LQAS. Pick one campaign or compile many with the campaign picker \u2014 every KPI, chart and table follows the selection on top of the division and district filters. Recovered from the UC-wise campaign database (joint spotting workbook); earlier years use the pre-merger UC lists and a combined South Waziristan, coverage above 100% usually means the target was out of date, and a monitoring column shows \u2013 where that feed did not run for the campaign. NID DEC 2026 is listed from its district coverage feed and fills in as the round reports.';
  el('chk1').textContent=empty?'\u2013':fmt(A.t);el('chk1s').textContent=empty?'':fmt(A.n)+' districts'+(multi?' \u00b7 '+sel.length+' campaigns':'');
  el('chk2').textContent=empty?'\u2013':fmt(A.cov);el('chk2s').textContent=empty?'':'children vaccinated';
  el('chk3').textContent=pf(A.t?A.cov/A.t*100:null);el('chk3s').textContent=empty?'':'vaccinated \u00f7 target';
@@ -9381,8 +9403,11 @@ function renderCH(){
  el('chk13').textContent=pj?pf(pj.chk?pj.fm/pj.chk*100:null):'\u2013';
  el('chk13s').textContent=pj?(fmt(pj.fm)+' found of '+fmt(pj.chk)+' household checks'):(multi?'PCHS compiles per campaign \u2014 pick one':'no PCHS household checks for this campaign');
  el('chk14').textContent=pf((A.lqP+A.lqF)?A.lqP/(A.lqP+A.lqF)*100:null);el('chk14s').textContent=empty?'':fmt(A.lqP)+' passed \u00b7 '+fmt(A.lqF)+' failed'+(multi?' \u00b7 '+have.lq+'/'+sel.length+' camps':'');
+ const only=!multi&&!!cps.part,nu=f=>only?function(){return '\u2013';}:f;
+ if(only){['chk4','chk5','chk6','chk7','chk8','chk9','chk10','chk11','chk12','chk14'].forEach(function(id){el(id).textContent='\u2013';});
+  ['chk4s','chk5s','chk6s','chk7s','chk8s','chk9s','chk10s','chk11s','chk12s','chk14s'].forEach(function(id){el(id).textContent='not yet reported \u2014 coverage feed only';});}
  const selSet={};sel.forEach(i=>selSet[i]=1);
- const T=CHD.c.map((c,i)=>{let t=0,cov=0;(CAN.d[i]||[]).forEach(r=>{if(!chVis(r[0]))return;t+=r[1];cov+=r[2];});return{i,p:t?Math.round(cov/t*1000)/10:null,n:c.n};});
+ const T=CHD.c.map((c,i)=>{let t=0,cov=0;(CAN.d[i]||[]).forEach(r=>{if(!chVis(r[0]))return;t+=r[1];cov+=r[2];});return{i,p:t?Math.round(cov/t*1000)/10:null,n:c.n,part:c.part};});
  el('ch1').style.height='380px';
  HC('ch1',{chart:{type:'column',zoomType:'x'},title:{text:'Coverage % \u2014 every campaign under the current filters'},subtitle:{text:'vaccinated \u00f7 target \u00b7 click a campaign to open it'+(fDist.value||fDiv.value?' \u00b7 '+(fDist.value||fDiv.value+' division'):'')},
   xAxis:{categories:T.map(x=>chShort(CHD.c[x.i])),labels:{rotation:-45,style:{fontSize:'9px'}}},
@@ -9390,11 +9415,12 @@ function renderCH(){
   tooltip:{formatter:function(){return '<b>'+this.point.full+'</b> '+(this.y==null?'no data under the filters':pc(this.y));}},
   plotOptions:{column:{borderRadius:1,point:{events:{click:function(){if(this.ci!=null){CHS=this.ci;CHSM=null;renderCH();}}}}}},
   legend:{enabled:false},
-  series:[{name:'Coverage %',data:T.map(x=>({y:x.p,ci:x.i,full:x.n,color:selSet[x.i]?'#6d28d9':x.p==null?'#e2e8f0':x.p>=90?'#15803d':x.p>=80?'#d97706':'#b91c1c'}))}]});
- CKEY('ch1',[['#6d28d9',multi?'In the compiled selection':'The open campaign'],['#15803d','90% and above'],['#d97706','80-90%'],['#b91c1c','under 80%'],['#e2e8f0','no data under the filters','hollow']]);
+  series:[{name:'Coverage %',data:T.map(x=>({y:x.p,ci:x.i,full:x.n,color:selSet[x.i]?'#6d28d9':x.part?'#94a3b8':x.p==null?'#e2e8f0':x.p>=90?'#15803d':x.p>=80?'#d97706':'#b91c1c'}))}]});
+ CKEY('ch1',[['#6d28d9',multi?'In the compiled selection':'The open campaign'],['#15803d','90% and above'],['#d97706','80-90%'],['#b91c1c','under 80%'],['#e2e8f0','no data under the filters','hollow']].concat(CHD.c.some(c=>c.part)?[['#94a3b8','in progress \u2014 coverage feed only']]:[]));
  el('capch1').textContent=(multi?'Purple columns are the compiled selection. ':'The purple column is the open campaign. ')+'Green \u2265 90%, amber 80\u201390%, red < 80%. Admin coverage overstates quality \u2014 read it with still-missed and the monitoring feeds; CR and OBR activities cover only part of the province, so their bars sit lower.';
+ if(CHD.c.some(c=>c.part))el('capch1').textContent+=' Grey marks NID DEC 2026, still filing \u2014 its coverage is the day-1 district feed, not a closed round.';
  const L=CHD.c.map((c,i)=>{let t=0,cov=0,rec=0,sdc=0,chk=0,ver=0,st=0;(CAN.d[i]||[]).forEach(r=>{if(!chVis(r[0]))return;t+=r[1];cov+=r[2];rec+=r[7]+r[8];sdc+=r[9];chk+=r[11];ver+=r[12];st+=r[5];});
-  return{i,n:chShort(c),p:t?Math.round(cov/t*1000)/10:null,sp:rec?Math.round(sdc/rec*1000)/10:null,rp:chk?Math.round(ver/chk*1000)/10:null,mp:t?Math.round(st/t*1000)/10:null};});
+  return{i,n:chShort(c),p:t?Math.round(cov/t*1000)/10:null,sp:rec?Math.round(sdc/rec*1000)/10:null,rp:chk?Math.round(ver/chk*1000)/10:null,mp:c.part?null:(t?Math.round(st/t*1000)/10:null)};});
  el('ch2').style.height='380px';
  const pts=k=>L.map(x=>({y:x[k],ci:x.i,full:x.n,marker:{radius:selSet[x.i]?6:3}}));
  HC('ch2',{chart:{type:'line',zoomType:'x'},title:{text:'Quality trends \u2014 all campaigns'},subtitle:{text:'same-day coverage, ICM recall and the still-missed share against coverage'+(multi?' \u00b7 large markers = selected campaigns':' \u00b7 click a point to open that campaign')},
@@ -9414,29 +9440,31 @@ function renderCH(){
   {k:'t',l:'Target',n:1,f:x=>fmt(x.t)},
   {k:'cov',l:'Vaccinated',n:1,f:x=>fmt(x.cov)},
   {k:'covp',l:'Coverage %',n:1,f:x=>pf(x.covp)},
-  {k:'rec',l:'Recorded missed',n:1,f:x=>fmt(x.recN+x.recR)},
-  {k:'recN',l:'Rec NA',n:1,f:x=>fmt(x.recN)},
-  {k:'recR',l:'Rec ref',n:1,f:x=>fmt(x.recR)},
-  {k:'sdc',l:'Same-day covered',n:1,f:x=>fmt(x.sdc)},
-  {k:'sdcp',l:'Same-day %',n:1,f:x=>pf(x.sdcp)},
-  {k:'stot',l:'Still missed',n:1,f:x=>fmt(x.stot)},
-  {k:'sna',l:'Still NA',n:1,f:x=>fmt(x.sna)},
-  {k:'srf',l:'Still ref',n:1,f:x=>fmt(x.srf)},
-  {k:'stp',l:'Still % target',n:1,f:x=>pf(x.stp)},
-  {k:'rcp',l:'ICM recall %',n:1,f:x=>pf(x.rcp)},
-  {k:'miss',l:'ICM found missed',n:1,f:x=>fmt(x.miss)},
-  {k:'msp',l:'MS %',n:1,f:x=>pf(x.msp)},
-  {k:'lqp',l:'LQAS %',n:1,f:x=>pf(x.lqp)},
-  {k:'pcmp',l:'PCM %',n:1,f:x=>pf(x.pcmp)});
+  {k:'rec',l:'Recorded missed',n:1,f:nu(x=>fmt(x.recN+x.recR))},
+  {k:'recN',l:'Rec NA',n:1,f:nu(x=>fmt(x.recN))},
+  {k:'recR',l:'Rec ref',n:1,f:nu(x=>fmt(x.recR))},
+  {k:'sdc',l:'Same-day covered',n:1,f:nu(x=>fmt(x.sdc))},
+  {k:'sdcp',l:'Same-day %',n:1,f:nu(x=>pf(x.sdcp))},
+  {k:'stot',l:'Still missed',n:1,f:nu(x=>fmt(x.stot))},
+  {k:'sna',l:'Still NA',n:1,f:nu(x=>fmt(x.sna))},
+  {k:'srf',l:'Still ref',n:1,f:nu(x=>fmt(x.srf))},
+  {k:'stp',l:'Still % target',n:1,f:nu(x=>pf(x.stp))},
+  {k:'rcp',l:'ICM recall %',n:1,f:nu(x=>pf(x.rcp))},
+  {k:'miss',l:'ICM found missed',n:1,f:nu(x=>fmt(x.miss))},
+  {k:'msp',l:'MS %',n:1,f:nu(x=>pf(x.msp))},
+  {k:'lqp',l:'LQAS %',n:1,f:nu(x=>pf(x.lqp))},
+  {k:'pcmp',l:'PCM %',n:1,f:nu(x=>pf(x.pcmp))});
  const chDTot={cell:{d:esc('Total \u2014 '+pptScope()),dv:'',cr:'',n:'',
   t:fmt(A.t),cov:fmt(A.cov),covp:pf(A.t?A.cov/A.t*100:null),
   rec:fmt(A.recN+A.recR),recN:fmt(A.recN),recR:fmt(A.recR),sdc:fmt(A.sdc),
   sdcp:pf(A.rec?A.sdc/A.rec*100:null),stot:fmt(A.stot),sna:fmt(A.sna),srf:fmt(A.srf),
   stp:pf(A.t?A.stot/A.t*100:null),rcp:pf(A.chk?A.ver/A.chk*100:null),miss:fmt(A.miss),
   msp:pf(A.msC?A.msV/A.msC*100:null),lqp:pf((A.lqP+A.lqF)?A.lqP/(A.lqP+A.lqF)*100:null),pcmp:pf(A.pcmK?A.pcmF/A.pcmK*100:null)}};
- drawTable('tCHD',colsD,Ds,'stot',-1,null,chDTot);
+ if(only){['rec','recN','recR','sdc','sdcp','stot','sna','srf','stp','rcp','miss','msp','lqp','pcmp'].forEach(function(k){chDTot.cell[k]='\u2013';});}
+ drawTable('tCHD',colsD,Ds,only?'cov':'stot',-1,null,chDTot);
  el('cntCHD').textContent=Ds.length+' districts'+(multi?' \u00b7 '+sel.length+' campaigns':'');
  el('capchD').textContent='Compiled from the same campaign selection and division / district filters as the charts. Camps = how many of the selected campaigns reported the district; percentage columns re-average the selected campaigns by their checks. The bold bottom line totals the districts in view: children are summed and every percentage is recomputed from those sums, never averaged, so the Camps cell stays blank because campaigns are not additive across districts.';
+ if(only)el('capchD').textContent+=' NID DEC 2026 is still reporting: only target and children vaccinated come from its coverage feed, so the missed-child and monitoring columns stay blank. A 0.0% row is a district that has not filed a vaccination figure yet, not measured zero coverage.';
  const base='campaign-'+(multi?'multi-compile':cps.n.replace(/[^A-Za-z0-9]+/g,'-').toLowerCase());
  el('chDCSV').onclick=()=>csvDownload(base+'-districts.csv',
   ['District','Division','Category'].concat(multi?['Campaigns']:[]).concat(['Target','Vaccinated','Coverage %','Recorded missed','Recorded NA','Recorded refusals','Same-day covered','Same-day %','Still missed','Still NA','Still refusals','Still % of target','ICM recall %','ICM found missed','MS %','LQAS %','PCM %']),
@@ -9479,9 +9507,10 @@ function renderCH(){
   stp:pf(uS(x=>x.t)?uS(x=>x.sm)/uS(x=>x.t)*100:null),
   clu:fmt(uS(x=>x.clu)),zd:fmt(uS(x=>x.zd)),
   rcp:'\u2013',snp:'\u2013',msp:'\u2013',lqp:'\u2013',pcmp:'\u2013'}};
- drawTable('tCH',colsU,U,'sm',-1,null,chUTot);
- el('cntCH').textContent=U.length+' UCs'+(multi?' \u00b7 '+sel.length+' campaigns':'');
+ drawTable('tCH',colsU,U,'sm',-1,only?'NID DEC 2026 has no UC rows yet \u2014 the UC-wise campaign export has not landed':null,chUTot);
+ el('cntCH').textContent=only?'district grain only \u2014 the UC split is not reported yet':U.length+' UCs'+(multi?' \u00b7 '+sel.length+' campaigns':'');
  el('capch3').textContent=(multi?'Compiled across the selection \u2014 the monitoring percentage columns need a single campaign. ':'')+'Sorted by children still missed. Coverage above 100% means more children were vaccinated than the recorded target. The bold bottom line totals the UCs in view: children, clusters and zero-dose are summed and coverage, same-day and still-missed percentages are recomputed from those sums; the monitoring percentages have no rolled-up denominator at this grain, so they print \u2013.';
+ if(only)el('capch3').textContent+=' NID DEC 2026 has no UC rows yet \u2014 the UC-wise campaign export has not landed, so this table is empty; the district table above carries the coverage feed.';
  el('chCSV').onclick=()=>csvDownload(base+'.csv',
   ['District','UC','UC criteria'].concat(multi?['Campaigns']:[]).concat(['Target','Vaccinated','Coverage %','Recorded missed','Recorded NA','Recorded refusals','Same-day covered','Same-day %','Still missed','Still NA','Still refusals','Still % of target','ICM clusters','ICM recall %','ICM seen %','MS %','LQAS %','PCM %','Zero-dose']),
   U.map(x=>[CHD.ds[x.di],x.u,critLab(CHD.ds[x.di],x.u)].concat(multi?[x.n]:[]).concat([x.t,x.cov,r10(x.covp),x.recN+x.recR,x.recN,x.recR,x.sdc,r10(x.sdcp),x.sm,x.sna,x.srf,r10(x.stp),x.clu,r10(x.rcp),r10(x.snp),r10(x.msp),r10(x.lqp),r10(x.pcmp),x.zd])));
@@ -9489,7 +9518,7 @@ function renderCH(){
  const SM=MO.map(m=>({m,t:0,st:0,rec:0,sdc:0,n:0,lo:1e9,hi:-1}));
  for(let ci=0;ci<CHD.c.length;ci++){const cm=CHD.c[ci];let t=0,st=0,rec=0,sdc=0;
   (CAN.d[ci]||[]).forEach(r=>{if(!chVis(r[0]))return;t+=r[1];st+=r[5];rec+=r[7]+r[8];sdc+=r[9];});
-  if(!cm.m||!t)continue;const g=SM[cm.m-1];g.t+=t;g.st+=st;g.rec+=rec;g.sdc+=sdc;g.n++;
+  if(!cm.m||!t||cm.part)continue;const g=SM[cm.m-1];g.t+=t;g.st+=st;g.rec+=rec;g.sdc+=sdc;g.n++;
   const p=st/t*100;g.lo=Math.min(g.lo,p);g.hi=Math.max(g.hi,p);}
  el('ch3').style.height='340px';
  HC('ch3',{chart:{type:'column'},title:{text:'Still-missed % of target by campaign month'},subtitle:{text:'pooled across every campaign since 2017 under the current filters \u00b7 dashed line = same-day coverage %'},
@@ -9508,12 +9537,13 @@ function renderCH(){
   {k:'abv',l:'Above 5%',n:1,sv:x=>x.abv*10000+(x.avg||0),f:x=>x.abv+'\u2044'+x.n+(x.abv===x.n&&x.n>1?' every':'')},
   {k:'avg',l:'Avg still %',n:1,f:x=>(x.avg==null?'–':rgNL(x.avg,2,4)+'%')},
   {k:'worst',l:'Worst still %',n:1,f:x=>(x.worst==null?'–':rgNL(x.worst,2,4)+'%')},
-  {k:'wc',l:'Worst in',f:x=>esc(x.wc)}],LG,'abv',-1,null,LG.length?{cell:{
+  {k:'wc',l:'Worst in',f:x=>esc(x.wc)}],LG,'abv',-1,only?'NID DEC 2026 has not reported still-missed children yet':null,LG.length?{cell:{
    d:esc('Total \u2014 '+fmt(LG.length)+' districts'),dv:'',cr:'',
    abv:LG.filter(x=>x.abv).length+'\u2044'+LG.length+' above',avg:'\u2013',
    worst:worstL&&worstL.worst!=null?rgNL(worstL.worst,2,4)+'%':'\u2013',wc:worstL?esc(worstL.d):''}}:null);
- el('cntCHL').textContent=LG.filter(x=>x.abv).length+' districts ever above 5% \u00b7 '+sel.length+(sel.length===1?' campaign':' campaigns');
+ el('cntCHL').textContent=only?'NID DEC 2026 \u2014 still-missed not reported':LG.filter(x=>x.abv).length+' districts ever above 5% \u00b7 '+sel.length+(sel.length===1?' campaign':' campaigns');
  el('capchL').textContent=(multi?'Compiled across the '+sel.length+' selected campaigns. ':'Single campaign \u2014 pick several in the campaign picker to see persistence. ')+'Above 5% = the district still-missed share of target reached the flag level (top decile of district-rounds) in that campaign; "every" = in all of them. District-rounds with targets under 1,000 are ignored. The bottom line counts the districts in view and reports how many were ever above 5%; an average of averages would misstate the share, so it prints \u2013, and the worst cell carries the single worst district-round in view.';
+ if(only)el('capchL').textContent+=' NID DEC 2026 has no still-missed feed yet, so no district enters the league.';
  el('chLCsv').onclick=()=>csvDownload(base+'-league-districts.csv',['District','Division','Category','Campaigns in selection','Above 5%','Avg still-missed %','Worst still-missed %','Worst campaign'],
   LG.map(x=>[x.d,x.dv,critLab(x.d),x.n,x.abv,r10(x.avg),r10(x.worst),x.wc]));
  const LU=chLeagueU(sel).filter(x=>x.abv>=2);
@@ -9526,8 +9556,9 @@ function renderCH(){
    d:esc('Total \u2014 '+fmt(LU.length)+' UCs'),u:'',cr:'',
    abv:LU.filter(x=>x.abv).length+'\u2044'+LU.length+' above',avg:'\u2013',
    worst:worstU&&worstU.worst!=null?rgNL(worstU.worst,2,4)+'%':'\u2013',wc:worstU?esc(worstU.u):''}}:null);
- el('cntCHLU').textContent=LU.length+' UCs above 5% in 2+ campaigns';
+ el('cntCHLU').textContent=only?'NID DEC 2026 \u2014 no still-missed UC rounds yet':LU.length+' UCs above 5% in 2+ campaigns';
  el('capchLU').textContent='UCs whose still-missed share of target crossed 5% in at least two of the selected campaigns \u2014 the repeat offenders behind the district league. A UC missing from one selected campaign (no target recorded) simply counts fewer rounds; rounds with targets under 1,000 are ignored. The bottom line counts the UCs listed and how many crossed 5% in every selected round; an average of averages would misstate the share, so it prints \u2013, and the worst cell carries the single worst UC-round in view.';
+ if(only)el('capchLU').textContent+=' NID DEC 2026 has no still-missed UC rounds yet.';
  el('chLUCsv').onclick=()=>csvDownload(base+'-league-ucs.csv',['District','UC','UC criteria','Campaigns in selection','Above 5%','Avg still-missed %','Worst still-missed %','Worst campaign'],
   LU.map(x=>[CHD.ds[x.di],x.u,critLab(CHD.ds[x.di],x.u),x.n,x.abv,r10(x.avg),r10(x.worst),x.wc]));
  // ---------- monitoring triangulation: ICM recall vs LQAS pass ----------
@@ -9559,7 +9590,7 @@ function renderCH(){
   +'. PCHS household checks are campaign-level (KPI card above); market survey and PCM sit on their own cards.';
  // ---------- recorded-missed mix: NA vs refusals ----------
  const MM=[];let MNA=0,MRF=0;
- for(let ci3=0;ci3<CHD.c.length;ci3++){let na=0,rf=0;
+ for(let ci3=0;ci3<CHD.c.length;ci3++){if(CHD.c[ci3].part)continue;let na=0,rf=0;
   (CAN.d[ci3]||[]).forEach(function(r){if(!chVis(r[0]))return;na+=r[7];rf+=r[8];});
   MM.push({i:ci3,n:chShort(CHD.c[ci3]),f:CHD.c[ci3].n,na:na,rf:rf});MNA+=na;MRF+=rf;}
  el('ch5').style.height='360px';
