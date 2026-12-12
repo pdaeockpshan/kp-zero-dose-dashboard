@@ -1217,7 +1217,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 12-Dec-2026 15:43</span>
+  <span class="hupd" id="hUpd">Updated 12-Dec-2026 16:07</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -2427,7 +2427,7 @@ stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin=
 
 <!-- ================= EVENING REVIEW ONE-PAGER ================= -->
 <section class="pane" id="p-er">
-<div class="cqbar noprint"><b>Evening review</b><span class="erdaybar" id="erDays"></span><span class="cnt">Review date</span><input type="date" id="fERDate" aria-label="Review date"><button class="btn" id="erPrint">Print one-pager</button><button class="btn" id="erCSV">Download CSV</button><button class="btn" id="erClear">Clear day</button></div>
+<div class="cqbar noprint"><b>Evening review</b><span class="erdaybar" id="erDays"></span><span class="cnt">Campaign</span><select id="fERCamp" aria-label="Campaign under review"></select><span class="cnt">Review date</span><input type="date" id="fERDate" aria-label="Review date"><button class="btn" id="erPrint">Print one-pager</button><button class="btn" id="erCSV">Download CSV</button><button class="btn" id="erClear">Clear day</button></div>
 <div class="hint noprint" id="erHint"></div>
 
 <div id="erSheet">
@@ -9805,7 +9805,7 @@ const SNCOL={'Core District':'#be123c','High Risk':'#ea580c','Endemic':'#d97706'
 const snDays=n=>SND.d5.indexOf(n)>=0?SND.n5:SND.n3;
 const SNDALL=SND.d.map((r,i)=>({i,n:r[0],dv:r[1],cat:r[2],uc:r[3],tg:r[4],dy:snDays(r[0])})).map(o=>{o.dt=o.tg/o.dy;return o;});
 const snBase=()=>SNDALL.filter(o=>!(!dvOK(o.dv))&&dOK(o.n));
-const snCat=c=>'<span class="catpill" style="background:'+(SNCOL[c]||'#64748b')+'">'+esc(c)+'</span>';
+const snCat=c=>c?('<span class="catpill" style="background:'+(SNCOL[c]||'#64748b')+'">'+esc(c)+'</span>'):'\u2013';
 // ---------- NID Dec-26 scope: scheduled round, micro-plan still awaited ----------
 const ND_POS={'CHITRALUPPER':[2,0,'CHU'],'KOHISTANUPPER':[5,0,'KOU'],'CHITRALLOWER':[1,1,'CHL'],'DIRUPPER':[2,1,'DIU'],'SWAT':[3,1,'SWT'],'SHANGLA':[4,1,'SHA'],'KOHISTANLOWER':[5,1,'KOL'],'KOLAIPALAS':[6,1,'KPL'],'BAJOUR':[0,2,'BAJ'],'DIRLOWER':[1,2,'DIL'],'BAR SWAT':[3,2,'BSW'],'BUNER':[4,2,'BUN'],'TORGHAR':[5,2,'TRG'],'BATAGRAM':[6,2,'BTG'],'MOHMAND':[0,3,'MOH'],'MALAKAND':[2,3,'MAL'],'MARDAN':[3,3,'MRD'],'SWABI':[4,3,'SWB'],'MANSEHRA':[5,3,'MNS'],'ABOTABAD':[6,3,'ABB'],'KHYBER':[0,4,'KHY'],'CHARSADA':[2,4,'CHA'],'NOWSHERA':[3,4,'NOW'],'HARIPUR':[4,4,'HRP'],'KURRAM':[0,5,'KUR'],'ORAKZAI':[1,5,'ORA'],'PESHAWAR':[3,5,'PES'],'HANGU':[0,6,'HAN'],'KOHAT':[1,6,'KOH'],'KARAK':[2,6,'KAR'],'WAZIR-N':[0,7,'WZN'],'LAKKIMRWT':[1,7,'LAK'],'BANNU':[2,7,'BAN'],'WAZIR-S Upper':[0,8,'WZU'],'DIKHAN':[2,8,'DIK'],'WAZIR-S Lower':[1,9,'WZL'],'TANK':[2,9,'TNK']};
 const ND_WC=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -10089,33 +10089,67 @@ const pfmt=v=>v==null?'–':v.toFixed(1)+'%';
 const ERK='kpERM.SNIDNOV26.v1',ERK_OLD='kpERM.SNIDOCT26.v1';
 const ERPORT = {"camp":"SNID Nov-26","src":"EOC portal Campaign Coverage report (SNID Nov 2026, district-wise): overall children vaccinated, recorded NA and recorded refusals","asof":"2026-11-05 16:16","snaps":{"2":{"t":"2026-11-03 21:15","pu":"2026-11-03 20:52","d":{"BANNU":[103820,18313,5851],"LAKKIMRWT":[107584,16719,5870],"WAZIR-N":[63750,6039,395],"DIKHAN":[215176,34783,3498],"TANK":[43775,5167,781],"WAZIR-S Lower":[37390,3075,367],"WAZIR-S Upper":[14924,1322,153],"ABOTABAD":[142110,21865,178],"KOHISTANLOWER":[20020,1545,0],"KOHISTANUPPER":[24685,1238,0],"KOLAIPALAS":[9316,293,0],"TORGHAR":[26714,2443,0],"HANGU":[63760,7315,133],"KARAK":[87853,13149,804],"KOHAT":[127268,20543,1724],"KURRAM":[74386,8838,27],"ORAKZAI":[28635,2534,3],"BAJOUR":[177035,18513,25],"CHITRALLOWER":[36693,5232,4],"CHITRALUPPER":[17060,2257,0],"DIRLOWER":[241356,32373,93],"DIRUPPER":[160684,21295,50],"CHARSADA":[202213,33699,1370],"KHYBER":[77230,10424,352],"MOHMAND":[69843,10357,84],"NOWSHERA":[192833,32297,1318],"PESHAWAR":[339810,55763,9864]}},"3":{"t":"2026-11-04 20:15","pu":"2026-11-04 19:52","d":{"BANNU":[173325,29276,10026],"LAKKIMRWT":[158185,24079,8796],"WAZIR-N":[95952,8959,697],"DIKHAN":[315667,49847,5158],"TANK":[64340,7105,1104],"WAZIR-S Lower":[54343,4171,526],"WAZIR-S Upper":[22257,1771,210],"ABOTABAD":[206743,30458,283],"KOHISTANLOWER":[30108,2184,0],"KOHISTANUPPER":[37629,1863,0],"KOLAIPALAS":[19353,567,0],"TORGHAR":[37470,3250,1],"HANGU":[93601,10538,215],"KARAK":[127713,18556,1164],"KOHAT":[187720,28520,2531],"KURRAM":[107099,12303,46],"ORAKZAI":[41180,3499,18],"BAJOUR":[259864,25587,29],"CHITRALLOWER":[55566,7807,5],"CHITRALUPPER":[24755,3157,0],"DIRLOWER":[346485,45029,134],"DIRUPPER":[232910,29524,72],"CHARSADA":[296740,48182,1944],"KHYBER":[114332,15031,541],"MOHMAND":[104341,14775,145],"NOWSHERA":[281541,45904,1894],"PESHAWAR":[506668,81400,14648]}},"4":{"t":"2026-11-05 16:16","pu":"2026-11-05 15:52","d":{"BANNU":[177895,29636,10179],"LAKKIMRWT":[163740,24336,8936],"WAZIR-N":[97965,8998,698],"DIKHAN":[318155,49757,5158],"TANK":[64671,7050,1109],"WAZIR-S Lower":[56499,4202,526],"WAZIR-S Upper":[22960,1803,217],"ABOTABAD":[207212,30461,283],"KOHISTANLOWER":[30849,2184,0],"KOHISTANUPPER":[38174,1863,0],"KOLAIPALAS":[24785,691,0],"TORGHAR":[38369,3250,1],"HANGU":[98087,10538,215],"KARAK":[128881,18615,1164],"KOHAT":[191435,28531,2531],"KURRAM":[112898,12529,46],"ORAKZAI":[42725,3514,18],"BAJOUR":[265074,25593,29],"CHITRALLOWER":[56827,7775,5],"CHITRALUPPER":[25056,3159,0],"DIRLOWER":[357039,45029,134],"DIRUPPER":[232909,29524,72],"CHARSADA":[312815,48182,1944],"KHYBER":[140524,18253,687],"MOHMAND":[106434,14777,145],"NOWSHERA":[295366,45904,1894],"PESHAWAR":[506811,81416,14607]}}}};
 const COVD={camp:'SNID Nov-26',day:4,asof:'2026-11-05 15:52',tg:4808167,vacc:4114155,src:'EOC portal Summary reported coverage'};
-const covdShort=()=>'day '+COVD.day+' · as of '+COVD.asof+': '+fmt(COVD.vacc)+' vaccinated of '+fmt(COVD.tg)+' ('+(COVD.vacc/COVD.tg*100).toFixed(2)+'%)';
-let ERD=(()=>{const k=Object.keys((ERPORT&&ERPORT.snaps)||{}).map(Number);return k.length?Math.max(...k):1;})(),ERM={},ERMD={};
-try{let L=JSON.parse(localStorage.getItem(ERK)||'null');
- if(!L||!L.v){const O=JSON.parse(localStorage.getItem(ERK_OLD)||'null');if(O&&O.v){L={v:O.v,d:{}};try{localStorage.setItem(ERK,JSON.stringify(L));localStorage.removeItem(ERK_OLD);}catch(e2){}}}
- ERM=(L&&L.v)||{};ERMD=(L&&L.d)||{};}catch(e){ERM={};ERMD={};}
-const erSave=()=>{try{localStorage.setItem(ERK,JSON.stringify({v:ERM,d:ERMD}));}catch(e){}};
+let ERD=1,ERM={},ERMD={},ERCUR=null;
+// Evening review campaigns: the Nov-26 scope, plus the round the live coverage feed carries.
+// A new round is added from NDCOV at load, so the picker needs no edit when one opens.
+const ERCAMPS=(function(){
+ const L=[{n:SND.n,st:SND.st,src:SND.src,daysTxt:SND.n5+' days for '+SND.d5.join(' and ')+', '+SND.n3+' days elsewhere',
+  scope:SNDALL.map(function(o){return{i:o.i,n:o.n,dv:o.dv,cat:o.cat,tg:o.tg,dy:o.dy};}),portal:ERPORT,covd:COVD}];
+ if(typeof NDCOV!=='undefined'&&NDCOV&&NDCOV.d&&NDCOV.d.length&&chNorm(NDCOV.camp)!==chNorm(SND.n)){
+  const y=+(String(NDCOV.asof||'').slice(0,4)),mo=+(String(NDCOV.asof||'').slice(5,7));
+  const hit=(typeof CHD!=='undefined'&&CHD.c)?CHD.c.filter(function(c){return c.y===y&&c.m===mo;}):[];
+  const nm=hit.length?hit[hit.length-1].n:NDCOV.camp;
+  const st=(typeof NACD!=='undefined'&&NACD&&NACD.st&&String(NACD.st).slice(0,7)===String(NDCOV.asof||'').slice(0,7))?NACD.st:null;
+  const dy=(typeof ndDays==='function')?ndDays():7;
+  const NM={};if(typeof CHD!=='undefined'&&CHD.ds)CHD.ds.forEach(function(x){NM[chNorm(x)]=x;});
+  const seen={},sc=[];
+  NDCOV.d.forEach(function(r){const k=chNorm(r[0]);if(seen[k])return;seen[k]=1;
+   sc.push({i:sc.length,n:NM[k]||r[0],dv:r[1],cat:null,tg:r[3],dy:dy});});
+  if(sc.length)L.push({n:nm,st:st,src:NDCOV.src||'',daysTxt:dy+' days across the round',scope:sc,portal:null,covd:null,feed:NDCOV});
+ }
+ return L;})();
+const ERCKEY='kpERM.camp.v1';
+const erCampIdx=n=>{for(let i=0;i<ERCAMPS.length;i++)if(ERCAMPS[i].n===n)return i;return -1;};
+const erSave=()=>{try{localStorage.setItem('kpERM.'+chNorm(ERCUR?ERCUR.n:'SNID Nov-26')+'.v1',JSON.stringify({v:ERM,d:ERMD}));}catch(e){}};
+function erLoad(){const kk='kpERM.'+chNorm(ERCUR.n)+'.v1';
+ try{let L=JSON.parse(localStorage.getItem(kk)||'null');
+  if((!L||!L.v)&&kk===ERK){const O=JSON.parse(localStorage.getItem(ERK_OLD)||'null');if(O&&O.v){L={v:O.v,d:{}};try{localStorage.setItem(kk,JSON.stringify(L));localStorage.removeItem(ERK_OLD);}catch(e2){}}}
+  ERM=(L&&L.v)||{};ERMD=(L&&L.d)||{};}catch(e){ERM={};ERMD={};}}
 const erK=(i,d)=>i+'_'+d;
 const erDayT=(i,d)=>{const x=ERM[erK(i,d)];return x&&x.length===3?x:null;};
 // EOC portal fallback: a day without a typed tally takes the portal running total for that day minus everything counted on earlier days
-function erPortDay(i,d){const S=(typeof ERPORT!=='undefined'&&ERPORT.snaps)||{},c=S[d],n=(SND.d[i]||[])[0];if(!c||!c.d||!c.d[n])return null;
+const erPortal=()=>ERCUR&&ERCUR.portal?ERCUR.portal:null;
+function erPortDay(i,d){const S=(erPortal()&&erPortal().snaps)||{},c=S[d],n=(ERCUR.scope[i]||{}).n;if(!c||!c.d||!c.d[n])return null;
  const x=c.d[n],e=[0,0,0];for(let k=1;k<d;k++){const y=erDay(i,k);if(y){e[0]+=y[0];e[1]+=y[1];e[2]+=y[2];}}
  return [Math.max(0,x[0]-e[0]),Math.max(0,x[1]-e[1]),Math.max(0,x[2]-e[2])];}
 const erDay=(i,d)=>erDayT(i,d)||erPortDay(i,d);
-function erPortNote(){const S=(typeof ERPORT!=='undefined'&&ERPORT.snaps)||{},ks=Object.keys(S).map(Number).sort((a,b)=>a-b);if(!ks.length)return '';
+function erPortNote(){const S=(erPortal()&&erPortal().snaps)||{},ks=Object.keys(S).map(Number).sort((a,b)=>a-b);if(!ks.length)return '';
  const s=S[ERD],gap=ks[0]>1?' Days 1–'+ks[0]+' are combined in the Day '+ks[0]+' figure (no end-of-day portal snapshot for earlier days).':'';
- const typed=snBase().filter(o=>erDayT(o.i,ERD)).length;
+ const typed=erBase().filter(o=>erDayT(o.i,ERD)).length;
  return '<br><b>Auto-filled from the EOC portal</b> · '+(s?'Day '+ERD+' snapshot taken '+esc(s.t)+(s.pu?' (portal updated '+esc(s.pu)+')':'')+'; daily figure = running total minus earlier days.':'no portal snapshot for Day '+ERD+' yet.')+gap+' Typed tallies replace the portal figure for that district and day'+(typed?' ('+typed+' typed for Day '+ERD+' in this browser)':'')+'; portal figures show in blue italics.';}
-const erDefDate=d=>{const p=String(SND.st||'2026-11-02').split('-'),t=new Date(Date.UTC(+p[0],(+p[1]||1)-1,+p[2]||1));t.setUTCDate(t.getUTCDate()+(d-1));const z=n=>(n<10?'0':'')+n;return t.getUTCFullYear()+'-'+z(t.getUTCMonth()+1)+'-'+z(t.getUTCDate());};
+const erDefDate=d=>{const p=String(ERCUR.st||'2026-11-02').split('-'),t=new Date(Date.UTC(+p[0],(+p[1]||1)-1,+p[2]||1));t.setUTCDate(t.getUTCDate()+(d-1));const z=n=>(n<10?'0':'')+n;return t.getUTCFullYear()+'-'+z(t.getUTCMonth()+1)+'-'+z(t.getUTCDate());};
 const nowLbl=()=>{const d=new Date(),z=n=>(n<10?'0':'')+n;return z(d.getDate())+'-'+ERMON[d.getMonth()]+'-'+d.getFullYear()+' '+z(d.getHours())+':'+z(d.getMinutes());};
 function erDateLbl(iso){const p=String(iso||'').split('-');return p.length===3?p[2]+'-'+ERMON[(+p[1]||1)-1]+'-'+p[0]:String(iso||'');}
 function erCum(i){let v=0,m=0,r=0,n=0;for(let d=1;d<=ERD;d++){const x=erDay(i,d);if(x){v+=x[0];m+=x[1];r+=x[2];n++;}}return{v,m,r,n};}
-const erMaxD=()=>{let m=SND.n3;snBase().forEach(o=>{if(o.dy>m)m=o.dy;});return m;};
+const erBase=()=>ERCUR.scope.filter(o=>!(!dvOK(o.dv))&&dOK(o.n));
+const erMaxD=()=>{let m=1;ERCUR.scope.forEach(o=>{if(o.dy>m)m=o.dy;});return m;};
+const erPortalDayMax=()=>{const P=erPortal();const ks=Object.keys((P&&P.snaps)||{}).map(Number);return ks.length?Math.max.apply(null,ks):0;};
+const erTodayD=()=>{const p=String(ERCUR.st||'').split('-');if(p.length!==3)return 1;
+ const t0=Date.UTC(+p[0],(+p[1]||1)-1,+p[2]||1),n=new Date(),tn=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate());
+ return Math.min(Math.max(Math.round((tn-t0)/864e5)+1,1),erMaxD());};
+const erDefDay=()=>{const pd=erPortalDayMax();return pd?Math.min(pd,erMaxD()):erTodayD();};
+function erFeedLine(){
+ if(ERCUR&&ERCUR.feed){const F=ERCUR.feed,n=F.d.length,filed=F.d.filter(function(r){return r[4]>0;}).length;
+  const tv=F.d.reduce(function(a,r){return a+r[4];},0),tt=F.d.reduce(function(a,r){return a+r[3];},0);
+  return 'coverage feed read '+esc(F.read||F.asof)+' \u2014 '+fmt(tv)+' vaccinated of '+fmt(tt)+' ('+(tt?(tv/tt*100).toFixed(2):'\u2013')+'%), '+filed+' of '+n+' districts filed';}
+ if(ERCUR&&ERCUR.covd){const Cc=ERCUR.covd;return 'EOC portal day '+Cc.day+' \u00b7 as of '+Cc.asof+': '+fmt(Cc.vacc)+' vaccinated of '+fmt(Cc.tg)+' ('+(Cc.vacc/Cc.tg*100).toFixed(2)+'%)';}
+ return '';
+}
 function erRows(){
- return snBase().map(o=>{
-  const c=erCum(o.i),t=erDay(o.i,ERD),exp=Math.min(o.tg,o.dt*ERD);
+ return erBase().map(o=>{
+  const c=erCum(o.i),t=erDay(o.i,ERD),dt=o.tg/(o.dy||1),exp=Math.min(o.tg,dt*ERD);
   const cov=o.tg?c.v/o.tg*100:null,pace=exp?c.v/exp*100:null;
-  return Object.assign({},o,{td:t?t[0]:0,tm:t?t[1]:0,trf:t?t[2]:0,v:c.v,m:c.m,rf:c.r,nd:c.n,exp,cov,pace,
+  return Object.assign({},o,{dt:dt,td:t?t[0]:0,tm:t?t[1]:0,trf:t?t[2]:0,v:c.v,m:c.m,rf:c.r,nd:c.n,exp,cov,pace,
    sf:Math.max(0,exp-c.v),rem:Math.max(0,o.tg-c.v),
    st:!c.n?'no':(pace==null?'no':(pace>=95?'on':pace>=80?'watch':'behind'))});
  });
@@ -10129,7 +10163,7 @@ function erTot(R){
 function erDayV(R,d){let v=0;for(const o of R){const x=erDay(o.i,d);if(x)v+=x[0];}return v;}
 function erExpFrac(R,d){let e=0,t=0;for(const o of R){t+=o.tg;e+=Math.min(o.tg,o.dt*d);}return t?e/t:0;}
 function scopeLbl(R){
- if(fDist.value)return (DSEL?esc(dLbl()):'district '+esc(fDist.value))+(R.length?'':' — not in the '+esc(SND.n)+' scope');
+ if(fDist.value)return (DSEL?esc(dLbl()):'district '+esc(fDist.value))+(R.length?'':' — not in the '+esc(ERCUR.n)+' scope');
  if(fDiv.value)return 'division '+esc(fDiv.value)+' ('+R.length+' districts)';
  return 'KP — all '+R.length+' in-scope districts';
 }
@@ -10164,9 +10198,9 @@ function erBottlenecks(R,T){
 }
 function erSheetDraw(R,T){
  const md=erMaxD(),dl=ERMD[ERD]?erDateLbl(ERMD[ERD]):'date not set';
- el('erTitle').textContent=SND.n+' — Evening Review Meeting';
+ el('erTitle').textContent=ERCUR.n+' — Evening Review Meeting';
  el('erSub').innerHTML='<b>Day '+ERD+' of '+md+'</b> · '+esc(dl)+' · '+scopeLbl(R);
- el('erStamp').innerHTML='Target in scope: '+fmt(T.tg)+'<br>Generated '+nowLbl()+'<br>EOC portal '+covdShort();
+ el('erStamp').innerHTML='Target in scope: '+fmt(T.tg)+'<br>Generated '+nowLbl()+'<br>'+erFeedLine();
  el('erFtL').textContent='Prepared by: EOC KP · Polio Eradication Programme · scope source: '+SND.src;
  el('erFtD').textContent='Date: '+dl;
  const k=(i,v,s)=>'<div class="shk1"><i>'+i+'</i><b>'+v+'</b><s>'+(s||'')+'</s></div>';
@@ -10235,7 +10269,7 @@ function erCharts(R,T){
   series:[{type:'column',name:'Vaccinated that day',data:vd,yAxis:0},
    {type:'spline',name:'Cumulative coverage %',data:cv,yAxis:1,color:'#15803d',marker:{radius:3}},
    {type:'spline',name:'Expected pace %',data:ev,yAxis:1,color:'#94a3b8',dashStyle:'Dash',marker:{enabled:false}}]});
- el('caper1').innerHTML='Expected pace splits each district target evenly over its campaign days ('+SND.n5+' days for '+esc(SND.d5.join(' and '))+', '+SND.n3+' days elsewhere).';
+ el('caper1').innerHTML='Expected pace splits each district target evenly over its campaign days ('+esc(ERCUR.daysTxt)+').';
  const dd=R.slice().sort((a,b)=>(a.pace==null?-1:a.pace)-(b.pace==null?-1:b.pace));
  HC('er2',{chart:{type:'bar',zoomType:'y',height:Math.max(360,dd.length*17+120)},
   title:{text:'Pace attainment by district (cumulative ÷ expected)'},
@@ -10251,9 +10285,9 @@ function erCharts(R,T){
 }
 function erCSVgo(){
  const R=erRows();
- csvDownload(SND.n.replace(/\s+/g,'_')+'_evening_review_day'+ERD+'.csv',
+ csvDownload(ERCUR.n.replace(/\s+/g,'_')+'_evening_review_day'+ERD+'.csv',
   ['District','Division','Category','Campaign days','Target','Daily target','Expected cumulative','Vaccinated day '+ERD,'Missed day '+ERD,'Refusals day '+ERD,'Cumulative vaccinated','Coverage %','Pace attainment %','Children remaining','Status'],
-  R.map(o=>[o.n,o.dv,o.cat,o.dy,o.tg,Math.round(o.dt),Math.round(o.exp),o.td,o.tm,o.trf,o.v,o.cov==null?'':o.cov.toFixed(1),o.pace==null?'':o.pace.toFixed(1),Math.round(o.rem),STL[o.st][1]]));
+  R.map(o=>[o.n,o.dv,o.cat||'',o.dy,o.tg,Math.round(o.dt),Math.round(o.exp),o.td,o.tm,o.trf,o.v,o.cov==null?'':o.cov.toFixed(1),o.pace==null?'':o.pace.toFixed(1),Math.round(o.rem),STL[o.st][1]]));
 }
 function erPasteGo(){
  const R=erRows(),key=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -10271,6 +10305,15 @@ function erPasteGo(){
  toast(n+' district tallies loaded for day '+ERD+(bad.length?' · '+bad.length+' line(s) not matched':''));
 }
 function renderER(){
+ if(!ERCUR){let want=null;try{want=localStorage.getItem(ERCKEY);}catch(e){}
+  let ix=want?erCampIdx(want):-1;if(ix<0)ix=ERCAMPS.length-1;
+  ERCUR=ERCAMPS[ix];erLoad();ERD=erDefDay();}
+ const cp=el('fERCamp');
+ if(cp&&!cp.dataset.built){cp.innerHTML=ERCAMPS.map(function(c,i){return '<option value="'+i+'">'+esc(c.n)+(c.feed?' \u2014 in progress':'')+'</option>';}).join('');
+  cp.addEventListener('change',function(){const ix=+cp.value;if(ix===erCampIdx(ERCUR.n))return;
+   erSave();ERCUR=ERCAMPS[ix];try{localStorage.setItem(ERCKEY,ERCUR.n);}catch(e){}
+   erLoad();ERD=erDefDay();renderER();});cp.dataset.built='1';}
+ if(cp)cp.value=String(erCampIdx(ERCUR.n));
  const md=erMaxD();if(ERD<1)ERD=1;if(ERD>md)ERD=md;
  if(!ERMD[ERD]){ERMD[ERD]=erDefDate(ERD);erSave();}
  const bar=el('erDays');bar.innerHTML='';
@@ -10283,7 +10326,7 @@ function renderER(){
  di.onchange=()=>{ERMD[ERD]=di.value;erSave();renderER();};
  el('bER').textContent='Day '+ERD;
  el('erDayLbl2').textContent='Day '+ERD+(ERMD[ERD]?' · '+erDateLbl(ERMD[ERD]):'');
- el('erHint').innerHTML='Daily target = district target ÷ campaign days (<b>'+SND.n5+' days for '+esc(SND.d5.join(' and '))+'</b>, <b>'+SND.n3+' days for the rest of KP</b>). Enter the evening tally for <b>Day '+ERD+'</b> and print the one-pager above for the review meeting — tallies are stored in this browser only and are never uploaded.'+(COVD?'<br><b>EOC portal snapshot</b> · '+covdShort()+' · portal-reported running total.':'')+erPortNote();
+ el('erHint').innerHTML='Daily target = district target \u00f7 campaign days (<b>'+esc(ERCUR.daysTxt)+'</b>). Enter the evening tally for <b>Day '+ERD+'</b> and print the one-pager above for the review meeting \u2014 tallies are stored in this browser only and are never uploaded.'+(erFeedLine()?'<br>'+(ERCUR.feed?erFeedLine()+' \u2014 a cumulative district figure, not a daily split.':'<b>EOC portal snapshot</b> \u00b7 '+erFeedLine().replace(/^EOC portal /,'')+' \u00b7 portal-reported running total.'):'')+(ERCUR.feed&&!ERCUR.portal?'<br>No portal evening return for this round yet \u2014 type or paste each district\u2019s tally below.':'')+erPortNote();
  el('erPrint').onclick=()=>window.print();
  el('erCSV').onclick=erCSVgo;
  el('erPaste').onclick=erPasteGo;
