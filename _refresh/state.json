@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-11T16:31:34+05:00",
-  "chars": 27014030,
-  "internal_md5": "7648a5dfe913328ef85e1879505a4cb8",
-  "master_md5": "999f7850ef2dc17b9970dd6c5e07468a",
-  "note": "EPI: promote Nov 2026 to a complete month (Jan-Nov 2026 YTD), newest-first month picker. Timestamp refresh 11-Dec-2026 16:31 PKT",
-  "stamp": "11-Dec-2026 16:31"
+  "at": "2026-12-12T15:19:17+05:00",
+  "chars": 27021755,
+  "internal_md5": "c868a2ec1bfb72da5b0330da70443e43",
+  "master_md5": "87aac58f625e40937cb13fe4b162d30e",
+  "note": "NID Dec-26 day-1 coverage card from EOC Reports (6,320 vaccinated of 7,246,620; 3 of 37 districts filed) and extended-age modality, Peshawar & Khyber 0-10 years vs under-5 elsewhere; MPQA/TRIG refreshed 12-Dec-2026; NEAP 91/92 readiness. Timestamp refresh 12-Dec-2026 15:19 PKT",
+  "stamp": "12-Dec-2026 15:19"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",
