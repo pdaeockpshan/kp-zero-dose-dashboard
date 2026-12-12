@@ -311,3 +311,4 @@ EPI: promote Nov 2026 to a complete month (Jan-Nov 2026 YTD), newest-first month
 NID Dec-26 day-1 coverage card from EOC Reports (6,320 vaccinated of 7,246,620; 3 of 37 districts filed) and extended-age modality, Peshawar & Khyber 0-10 years vs under-5 elsewhere; MPQA/TRIG refreshed 12-Dec-2026; NEAP 91/92 readiness. Timestamp refresh 12-Dec-2026 15:19 PKT
 Campaign history: NID Dec-2026 listed from the day-by-day coverage feed (in progress, coverage only). Timestamp refresh 12-Dec-2026 15:43 PKT
 Evening review: campaign picker with the current round added from the coverage feed. Timestamp refresh 12-Dec-2026 16:07 PKT
+Pushed the hand-edited index.html master to preview / public / internal builds (+42391 chars). Timestamp refresh 12-Dec-2026 21:26 PKT

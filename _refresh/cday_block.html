@@ -1,0 +1,443 @@
+
+<!-- ================= CAMPAIGNS: DAILY ANALYSIS (owner request 12-Dec-2026) ================= -->
+<section class="pane" id="p-cday">
+<style>
+.extb{display:inline-block;margin-left:5px;padding:0 5px;border-radius:9px;background:#fef3c7;color:#92400e;font:600 10px var(--font-sans);vertical-align:1px;white-space:nowrap}
+#p-cday .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:8px;margin:10px 0 14px}
+#p-cday .kpis .card{padding:7px 10px;border-left:3px solid var(--color-primary)}
+#p-cday .kpis .kv{font-size:21px;margin:4px 0 1px}
+#p-cday .kpis .ks{font-size:11.5px;line-height:1.35}
+#p-cday .cqbar .lbl{font:600 10.5px var(--font-sans);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.04em}
+#p-cday .cqbar select{max-width:196px}
+#p-cday .hmcbtn{min-width:112px}
+</style>
+<div class="cqbar noprint">
+ <b>Daily analysis</b>
+ <span class="erdaybar" id="cdMod" role="group" aria-label="Age band"><button type="button" data-m="all" class="on">All districts</button><button type="button" data-m="u5">Under-5 (35)</button><button type="button" data-m="ext">EXT 0&ndash;10 (2)</button></span>
+ <span class="lbl">Campaign</span><select id="cdCamp" aria-label="Campaign"></select>
+ <span class="lbl">Division</span><select id="cdDiv" aria-label="Division"></select>
+ <span class="lbl">District</span><button type="button" class="hmcbtn synmsb" id="cdDistB" aria-label="Districts (multi-select)"><span></span></button>
+ <span class="lbl">Tehsil</span><button type="button" class="hmcbtn synmsb" id="cdTehB" aria-label="Tehsils (multi-select)"><span></span></button>
+ <span class="lbl">UC</span><button type="button" class="hmcbtn synmsb" id="cdUCB" aria-label="UCs (multi-select)"><span></span></button>
+ <span class="lbl">Rank districts by</span><select id="cdRkD" aria-label="Rank districts by"></select>
+ <span class="lbl">Rank UCs by</span><select id="cdRkU" aria-label="Rank UCs by"></select>
+ <button type="button" class="btn" id="cdReset" title="Clear every filter and the age-band scope">Reset</button>
+ <button type="button" class="btn" id="cdCsvD" title="District table for the scope currently in view">Districts (CSV)</button>
+ <button type="button" class="btn" id="cdCsvU" title="UC table for the scope currently in view">UCs (CSV)</button>
+</div>
+<div class="hint" id="cdHint"></div>
+<div class="kpis" id="cdKpis"></div>
+<div class="card">
+ <div class="tblhdr"><h3 style="margin:0">Low-performing districts</h3><span class="cnt" id="cdDcnt"></span><span style="flex:1"></span><span class="cnt" id="cdDsrc"></span></div>
+ <div class="scroll" style="max-height:470px"><table id="tCDayD"></table></div>
+ <div class="cap" id="cdDcap"></div>
+</div>
+<div class="grid2">
+ <div class="card"><div id="cd1" class="ch"></div><div class="cap" id="cd1cap"></div></div>
+ <div class="card"><div id="cd2" class="ch"></div><div class="cap" id="cd2cap"></div></div>
+</div>
+<div class="card">
+ <div class="tblhdr"><h3 style="margin:0">Low-performing UCs</h3><span class="cnt" id="cdUcnt"></span><span style="flex:1"></span><span class="cnt" id="cdUsrc"></span></div>
+ <div class="scroll" style="max-height:540px"><table id="tCDayU"></table></div>
+ <div class="cap" id="cdUcap"></div>
+</div>
+</section>
+<script>
+/* ================= CAMPAIGNS — DAILY ANALYSIS =================
+   One pane for the EOC coordinator's daily read: coverage and low coverage, still
+   missed (NA / refusals / leftover), recorded zero dose, ICM HH-cluster findings,
+   supervisor assessment and team monitoring, at district and UC grain, with a
+   cascading scope (campaign > division > district > tehsil > UC) that accepts
+   multiple districts, tehsils and UCs. */
+const CDLIVE={"src":"EOC Reports \u2014 Campaign Coverage (summary reported coverage), district view, campaign DEC-26-1 (NID DEC 26), province KP","read":"2026-12-12 20:46 PKT","asof":"2026-12-12","day":1,"k":["d","dv","tg","hp","hv","vh","tgo","vo","na","ref","rm","sna","srf","sm","left","zd"],"r":__ROWS__};
+CDLIVE.r=CDLIVE.r.map(a=>{const o={};CDLIVE.k.forEach((x,i)=>o[x]=a[i]);return o;});
+const CDN=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]+/g,'');
+const CDEXT=/^(PESHAWAR|KHYBER)$/;
+const CDDORD=['PESHAWAR','MARDAN','HAZARA','MALAKAND','KOHAT','BANNU','DIKHAN'];
+const CDCARET=(window.msCaret||'');
+const CDY={camp:'DEC-26-1',div:'',dist:new Set(),teh:new Set(),uc:new Set(),mod:'all',rkD:'cov',rkU:'mi'};
+const cdNum=v=>v==null?'\u2013':fmt(v);
+const cdLbl=()=>CDY.camp==='DEC-26-1'?'NID Dec-26':'SNID Nov-26';
+const cdCampOf=()=>(CQ.camps||[]).find(c=>c.v===CDY.camp)||{v:CDY.camp,l:cdLbl()};
+
+let _CDICM=null,_CDREG=null,_CDNOV=null,_CDND=null,_CDUCP=null;
+function cdIcmD(){
+ if(_CDICM)return _CDICM;
+ const M={};
+ (ICMDD.u||[]).forEach(r=>{
+  const g=M[r[1]]||(M[r[1]]={cl:0,hh:0,rc:0,rv:0,mi:0,tv:0,na:0,rf:0,seen:0});
+  g.cl+=r[4]||0;g.hh+=r[5]||0;g.rc+=r[6]||0;g.rv+=r[7]||0;g.mi+=r[8]||0;
+  g.tv+=r[10]||0;g.na+=r[11]||0;g.rf+=r[12]||0;g.seen+=r[15]||0;
+ });
+ _CDICM=M;return M;
+}
+function cdNovRows(){
+ if(_CDNOV)return _CDNOV;
+ const k=NOVUC.k;
+ _CDNOV=(NOVUC.r||[]).map(r=>{const o={};k.forEach((x,i)=>o[x]=r[i]);return o;});
+ return _CDNOV;
+}
+function cdNovD(){
+ if(_CDND)return _CDND;
+ const M={};
+ cdNovRows().forEach(o=>{
+  const g=M[o.d]||(M[o.d]={dv:o.dv,tg:0,vac:0,sna:0,srf:0,left:0,cl:0,rc:0,rv:0,na:0,rf:0,st:0,uc:0});
+  g.tg+=o.tg||0;g.vac+=o.vac||0;g.sna+=o.sna||0;g.srf+=o.srf||0;g.left+=o.slo||0;
+  g.cl+=o.cl||0;g.rc+=o.rc||0;g.rv+=o.rv||0;g.na+=o.na||0;g.rf+=o.rf||0;g.uc++;
+  if((o.vac||0)>0)g.st++;
+ });
+ _CDND=M;return M;
+}
+function cdRegRows(){
+ if(_CDREG)return _CDREG;
+ _CDREG=CDY.camp==='DEC-26-1'
+  ?(ICMDD.u||[]).map(r=>({dv:r[0],d:r[1],t:r[2],u:r[3]}))
+  :cdNovRows().map(o=>({dv:o.dv,d:o.d,t:o.t,u:o.u}));
+ return _CDREG;
+}
+function cdPick(obj,n){if(!obj)return null;const k=Object.keys(obj).find(x=>CDN(x)===CDN(n));return k==null?null:obj[k];}
+function cdUcsTyped(n){
+ if(typeof mdpGet!=='function'||typeof MDC==='undefined'||MDC!=='DEC-26')return null;
+ let v=null;const mx=typeof MDP_MAXD!=='undefined'?MDP_MAXD:12;
+ for(let d=1;d<=mx;d++){const r=mdpGet(d,n);if(r&&r.ucs!=null)v=r.ucs;}
+ return v;
+}
+function cdDistBase(){
+ if(CDY.camp==='DEC-26-1')return CDLIVE.r.map(x=>({d:x.d,dv:x.dv}));
+ const M=cdNovD();return Object.keys(M).map(d=>({d,dv:M[d].dv}));
+}
+function cdHasSel(d){
+ if(!CDY.teh.size&&!CDY.uc.size)return true;
+ return cdRegRows().some(r=>r.d===d&&(!CDY.teh.size||CDY.teh.has(r.d+'|'+r.t))&&(!CDY.uc.size||CDY.uc.has(r.d+'|'+r.t+'|'+r.u)));
+}
+function cdInD(o){
+ if(CDY.div&&o.dv!==CDY.div)return false;
+ if(CDY.dist.size&&!CDY.dist.has(o.d))return false;
+ if(CDY.camp==='DEC-26-1'&&CDY.mod!=='all'){const e=CDEXT.test(o.d);if(CDY.mod==='ext'&&!e)return false;if(CDY.mod==='u5'&&e)return false;}
+ return cdHasSel(o.d);
+}
+function cdScopeLabel(){
+ const base=cdDistBase().filter(cdInD).length;
+ const bits=[cdCampOf().l];
+ if(CDY.camp==='DEC-26-1')bits.push(CDY.mod==='ext'?'Peshawar & Khyber \u2014 0\u201310 extended band':CDY.mod==='u5'?'under-5 districts':'all districts (0\u201310 band only in Peshawar & Khyber)');
+ if(CDY.div)bits.push(CDY.div+' division');
+ bits.push(base+(base===1?' district':' districts'));
+ if(CDY.teh.size)bits.push(CDY.teh.size+' tehsil'+(CDY.teh.size===1?'':'s')+' selected');
+ if(CDY.uc.size)bits.push(CDY.uc.size+' UC'+(CDY.uc.size===1?'':'s')+' selected');
+ return bits.join(' \u00b7 ');
+}
+function cdUcp(){
+ if(_CDUCP)return _CDUCP;
+ const M={};cdRegRows().forEach(r=>{M[r.d]=(M[r.d]||0)+1;});_CDUCP=M;return M;
+}
+function cdScoped(){
+ const inS=cdDistBase().filter(cdInD);
+ const icm=cdIcmD(), mp=(typeof MPQA!=='undefined'&&MPQA&&MPQA.d)||{};
+ const nod=(typeof NOCD!=='undefined'&&NOCD&&NOCD.camps&&NOCD.camps['NID Dec 26'])||{};
+ const ucp=cdUcp();
+ return inS.map(o=>{
+  const n=o.d;
+  if(CDY.camp==='DEC-26-1'){
+   const L=CDLIVE.r.find(x=>CDN(x.d)===CDN(n))||{};
+   const I=cdPick(icm,n)||{};
+   const mc=cdPick(mp,n)||[0,0,0,0,0];
+   return {d:n,dv:o.dv,ext:CDEXT.test(n),tg:L.tgo,hht:L.tg,vo:L.vo,hh:L.vh,
+    cov:(L.vo!=null&&L.tgo)?L.vo/L.tgo*100:null,
+    sm:L.sm,smp:(L.sm!=null&&L.tg)?L.sm/L.tg*100:null,sna:L.sna,srf:L.srf,left:L.left,zd:L.zd,
+    mi:I.mi,cl:I.cl,na:I.na,rf:I.rf,seen:I.seen,hhv:I.hh,
+    us:cdUcsTyped(n),ucp:ucp[n]||0,
+    mpp:mc[1]?mc[2]/mc[1]*100:null,mua:mc[1],mup:mc[2],
+    tv:cdPick(nod.tv||{},n)};
+  }
+  const I=cdNovD()[n]||{};
+  return {d:n,dv:o.dv,ext:false,tg:I.tg,hht:null,vo:I.vac,hh:null,
+   cov:I.tg?I.vac/I.tg*100:null,
+   sm:(I.sna||0)+(I.srf||0)+(I.left||0),smp:I.tg?((I.sna||0)+(I.srf||0)+(I.left||0))/I.tg*100:null,
+   sna:I.sna,srf:I.srf,left:I.left,zd:null,
+   mi:null,cl:I.cl,na:I.na,rf:I.rf,seen:I.rv,hhv:null,
+   us:I.st,ucp:I.uc,mpp:null,mua:null,mup:null,tv:null};
+ });
+}
+const CDRKD={
+ cov:{l:'Coverage \u2014 lowest first',v:r=>r.cov,dir:1,ax:'% of overall target'},
+ smp:{l:'Still missed % of HH target \u2014 highest first',v:r=>r.smp,dir:-1,ax:'% of household target'},
+ sm:{l:'Still missed children \u2014 most first',v:r=>r.sm,dir:-1,ax:'Children still missed'},
+ sna:{l:'Still-missed NA children \u2014 most first',v:r=>r.sna,dir:-1,ax:'Still NA'},
+ srf:{l:'Still-missed refusals \u2014 most first',v:r=>r.srf,dir:-1,ax:'Still refusals'},
+ left:{l:'Leftover children \u2014 most first',v:r=>r.left,dir:-1,ax:'Leftover'},
+ zd:{l:'Recorded zero-dose children \u2014 most first',v:r=>r.zd,dir:-1,ax:'Recorded zero dose'},
+ mi:{l:'ICM children missed \u2014 most first',v:r=>r.mi,dir:-1,ax:'Children missed (ICM)'},
+ mpp:{l:'Supervisor-assessed UCs passing \u2014 lowest first',v:r=>r.mpp,dir:1,ax:'% of assessed UCs passed'},
+ us:{l:'UCs started vaccination \u2014 fewest first',v:r=>r.us,dir:1,ax:'UCs started (morning report)'}
+};
+const CDRKU={
+ mi:{l:'Children missed \u2014 most first',v:r=>r.mi,dir:-1},
+ na:{l:'Not-available children \u2014 most first',v:r=>r.na,dir:-1},
+ rf:{l:'Refusals \u2014 most first',v:r=>r.rf,dir:-1},
+ cl:{l:'Clusters assessed \u2014 fewest first',v:r=>r.cl,dir:1},
+ seen:{l:'Children seen \u2014 fewest first',v:r=>r.seen,dir:1},
+ cov:{l:'Coverage \u2014 lowest first',v:r=>r.cov,dir:1},
+ sm:{l:'Still missed \u2014 most first',v:r=>r.sm,dir:-1},
+ sna:{l:'Still NA \u2014 most first',v:r=>r.sna,dir:-1},
+ srf:{l:'Refusals \u2014 most first',v:r=>r.srf,dir:-1},
+ left:{l:'Leftover \u2014 most first',v:r=>r.left,dir:-1}
+};
+function cdFillRank(){
+ const dk=el('cdRkD'),uk=el('cdRkU');if(!dk||!uk)return;
+ const okD=CDY.camp==='DEC-26-1'?['cov','smp','sm','sna','srf','left','zd','mi','mpp','us']:['cov','sm','sna','srf','left'];
+ if(okD.indexOf(CDY.rkD)<0)CDY.rkD='cov';
+ dk.innerHTML=okD.map(k=>'<option value="'+k+'">'+CDRKD[k].l+'</option>').join('');
+ dk.value=CDY.rkD;
+ const okU=CDY.camp==='DEC-26-1'?['mi','na','rf','cl','seen']:['cov','sm','sna','srf','left'];
+ if(okU.indexOf(CDY.rkU)<0)CDY.rkU=CDY.camp==='DEC-26-1'?'mi':'cov';
+ uk.innerHTML=okU.map(k=>'<option value="'+k+'">'+CDRKU[k].l+'</option>').join('');
+ uk.value=CDY.rkU;
+}
+function cdFillDiv(){
+ const s=el('cdDiv');if(!s)return;
+ const dv=[...new Set(cdDistBase().map(o=>o.dv))].sort((a,b)=>{const ia=CDDORD.indexOf(a),ib=CDDORD.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib);});
+ s.innerHTML='<option value="">All divisions</option>'+dv.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+ s.value=dv.indexOf(CDY.div)>=0?CDY.div:'';
+}
+function cdFillCamp(){
+ const s=el('cdCamp');if(!s)return;
+ const cs=(CQ.camps||[]).filter(c=>c.v==='DEC-26-1'||c.v==='NOV-26-1');
+ s.innerHTML=cs.map(c=>'<option value="'+c.v+'">'+esc(c.l)+'</option>').join('');
+ s.value=CDY.camp;
+}
+function cdPaintBtns(){
+ const lab=(b,txt)=>{const sp=b.querySelector('span');if(sp)sp.textContent=txt;b.title=txt+' \u2014 click to change';};
+ const bd=el('cdDistB'),bt=el('cdTehB'),bu=el('cdUCB');
+ if(bd)lab(bd,CDY.dist.size?CDY.dist.size+' of '+cdDistBase().length:'All districts');
+ if(bt)lab(bt,CDY.teh.size?CDY.teh.size+' selected':'All tehsils');
+ if(bu)lab(bu,CDY.uc.size?CDY.uc.size+' selected':'All UCs');
+ const m=el('cdMod');
+ if(m)[...m.querySelectorAll('button')].forEach(b=>{
+  b.classList.toggle('on',b.dataset.m===CDY.mod);
+  const nov=CDY.camp!=='DEC-26-1'&&b.dataset.m!=='all';
+  b.disabled=nov;b.title=nov?'The Nov-26 round ran under-5 in every district':(b.dataset.m==='ext'?'Peshawar & Khyber run the 0\u201310 extended band this round':'');
+ });
+}
+function cdPickDialog(which){
+ const isD=which==='d',isT=which==='t';
+ const btn=el(isD?'cdDistB':isT?'cdTehB':'cdUCB');if(!btn)return;
+ let items=[];
+ if(isD){
+  items=cdDistBase().map(o=>({v:o.d,l:DNAME(o.d),g:o.dv}));
+ }else if(isT){
+  const seen={};cdRegRows().forEach(r=>{if(CDY.div&&r.dv!==CDY.div)return;if(CDY.dist.size&&!CDY.dist.has(r.d))return;const k=r.d+'|'+r.t;if(seen[k])return;seen[k]=1;items.push({v:k,l:r.t,g:DNAME(r.d)});});
+ }else{
+  cdRegRows().forEach(r=>{if(CDY.div&&r.dv!==CDY.div)return;if(CDY.dist.size&&!CDY.dist.has(r.d))return;if(CDY.teh.size&&!CDY.teh.has(r.d+'|'+r.t))return;items.push({v:r.d+'|'+r.t+'|'+r.u,l:r.u,g:DNAME(r.d)+' \u00b7 '+r.t});});
+ }
+ const sel=isD?CDY.dist:isT?CDY.teh:CDY.uc;
+ if(!items.length){toast('Nothing to pick at this level \u2014 widen the level above first');return;}
+ const all=new Set(items.map(x=>x.v));
+ msOpen(btn,{title:isD?'Districts':isT?'Tehsils':'Union councils',items,sel:sel.size?sel:all,onApply:s=>{
+  const S=s.length===items.length?new Set():new Set(s);
+  if(isD){CDY.dist=S;CDY.teh.clear();CDY.uc.clear();}
+  else if(isT){CDY.teh=S;CDY.uc.clear();}
+  else CDY.uc=S;
+  cdPaintBtns();renderCDay();
+ }});
+}
+function cdKpi(l,v,s){return '<div class="card"><div class="kl">'+l+'</div><div class="kv">'+v+'</div><div class="ks">'+(s||'')+'</div></div>';}
+function cdRenderKpis(R){
+ const box=el('cdKpis');if(!box)return;
+ const S=f=>R.reduce((a,r)=>a+(f(r)||0),0);
+ const isDec=CDY.camp==='DEC-26-1';
+ const tg=S(r=>r.tg),hht=S(r=>r.hht),vo=S(r=>r.vo),ucp=S(r=>r.ucp),sm=S(r=>r.sm),sna=S(r=>r.sna),srf=S(r=>r.srf),left=S(r=>r.left);
+ const cov=tg?vo/tg*100:null, notStarted=R.filter(r=>!(r.vo>0)).length;
+ const usOn=isDec?R.some(r=>r.us!=null):true;
+ const us=usOn?S(r=>r.us):null;
+ box.innerHTML=
+  cdKpi('Districts in view',String(R.length),'of '+cdDistBase().length+' \u00b7 '+fmt(ucp)+' UCs in the campaign register'+(notStarted?' \u00b7 <b>'+notStarted+'</b> with no child vaccinated yet':''))
+ +cdKpi('Coverage of overall target',cov==null?'\u2013':'<b>'+cov.toFixed(2)+'%</b>',cdNum(vo)+' of '+cdNum(tg)+' \u00b7 the portal\u2019s own coverage figure')
+ +cdKpi('UCs started vaccination',usOn?(us==null?'\u2013':fmt(us)):'\u2013',usOn?('of '+fmt(ucp)+' UCs'+ (isDec?' \u00b7 typed in the district morning report; a dash there means not typed':' \u00b7 UCs carrying a vaccination figure')):((typeof MDLIVE!=='undefined'&&MDLIVE&&Object.keys(MDLIVE.raw||{}).length)?'the district morning sheet is read but no district has typed its UCs-started count yet':'waiting on the district morning sheet; it is read automatically, or open Morning deployment to read it now'))
+ +cdKpi('Children still missed',fmt(sm),(hht?'<b>'+(sm/hht*100).toFixed(2)+'%</b> of the household (MP) target \u00b7 ':'')+'as filed at the end of '+(isDec?'day '+(CDLIVE.day||1):'the round'))
+ +cdKpi('Still not available (NA)',fmt(sna),sm?(''+(sna/sm*100).toFixed(1)+'% of the children still missed'):'')
+ +cdKpi('Still refusals',fmt(srf),sm?(''+(srf/sm*100).toFixed(1)+'% of the children still missed'):'')
+ +cdKpi('Leftover children',cdNum(left),'still-missed children left over at the '+(isDec?'end of the day':'end of the round'))
+ +(isDec?cdKpi('Recorded zero-dose children',cdNum(S(r=>r.zd)),'reported on campaign days \u00b7 district grain'):'')
+ +cdKpi('ICM HH clusters assessed',fmt(S(r=>r.cl)),fmt(S(r=>r.mi))+' children missed in those clusters \u00b7 '+(isDec?'form 11, '+fmt(ucp)+' UC rows':'complete-round ICM column'))
+ +(isDec?cdKpi('UCs passing supervisor checklist',S(r=>r.mua)?('<b>'+fmt(S(r=>r.mup))+'</b> / '+fmt(S(r=>r.mua))):'\u2013',S(r=>r.mua)?((S(r=>r.mup)/S(r=>r.mua)*100).toFixed(1)+'% of the UCs assessed \u00b7 MPQA'):'no UC assessed yet'):'');
+}
+function cdRenderD(R){
+ const m=CDRKD[CDY.rkD];
+ const isDec=CDY.camp==='DEC-26-1';
+ const cols=[
+  {k:'rk',l:'#',ns:1,f:(r,i)=>String(i+1)},
+  {k:'d',l:'District',f:r=>'<b>'+esc(DNAME(r.d))+'</b>'+(r.ext?'<span class="extb">0\u201310 ext</span>':'')},
+  {k:'dv',l:'Division',f:r=>esc(r.dv)},
+  {k:'tg',l:'Overall target',n:1,f:r=>cdNum(r.tg),tt:'Overall target as the portal reports it'},
+  {k:'vo',l:'Vaccinated',n:1,f:r=>cdNum(r.vo)},
+  {k:'cov',l:'Coverage',n:1,f:r=>r.cov==null?'\u2013':'<b>'+r.cov.toFixed(2)+'%</b>',sv:r=>r.cov,tt:'Vaccinated \u00f7 overall target \u00b7 the portal\u2019s own coverage cell'},
+  {k:'sm',l:'Still missed',n:1,f:r=>cdNum(r.sm)},
+  {k:'smp',l:'SM % HH',n:1,f:r=>r.smp==null?'\u2013':r.smp.toFixed(1)+'%',sv:r=>r.smp,tt:'Still-missed children \u00f7 the household (MP) target \u00b7 the portal\u2019s own percentage'},
+  {k:'sna',l:'Still NA',n:1,f:r=>cdNum(r.sna)},
+  {k:'srf',l:'Refusals',n:1,f:r=>cdNum(r.srf)},
+  {k:'left',l:'Leftover',n:1,f:r=>cdNum(r.left)}
+ ];
+ if(isDec){
+  cols.push({k:'zd',l:'Recorded ZD',n:1,f:r=>cdNum(r.zd)},
+   {k:'mi',l:'ICM missed',n:1,f:r=>cdNum(r.mi),tt:'Children missed in the household cluster assessment (form 11)'},
+   {k:'cl',l:'Clusters',n:1,f:r=>cdNum(r.cl)},
+   {k:'mpp',l:'Sup. UCs passed',n:1,f:r=>r.mpp==null?'\u2013':r.mup+' / '+r.mua+' ('+r.mpp.toFixed(0)+'%)',tt:'UCs assessed and passed on the supervisor checklist (MPQA), district grain'},
+   {k:'tv',l:'Team visits',n:1,f:r=>cdNum(r.tv),tt:'Team monitoring records filed (form 24) \u00b7 NEOC export'});
+ }else{
+  cols.push({k:'mi',l:'ICM missed',n:1,f:r=>cdNum(r.mi)},{k:'cl',l:'Clusters',n:1,f:r=>cdNum(r.cl)});
+ }
+ cols.push({k:'us',l:'UCs started',n:1,f:r=>r.us==null?'\u2013':fmt(r.us)+(r.ucp?' / '+fmt(r.ucp):''),tt:isDec?'Actual number of UCs started vaccination, as typed in the district morning report':'UCs carrying a vaccination figure in the UC-wise admin table'});
+ const sum=k=>R.reduce((a,r)=>a+(r[k]||0),0);
+ const sT=sum('tg'),sV=sum('vo');
+ const tot={cell:{rk:'',d:'Total \u2014 '+R.length+(R.length===1?' district':' districts')+' in view',dv:'',tg:cdNum(sT),vo:cdNum(sV),cov:sT?'<b>'+(sV/sT*100).toFixed(2)+'%</b>':'\u2013',
+  sm:cdNum(sum('sm')),smp:'',sna:cdNum(sum('sna')),srf:cdNum(sum('srf')),left:cdNum(sum('left'))}};
+ const hh=R.reduce((a,r)=>a+(r.hht||0),0);tot.cell.smp=hh?(sum('sm')/hh*100).toFixed(1)+'%':'\u2013';
+ if(isDec)tot.cell.zd=cdNum(sum('zd'));
+ if(isDec){tot.cell.mi=cdNum(sum('mi'));tot.cell.cl=cdNum(sum('cl'));
+  const a=sum('mua'),p=sum('mup');tot.cell.mpp=a?(p+' / '+a+' ('+(p/a*100).toFixed(0)+'%)'):'\u2013';
+  tot.cell.tv=cdNum(sum('tv'));}
+ const ua=R.filter(r=>r.us!=null);
+ tot.cell.us=ua.length?fmt(ua.reduce((a,r)=>a+(r.us||0),0))+(R.filter(r=>r.us!=null&&r.ucp).length?' of '+fmt(R.filter(r=>r.us!=null&&r.ucp).reduce((a,r)=>a+r.ucp,0)):''):'\u2013';
+ const dk=cols.some(c=>c.k===CDY.rkD)?CDY.rkD:'cov';
+ drawTable('tCDayD',cols,R,dk,m.dir,'No district matches this scope',tot);
+ el('cdDcnt').textContent=R.length+(R.length===1?' district':' districts');
+ el('cdDsrc').textContent=isDec?('coverage read '+CDLIVE.read):'complete-round register';
+ el('cdDcap').innerHTML='Ranked by <b>'+m.l+'</b> \u00b7 click a header to sort. District figures are whole-district; the tehsil and UC pickers only choose which districts appear \u2014 they bind at UC grain in the table below. '
+  +(isDec?'Coverage is vaccinated \u00f7 overall target and still-missed % is still-missed children \u00f7 the household (MP) target \u2014 both the portal\u2019s own figures, from the EOC Reports Campaign Coverage district view read '+CDLIVE.read+' (day 1; filing continues through the day). ICM missed and clusters are the household-cluster assessment (form 11); supervisor pass is the MPQA UC assessment; team visits are the NEOC form 24 export.':'Coverage, still missed (NA + refusals + leftover) and clusters are the Nov-26 UC-wise admin table rolled up to district; that round ran under-5 in every district.')
+  +(CDY.mod==='all'&&isDec?' <b>Peshawar and Khyber carry their own 0\u201310 denominators</b> \u2014 read their rows separately; never add them into an under-5 total.':'')
+  +(isDec?cdFeedSent():'');
+}
+function cdFeedSent(){const t=(typeof MDLIVE!=='undefined'&&MDLIVE&&MDLIVE.at)?new Date(MDLIVE.at):null;
+ return t?' UCs started is the district morning sheet, read '+mdpPad(t.getHours())+':'+mdpPad(t.getMinutes())+' PKT.':'';}
+function cdRenderU(R){
+ const isDec=CDY.camp==='DEC-26-1';
+ const reg=cdRegRows().filter(r=>(CDY.div?r.dv===CDY.div:true)&&(!CDY.dist.size||CDY.dist.has(r.d))&&(!CDY.teh.size||CDY.teh.has(r.d+'|'+r.t))&&(!CDY.uc.size||CDY.uc.has(r.d+'|'+r.t+'|'+r.u))&&(!(isDec&&CDY.mod!=='all')||(CDY.mod==='ext'?CDEXT.test(r.d):!CDEXT.test(r.d))));
+ let rows;
+ if(isDec){
+  const M={};(ICMDD.u||[]).forEach(x=>{M[x[1]+'|'+x[2]+'|'+x[3]]=x;});
+  rows=reg.map(r=>{
+   const u=M[r.d+'|'+r.t+'|'+r.u]||[];
+   return {d:r.d,dv:r.dv,t:r.t,u:r.u,cl:u[4]||0,hh:u[5]||0,seen:u[15]||0,mi:u[8]||0,na:u[11]||0,rf:u[12]||0,rc:u[6]||0,rv:u[7]||0};
+  });
+ }else{
+  rows=cdNovRows().filter(o=>(CDY.div?o.dv===CDY.div:true)&&(!CDY.dist.size||CDY.dist.has(o.d))&&(!CDY.teh.size||CDY.teh.has(o.d+'|'+o.t))&&(!CDY.uc.size||CDY.uc.has(o.d+'|'+o.t+'|'+o.u)))
+   .map(o=>({d:o.d,dv:o.dv,t:o.t,u:o.u,tg:o.tg,vac:o.vac,cov:o.tg?o.vac/o.tg*100:null,sna:o.sna,srf:o.srf,left:o.slo,sm:(o.sna||0)+(o.srf||0)+(o.slo||0),cl:o.cl,rc:o.rc,rv:o.rv}));
+ }
+ const m=CDRKU[CDY.rkU];
+ const cols=[
+  {k:'rk',l:'#',ns:1,f:(r,i)=>String(i+1)},
+  {k:'d',l:'District',f:r=>'<b>'+esc(DNAME(r.d))+'</b>'+(CDEXT.test(r.d)?'<span class="extb">0\u201310 ext</span>':'')},
+  {k:'t',l:'Tehsil',f:r=>esc(r.t)},
+  {k:'u',l:'UC',f:r=>esc(r.u)}
+ ];
+ const rec=r=>{const pv=r.rc?r.rv/r.rc*100:null;return pv==null?'\u2013':pv.toFixed(1)+'%';};
+ if(isDec){
+  cols.push({k:'cl',l:'Clusters',n:1,f:r=>fmt(r.cl||0)},{k:'hh',l:'Households',n:1,f:r=>fmt(r.hh||0)},{k:'seen',l:'Children seen',n:1,f:r=>fmt(r.seen||0)},
+   {k:'mi',l:'Missed',n:1,f:r=>'<b>'+fmt(r.mi||0)+'</b>'},{k:'na',l:'Not available',n:1,f:r=>fmt(r.na||0)},{k:'rf',l:'Refusals',n:1,f:r=>fmt(r.rf||0)},
+   {k:'oth',l:'Other missed',n:1,f:r=>fmt(Math.max(0,(r.mi||0)-(r.na||0)-(r.rf||0))),tt:'Missed children not recorded as NA or refusal (for example not visited or not traced)'},
+   {k:'rec',l:'Recall %',n:1,f:rec,tt:'Children recalled as vaccinated \u00f7 children recalled, in the cluster assessment'});
+ }else{
+  cols.push({k:'tg',l:'Target',n:1,f:r=>cdNum(r.tg)},{k:'vac',l:'Vaccinated',n:1,f:r=>cdNum(r.vac)},
+   {k:'cov',l:'Coverage',n:1,f:r=>r.cov==null?'\u2013':r.cov.toFixed(1)+'%',sv:r=>r.cov},
+   {k:'sna',l:'Still NA',n:1,f:r=>cdNum(r.sna)},{k:'srf',l:'Refusals',n:1,f:r=>cdNum(r.srf)},{k:'left',l:'Leftover',n:1,f:r=>cdNum(r.left)},
+   {k:'sm',l:'Still missed',n:1,f:r=>cdNum(r.sm)},{k:'cl',l:'Clusters',n:1,f:r=>cdNum(r.cl)},
+   {k:'rec',l:'Recall %',n:1,f:rec});
+ }
+ const sum=k=>rows.reduce((a,r)=>a+(r[k]||0),0);
+ const tot={cell:{rk:'',d:'Total \u2014 '+rows.length+' UCs in view',t:'',u:''}};
+ if(isDec){['cl','hh','seen','mi','na','rf'].forEach(k=>tot.cell[k]=fmt(sum(k)));tot.cell.oth=fmt(rows.reduce((a,r)=>a+Math.max(0,(r.mi||0)-(r.na||0)-(r.rf||0)),0));tot.cell.rec='';}
+ else{['tg','vac','sna','srf','left','sm','cl'].forEach(k=>tot.cell[k]=cdNum(sum(k)));const t2=sum('tg'),v2=sum('vac');tot.cell.cov=t2?'<b>'+(v2/t2*100).toFixed(1)+'%</b>':'\u2013';tot.cell.rec='';}
+ const dk=cols.some(c=>c.k===CDY.rkU)?CDY.rkU:(isDec?'mi':'cov');
+ drawTable('tCDayU',cols,rows,dk,m.dir,'No UC matches this scope',tot);
+ el('cdUcnt').textContent=fmt(rows.length)+(rows.length===1?' UC':' UCs');
+ el('cdUsrc').textContent=isDec?'ICM cluster assessment \u00b7 form 11':'admin UC table \u00b7 complete round';
+ el('cdUcap').innerHTML='Ranked by <b>'+m.l+'</b> \u00b7 click a header to sort. '
+  +(isDec?'At UC grain the NID Dec-26 round has cluster findings (clusters assessed, households, children seen, children missed and why) but <b>no admin coverage, leftover or recorded-ZD row yet</b> \u2014 those are filed at district grain only, so they appear in the district table above and not here. <b>Other missed</b> = missed children not recorded as NA or refusal.':'The Nov-26 round is complete, so these are the round\u2019s own admin UC rows (coverage, still missed split into NA / refusal / leftover) with the ICM cluster columns beside them.');
+}
+function cdCharts(R){
+ const m=CDRKD[CDY.rkD];
+ const rows=R.filter(r=>m.v(r)!=null).slice().sort((a,b)=>m.dir*(m.v(a)-m.v(b))).slice(0,10).reverse();
+ if(!rows.length){if(el('cd1')){if(CH['cd1']){try{CH['cd1'].destroy();}catch(e){}delete CH['cd1'];}el('cd1').innerHTML='<div class="empty">Nothing to rank in this scope.</div>';}}
+ else{
+  HC('cd1',{chart:{type:'bar'},title:{text:'Ten districts to look at first'},subtitle:{text:cdScopeLabel()+' \u00b7 '+m.l},
+   xAxis:{categories:rows.map(r=>DNAME(r.d))},yAxis:{title:{text:m.ax||''},allowDecimals:true},
+   legend:{enabled:false},tooltip:{pointFormatter:function(){const r=rows[this.index];return '<b>'+esc(DNAME(r.d))+'</b><br>'+esc(m.l)+': <b>'+fmt(this.y)+'</b>'+(r.ext?'<br>0\u201310 extended band \u00b7 own denominator':'');}},
+   plotOptions:{bar:{borderRadius:2,dataLabels:{enabled:true,format:'{y:,.1f}',style:{color:C.sec,textOutline:'none',fontWeight:'400'}}}},
+   series:[{name:m.l,data:rows.map(r=>({y:Math.round(m.v(r)*100)/100,color:CDY.rkD==='cov'?(r.cov>=90?C.high:r.cov>=80?C.low:C.crit):C.prim}))}]});
+  el('cd1cap').textContent='Worst ten by '+m.l.toLowerCase()+', in view now. District grain.';
+ }
+ const DIV={};
+ R.forEach(r=>{const g=DIV[r.dv]||(DIV[r.dv]={na:0,rf:0,ot:0});
+  const dec=CDY.camp==='DEC-26-1';
+  const mi=dec?(r.mi||0):(r.sm||0);
+  const na=dec?(r.na||0):(r.sna||0), rf=dec?(r.rf||0):(r.srf||0);
+  g.na+=na;g.rf+=rf;g.ot+=Math.max(0,mi-na-rf);
+ });
+ const ks=Object.keys(DIV).sort((a,b)=>{const ia=CDDORD.indexOf(a),ib=CDDORD.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib);});
+ HC('cd2',{chart:{type:'column'},title:{text:'Why children are still missed \u2014 division'},subtitle:{text:CDY.camp==='DEC-26-1'?'ICM household-cluster findings \u00b7 form 11':'Nov-26 still-missed split from the UC admin rows'},
+  xAxis:{categories:ks},yAxis:{title:{text:'Children'}},legend:{enabled:false},
+  tooltip:{shared:true},
+  plotOptions:{column:{stacking:'normal',borderRadius:0}},
+  series:[{name:'Not available',color:C.mod,data:ks.map(k=>DIV[k].na)},{name:'Refusals',color:C.crit,data:ks.map(k=>DIV[k].rf)},{name:'Other missed',color:C.none,data:ks.map(k=>DIV[k].ot)}]});
+ CKEY('cd2',[[C.mod,'Not available'],[C.crit,'Refusals'],[C.none,'Other missed (not visited / not traced)']]);
+ el('cd2cap').innerHTML=CDY.camp==='DEC-26-1'
+  ?'From the household cluster assessment (form 11): children the teams found missed, split by reason. \u201cOther missed\u201d is the remainder after not-available and refusals \u2014 chiefly children not visited or not traced.'
+  :'From the complete Nov-26 UC-wise admin table: still-missed children split into still-NA, still-refusals and leftover.';
+}
+function cdExport(which){
+ const R=cdScoped();
+ const tag=(CDY.div||'KP')+(CDY.mod==='ext'?'_EXT':CDY.mod==='u5'?'_U5':'')+(CDY.dist.size?'_'+CDY.dist.size+'dist':'')+(CDY.teh.size?'_'+CDY.teh.size+'teh':'')+(CDY.uc.size?'_'+CDY.uc.size+'uc':'');
+ if(which==='d'){
+  const H=['District','Division','Age band','Overall target','Vaccinated','Coverage %','Still missed','Still missed % of HH target','Still NA','Still refusals','Leftover','Recorded ZD','ICM children missed','ICM clusters','Supervisor UCs assessed','Supervisor UCs passed','Team visits','UCs started','UCs in register'];
+  const rows=R.map(r=>[DNAME(r.d),r.dv,r.ext?'0-10 extended':'under-5',r.tg,r.vo,r.cov==null?'':Math.round(r.cov*100)/100,r.sm,r.smp==null?'':Math.round(r.smp*100)/100,r.sna,r.srf,r.left,r.zd,r.mi,r.cl,r.mua,r.mup,r.tv,r.us,r.ucp]);
+  cqCSV(cdCampOf().l.replace(/\s+/g,'_')+'_daily_analysis_districts_'+tag,H,rows,'');
+ }else{
+  const isDec=CDY.camp==='DEC-26-1';
+  const reg=cdRegRows().filter(r=>(CDY.div?r.dv===CDY.div:true)&&(!CDY.dist.size||CDY.dist.has(r.d))&&(!CDY.teh.size||CDY.teh.has(r.d+'|'+r.t))&&(!CDY.uc.size||CDY.uc.has(r.d+'|'+r.t+'|'+r.u)));
+  let H,rows;
+  if(isDec){
+   const M={};(ICMDD.u||[]).forEach(x=>{M[x[1]+'|'+x[2]+'|'+x[3]]=x;});
+   H=['District','Tehsil','UC','Clusters','Households','Children seen','Missed','Not available','Refusals','Other missed','Recalled','Recalled vaccinated'];
+   rows=reg.map(r=>{const u=M[r.d+'|'+r.t+'|'+r.u]||[];return [DNAME(r.d),r.t,r.u,u[4]||0,u[5]||0,u[15]||0,u[8]||0,u[11]||0,u[12]||0,Math.max(0,(u[8]||0)-(u[11]||0)-(u[12]||0)),u[6]||0,u[7]||0];});
+  }else{
+   H=['District','Tehsil','UC','Target','Vaccinated','Coverage %','Still NA','Refusals','Leftover','Still missed','Clusters'];
+   const M={};cdNovRows().forEach(o=>{M[o.d+'|'+o.t+'|'+o.u]=o;});
+   rows=reg.map(r=>{const o=M[r.d+'|'+r.t+'|'+r.u]||{};const cov=(o.tg&&o.vac!=null)?Math.round(o.vac/o.tg*10000)/100:'';return [DNAME(r.d),r.t,r.u,o.tg,o.vac,cov,o.sna,o.srf,o.slo,(o.sna||0)+(o.srf||0)+(o.slo||0),o.cl];});
+  }
+  cqCSV(cdCampOf().l.replace(/\s+/g,'_')+'_daily_analysis_UCs_'+tag,H,rows,'');
+ }
+}
+function renderCDay(){
+ if(!el('cdKpis'))return;
+ if(typeof mdpFeedMaybe==='function'){try{mdpFeedMaybe();}catch(e){}}
+ try{
+  cdFillCamp();cdFillDiv();cdFillRank();cdPaintBtns();
+  const R=cdScoped(), isDec=CDY.camp==='DEC-26-1';
+  el('cdHint').innerHTML='<b>'+esc(cdScopeLabel())+'</b> \u00b7 '+(isDec?'day '+(CDLIVE.day||1):'complete round')+'. '
+   +(isDec
+    ?'Coverage, still missed (NA / refusals / leftover), recorded zero dose: <b>EOC Reports Campaign Coverage</b>, district view, read <b>'+CDLIVE.read+'</b> \u2014 filing continues through the day. ICM household-cluster findings: IDIMS form 11 (1,402 UCs), 12-Dec-2026. Supervisor assessment: MPQA. Team monitoring: NEOC exports of 12-Dec-2026 19:09\u201319:11 PKT. <b>Peshawar and Khyber run the 0\u201310 extended band</b>; every other district is under-5, and their denominators are never mixed into one total.'
+    :'Complete-round SNID Nov-2026 UC-wise admin table rolled up to district, with the round\u2019s own ICM cluster columns. No age-band split applies \u2014 the whole round was under-5.');
+  cdRenderKpis(R);cdRenderD(R);cdRenderU(R);cdCharts(R);
+ }catch(e){console.error('cday render',e);}
+}
+function cdBind(){
+ if(window._cdBound)return;window._cdBound=1;
+ const on=(id,ev,fn)=>{const x=el(id);if(x)x[ev]=fn;};
+ const m=el('cdMod');
+ if(m)m.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;CDY.mod=b.dataset.m;cdPaintBtns();renderCDay();};
+ on('cdCamp','onchange',()=>{CDY.camp=el('cdCamp').value;CDY.div='';CDY.dist.clear();CDY.teh.clear();CDY.uc.clear();if(CDY.camp!=='DEC-26-1')CDY.mod='all';cdFillDiv();cdFillRank();cdPaintBtns();renderCDay();});
+ on('cdDiv','onchange',()=>{CDY.div=el('cdDiv').value;CDY.dist.clear();CDY.teh.clear();CDY.uc.clear();cdPaintBtns();renderCDay();});
+ on('cdRkD','onchange',()=>{CDY.rkD=el('cdRkD').value;renderCDay();});
+ on('cdRkU','onchange',()=>{CDY.rkU=el('cdRkU').value;renderCDay();});
+ on('cdDistB','onclick',()=>cdPickDialog('d'));
+ on('cdTehB','onclick',()=>cdPickDialog('t'));
+ on('cdUCB','onclick',()=>cdPickDialog('u'));
+ on('cdReset','onclick',()=>{CDY.div='';CDY.dist.clear();CDY.teh.clear();CDY.uc.clear();CDY.mod='all';CDY.rkD='cov';CDY.rkU=CDY.camp==='DEC-26-1'?'mi':'cov';cdFillDiv();cdFillRank();cdPaintBtns();renderCDay();toast('Daily analysis reset to all '+cdLbl()+' districts');});
+ on('cdCsvD','onclick',()=>cdExport('d'));
+ on('cdCsvU','onclick',()=>cdExport('u'));
+ ['cdDistB','cdTehB','cdUCB'].forEach(id=>{const b=el(id);if(b&&!b.querySelector('svg'))b.insertAdjacentHTML('beforeend',CDCARET);});
+ cdFillCamp();cdFillDiv();cdFillRank();cdPaintBtns();
+}
+cdBind();
+if(typeof TAB!=='undefined'&&TAB==='cday'){try{renderCDay();}catch(e){console.error('cday boot',e);}}
+</script>
