@@ -324,3 +324,4 @@ Pushed the hand-edited index.html master to preview / public / internal builds (
 HRA council risk-band table; DEC-26 day-2 coverage. Timestamp refresh 13-Dec-2026 19:23 PKT
 Transit register refreshed from the 10 days SIA Transit sheet: 548 approved spots / 620 teams, day 1 filed at 420 spots (33,061) and day 2 at 49 (3,881); Peshawar roster updated. Timestamp refresh 13-Dec-2026 19:39 PKT
 NID Dec-26 day-2 refresh: coverage read 23:03 PKT (3,371,509 children, 54.06%); ICM cluster 6,630 clusters / 104,843 recall-vaccinated; team monitoring 47,547; fixed sites 2,439; transit 1,335 visits; supervisor 35 districts. Timestamp refresh 14-Dec-2026 00:12 PKT
+NID Dec-26 trigger refresh: ICM 260 UCs flagged (226 poorly covered / 53 missed, 19 both, 133 feedback), admin coverage 1,109 (1,102 below 70% / 7 above 115%, no feedback), MPQA unchanged at 55 (all feedbacked); portal read 14-Dec-2026. Timestamp refresh 14-Dec-2026 00:43 PKT
