@@ -1218,7 +1218,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 13-Dec-2026 08:53</span>
+  <span class="hupd" id="hUpd">Updated 13-Dec-2026 14:31</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -27850,8 +27850,10 @@ function cdRenderD(R){
   {k:'d',l:'District',f:r=>'<b>'+esc(DNAME(r.d))+'</b>'+(r.ext?'<span class="extb">0\u201310 ext</span>':'')},
   {k:'dv',l:'Division',f:r=>esc(r.dv)},
   {k:'tg',l:'Overall target',n:1,f:r=>cdNum(r.tg),tt:'Overall target as the portal reports it'},
+  ...(isDec?[{k:'dt',l:'Daily target',n:1,f:r=>cdNum(Math.round((r.tg||0)/cdActD(r))),sv:r=>r.tg?r.tg/cdActD(r):null,tt:'Overall target \u00f7 the district\u2019s active campaign days: 3 normally, 5 in Peshawar and Khyber'}]:[]),
   {k:'vo',l:'Vaccinated',n:1,f:r=>cdNum(r.vo)},
   {k:'cov',l:'Coverage',n:1,f:r=>r.cov==null?'\u2013':'<b>'+r.cov.toFixed(2)+'%</b>',sv:r=>r.cov,tt:'Vaccinated \u00f7 overall target \u00b7 the portal\u2019s own coverage cell'},
+  ...(isDec?[{k:'dcov',l:'vs daily target',n:1,f:r=>{const d=r.tg?r.tg/cdActD(r):0;return d?(r.vo/d*100).toFixed(1)+'%':'\u2013';},sv:r=>r.tg?(r.vo/(r.tg/cdActD(r))*100):null,tt:'Vaccinated \u00f7 the daily target \u00b7 the filed children against one day\u2019s plan'}]:[]),
   {k:'sm',l:'Still missed',n:1,f:r=>cdNum(r.sm)},
   {k:'smp',l:'SM % HH',n:1,f:r=>r.smp==null?'\u2013':r.smp.toFixed(1)+'%',sv:r=>r.smp,tt:'Still-missed children \u00f7 the household (MP) target \u00b7 the portal\u2019s own percentage'},
   {k:'sna',l:'Still NA',n:1,f:r=>cdNum(r.sna)},
@@ -27870,9 +27872,11 @@ function cdRenderD(R){
  cols.push({k:'us',l:'UCs started',n:1,f:r=>r.us==null?'\u2013':fmt(r.us)+(r.ucp?' / '+fmt(r.ucp):''),tt:isDec?'Actual number of UCs started vaccination, as typed in the district morning report':'UCs carrying a vaccination figure in the UC-wise admin table'});
  const sum=k=>R.reduce((a,r)=>a+(r[k]||0),0);
  const sT=sum('tg'),sV=sum('vo');
+ const sDt=isDec?R.reduce((a,r)=>a+(r.tg?r.tg/cdActD(r):0),0):0;
  const tot={cell:{rk:'',d:'Total \u2014 '+R.length+(R.length===1?' district':' districts')+' in view',dv:'',tg:cdNum(sT),vo:cdNum(sV),cov:sT?'<b>'+(sV/sT*100).toFixed(2)+'%</b>':'\u2013',
   sm:cdNum(sum('sm')),smp:'',sna:cdNum(sum('sna')),srf:cdNum(sum('srf')),left:cdNum(sum('left'))}};
  const hh=R.reduce((a,r)=>a+(r.hht||0),0);tot.cell.smp=hh?(sum('sm')/hh*100).toFixed(1)+'%':'\u2013';
+ if(isDec){tot.cell.dt=cdNum(Math.round(sDt));tot.cell.dcov=sDt?'<b>'+(sV/sDt*100).toFixed(1)+'%</b>':'–';}
  if(isDec)tot.cell.zd=cdNum(sum('zd'));
  if(isDec){tot.cell.mi=cdNum(sum('mi'));tot.cell.cl=cdNum(sum('cl'));
   const a=sum('mua'),p=sum('mup');tot.cell.mpp=a?(p+' / '+a+' ('+(p/a*100).toFixed(0)+'%)'):'\u2013';
@@ -27884,7 +27888,7 @@ function cdRenderD(R){
  el('cdDcnt').textContent=R.length+(R.length===1?' district':' districts');
  el('cdDsrc').textContent=isDec?('coverage read '+CDLIVE.read):'complete-round register';
  el('cdDcap').innerHTML='Ranked by <b>'+m.l+'</b> \u00b7 click a header to sort. District figures are whole-district; the tehsil and UC pickers only choose which districts appear \u2014 they bind at UC grain in the table below. '
-  +(isDec?'Coverage is vaccinated \u00f7 overall target and still-missed % is still-missed children \u00f7 the household (MP) target \u2014 both the portal\u2019s own figures, from the EOC Reports Campaign Coverage district view read '+CDLIVE.read+' (day 1; filing continues through the day). ICM missed and clusters are the household-cluster assessment (form 11); supervisor pass is the MPQA UC assessment; team visits are the NEOC form 24 export.':'Coverage, still missed (NA + refusals + leftover) and clusters are the Nov-26 UC-wise admin table rolled up to district; that round ran under-5 in every district.')
+  +(isDec?'Coverage is vaccinated \u00f7 overall target and still-missed % is still-missed children \u00f7 the household (MP) target \u2014 both the portal\u2019s own figures, from the EOC Reports Campaign Coverage district view read '+CDLIVE.read+' (day 1; filing continues through the day). Daily target = each district’s overall target over its 3 active campaign days (5 in Peshawar and Khyber), and vs daily target sets the filed children against it. ICM missed and clusters are the household-cluster assessment (form 11); supervisor pass is the MPQA UC assessment; team visits are the NEOC form 24 export.':'Coverage, still missed (NA + refusals + leftover) and clusters are the Nov-26 UC-wise admin table rolled up to district; that round ran under-5 in every district.')
   +(CDY.mod==='all'&&isDec?' <b>Peshawar and Khyber carry their own 0\u201310 denominators</b> \u2014 read their rows separately; never add them into an under-5 total.':'')
   +(isDec?cdFeedSent():'');
 }
@@ -27985,8 +27989,10 @@ function cdStamp(){
 }
 function cdDistSheet(R){
  const r1=v=>v==null?'':Math.round(v*100)/100;
- const H=['District','Division','Age band','Overall target','Vaccinated','Coverage %','Same-day HH coverage %','Still missed','Still missed % of HH target','Recorded missed','Still NA','Still refusals','Leftover','Recorded ZD','ICM children missed','ICM clusters','ICM recall %','Supervisor UCs assessed','Supervisor UCs passed','Team visits','Fixed-site visits','Transit visits','Supervisor checklist %','Teams supported %','UCs started','UCs in register'];
- const rows=R.map(r=>[DNAME(r.d),r.dv,r.ext?'0-10 extended':'under-5',r.tg,r.vo,r1(r.cov),r1(r.sd),r.sm,r1(r.smp),r.rm,r.sna,r.srf,r.left,r.zd,r.mi,r.cl,r1(r.rc?r.rv/r.rc*100:null),r.mua,r.mup,r.tv,r.fx,r.tr,r.schk,r.ssup,r.us,r.ucp]);
+ const isDec=CDY.camp==='DEC-26-1';
+ const H=['District','Division','Age band','Overall target'].concat(isDec?['Daily target']:[],['Vaccinated','Coverage %'],isDec?['Coverage vs daily target %']:[],['Same-day HH coverage %','Still missed','Still missed % of HH target','Recorded missed','Still NA','Still refusals','Leftover','Recorded ZD','ICM children missed','ICM clusters','ICM recall %','Supervisor UCs assessed','Supervisor UCs passed','Team visits','Fixed-site visits','Transit visits','Supervisor checklist %','Teams supported %','UCs started','UCs in register']);
+ const rows=R.map(r=>{const dt=r.tg?r.tg/cdActD(r):null;
+  return [DNAME(r.d),r.dv,r.ext?'0-10 extended':'under-5',r.tg].concat(isDec?[r1(dt)]:[],[r.vo,r1(r.cov)],isDec?[r1(dt?r.vo/dt*100:null)]:[],[r1(r.sd),r.sm,r1(r.smp),r.rm,r.sna,r.srf,r.left,r.zd,r.mi,r.cl,r1(r.rc?r.rv/r.rc*100:null),r.mua,r.mup,r.tv,r.fx,r.tr,r.schk,r.ssup,r.us,r.ucp]);});
  return {H:H,rows:rows};
 }
 function cdUcSheet(){
@@ -28437,6 +28443,7 @@ async function cdDeck(){
   const S=k=>R.reduce((a,r)=>a+(r[k]||0),0);
   const tg=S('tg'),vo=S('vo'),sm=S('sm');
   const cov=tg?vo/tg*100:null;
+  const dt=isDec?R.reduce((a,r)=>a+(r.tg?r.tg/cdActD(r):0),0):0;
   const head=(sl,t,sub)=>{
    sl.addShape(p.ShapeType.rect,{x:0,y:0,w:13.333,h:0.12,fill:{color:TEAL},line:{color:TEAL}});
    sl.addText(t,{x:0.5,y:0.24,w:12.3,h:0.55,fontFace:F,fontSize:22,bold:true,color:TEAL});
@@ -28450,7 +28457,7 @@ async function cdDeck(){
   sl.addText((isDec?'Day '+(CDLIVE.day||1)+' \u00b7 coverage read '+CDLIVE.read:'Complete round')+' \u00b7 made '+cdStamp(),{x:0.6,y:1.55,w:12.1,h:0.35,fontFace:F,fontSize:11,color:'94A3B8'});
   const plate=[
    ['Districts in view',String(R.length),'of '+cdDistBase().length],
-   ['Coverage',cov==null?'\u2013':cov.toFixed(2)+'%',fmt(vo)+' of '+fmt(tg)],
+   ['Coverage',cov==null?'\u2013':cov.toFixed(2)+'%',fmt(vo)+' of '+fmt(tg)+(dt?' \u00b7 '+((vo/dt)*100).toFixed(1)+'% of daily '+fmt(Math.round(dt)):'')],
    ['Still missed',fmt(sm),(S('hht')?'of ':'')+(S('hht')?fmt(S('hht'))+' household target':'children')],
    ['Not available',fmt(S('sna')),'children still absent'],
    ['Refusals',fmt(S('srf')),'still refusing'],
@@ -28539,7 +28546,7 @@ async function cdDeck(){
    +'Same-day household coverage = houses visited \u00f7 houses planned today, the coverage read\u2019s own daily columns.\n\n'
    +'ICM clusters and recall: IDIMS form 11; MPQA checklist: the campaign checklist; team, fixed-site, transit and supervisor monitoring: NEOC intra-campaign exports of 12-Dec-2026 19:09\u201319:11 PKT; UCs started: the district morning sheet.\n\n'
    +'Special approved transit teams: the owner-shared \u201c10 days SIA Transit\u201d spreadsheet (approved teams and district-wise tabs), read '+CTRAN.read+'; at day 1, '+fmt(CTRAN.spots.filter(r=>r[6].length).length)+' of '+fmt(CTRAN.spots.length)+' approved spots had filed a coverage figure.\n\n'
-   +'Still missed = still not available + still refusals + leftover. Coverage = vaccinated \u00f7 overall target.\n\n'
+   +'Still missed = still not available + still refusals + leftover. Coverage = vaccinated \u00f7 overall target; the daily target divides each district\u2019s target over its 3 active campaign days (5 in Peshawar and Khyber), and the plate also shows the filed children against it.\n\n'
    +'Peshawar and Khyber run the 0\u201310 extended band this round; every other district is under-5. Their denominators are never added into one total.\n\n'
    +'Made '+cdStamp()+' \u00b7 KP Polio and Synergy Dashboard',
    {x:0.6,y:1.35,w:12.1,h:4.9,fontFace:F,fontSize:12,color:DARK,valign:'top',lineSpacingMultiple:1.15});
@@ -28719,6 +28726,8 @@ function cdBFacts(R){
  F.tg=S('tg');F.vo=S('vo');F.sm=S('sm');F.sna=S('sna');F.srf=S('srf');F.left=S('left');
  F.hht=S('hht');F.hp=S('hp');F.hv=S('hv');
  F.cov=F.tg?F.vo/F.tg*100:null;F.smp=F.hht?F.sm/F.hht*100:null;
+ F.dt=isDec?R.reduce((a,r)=>a+(r.tg?r.tg/cdActD(r):0),0):null;
+ F.dcov=F.dt?F.vo/F.dt*100:null;
  F.sd=F.hp?F.hv/F.hp*100:null;
  F.ucp=S('ucp');const typed=R.filter(r=>r.us!=null);
  F.usTyped=typed.length;F.us=F.usTyped?S('us'):null;
@@ -28866,6 +28875,7 @@ function cdBriefPage1(){
  y=cdBSect(x,y,'Where the round stands','at '+ (isDec?'day '+(CDLIVE.day||1):'completion'));
  const tiles=[
   {k:'Coverage of overall target',v:cdBPct(F.cov,2),s:fmt(F.vo)+' of '+fmt(F.tg)+' children',hi:1},
+  ...(isDec?[{k:'Coverage vs daily target',v:cdBPct(F.dcov,1),s:'daily target '+fmt(Math.round(F.dt))+' children'}]:[]),
   {k:'Children still missed',v:fmt(F.sm),s:F.hht?cdBPct(F.smp,2)+' of the household target':'as filed'},
   {k:'Not available',v:fmt(F.sna),s:F.sm?(F.sna/F.sm*100).toFixed(0)+'% of still missed':'\u2013'},
   {k:'Refusals',v:fmt(F.srf),s:F.sm?(F.srf/F.sm*100).toFixed(0)+'% of still missed':'\u2013'},
@@ -28881,6 +28891,7 @@ function cdBriefPage1(){
  y=cdBTiles(x,y,tiles);
  y+=14;
  const narr='At the close of '+dayTxt+', '+fmt(F.vo)+' of '+fmt(F.tg)+' targeted children have been vaccinated \u2014 '+cdBPct(F.cov,2)+' of the overall target \u2014 leaving '+fmt(F.sm)+' still missed. '
+  +(isDec?'Against the daily target of '+fmt(Math.round(F.dt))+' children \u2014 each district\u2019s overall target over its 3 active campaign days, 5 in Peshawar and Khyber \u2014 the filed figure is '+cdBPct(F.dcov,1)+'. ':'')
   +'Against the household (MP) target'+(F.hht?' of '+fmt(F.hht):'')+', the still-missed children equal '+cdBPct(F.smp,2)+'; the two percentages use different denominators and are not comparable with each other. '
   +(F.cl?'ICM teams assessed '+fmt(F.cl)+' household clusters, saw '+fmt(F.seen)+' children and found '+fmt(F.mi)+' missed. ':'')
   +(isDec&&F.zd?fmt(F.zd)+' children were recorded with no routine dose on campaign days. ':'')
@@ -29066,7 +29077,7 @@ function renderCDay(){
   const R=cdScoped(), isDec=CDY.camp==='DEC-26-1';
   el('cdHint').innerHTML='<b>'+esc(cdScopeLabel())+'</b> \u00b7 '+(isDec?'day '+(CDLIVE.day||1):'complete round')+'. '
    +(isDec
-    ?'Coverage, still missed (NA / refusals / leftover), recorded zero dose: <b>EOC Reports Campaign Coverage</b>, district view, read <b>'+CDLIVE.read+'</b> \u2014 filing continues through the day. ICM household-cluster findings: IDIMS form 11 (1,402 UCs), 12-Dec-2026. Supervisor assessment: MPQA. Team monitoring: NEOC exports of 12-Dec-2026 19:09\u201319:11 PKT. <b>Peshawar and Khyber run the 0\u201310 extended band</b>; every other district is under-5, and their denominators are never mixed into one total. The daily-target card divides each district\u2019s target over its 3 active days (5 in Peshawar and Khyber), and the Day control compares the filed coverage with the plan through day N, each district capped at its full target; days after the filed day are plan checkpoints.'
+    ?'Coverage, still missed (NA / refusals / leftover), recorded zero dose: <b>EOC Reports Campaign Coverage</b>, district view, read <b>'+CDLIVE.read+'</b> \u2014 filing continues through the day. ICM household-cluster findings: IDIMS form 11 (1,402 UCs), 12-Dec-2026. Supervisor assessment: MPQA. Team monitoring: NEOC exports of 12-Dec-2026 19:09\u201319:11 PKT. <b>Peshawar and Khyber run the 0\u201310 extended band</b>; every other district is under-5, and their denominators are never mixed into one total. The daily-target card divides each district\u2019s target over its 3 active days (5 in Peshawar and Khyber), and the Day control compares the filed coverage with the plan through day N, each district capped at its full target; days after the filed day are plan checkpoints. The district table carries the same daily target and vs-daily figure on every row.'
     :'Complete-round SNID Nov-2026 UC-wise admin table rolled up to district, with the round\u2019s own ICM cluster columns. No age-band split applies \u2014 the whole round was under-5.');
   cdRenderKpis(R);cdRenderD(R);cdRenderU(R);cdCharts(R);cdInsights(R);cdMap(R);cdRenderTran();cdDlBars();
  }catch(e){console.error('cday render',e);}
