@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-13T19:39:05+05:00",
-  "chars": 27405949,
-  "internal_md5": "f351add9b238e9f45f4a37326324cd17",
-  "master_md5": "6388448736d107351e0b784503f8d356",
-  "note": "Transit register refreshed from the 10 days SIA Transit sheet: 548 approved spots / 620 teams, day 1 filed at 420 spots (33,061) and day 2 at 49 (3,881); Peshawar roster updated. Timestamp refresh 13-Dec-2026 19:39 PKT",
-  "stamp": "13-Dec-2026 19:39"
+  "at": "2026-12-14T00:12:53+05:00",
+  "chars": 27406193,
+  "internal_md5": "fa2aa2d00160da2af9750c63988a85b7",
+  "master_md5": "41921e6c4fae4c52febb1f81b21d6b1a",
+  "note": "Pushed the hand-edited index.html master to preview / public / internal builds (+244 chars). Timestamp refresh 14-Dec-2026 00:12 PKT",
+  "stamp": "14-Dec-2026 00:12"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",
