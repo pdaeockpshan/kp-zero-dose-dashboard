@@ -1218,7 +1218,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 13-Dec-2026 08:45</span>
+  <span class="hupd" id="hUpd">Updated 13-Dec-2026 08:53</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -27806,16 +27806,18 @@ function cdDlBars(){
   cdDlBar(sv,'Download map:',[['png','PNG'],['jpg','JPG']],kd=>cdMapDownload(kd,k));
  });
 }
-function cdDayKpi(tg,vo){
+const cdActD=r=>CDEXT.test(r.d)?5:3;
+function cdDayPlan(R,n){
+ return R.reduce((a,r)=>a+(r.tg||0)*Math.min(n,cdActD(r))/cdActD(r),0);
+}
+function cdDayKpi(R,tg,vo){
  const D=8,n=CDY.dayBasis;if(!(n>=1)||!(n<=D)||!tg)return '';
- const plan=tg*n/D,pace=plan?vo/plan*100:null,gap=vo-plan,rem=D-n;
- const need=rem>0&&gap<0?Math.ceil(-gap/rem):null;
+ const plan=cdDayPlan(R,n),pace=plan?vo/plan*100:null,gap=vo-plan;
  return cdKpi('Coverage vs day-'+n+' plan',pace==null?'\u2013':'<b>'+pace.toFixed(1)+'%</b>',
   cdNum(vo)+' of '+cdNum(Math.round(plan))+' children planned by day '+n+' \u00b7 '
   +(gap>=0?fmt(Math.round(gap))+' ahead':'<b>'+fmt(Math.round(-gap))+'</b> behind')
-  +(need!=null?' \u00b7 '+fmt(need)+' a day needed over the '+rem+' remaining days':'')
   +(n>(CDLIVE.day||1)?' \u00b7 the filed figure is day '+(CDLIVE.day||1)+' of the campaign':'')
-  +' \u00b7 daily share '+n+'/'+D+', an even split of the 5-active + 3-catch-up schedule');
+  +' \u00b7 each district\u2019s target over its 3 active days (5 in Peshawar & Khyber), capped at its full target');
 }
 function cdRenderKpis(R){
  const box=el('cdKpis');if(!box)return;
@@ -27823,12 +27825,14 @@ function cdRenderKpis(R){
  const isDec=CDY.camp==='DEC-26-1';
  const tg=S(r=>r.tg),hht=S(r=>r.hht),vo=S(r=>r.vo),ucp=S(r=>r.ucp),sm=S(r=>r.sm),sna=S(r=>r.sna),srf=S(r=>r.srf),left=S(r=>r.left);
  const cov=tg?vo/tg*100:null, notStarted=R.filter(r=>!(r.vo>0)).length;
+ const dailyT=S(r=>r.tg?r.tg/cdActD(r):0), dcov=dailyT?vo/dailyT*100:null;
  const usOn=isDec?R.some(r=>r.us!=null):true;
  const us=usOn?S(r=>r.us):null;
  box.innerHTML=
   cdKpi('Districts in view',String(R.length),'of '+cdDistBase().length+' \u00b7 '+fmt(ucp)+' UCs in the campaign register'+(notStarted?' \u00b7 <b>'+notStarted+'</b> with no child vaccinated yet':''))
  +cdKpi('Coverage of overall target',cov==null?'\u2013':'<b>'+cov.toFixed(2)+'%</b>',cdNum(vo)+' of '+cdNum(tg)+' \u00b7 the portal\u2019s own coverage figure')
- +(isDec?cdDayKpi(tg,vo):'')
+ +(isDec?cdKpi('Coverage vs daily target',dcov==null?'\u2013':'<b>'+dcov.toFixed(1)+'%</b>',cdNum(vo)+' filed \u00b7 daily target '+cdNum(Math.round(dailyT))+' \u00b7 each district\u2019s overall target over its 3 active days (5 in Peshawar & Khyber)'):'')
+ +(isDec?cdDayKpi(R,tg,vo):'')
  +cdKpi('UCs started vaccination',usOn?(us==null?'\u2013':fmt(us)):'\u2013',usOn?('of '+fmt(ucp)+' UCs'+ (isDec?' \u00b7 typed in the district morning report; a dash there means not typed':' \u00b7 UCs carrying a vaccination figure')):((typeof MDLIVE!=='undefined'&&MDLIVE&&Object.keys(MDLIVE.raw||{}).length)?'the district morning sheet is read but no district has typed its UCs-started count yet':'waiting on the district morning sheet; it is read automatically, or open Morning deployment to read it now'))
  +cdKpi('Children still missed',fmt(sm),(hht?'<b>'+(sm/hht*100).toFixed(2)+'%</b> of the household (MP) target \u00b7 ':'')+'as filed at the end of '+(isDec?'day '+(CDLIVE.day||1):'the round'))
  +cdKpi('Still not available (NA)',fmt(sna),sm?(''+(sna/sm*100).toFixed(1)+'% of the children still missed'):'')
@@ -29062,7 +29066,7 @@ function renderCDay(){
   const R=cdScoped(), isDec=CDY.camp==='DEC-26-1';
   el('cdHint').innerHTML='<b>'+esc(cdScopeLabel())+'</b> \u00b7 '+(isDec?'day '+(CDLIVE.day||1):'complete round')+'. '
    +(isDec
-    ?'Coverage, still missed (NA / refusals / leftover), recorded zero dose: <b>EOC Reports Campaign Coverage</b>, district view, read <b>'+CDLIVE.read+'</b> \u2014 filing continues through the day. ICM household-cluster findings: IDIMS form 11 (1,402 UCs), 12-Dec-2026. Supervisor assessment: MPQA. Team monitoring: NEOC exports of 12-Dec-2026 19:09\u201319:11 PKT. <b>Peshawar and Khyber run the 0\u201310 extended band</b>; every other district is under-5, and their denominators are never mixed into one total. The Day control compares the filed coverage with an even day-N share of the target (N/8 over the 8-day schedule); days after the filed day are plan checkpoints.'
+    ?'Coverage, still missed (NA / refusals / leftover), recorded zero dose: <b>EOC Reports Campaign Coverage</b>, district view, read <b>'+CDLIVE.read+'</b> \u2014 filing continues through the day. ICM household-cluster findings: IDIMS form 11 (1,402 UCs), 12-Dec-2026. Supervisor assessment: MPQA. Team monitoring: NEOC exports of 12-Dec-2026 19:09\u201319:11 PKT. <b>Peshawar and Khyber run the 0\u201310 extended band</b>; every other district is under-5, and their denominators are never mixed into one total. The daily-target card divides each district\u2019s target over its 3 active days (5 in Peshawar and Khyber), and the Day control compares the filed coverage with the plan through day N, each district capped at its full target; days after the filed day are plan checkpoints.'
     :'Complete-round SNID Nov-2026 UC-wise admin table rolled up to district, with the round\u2019s own ICM cluster columns. No age-band split applies \u2014 the whole round was under-5.');
   cdRenderKpis(R);cdRenderD(R);cdRenderU(R);cdCharts(R);cdInsights(R);cdMap(R);cdRenderTran();cdDlBars();
  }catch(e){console.error('cday render',e);}
