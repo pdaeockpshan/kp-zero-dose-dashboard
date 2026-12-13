@@ -1218,7 +1218,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 13-Dec-2026 00:06</span>
+  <span class="hupd" id="hUpd">Updated 13-Dec-2026 08:45</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -2499,6 +2499,7 @@ stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin=
  <b>Daily analysis</b>
  <span class="erdaybar" id="cdMod" role="group" aria-label="Age band"><button type="button" data-m="all" class="on">All districts</button><button type="button" data-m="u5">Under-5 (35)</button><button type="button" data-m="ext">EXT 0&ndash;10 (2)</button></span>
  <span class="lbl">Campaign</span><select id="cdCamp" aria-label="Campaign"></select>
+ <span id="cdDayWrap"><span class="lbl">Day</span><select id="cdDay" aria-label="Campaign day whose share of the target to compare with"></select></span>
  <span class="lbl">Division</span><select id="cdDiv" aria-label="Division"></select>
  <span class="lbl">District</span><button type="button" class="hmcbtn synmsb" id="cdDistB" aria-label="Districts (multi-select)"><span></span></button>
  <span class="lbl">Tehsil</span><button type="button" class="hmcbtn synmsb" id="cdTehB" aria-label="Tehsils (multi-select)"><span></span></button>
@@ -26903,7 +26904,7 @@ const CDN=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]+/g,'');
 const CDEXT=/^(PESHAWAR|KHYBER)$/;
 const CDDORD=['PESHAWAR','MARDAN','HAZARA','MALAKAND','KOHAT','BANNU','DIKHAN'];
 const CDCARET=(window.msCaret||'');
-const CDY={camp:'DEC-26-1',div:'',dist:new Set(),teh:new Set(),uc:new Set(),mod:'all',rkD:'cov',rkU:'mi'};
+const CDY={camp:'DEC-26-1',div:'',dist:new Set(),teh:new Set(),uc:new Set(),mod:'all',rkD:'cov',rkU:'mi',dayBasis:1};
 const cdNum=v=>v==null?'\u2013':fmt(v);
 const cdLbl=()=>CDY.camp==='DEC-26-1'?'NID Dec-26':'SNID Nov-26';
 const cdCampOf=()=>(CQ.camps||[]).find(c=>c.v===CDY.camp)||{v:CDY.camp,l:cdLbl()};
@@ -27058,6 +27059,17 @@ function cdFillCamp(){
  s.innerHTML=cs.map(c=>'<option value="'+c.v+'">'+esc(c.l)+'</option>').join('');
  s.value=CDY.camp;
 }
+function cdFillDay(){
+ const s=el('cdDay'),w=el('cdDayWrap');if(!s)return;
+ const isDec=CDY.camp==='DEC-26-1';
+ if(w)w.style.display=isDec?'':'none';
+ if(!isDec){CDY.dayBasis=0;s.innerHTML='';return;}
+ const D=8;
+ if(!(CDY.dayBasis>=1&&CDY.dayBasis<=D))CDY.dayBasis=1;
+ s.innerHTML=[...Array(D)].map((_,i)=>{const d=i+1;
+  return '<option value="'+d+'">Day '+d+(d===(CDLIVE.day||1)?' \u2014 filed':'')+'</option>';}).join('');
+ s.value=String(CDY.dayBasis);
+}
 function cdPaintBtns(){
  const lab=(b,txt)=>{const sp=b.querySelector('span');if(sp)sp.textContent=txt;b.title=txt+' \u2014 click to change';};
  const bd=el('cdDistB'),bt=el('cdTehB'),bu=el('cdUCB');
@@ -27095,7 +27107,7 @@ function cdPickDialog(which){
 }
 function cdKpi(l,v,s){return '<div class="card"><div class="kl">'+l+'</div><div class="kv">'+v+'</div><div class="ks">'+(s||'')+'</div></div>';}
 /* ---------- special approved transit teams (owner-shared 10-day SIA register) ---------- */
-const CTRAN={read:'2026-12-12',
+const CTRAN={read:'2026-12-13',
  reg:[
   ['BANNU',40,80,'MT','done'],['LAKKIMRWT',15,30,'MT','Done'],['DIKHAN',20,40,'MT','10 - partial'],
   ['ABOTABAD',25,50,'MT','Done'],['HARIPUR',10,20,'MT','done'],['MANSEHRA',30,60,'MT','done'],
@@ -27106,26 +27118,489 @@ const CTRAN={read:'2026-12-12',
   ['KHYBER',10,20,'SMT','Done'],['PESHAWAR',285,570,'SMT','Done']
  ],
  spots:[
-  ['MANSEHRA','Hamsherian','31402015','Pano Interchange','Interchange',1,[77]],
-  ['MANSEHRA','CITY NO 1','31402009','Lorey Adda','Adda',5,[560]],
-  ['MANSEHRA','Data','31402013','Datta Toll Plaza','Toll Plaza',2,[81]],
-  ['MANSEHRA','Labarkot','31402022','Forest Check Post','Check Post',1,[115]],
-  ['MANSEHRA','Nikka Pani','31405003','Nikka Pani Adda','Adda',1,[20]],
-  ['MANSEHRA','Shinkiari','31404012','Shinkiari Adda','Adda',2,[294]],
-  ['MANSEHRA','Garhi Habib Ullah','31401003','Barar Kot chowki','Police Check Post',1,[210]],
-  ['MANSEHRA','CITY NO 3','31402011','Wagon Adda Abbotabad Road','Adda',1,[58]],
-  ['MANSEHRA','Garlot','31401004','Forest Check Post','Check Post',1,[164]],
-  ['MANSEHRA','Uggi','31403012','Uggi Adda','Adda',2,[75]],
-  ['MANSEHRA','Darband','31405002','Darband Adda','Adda',1,[25]],
-  ['MANSEHRA','CITY NO 3','31402011','DHQ','Hospital',4,[451]],
-  ['MANSEHRA','Lassan Nawab','31402023','Lassan Nawab Adda','Adda',1,[80]],
-  ['MANSEHRA','Battal','31404002','Battal Toll Plaza','Toll Plaza',1,[95]],
+  ['ABOTABAD','KEHAL URBAN','31001020','BBS OPD','Hospital',2,[86]],
+  ['ABOTABAD','MIRPUR','31001025','Chishma Stand','Main Suzuki Stand',2,[89]],
+  ['ABOTABAD','NAWANSHEHR','31001028','Jinah Hospital','Hospital',1,[48]],
+  ['ABOTABAD','BALDEHREE','31001005','moterway Interchange','Inter District Interchange',1,[162]],
+  ['ABOTABAD','SALHAD','31001035','Muslimabad Check Post','Inter District Check Post',1,[259]],
+  ['ABOTABAD','MALIKPURA URBAN','31001024','NCD Park','Park',1,[]],
+  ['ABOTABAD','ABBOTTABAD CANTT WAR','31001001','Peads OPD/Labour Room/Main OPD','Hospital',10,[295]],
+  ['ABOTABAD','JHANGI','31001018','Shimla Hill Check Post','Tehsil Lower Tanawal Check Post',1,[16]],
+  ['ABOTABAD','CENTRAL UBRAN','31001011','WCH OPD/ Bus Stand','Hospital/Bus Stand',6,[631]],
+  ['BANNU','GURBAZ','36103003','Al Shifa Medical Center','Hospital',1,[]],
+  ['BANNU','MOMBATI 1','36107005','aman khel Chowk/Miryan general store sardad khan mandew.','Market/Schools/chowk',1,[]],
+  ['BANNU','MOMAND KHEL','36103005','Azad Mandi','Market',1,[]],
+  ['BANNU','TAKHTI KHEL','36103008','Baka Khel Medical Centre','Hospital',1,[]],
+  ['BANNU','CITY 1','36101048','Bakah khel adda','Adda',1,[]],
+  ['BANNU','GHURA BAKA KHEL','36103002','BHU Ghura Baka Khel','BHU',1,[]],
+  ['BANNU','Bizen khel 1','36105003','Binoor Hospital','Hospital',1,[]],
+  ['BANNU','MIRA KHEL','36101027','BISP Center / Nadra Center','Center',1,[]],
+  ['BANNU','CITY 1','36101048','Cantt Miransha Gate','Entery Point',1,[]],
+  ['BANNU','BHARAT','36106001','CFC Center','BHU',1,[]],
+  ['BANNU','BHARAT','36106001','CFC Center','BHU',1,[]],
+  ['BANNU','KAKKI 1','36106002','CFC/ Nadra Center TDH Kakki','Hospital',1,[]],
+  ['BANNU','KAKKI-1','36106002','CFC/ Nadra Center TDH Kakki','Hospital',1,[]],
+  ['BANNU','Domel 2','36105006','Company Road chowk','Adda',1,[]],
+  ['BANNU','GHARI SHER AHMAD','36101013','DHQ hospital Road clinics','Clinics',1,[]],
+  ['BANNU','SIKANDAR KHEL BALLA','36101033','Dowa Ghora','Market and Rikshaw Adda',1,[]],
+  ['BANNU','Bizen khel 1','36105003','Fawara Chowk township','Chowk',1,[]],
+  ['BANNU','ISMAIL KHEL','36101017','Ismail khel adda','Market/Chowk/adda',1,[]],
+  ['BANNU','HINJAL','36101016','Jani khel Adda 1','Adda',1,[]],
+  ['BANNU','Bizen khel 1','36105003','KGNTH','Hospital',1,[]],
+  ['BANNU','GHORIWALA 1','36101050','Main Ghoriwala adda','Main Adda',1,[]],
+  ['BANNU','GHORIWALA-1','36101050','Main Ghoriwala adda','Main Adda',1,[]],
+  ['BANNU','GURBAZ','36103003','Mandi Baka Khel','Market',1,[]],
+  ['BANNU','LEWAN','36107002','Mazanga Chowk','Chowk/adda',1,[]],
+  ['BANNU','MOMAND KHEL','36103005','Mill Adda','Market',1,[]],
+  ['BANNU','MAMA KHEL','36107003','Mirsher khan chowk','Adda/Market',1,[]],
+  ['BANNU','SUKARI','36101034','NADRA Office','BISP Office',1,[]],
+  ['BANNU','CITY 1','36101048','Nawab Khan Ada','Adda',1,[]],
+  ['BANNU','FATIMA KHEL','36101012','New Adda','Adda',2,[]],
+  ['BANNU','NURAR','36107007','Nurar Adda','Nurar bazar / adda',1,[]],
+  ['BANNU','MOMBATI 2','36107006','Rastabaz clinic','Market/Chowk',1,[]],
+  ['BANNU','SARDI KHEL','36103007','Sardi Khel Adda','Market',1,[]],
+  ['BANNU','KHWAJA MAD','36101022','shair adda chowk','Market/Chowk /adda',1,[]],
+  ['BANNU','Domel 2','36105006','TMA office Domel','BISP Office',1,[]],
+  ['BANNU','Ghoriwala 2','36101051','Toll Plaza Ghoriwala','Adda',1,[]],
+  ['BANNU','LALO ZAI','36101023','Torka Bazar','Adda',1,[]],
+  ['BANNU','Janikhel colony','36102012','Type D Janikhel','Hospital',1,[]],
+  ['BANNU','BANNUCITY2','36101049','W&C Hospital Road','Clinics',1,[]],
+  ['BANNU','SUKARI','36101034','Wakeel Town Near Degree college','MMP Movment',1,[]],
+  ['CHARSADA','Ghonda karkana','','Alkidmat hospital','hospital',1,[]],
+  ['CHARSADA','MC 4 CHARSADDA','','benazir income support office','office',1,[]],
+  ['CHARSADA','hisara yaseenzai','','Charsadda adda','adda',1,[]],
+  ['CHARSADA','Khanmai','','Check post','checkpost',1,[]],
+  ['CHARSADA','MC 1 charsadda','','DHQ hospital','hospital',3,[]],
+  ['CHARSADA','Hajizai','','police check post','checkpost',1,[]],
+  ['CHARSADA','Battagram','','RHC battagram','hospital',1,[]],
+  ['CHARSADA','Harichand','','RHC jamal abad','hospital',1,[]],
+  ['CHARSADA','Sherpao','','RHC sherpao','hospital',1,[]],
+  ['CHARSADA','Agra','','Sarderyab check post','checkpost',1,[]],
+  ['CHARSADA','MC 2 Shabqadar','','shabqadar bus stand and Pindi adda','adda',2,[]],
+  ['CHARSADA','Matta Mughal khel','','sur pull shabqadar','adda',1,[]],
+  ['CHARSADA','Dhakki','','Tahta bazar','adda',1,[]],
+  ['CHARSADA','MC 1 Shabqadar','','THQ shabqadar/ Zar Ali clinic','Hospital',3,[]],
+  ['CHARSADA','MC tangi','','THQ tangi/ Benazir income support office','hospital/ office',2,[]],
+  ['CHARSADA','Dheri zardad','','Turlandi Chowk','bazar',1,[]],
+  ['CHARSADA','Utmanzai','','utmanzai bazar','adda',1,[]],
+  ['CHARSADA','Rajjar 1','','W&C hospital','hospital',2,[]],
+  ['DIKHAN','DERA JAAT I','36002007','Bannu Chungi','Adda',1,[]],
+  ['DIKHAN','KEICH','36002012','Bannu Road','Adda',1,[]],
+  ['DIKHAN','MURYALI','36002021','Bhakkar Road','Bhakkar Road',1,[]],
+  ['DIKHAN','DRABAN KALAN','36003002','BISP','BISP',1,[]],
+  ['DIKHAN','CHEHKAN','36002001','BISP','BISP',1,[]],
+  ['DIKHAN','MAHRA','36006003','BISP','bisp payment center',1,[]],
+  ['DIKHAN','DERA CITY-II','36002003','BISP Office','BISP Office',1,[]],
+  ['DIKHAN','PAHARPUR','36007007','CFC Center Paharpur','(CFC Center)',1,[]],
+  ['DIKHAN','DARAZINDA','36008002','Darazinda Adda','Adda',1,[]],
+  ['DIKHAN','DERA CITY-V','36002006','Dr Fazal Clinic','Hospital',1,[]],
+  ['DIKHAN','KOTJAI','36007005','Kot Jai BUSS ADDA','Adda',1,[]],
+  ['DIKHAN','KIRIKHESOR','36007003','Lakki Moor','Adda',1,[]],
+  ['DIKHAN','CITY-III','36002008','MUSLAM BAZAR','BAZAR',1,[]],
+  ['DIKHAN','KOTLA SAIDAN','36002013','NHA Toll Plaza','(Toll Plaza)',1,[]],
+  ['DIKHAN','WANDA KHAN MUHAMMAD','36007011','Nutrition programme Type D Hospital Paniyala','Nutrition programme',1,[]],
+  ['DIKHAN','DEWALA','36002009','Poli Technical College','(College)',1,[]],
+  ['DIKHAN','DERA CITY-IV','36002005','Private Clinic','Hospital',1,[]],
+  ['DIKHAN','LAAR','36007002','Rangpur Adda','Adda',1,[]],
+  ['DIKHAN','RATTA KULACHI','36002017','Sheikhyousaf Bus Stand','STAND',1,[]],
+  ['DIKHAN','LACHRA','36002015','Zafarabad Road','Adda',1,[]],
+  ['DIRLOWER','ASBANR','32303001','Asbanr Bazar','Market',1,[]],
+  ['DIRLOWER','CHAKDARA','32303003','Babe Dir','Babe Dir',1,[]],
+  ['DIRLOWER','TIMERGARA','32309006','DHQ Timergara Main gate','Hospital',1,[]],
+  ['DIRLOWER','TIMERGARA','32309006','DHQ Timergara OPD','Hospital',1,[]],
+  ['DIRLOWER','HIASAIRAI','32304002','Kad Check post','Post',1,[]],
+  ['DIRLOWER','KHAL','32305001','Mian khal Bazar','Market',1,[]],
+  ['DIRLOWER','TIMERGARA','32309006','Nadra Office','Office',1,[]],
+  ['DIRLOWER','CHAKDARA','32303003','Ramora Check post','Check post',1,[]],
+  ['DIRLOWER','OUCH','32303007','RHC Ouch','Hospital',1,[]],
+  ['DIRLOWER','CHAKDARA','32303003','THQ Chakdara','Hospital',1,[]],
+  ['DIRLOWER','LALQILA','32306004','THQ Lal qilla','Hospital',1,[]],
+  ['DIRLOWER','MUNDA','32307005','THQ Munda','Hospital',1,[]],
+  ['DIRLOWER','SAMARBAGH','32308005','THQ Samarbagh','Hospital',1,[]],
+  ['DIRLOWER','TIMERGARA','32309006','Timergara Adda','Adda',1,[]],
+  ['DIRLOWER','MIAN KALI','32307004','Toor ghundai check post','Check post',1,[]],
+  ['HANGU','RAISAN','35401009','Abdul Ali CP','Bridging Kohat/Orakzai/Hangu',2,[]],
+  ['HANGU','THALL RURAL','35402006','Baland Khel bridage','Inter District FC Post',1,[]],
+  ['HANGU','HANGU GANJIANO KALE','35401003','CH Hangu','Hospital',1,[]],
+  ['HANGU','KOTKI','35401007','DHQ hospital','Hospital',1,[]],
+  ['HANGU','HANGU KHAN BARI','35401004','Dr Hamid Akbar Clinic','Private clinic',1,[]],
+  ['HANGU','KAHI','35401006','Kacha Pakha Adda','Adda',1,[]],
+  ['HANGU','SAROZAI','35402005','Tora Wari Adda','Adda',1,[]],
+  ['HARIPUR','Haripur Central','31202011','Abboatabad Adda','Adda',1,[44]],
+  ['HARIPUR','Haripur Central','31202011','CNG Adda','Adda',1,[45]],
+  ['HARIPUR','Sikanderpur','31202034','Darband Adda','Adda',1,[61]],
+  ['HARIPUR','Qazipur','31201007','Jharian Checkpost','Inter-Provincial Checkpost',1,[58]],
+  ['HARIPUR','Khanpur','31203005','Khanpur Dam','Picnic Point',1,[65]],
+  ['HARIPUR','Haripur Central','31202011','Pindi Adda','Adda',1,[69]],
+  ['HARIPUR','ShahMaqsood','31203003','Shah Maqsood Interchange','Motorways Interchange',1,[75]],
+  ['HARIPUR','Haripur North','31202012','Sheran Wala Gate','Market',1,[37]],
+  ['HARIPUR','Tofkian','31203009','Tofkian Checkpost','Inter-Provincial Checkpost',1,[77]],
+  ['HARIPUR','Ghazi','31201002','Topi Peshawar adda Ghazi','Adda',1,[58]],
+  ['KARAK','KARAK NORTH','35102004','Amir Medical Center','Private Hospital',1,[]],
+  ['KARAK','TERRI','35101005','CH Terri','Bazar / Hospital',1,[]],
+  ['KARAK','KARAK SOUTH','35102005','DHQ Hospital KDA Karak','Hospital',1,[]],
+  ['KARAK','TAKHT-E-NASRATI','35103005','Main Bazar Takht-e-Nasrati','Bazar / Private Clinics',1,[]],
+  ['KARAK','TERRI','35101005','THQ Hospital Banda Daud Shah','Hospital',1,[]],
+  ['KARAK','KARAK NORTH','35102004','Type-C Hospital Karak City','Hospital',2,[]],
+  ['KARAK','TAKHT-E-NASRATI','35103005','Type-C Hospital Takht-e-Nasrati','Hospital',1,[]],
+  ['KARAK','LATAMBER','35102006','Type-D Hospital Latamber','Hospital',1,[]],
+  ['KARAK','SABIR ABAD','35102009','Type-D Hospital Sabir Abad','Hospital',1,[]],
+  ['KHYBER','Tidi Bazar','33402084','CH Jamrud','Hospital',1,[]],
+  ['KHYBER','Station','33404072','DHQ Landi Kotal','Hospital',1,[]],
+  ['KHYBER','Mandi Kas','33401111','Dogra','Hospital',1,[]],
+  ['KHYBER','Ali Masjid B','33402071','Lala Kandao','Checkpost',1,[]],
+  ['KHYBER','Shakas B','33402082','Madrasa Chowk','Market',1,[]],
+  ['KHYBER','Mandi Kas','33401111','Nazi Market','Market',1,[]],
+  ['KHYBER','Ghundi B','33402074','Sakhi Pul','Market',1,[]],
+  ['KHYBER','Janbaz A','33401107','Sambaba','Adda',1,[]],
+  ['KHYBER','Janbaz A','33401107','Takia Markaz','Market',1,[]],
+  ['KHYBER','Sultan Khel B','33404074','Walikhelo Market','Market',1,[]],
+  ['KOHAT','JARMA','35002007','Board Chowk','Adda',1,[]],
+  ['KOHAT','ZARGHUN KHEL','35003002','CH Zaghun Khel','Hospital',1,[]],
+  ['KOHAT','URBAN-2','35002026','Hangu Phatak Stop','Adda',1,[]],
+  ['KOHAT','URBAN-6','35002030','Karak Adda','Adda',1,[]],
+  ['KOHAT','URBAN-1','35002025','Khyber Adda','Adda',1,[]],
+  ['KOHAT','URBAN-4','35002028','NADRA Office','NADRA Centre',1,[]],
+  ['KOHAT','TOGH-1','35002023','Pindi Road Highway Bust Stop','Adda',1,[]],
+  ['KOHAT','CANTT','35002034','Pindi Road MP Gate NADRA Centre Executive','Entrance Gate NADRA Centre',2,[]],
+  ['KOHAT','BILITANG','35005001','RHC Bilitang','Hospital',1,[]],
+  ['KOHAT','URBAN-5','35002029','Shaheen Bus Terminal Railway Station / New Khan Adda','Adda Adda',2,[]],
+  ['KOHAT','SHENDAND','35003001','Shendand Checkpost','FC Checkpost',1,[]],
+  ['KOHAT','SHERAKI','35003009','Sheraki Check Post','FC Checkpost',1,[]],
+  ['KOHAT','LACHI','35004002','Type-D Hospital Lachi','Hospital',1,[]],
+  ['LAKKIMRWT','KOTKASHMIR','36203015','BHU Bachkan BISP Survey center','Hospital',1,[]],
+  ['LAKKIMRWT','GHAZNIKHEL','36205003','BISP Center','Hospital',2,[]],
+  ['LAKKIMRWT','LAKKI','36202033','BISP Center','Market',2,[]],
+  ['LAKKIMRWT','SERAI NAURANG','36203019','CFC Nadra','CFC Nadra',2,[]],
+  ['LAKKIMRWT','TITERKHEL','36205010','Ghazi khel Adda','Adda',1,[]],
+  ['LAKKIMRWT','GHAZNIKHEL','36205003','Jabu khel adda Musafar Khana','Adda',2,[]],
+  ['LAKKIMRWT','SHEMALA','36204005','Jumma Khan Adda','Adda',1,[]],
+  ['LAKKIMRWT','RATAN ZAI','36204004','Masti khel Chowk','Adda',1,[]],
+  ['LAKKIMRWT','TAJORI','36205009','Nashunuma Center Tajori','Hospital',2,[]],
+  ['LAKKIMRWT','THAKHTIKHEL','36203021','Takhti khel Shahtora Checkpost','Checkpost',1,[]],
+  ['MALAKAND','Dargai','32002002','Army CP, Dargai','Checkpost',2,[139]],
+  ['MALAKAND','Batkhela Lower','32001004','Batkhela Bus Stand','Adda',1,[67]],
+  ['MALAKAND','Thana Khass','32003006','CH Thana','Hospital',1,[90]],
+  ['MALAKAND','Batkhela Lower','32001004','DHQ Hospital Batkhela','Hospital',5,[438]],
+  ['MALAKAND','Koper','32002006','Gudar Kale Checkpost','Inter District Checkpost',1,[200]],
+  ['MALAKAND','Sellai Patay','32001014','Kandao Checkpost','Inter district Checkpost',1,[48]],
+  ['MALAKAND','Sakhakot Jadeed','32002009','Khanano Chowk','Adda',2,[202]],
+  ['MALAKAND','Dargai','32002002','Muhaiman Women and Children Hospital','Pvt. Hospital',1,[81]],
+  ['MALAKAND','Heroshah','32002004','Quaidabad Checkpost','Inter District Checkpost',1,[93]],
+  ['MALAKAND','Palai','32003003','Shin Gat Palai Interchange','Toll Plaza',1,[56]],
+  ['MALAKAND','Dargai','32002002','THQ Hospital Dargai','Hospital',2,[217]],
+  ['MALAKAND','Batkhela Lower','32001004','Totakan Adda','Adda',1,[69]],
+  ['MALAKAND','Sakhakot Bandajat','32002008','Zarabad Levies Checkpost','Inter District Checkpost',1,[136]],
   ['MANSEHRA','Atthar Shisha','31402001','Bakriyal Chowk','Chowk',1,[78]],
   ['MANSEHRA','Balakot','31401001','Balakot Adda','Adda',1,[73]],
-  ['MANSEHRA','Bandi Shungli','31403001','Shungli Bazar','Market',1,[29]],
+  ['MANSEHRA','Garhi Habib Ullah','31401003','Barar Kot chowki','Police Check Post',1,[210]],
+  ['MANSEHRA','Battal','31404002','Battal Toll Plaza','Toll Plaza',1,[95]],
   ['MANSEHRA','City 2','31402010','Chakia Road','Adda',1,[51]],
+  ['MANSEHRA','Darband','31405002','Darband Adda','Adda',1,[25]],
+  ['MANSEHRA','Data','31402013','Datta Toll Plaza','Toll Plaza',2,[81]],
+  ['MANSEHRA','CITY NO 3','31402011','DHQ','Hospital',4,[451]],
   ['MANSEHRA','Dilbori','31403006','Dilbori Check Post','Check Post',1,[51]],
-  ['MANSEHRA','City No 4','31402012','Khawari Adda','Adda',1,[24]]
+  ['MANSEHRA','Labarkot','31402022','Forest Check Post','Check Post',1,[115]],
+  ['MANSEHRA','Garlot','31401004','Forest Check Post','Check Post',1,[164]],
+  ['MANSEHRA','City No 4','31402012','Khawari Adda','Adda',1,[24]],
+  ['MANSEHRA','Lassan Nawab','31402023','Lassan Nawab Adda','Adda',1,[80]],
+  ['MANSEHRA','CITY NO 1','31402009','Lorey Adda','Adda',5,[560]],
+  ['MANSEHRA','Nikka Pani','31405003','Nikka Pani Adda','Adda',1,[20]],
+  ['MANSEHRA','Hamsherian','31402015','Pano Interchange','Interchange',1,[77]],
+  ['MANSEHRA','Shinkiari','31404012','Shinkiari Adda','Adda',2,[294]],
+  ['MANSEHRA','Bandi Shungli','31403001','Shungli Bazar','Market',1,[29]],
+  ['MANSEHRA','Uggi','31403012','Uggi Adda','Adda',2,[75]],
+  ['MANSEHRA','CITY NO 3','31402011','Wagon Adda Abbotabad Road','Adda',1,[58]],
+  ['MARDAN','JALALA','34002006','BHU Jalala','Hospital',1,[]],
+  ['MARDAN','BARICHAM','34001008','DHQ','Hospital',1,[]],
+  ['MARDAN','BIKET GUNJ','34001011','Faryar Children Hospital','Hospital',1,[]],
+  ['MARDAN','GHALA DHER','34001024','Ghala Dher Check Post','Check Post (Entry Point)',1,[]],
+  ['MARDAN','BARICHAM','34001008','Gujju Khan Bazaar','Market',1,[]],
+  ['MARDAN','JALALA','34002006','Jalala Bazaar','Market',1,[]],
+  ['MARDAN','BABUZAI KATLANG','34004003','Katlang Adda/Bazaar','Adda',1,[]],
+  ['MARDAN','BIJLIGAR','34001010','Mardan Adda','Adda',5,[]],
+  ['MARDAN','BIKET GUNJ','34001011','Mardan Children Hospital','Hospital',1,[]],
+  ['MARDAN','PAT BABA','34002015','Meena Bazaar/Pat Baba Bazaar','Market',2,[]],
+  ['MARDAN','MOHABBAT ABAD','34001044','MMC Complex Mardan','Hospital',2,[]],
+  ['MARDAN','SHERGARH','34002019','RHC Shergarh','Hospital',1,[]],
+  ['MARDAN','PAT BABA','34002015','Saro Shah Adda','Adda',1,[]],
+  ['MARDAN','KODINAKA','34001036','Shankar Bazaar','Market',1,[]],
+  ['MARDAN','SHERGARH','34002019','Shergarh Bazaar','Market',1,[]],
+  ['MARDAN','DAMINI KOH','34002004','Takht Bai Bazaar','Market/Bus Stop',1,[]],
+  ['MARDAN','KATLANG KHAS','34004008','TDH Katland','Hospital',1,[]],
+  ['MARDAN','SHAHBAZ GARI','34003011','TDH Shahbaz Garhi (Narshak Nehar)','Market/Bus Stop',1,[]],
+  ['MARDAN','DAMINI KOH','34002004','THQ Takht Bai','Hospital',1,[]],
+  ['MOHMAND','EKKAGHUND','33502014','cfc/Nadra office Ekkaghund','cfc/nadra',1,[]],
+  ['MOHMAND','GHALLANAI','33503011','DHQ hospital Ghallanai','Hospital',1,[]],
+  ['MOHMAND','Juma khel','','Khapakh check post','check post',1,[]],
+  ['MOHMAND','KASSI','33503013','Nahqi Tunnel','Check post',1,[]],
+  ['NOWSHERA','AKORA KHATTAK','33203003','AKORA BAZAR','MARKET',1,[]],
+  ['NOWSHERA','AZA KHEL PAYAN','33202007','AZAKHEL PAYAN STOP','HIACE STOP',1,[]],
+  ['NOWSHERA','NIZAMPUR','33203013','BAZAR','MARKET/ ADDA',1,[]],
+  ['NOWSHERA','MANKI SHAREEF','33202029','CAT. D HOSPITAL MANKI SHAREEF','HOSPITAL',1,[]],
+  ['NOWSHERA','ZIARAT KAKA SAIB','33202047','CAT. D HOSPITAL ZKK','HOSPITAL',1,[]],
+  ['NOWSHERA','AKORA KHATTAK','33203003','CH AKORA','HOSPITAL',2,[]],
+  ['NOWSHERA','NOWSHERA CITY','33202036','DHQ HOSPITAL','HOSPITAL',2,[]],
+  ['NOWSHERA','NOWSHERA CANTT','33202048','FKYING COACH ADDA','ADDA',1,[]],
+  ['NOWSHERA','NOWSHERA CITY','33202036','HOSPITAL CHUNGI','CHUNGCHI STOP',1,[]],
+  ['NOWSHERA','JEHANGIRA','33203005','JEHANGIRA STOP','ADDA',2,[]],
+  ['NOWSHERA','RISALPUR CANTT','33202049','KABAR BAZAR','MARKET',1,[]],
+  ['NOWSHERA','KHAIRABAD','33203007','KHAIRABAD STOP','ADDA',1,[]],
+  ['NOWSHERA','JALOZAI','33204008','MAHAJAR BAZAR','MARKET',1,[]],
+  ['NOWSHERA','NOWSHERA CANTT','33202048','MAIN BUS ADDA','ADDA',1,[]],
+  ['NOWSHERA','BARA BANDA','33202010','MOTORWAY TOLL PLAZA','ADDA',1,[]],
+  ['NOWSHERA','PABBI','33204012','MRHSM- HOSPITAL','HOSPITAL',1,[]],
+  ['NOWSHERA','DERI KATI KHEL','33202021','NADRA OFFICE','NADRA OFFICE',1,[]],
+  ['NOWSHERA','JEHANGIRA','33203005','NADRA OFFICE','NADRA OFFICE',1,[]],
+  ['NOWSHERA','DAGAI','33204007','NADRA OFFICE','NADRA OFFICE',1,[]],
+  ['NOWSHERA','PABBI','33204012','PABBI BAZAR','MARKET',1,[]],
+  ['NOWSHERA','KABUL RIVER','33202021','QHAMC','HOSPITAL',2,[]],
+  ['NOWSHERA','AKBARPURA','33204001','RHC AKBARPURA','HOSPITAL',1,[]],
+  ['NOWSHERA','KHAIRABAD','33203007','RHC KHAIRABAD','HOSPITAL',1,[]],
+  ['NOWSHERA','NOWSHERA CANTT','33202048','SHAMA CHOWK','TAXI STAND',1,[]],
+  ['NOWSHERA','BARA BANDA','33202010','SHEERNY KOTAY STOP','ADDA',1,[]],
+  ['NOWSHERA','TARU JABBA','33204015','TARU JABBA STOP','ADDA',1,[]],
+  ['PESHAWAR','BARKI','33003003','[New spot to be confirmed by UCMO]','Adda',1,[]],
+  ['PESHAWAR','BORA','33003004','[New spot to be confirmed by UCMO]','Adda',1,[]],
+  ['PESHAWAR','CANTT WARD 1','33004003','[New spot to be confirmed by UCMO]','Market',1,[]],
+  ['PESHAWAR','CANTT WARD 3','33004005','[New spot to be confirmed by UCMO]','Market',1,[]],
+  ['PESHAWAR','KAKSHAL 2','33008008','Abdul Samad hospital','Hospital',1,[]],
+  ['PESHAWAR','KHALSA 1','33004017','Abtabad stand Haji camp adda','Adda',2,[]],
+  ['PESHAWAR','MEHAL TERAI 1','33004021','afghan colony','Adda',1,[]],
+  ['PESHAWAR','MASHOGAGAR','33005003','Afridi Road Shinwari Chock','Adda',1,[]],
+  ['PESHAWAR','BHANA MARI','33008002','AKBER MEDICAL CENTER','Hospital',1,[]],
+  ['PESHAWAR','ACHINI','33005001','Alhram town and Shah Mehmood hospital area landi bala','Hospital',1,[]],
+  ['PESHAWAR','SIKANDAR TOWN','33004028','Alkhidmat Hospital transit','Hospital',1,[]],
+  ['PESHAWAR','BHANA MARI','33008002','AMAN HOSPITAL','Hospital',1,[]],
+  ['PESHAWAR','LANDI ARBAB','33008009','AMEEN COLONY CHOWK','Adda',1,[]],
+  ['PESHAWAR','WAZIR BAGH','33008015','Baba G chowk','Adda',1,[]],
+  ['PESHAWAR','HAYAT ABAD 2','33004013','Bagh E Naran Phase 1','Park',1,[]],
+  ['PESHAWAR','URMAR BALA','33006013','Baghbanan camp bazar','Market',1,[]],
+  ['PESHAWAR','KAFOOR DHERI','33007008','Baghicha pull','Adda',1,[]],
+  ['PESHAWAR','HASAN GARHI 1','33004010','Bakhshu Pul Chowk','Adda',2,[]],
+  ['PESHAWAR','KANKOLA','33007010','Bakhshu pul kukar road','Adda',1,[]],
+  ['PESHAWAR','SHEIKH JUNAID ABAD','33008014','Banu baba jabbe wala','Adda',1,[]],
+  ['PESHAWAR','KANIZA','33007009','Barbar Stop','Adda',1,[]],
+  ['PESHAWAR','BADABER HUREZAI','33006003','Benazer Income Support Office Opposite Roshan Kababe','BISP Center',1,[]],
+  ['PESHAWAR','YAKATOOT 2','33008017','Beri Bagh','Park',1,[]],
+  ['PESHAWAR','SARBAND','33005006','BHU Bisp center area','Hospital',1,[]],
+  ['PESHAWAR','PAKHA GHULAM','33007017','Bhu Pakha ghulam','Hospital',1,[]],
+  ['PESHAWAR','PALOSI','33004023','BISP office darmange','BISP Center',1,[]],
+  ['PESHAWAR','SHAHI BAGH','33004027','BISP office, near Urmar ada, GT Road','BISP Center',1,[]],
+  ['PESHAWAR','MALAKANDHER','33004020','Board Bazar stop','Adda',1,[]],
+  ['PESHAWAR','UNIVERSITY TOWN','33004033','Board bazar under pass','Adda',1,[]],
+  ['PESHAWAR','UNIVERSITY TOWN','33004033','Board BRT station','Adda',1,[]],
+  ['PESHAWAR','SHEIKHAN','33005008','Bus adda mashokhel','Adda',1,[]],
+  ['PESHAWAR','SHAHEEN TOWN','33004026','CD Islamia college','Hospital',1,[]],
+  ['PESHAWAR','CANTT WARD 3','33004005','CGH','Hospital',1,[]],
+  ['PESHAWAR','MATTANI','33005004','CH Mattani','Hospital',1,[]],
+  ['PESHAWAR','MANDAI','33003002','CH shamshtoo roming team','Hospital',1,[]],
+  ['PESHAWAR','FAQIR ABAD','33004007','Chainchi addda','Adda',2,[]],
+  ['PESHAWAR','CHAMKANI','33006005','Chamkani bazar','Market',1,[]],
+  ['PESHAWAR','KANIZA','33007009','Charpariza Chowk','Adda',1,[]],
+  ['PESHAWAR','MEHAL TERAI 1','33004021','Charsada Adda','Adda / bus stop',1,[]],
+  ['PESHAWAR','SHEIKHAN','33005008','Chenchi adda','Adda',1,[]],
+  ['PESHAWAR','LANDI ARBAB','33008009','Chenchy Stop Mankroo','Adda',1,[]],
+  ['PESHAWAR','KAKSHAL 2','33008008','Child care center','Hospital',1,[]],
+  ['PESHAWAR','SUFAID DHERI','33004029','Chingchi Stop. Board Bazar','Adda',2,[]],
+  ['PESHAWAR','KARIM PURA','33004016','Chowk shadi peer','Adda',1,[]],
+  ['PESHAWAR','DERI BAGHBANAN','33008005','Chungi chowk adda','Adda',1,[]],
+  ['PESHAWAR','CANTT WARD 4','33004006','CMH Peshawar','Hospital',2,[]],
+  ['PESHAWAR','PISHTAKHARA','33005005','Custom Bazar','Market',1,[]],
+  ['PESHAWAR','SIKANDAR TOWN','33004028','Daewoo adda','Adda',1,[]],
+  ['PESHAWAR','SUREZAI PAYAN','33006012','Dandu phul surezai payan','Adda',1,[]],
+  ['PESHAWAR','HAZARKHWANI 2','33008007','Deer colony chaok','Adda',1,[]],
+  ['PESHAWAR','HAZARKHWANI 2','33008007','Dora Road Choak near to jamal university','Adda',1,[]],
+  ['PESHAWAR','BAZID KHEL','33005002','Dr Asad clinic','Hospital',1,[]],
+  ['PESHAWAR','SARBAND','33005006','Dr fate Muhammd clinic','Hospital',1,[]],
+  ['PESHAWAR','LAHORI','33004019','Dr Fazal Rabi Clinic','Hospital',1,[]],
+  ['PESHAWAR','GUNJ','33004009','Dr irfan nisar','Hospital',1,[]],
+  ['PESHAWAR','DERI BAGHBANAN','33008005','Dr Khalid mehmood clinic','Hospital',1,[]],
+  ['PESHAWAR','BAZID KHEL','33005002','Dr Mansoor clinic','Hospital',1,[]],
+  ['PESHAWAR','LAHORI','33004019','Dr Saeed ul Majeed Clinic','Hospital',1,[]],
+  ['PESHAWAR','GUNJ','33004009','Dr Saif ur Rehman','Hospital',1,[]],
+  ['PESHAWAR','LAHORI','33004019','Dr Sultan Mehmood Paracha Clinic','Hospital',1,[]],
+  ['PESHAWAR','NAHAQI','33007015','ESH Nahaqi','Hospital',1,[]],
+  ['PESHAWAR','SHAHEEN MUSLIM TWN1','33008012','Eye foundation Afridi Ghari','Hospital',1,[]],
+  ['PESHAWAR','LARAMA','33007013','Ezzat Khan Market New Ghari bazzar','Market',1,[]],
+  ['PESHAWAR','SIKANDAR TOWN','33004028','Faisal Movers','Adda',1,[]],
+  ['PESHAWAR','HASSAN KHEL','33003005','Faqir banrr','Adda',1,[]],
+  ['PESHAWAR','PAJAGI','33007016','Faqir Kaly Chowk','Adda',1,[]],
+  ['PESHAWAR','CANTT WARD 2','33004004','Fauji Foundation Hospital Paeds OPD','Hospital',1,[]],
+  ['PESHAWAR','PALOSI','33004023','Forest bazar','Market',1,[]],
+  ['PESHAWAR','SIKANDAR TOWN','33004028','General Hospital transit','Hospital',1,[]],
+  ['PESHAWAR','HAYAT ABAD 2','33004013','Ghani Bagh Phase 2 Near Dean\'s Heights','Market',1,[]],
+  ['PESHAWAR','MEHAL TERAI 2','33004022','Ghareeb abad','Adda',1,[]],
+  ['PESHAWAR','DEH BAHADAR','33008004','Ghari kamar din BRT stop','Adda / bus stop',1,[]],
+  ['PESHAWAR','JOGANI','33007007','Gharib abad changhoo ada','Adda',1,[]],
+  ['PESHAWAR','GUNJ','33004009','Gillani Chowk','Adda',1,[]],
+  ['PESHAWAR','ACHINI','33005001','Gillani Manzal area ,Sango Adda,Bajray stop.jangy chowk','Adda',1,[]],
+  ['PESHAWAR','KARIM PURA','33004016','Gohar Amin clinic','Hospital',1,[]],
+  ['PESHAWAR','PAKHA GHULAM','33007017','GT road ring road pull','Adda',1,[]],
+  ['PESHAWAR','HAZARKHWANI 1','33008006','Gujerabad Hazarkhuwani-1','Adda',1,[]],
+  ['PESHAWAR','MEHAL TERAI 2','33004022','Gulabad chowk','Adda',2,[]],
+  ['PESHAWAR','GULBAHAR','33004008','Gulbahar Market','Market',1,[]],
+  ['PESHAWAR','KAKSHAL 2','33008008','Guldara chowk','Adda',1,[]],
+  ['PESHAWAR','AKHOON ABAD','33008001','Gunj Adda','Adda',1,[]],
+  ['PESHAWAR','SUREZAI PAYAN','33006012','Haji mia nekh chock Surizai payan','Adda',1,[]],
+  ['PESHAWAR','LAHORI','33004019','Hashtnagri Police station Chowk','Adda',1,[]],
+  ['PESHAWAR','SUFAID DHERI','33004029','HBK Mall','Market',4,[]],
+  ['PESHAWAR','HAYAT ABAD 1','33004012','HMC','Hospital',13,[]],
+  ['PESHAWAR','LANDI ARBAB','33008009','Humyouna Chowk','Adda',1,[]],
+  ['PESHAWAR','KHALSA 1','33004017','IDH','Hospital',1,[]],
+  ['PESHAWAR','KHALSA 1','33004017','IDH','Hospital',1,[]],
+  ['PESHAWAR','PISHTAKHARA','33005005','Imtiaz Mega Mart','Market',3,[]],
+  ['PESHAWAR','FARIDI','33003001','Inamgul Chowk','Adda',1,[]],
+  ['PESHAWAR','SHAHI BAGH','33004027','Irfan General Hospital, Charsada road','Hospital',1,[]],
+  ['PESHAWAR','GULBAHAR','33004008','Ishrat Cinema chowk','Adda',1,[]],
+  ['PESHAWAR','TEHKAL BALA','33004030','Jahangir plaza, arbab road stop, saif tower','Adda',1,[]],
+  ['PESHAWAR','KHALSA 2','33004018','Jahgeer Chowk','Adda',1,[]],
+  ['PESHAWAR','HAZARKHWANI 1','33008006','Jamil chowk','Adda',1,[]],
+  ['PESHAWAR','KARIM PURA','33004016','Janda bazar','Market',1,[]],
+  ['PESHAWAR','DEH BAHADAR','33008004','Javed Abad chenchi stop','Adda / bus stop',1,[]],
+  ['PESHAWAR','KHALSA 1','33004017','Kainat stand Haji camp adda','Adda',2,[]],
+  ['PESHAWAR','KAKSHAL','33004015','Kakshal stop','Adda',1,[]],
+  ['PESHAWAR','MATTANI','33005004','Kala khel Ada','Adda',1,[]],
+  ['PESHAWAR','KARIM PURA','33004016','Karimpura chowk','Adda',1,[]],
+  ['PESHAWAR','HAYAT ABAD 1','33004012','Karkhano BRT stop','Adda',1,[]],
+  ['PESHAWAR','GULBELA','33007005','KARYANA ROAD','Adda',1,[]],
+  ['PESHAWAR','HAZARKHWANI 1','33008006','Khasany house','Adda',1,[]],
+  ['PESHAWAR','MERA KACHORI','33006007','Khatme Nabuwat chowk Malogo','Adda',1,[]],
+  ['PESHAWAR','MERA KACHORI','33006007','Khtako Pull Ar Camp','Adda',1,[]],
+  ['PESHAWAR','CANTT WARD 5','33008003','Khyber Market clinics','Hospital',4,[]],
+  ['PESHAWAR','LALA KALAY','33007012','Kjhoor masjid lala kalay','Adda',1,[]],
+  ['PESHAWAR','DEH BAHADAR','33008004','Kohat ada (several stands, double shift)','Adda',13,[]],
+  ['PESHAWAR','MASHOGAGAR','33005003','Kohat Road Zangali Bazzar','Market',1,[]],
+  ['PESHAWAR','KOHI','33003006','Kohi stop','Adda',1,[]],
+  ['PESHAWAR','UNIVERSITY TOWN','33004033','KTH','Hospital',14,[]],
+  ['PESHAWAR','UNIVERSITY TOWN','33004033','KTH BRT','Adda',1,[]],
+  ['PESHAWAR','TEHKAL BALA','33004030','Kuwait teaching hospital','Hospital',1,[]],
+  ['PESHAWAR','HAYAT ABAD 2','33004013','Ladies Park Near Nawab Market Phase 6','park',1,[]],
+  ['PESHAWAR','SIKANDAR TOWN','33004028','Lahore Adda','Adda',2,[]],
+  ['PESHAWAR','SUFAID DHERI','33004029','Landhi Kandhi Bazar','Market',2,[]],
+  ['PESHAWAR','SHAHEEN MUSLIM TWN1','33008012','Landi bazar','Market',2,[]],
+  ['PESHAWAR','SHAHEEN MUSLIM TWN2','33008013','Landy bazar shaheen Muslim Town','Market',1,[]],
+  ['PESHAWAR','ANDERSHEHER','33004001','LRH','Hospital',13,[]],
+  ['PESHAWAR','HAYAT ABAD 1','33004012','Mall of Hayatabad BRT stop','Adda',1,[]],
+  ['PESHAWAR','MALAKANDHER','33004020','MAP Hospital Khalid abad','Hospital',1,[]],
+  ['PESHAWAR','PAJAGI','33007016','Maqsood Abad Chowk','Adda',1,[]],
+  ['PESHAWAR','SIKANDAR TOWN','33004028','Masjid Noor Area','Adda',1,[]],
+  ['PESHAWAR','MATHRA','33007014','Mathra Thana Chowk','Adda',1,[]],
+  ['PESHAWAR','MERA SUREZAI PAYAN','33006008','Matti bachi chowk','Adda',1,[]],
+  ['PESHAWAR','NOTHIA JADEED','33008010','Miskin Abad chok','Adda',1,[]],
+  ['PESHAWAR','MEHAL TERAI 2','33004022','MMC Evening','Hospital',1,[]],
+  ['PESHAWAR','MEHAL TERAI 2','33004022','MMC morning','Hospital',1,[]],
+  ['PESHAWAR','SHAHI BAGH','33004027','Molvi Ji Hospital','Hospital',2,[]],
+  ['PESHAWAR','MATHRA','33007014','Mulazai Chowk transit point','Adda',1,[]],
+  ['PESHAWAR','REGI','33004025','Mulazi chokw','Adda',1,[]],
+  ['PESHAWAR','NOTHIA JADEED','33008010','Muslim abad chok','Adda',1,[]],
+  ['PESHAWAR','KHAZANA','33007011','Muslim Abad Chowk','Adda',1,[]],
+  ['PESHAWAR','SUFAID DHERI','33004029','Muzaffar Abad. Raksho Pull','Adda',1,[]],
+  ['PESHAWAR','CANTT WARD 1','33004003','Nadara office Dense plaza','NADRA office',1,[]],
+  ['PESHAWAR','PAKHA GHULAM','33007017','Nadra office','NADRA office',1,[]],
+  ['PESHAWAR','WAZIR BAGH','33008015','Nadra office','NADRA office',1,[]],
+  ['PESHAWAR','TEHKAL PAYAN','33004031','Nadra office tehkal payan','NADRA office',1,[]],
+  ['PESHAWAR','GULBELA','33007005','Naguman Chowk','Adda',1,[]],
+  ['PESHAWAR','MALAKANDHER','33004020','Naseer hospital','Hospital',1,[]],
+  ['PESHAWAR','LALA KALAY','33007012','Nasir pur chok near Hira standard school','Adda',1,[]],
+  ['PESHAWAR','HAYAT ABAD 2','33004013','Nawab Market Phase 6','Market',1,[]],
+  ['PESHAWAR','SULEMAN KHEIL','33005009','Nehar Ghara','Adda',1,[]],
+  ['PESHAWAR','MERA KACHORI','33006007','New City Home','Adda',1,[]],
+  ['PESHAWAR','KHALSA 1','33004017','Niazi adda','Adda',2,[]],
+  ['PESHAWAR','URMAR BALA','33006013','Nusrat mena','Adda',1,[]],
+  ['PESHAWAR','HAYAT ABAD 1','33004012','NWGH','Hospital',1,[]],
+  ['PESHAWAR','HAYAT ABAD 1','33004012','NWTH','Hospital',1,[]],
+  ['PESHAWAR','GARHI SHER DAD','33007004','Opd Cat d hospital gara tajik','Hospital',1,[]],
+  ['PESHAWAR','SHAHI BAGH','33004027','Pajaggi Suzuki Ada, Charganu Chowk','Adda',1,[]],
+  ['PESHAWAR','PALOSI','33004023','Palosi adda','Adda',1,[]],
+  ['PESHAWAR','JOGANI','33007007','Parchaway bazzar','Market',1,[]],
+  ['PESHAWAR','SUREZAI PAYAN','33006012','Parghara chock surezai payan','Adda',1,[]],
+  ['PESHAWAR','MARYAM ZAI','33006006','Pasani Bazar','Market',1,[]],
+  ['PESHAWAR','TUKHTABAD','33007021','Peads OPD RHC Tukhtabad','Hospital',1,[]],
+  ['PESHAWAR','SIKANDAR TOWN','33004028','Peeragaib','Adda',1,[]],
+  ['PESHAWAR','ADEZAI','33006001','Peerano stop','Adda',1,[]],
+  ['PESHAWAR','URMAR PAYAN','33006015','Peshawar adda','Adda',1,[]],
+  ['PESHAWAR','HAZARKHWANI 2','33008007','Peshawar model dispensary','Hospital',1,[]],
+  ['PESHAWAR','PALOSI','33004023','Peshwar zoo palosi','Park',1,[]],
+  ['PESHAWAR','HAYAT ABAD 1','33004012','PGH evening','Hospital',1,[]],
+  ['PESHAWAR','HAYAT ABAD 1','33004012','PGH morning','Hospital',1,[]],
+  ['PESHAWAR','MUSAZAI','33006009','Phandu Baba Zyarat Bazar','Market',1,[]],
+  ['PESHAWAR','MUSAZAI','33006009','PHANDU CHOWK 1','Adda',2,[]],
+  ['PESHAWAR','MATHRA','33007014','Pirbala chowk transit site','Adda',1,[]],
+  ['PESHAWAR','HASAN GARHI 2','33004011','Prime Hospital Warsak Road','Hospital',1,[]],
+  ['PESHAWAR','CANTT WARD 3','33004005','R sheen','Market',1,[]],
+  ['PESHAWAR','ASIA DABGARI','33004002','Ramdas bazar','Market',2,[]],
+  ['PESHAWAR','YAKATOOT 3','33008018','Rasheed Ghari Bazar','Market',1,[]],
+  ['PESHAWAR','REGI','33004025','Regi RHC','Hospital',1,[]],
+  ['PESHAWAR','BADABER MARYAMZAI','33006004','RHC Badber OpD','Hospital',1,[]],
+  ['PESHAWAR','MATHRA','33007014','Rhc putwar transit point','Hospital',1,[]],
+  ['PESHAWAR','HAYAT ABAD 1','33004012','RMC','Hospital',1,[]],
+  ['PESHAWAR','HAYAT ABAD 1','33004012','RMI','Hospital',1,[]],
+  ['PESHAWAR','CANTT WARD 3','33004005','Sadar BRT station','Adda',1,[]],
+  ['PESHAWAR','HAZARKHWANI 2','33008007','Sadozai Muhallah tebian','Adda',1,[]],
+  ['PESHAWAR','PAKHA GHULAM','33007017','Samar Bagh road haji momand qala chowk','Adda',1,[]],
+  ['PESHAWAR','KHALSA 1','33004017','Sania express','Adda',2,[]],
+  ['PESHAWAR','MEHAL TERAI 1','33004021','Sardar Ahmad Jan','Adda',1,[]],
+  ['PESHAWAR','KHALSA 2','33004018','Sardar colony, budni pull','Adda',1,[]],
+  ['PESHAWAR','ASIA DABGARI','33004002','Sarki gate','Adda',1,[]],
+  ['PESHAWAR','KHALSA 1','33004017','Sawabi stand Haji camp adda','Adda',2,[]],
+  ['PESHAWAR','SHEIKH MOHAMMADI','33005007','Sefan kohat road','Adda',1,[]],
+  ['PESHAWAR','KARIM PURA','33004016','Seikhjan','Adda',1,[]],
+  ['PESHAWAR','SHAHI BAGH','33004027','Shabqadar ada, Mirch Mandi, oppoto Shalimar park','Park',1,[]],
+  ['PESHAWAR','KAFOOR DHERI','33007008','Shagi tana ledez markit','Market',1,[]],
+  ['PESHAWAR','NAHAQI','33007015','Shahalam Pull','Adda',1,[]],
+  ['PESHAWAR','SHAHI BALA','33007020','Shahi Bala ada','Adda',1,[]],
+  ['PESHAWAR','SHEIKHAN','33005008','Sheikhan chowk','Adda',1,[]],
+  ['PESHAWAR','REGI','33004025','Shendi chowk','Adda',1,[]],
+  ['PESHAWAR','ACHINI','33005001','Shinwari masjid area and Miangano Quarter area','Adda',1,[]],
+  ['PESHAWAR','URMAR MIANA','33006014','Shpano Garhi Chowk','Adda',1,[]],
+  ['PESHAWAR','SHAHEEN MUSLIM TWN1','33008012','Sir Syed chowk','Adda',1,[]],
+  ['PESHAWAR','BADABER MARYAMZAI','33006004','Speen jumat','Adda',1,[]],
+  ['PESHAWAR','MEHAL TERAI 1','33004021','speen jumat','Adda',1,[]],
+  ['PESHAWAR','SHEIKH MOHAMMADI','33005007','Sry Ada','Adda',1,[]],
+  ['PESHAWAR','HAYAT ABAD 2','33004013','Super Market Phase 1','Market',1,[]],
+  ['PESHAWAR','KANKOLA','33007010','Suzki ada abdurrahima stop','Adda',1,[]],
+  ['PESHAWAR','SHAHEEN MUSLIM TWN2','33008013','Taaj chowk shah dand','Adda',1,[]],
+  ['PESHAWAR','URMAR PAYAN','33006015','Tango Adda','Adda',1,[]],
+  ['PESHAWAR','LALA KALAY','33007012','Tarnab faram chok','Adda',1,[]],
+  ['PESHAWAR','MASHOGAGAR','33005003','Telaband Road Qazi Abad','Adda',1,[]],
+  ['PESHAWAR','SUREZAI BALA','33006011','Telabnd inzary','Adda',1,[]],
+  ['PESHAWAR','KHALSA 1','33004017','Torkham stand Haji camp adda','Adda',2,[]],
+  ['PESHAWAR','UNIVERSITY TOWN','33004033','Town Children Hospital','Hospital',1,[]],
+  ['PESHAWAR','CANTT WARD 1','33004003','Trade center Sonheri masjid Road','Market',1,[]],
+  ['PESHAWAR','KHALSA 1','33004017','U-tong stand Haji camp adda','Adda',2,[]],
+  ['PESHAWAR','SHERAKERA','33006010','umita chock kala khel road','Adda',1,[]],
+  ['PESHAWAR','YAKATOOT 3','33008018','Wazir Bagh park','Park',1,[]],
+  ['PESHAWAR','CHAGARMATI','33007002','Wisal market chaghar matti main bazar','Market',1,[]],
+  ['PESHAWAR','MEHAL TERAI 1','33004021','yousaf abad','Adda',1,[]],
+  ['PESHAWAR','URMAR PAYAN','33006015','Zalozo pul','Adda',1,[]],
+  ['PESHAWAR','MERA SUREZAI PAYAN','33006008','Zandai sar','Adda',1,[]],
+  ['PESHAWAR','YAKATOOT 1','33008016','Zrgarbad + khanmast Rood','Adda',1,[]],
+  ['SWAT','BARIKOT','32403001','BARIKOT BUS STAND','Adda',1,[]],
+  ['SWAT','BAR ABAKHIEL','32405001','CHAKDARA/ DADAHARA BUS STAND','Adda',1,[]],
+  ['SWAT','QAMBER','32401012','FAISAL MOVERS/DAEWOO','Adda',1,[]],
+  ['SWAT','CHARBAGH','32404001','FATIMA SHAFI HOSPITAL','Hospital',1,[]],
+  ['SWAT','QAMBER','32401012','GENERAL BUS STAND','Adda',1,[]],
+  ['SWAT','SHAMOZAI','32403004','GORHA CHECKPOST SHAMOZAI','Other (Check Post)',1,[]],
+  ['SWAT','AMANKOT','32401002','ISLAMPUR BUS STAND MAKANBAGH','Adda',1,[]],
+  ['SWAT','BANR INGHARO DERAI','32401003','KABAL BUS STAND','Adda',1,[]],
+  ['SWAT','BAR ABAKHIEL','32405001','KABAL CHOWK','Adda',1,[]],
+  ['SWAT','KOTA','32403003','LANDAKAY CHECK POST ENTRANCE','Other (Check Post)',1,[]],
+  ['SWAT','KOTA','32403003','LANDAKAY CHECK POST EXIT','Other (Check Post)',1,[]],
+  ['SWAT','SHAHDARA NAWAKELAY','32401016','MAIN CHARBAGH BUS STAND','Adda',1,[]],
+  ['SWAT','MANGLAWAR','32401010','MALAMJABA CHOWK','Adda',1,[]],
+  ['SWAT','BARIKOT','32403001','PIRBABA /NAJIGRAM STAND','Adda',1,[]],
+  ['SWAT','KISHAWRA','32404003','POLICE CHECK POINT KISHWARA','Other (Check Post)',1,[]],
+  ['SWAT','ISLAMPUR','32401006','POLICE CHECK POST KOKARAI','Other (Check Post)',1,[]],
+  ['SWAT','SAIDU SHARIF','32401015','SGTH (ENTRANCE GATE)','Hospital',1,[]],
+  ['SWAT','SAIDU SHARIF','32401015','SGTH CENTRAL (LABOUR ROOM)','Hospital',1,[]],
+  ['SWAT','SAIDU SHARIF','32401015','SGTH CENTRAL (MAIN GATE)','Hospital',1,[]],
+  ['SWAT','SAIDU SHARIF','32401015','SGTH MAIN (PEADS OPD)','Hospital',1,[]],
+  ['SWAT','GULKADA','32401005','SHAH SULTANA HOSPITAL','Hospital',1,[]],
+  ['SWAT','KOTA','32403003','SHAMOZAI CHECK POINT ENTRANCE','Other (Check Post)',1,[]],
+  ['SWAT','KISHAWRA','32404003','SPINA OBA MALAM JABBA ENTRY POINT','Other (Entry Point)',1,[]],
+  ['SWAT','BARIKOT','32403001','THQ BARIKOT','Hospital',1,[]],
+  ['SWAT','BAR ABAKHIEL','32405001','THQ HOPSITAL KABAL','Hospital',1,[]]
  ]
 };
 function cdTranScoped(){
@@ -27144,16 +27619,19 @@ function cdRenderTran(){
  const done=reg.filter(isDone),rest=reg.filter(r=>!isDone(r));
  const bT=b=>reg.filter(r=>r[3]===b).reduce((a,r)=>a+r[1],0),bM=b=>reg.filter(r=>r[3]===b).reduce((a,r)=>a+r[2],0);
  const tT=reg.reduce((a,r)=>a+r[1],0),tM=reg.reduce((a,r)=>a+r[2],0);
- const spT=sp.reduce((a,r)=>a+r[5],0),dT=sp.reduce((a,r)=>a+r[6].reduce((x,v)=>x+v,0),0);
- const dayN=sp.length?Math.max.apply(null,sp.map(r=>r[6].length)):0;
- el('cdTranCnt').textContent=reg.length+' district lines \u00b7 '+sp.length+' approved spots';
+ const filed=sp.filter(r=>r[6].length);
+ const spT=sp.reduce((a,r)=>a+r[5],0),fT=filed.reduce((a,r)=>a+r[5],0);
+ const dT=filed.reduce((a,r)=>a+r[6].reduce((x,v)=>x+v,0),0);
+ const dayN=filed.length?Math.max.apply(null,filed.map(r=>r[6].length)):0;
+ const fdv=[...new Set(filed.map(r=>r[0]))];
+ el('cdTranCnt').textContent=reg.length+' district lines \u00b7 '+sp.length+' approved spots \u00b7 '+filed.length+' filed';
  el('cdTranSrc').textContent='register read '+CTRAN.read;
  el('cdTranKpis').innerHTML=
   cdKpi('Approved transit teams',fmt(tT),fmt(bT('MT'))+' on the 6-extra-day MT schedule \u00b7 '+fmt(bT('SMT'))+' on the 3-extra-day SMT/CBV schedule')
  +cdKpi('Team members',fmt(tM),'as listed against the '+reg.length+' district lines')
  +cdKpi('Lines marked done',fmt(done.length)+' / '+reg.length,rest.length?rest.map(r=>DNAME(r[0])+' \u201c'+r[4]+'\u201d').join(' \u00b7 '):'every line marked done')
- +cdKpi('Spots with coverage filed',fmt(sp.length),sp.length?(DNAME(sp[0][0])+' \u00b7 day '+dayN+' of 10 filed'):'none in this scope')
- +cdKpi('Coverage recorded so far',sp.length?fmt(dT):'\u2013',spT?((dT/spT).toFixed(1)+' per team \u00b7 '+fmt(spT)+' teams at the spots'):'no spot has filed a figure');
+ +cdKpi('Spots with coverage filed',fmt(filed.length)+' / '+fmt(sp.length),filed.length?(fdv.length+' district'+(fdv.length===1?'':'s')+' \u00b7 day '+dayN+' of 10 filed'):'none in this scope')
+ +cdKpi('Coverage recorded so far',filed.length?fmt(dT):'\u2013',fT?((dT/fT).toFixed(1)+' per team \u00b7 '+fmt(fT)+' teams at the filed spots'):'no spot has filed a figure');
  const regRows=reg.map(r=>({d:r[0],b:r[3],t:r[1],m:r[2],s:r[4]}));
  drawTable('tCDayT1',[
   {k:'d',l:'District',f:r=>'<b>'+esc(DNAME(r.d))+'</b>'},
@@ -27163,7 +27641,8 @@ function cdRenderTran(){
   {k:'s',l:'Status (register cell)',f:r=>esc(r.s)}
  ],regRows,'t',-1,'No transit line matches this scope',
   {cell:{d:'Total \u2014 '+regRows.length+' district lines',b:'',t:fmt(tT),m:fmt(tM),s:''}});
- const spRows=sp.map(r=>{const o={d:r[0],u:r[1],c:r[2],sp:r[3],ty:r[4],t:r[5]};
+ const spOrd=sp.slice().sort((a,b)=>(b[6].length?1:0)-(a[6].length?1:0)); /* filed spots first, register order kept inside each group */
+ const spRows=spOrd.map(r=>{const o={d:r[0],u:r[1],c:r[2],sp:r[3],ty:r[4],t:r[5]};
   for(let i=0;i<10;i++)o['d'+(i+1)]=r[6][i]!=null?r[6][i]:null;
   o.tot=r[6].reduce((a,v)=>a+v,0);return o;});
  const cols=[{k:'sp',l:'Approved spot',f:r=>'<b>'+esc(r.sp)+'</b>'},
@@ -27172,13 +27651,13 @@ function cdRenderTran(){
   {k:'t',l:'Teams',n:1,f:r=>fmt(r.t)}];
  for(let i=1;i<=10;i++)cols.push({k:'d'+i,l:'Day '+i,n:1,f:r=>r['d'+i]==null?'\u2013':fmt(r['d'+i])});
  cols.push({k:'tot',l:'Total',n:1,f:r=>'<b>'+fmt(r.tot)+'</b>'});
- const cTot={cell:{sp:'Total \u2014 '+sp.length+' spots',ty:'',u:'',t:fmt(spT)}};
+ const cTot={cell:{sp:'Total \u2014 '+fmt(sp.length)+' approved spots ('+fmt(filed.length)+' filed)',ty:'',u:'',t:fmt(spT)}};
  for(let i=1;i<=10;i++)cTot.cell['d'+i]=sp.some(r=>r[6][i-1]!=null)?fmt(sp.reduce((a,r)=>a+(r[6][i-1]||0),0)):'';
  cTot.cell.tot=sp.length?fmt(dT):'';
  drawTable('tCDayT2',cols,spRows,'tot',-1,'No approved spot matches this scope',cTot);
  el('cdTranCap').innerHTML='<b>What this is.</b> The register approves '+fmt(tT)+' transit teams ('+fmt(tM)+' members) for the 10-day SIA: '
   +fmt(bT('MT'))+' teams on the 6-extra-day MT schedule in '+reg.filter(r=>r[3]==='MT').length+' districts, and '+fmt(bT('SMT'))+' on the 3-extra-day SMT/CBV schedule in '+reg.filter(r=>r[3]==='SMT').map(r=>DNAME(r[0])).join(' and ')+'. '
-  +(sp.length?('Day-wise coverage has been filed for '+sp.length+' spots, all in '+DNAME(sp[0][0])+': '+fmt(spT)+' teams recording '+fmt(dT)+' on day '+dayN+' ('+(dT/spT).toFixed(1)+' per team). '):'No spot has filed a coverage figure yet. ')
+  +(filed.length?('Day-wise coverage is filed at '+fmt(filed.length)+' of '+fmt(sp.length)+' approved spots, in '+fdv.length+' district'+(fdv.length===1?'':'s')+' ('+fdv.map(DNAME).join(', ')+'): '+fmt(fT)+' teams recorded '+fmt(dT)+' on day '+dayN+' ('+(dT/fT).toFixed(1)+' per team), and the remaining spots stay blank until they file. '):'No spot has filed a coverage figure yet. ')
   +'The status column is the register\u2019s own cell, shown as written'+(rest.length?' \u2014 '+rest.map(r=>DNAME(r[0])+', \u201c'+r[4]+'\u201d').join('; ')+'.':'.')
   +' These are the register\u2019s spot figures, not the portal\u2019s district coverage, so they are kept out of the table above and never added into it. Source: the owner-shared \u201c10 days SIA Transit\u201d spreadsheet, both tabs, read '+CTRAN.read+'.';
 }
@@ -27327,6 +27806,17 @@ function cdDlBars(){
   cdDlBar(sv,'Download map:',[['png','PNG'],['jpg','JPG']],kd=>cdMapDownload(kd,k));
  });
 }
+function cdDayKpi(tg,vo){
+ const D=8,n=CDY.dayBasis;if(!(n>=1)||!(n<=D)||!tg)return '';
+ const plan=tg*n/D,pace=plan?vo/plan*100:null,gap=vo-plan,rem=D-n;
+ const need=rem>0&&gap<0?Math.ceil(-gap/rem):null;
+ return cdKpi('Coverage vs day-'+n+' plan',pace==null?'\u2013':'<b>'+pace.toFixed(1)+'%</b>',
+  cdNum(vo)+' of '+cdNum(Math.round(plan))+' children planned by day '+n+' \u00b7 '
+  +(gap>=0?fmt(Math.round(gap))+' ahead':'<b>'+fmt(Math.round(-gap))+'</b> behind')
+  +(need!=null?' \u00b7 '+fmt(need)+' a day needed over the '+rem+' remaining days':'')
+  +(n>(CDLIVE.day||1)?' \u00b7 the filed figure is day '+(CDLIVE.day||1)+' of the campaign':'')
+  +' \u00b7 daily share '+n+'/'+D+', an even split of the 5-active + 3-catch-up schedule');
+}
 function cdRenderKpis(R){
  const box=el('cdKpis');if(!box)return;
  const S=f=>R.reduce((a,r)=>a+(f(r)||0),0);
@@ -27338,6 +27828,7 @@ function cdRenderKpis(R){
  box.innerHTML=
   cdKpi('Districts in view',String(R.length),'of '+cdDistBase().length+' \u00b7 '+fmt(ucp)+' UCs in the campaign register'+(notStarted?' \u00b7 <b>'+notStarted+'</b> with no child vaccinated yet':''))
  +cdKpi('Coverage of overall target',cov==null?'\u2013':'<b>'+cov.toFixed(2)+'%</b>',cdNum(vo)+' of '+cdNum(tg)+' \u00b7 the portal\u2019s own coverage figure')
+ +(isDec?cdDayKpi(tg,vo):'')
  +cdKpi('UCs started vaccination',usOn?(us==null?'\u2013':fmt(us)):'\u2013',usOn?('of '+fmt(ucp)+' UCs'+ (isDec?' \u00b7 typed in the district morning report; a dash there means not typed':' \u00b7 UCs carrying a vaccination figure')):((typeof MDLIVE!=='undefined'&&MDLIVE&&Object.keys(MDLIVE.raw||{}).length)?'the district morning sheet is read but no district has typed its UCs-started count yet':'waiting on the district morning sheet; it is read automatically, or open Morning deployment to read it now'))
  +cdKpi('Children still missed',fmt(sm),(hht?'<b>'+(sm/hht*100).toFixed(2)+'%</b> of the household (MP) target \u00b7 ':'')+'as filed at the end of '+(isDec?'day '+(CDLIVE.day||1):'the round'))
  +cdKpi('Still not available (NA)',fmt(sna),sm?(''+(sna/sm*100).toFixed(1)+'% of the children still missed'):'')
@@ -27889,7 +28380,7 @@ async function cdWorkbook(){
   cdXlHead(wt,'Special approved transit teams \u2014 register','Owner-shared \u201c10 days SIA Transit\u201d spreadsheet, both tabs, read '+CTRAN.read+'. '+tr.reg.length+' district lines in scope.');
   cdXlTbl(wt,['District','Schedule','Teams','Members','Status'],tr.reg.map(r=>[DNAME(r[0]),r[3]==='MT'?'6 extra days \u2014 MT areas':'3 extra days \u2014 SMT/CBV areas',r[1],r[2],r[4]]));
   const wts=wb.addWorksheet('Transit spot coverage');
-  cdXlHead(wts,'Day-wise coverage at the approved transit spots',tr.spots.length+' spots in scope \u00b7 a blank day is one the register has not filed yet');
+  cdXlHead(wts,'Day-wise coverage at the approved transit spots',tr.spots.length+' approved spots in scope \u00b7 '+tr.spots.filter(r=>r[6].length).length+' with a day filed \u00b7 a blank day is one the register has not filed yet');
   {const H2=['District','UC','UC code','Spot','Type','Teams'];
    for(let i=1;i<=10;i++)H2.push('Day '+i);
    H2.push('Total');
@@ -28019,14 +28510,17 @@ async function cdDeck(){
    const isD=r=>/^\s*done\s*$/i.test(r[4]);
    const doneN=reg.filter(isD).length,rest=reg.filter(r=>!isD(r));
    const bT=b=>reg.filter(r=>r[3]===b).reduce((a,r)=>a+r[1],0),bM=b=>reg.filter(r=>r[3]===b).reduce((a,r)=>a+r[2],0);
-   const spT=sp.reduce((a,r)=>a+r[5],0),dT=sp.reduce((a,r)=>a+r[6].reduce((x,v)=>x+v,0),0);
-   const dayN=sp.length?Math.max.apply(null,sp.map(r=>r[6].length)):0;
+   const filed=sp.filter(r=>r[6].length);
+   const fT=filed.reduce((a,r)=>a+r[5],0);
+   const dT=filed.reduce((a,r)=>a+r[6].reduce((x,v)=>x+v,0),0);
+   const dayN=filed.length?Math.max.apply(null,filed.map(r=>r[6].length)):0;
+   const fdv=[...new Set(filed.map(r=>r[0]))];
    sl=p.addSlide();sl.background={color:'FFFFFF'};
    head(sl,'Special approved transit teams','Owner-shared \u201c10 days SIA Transit\u201d register \u00b7 read '+CTRAN.read+' \u00b7 '+cdScopeLabel());
    sl.addTable([['Schedule','Teams','Members'],['6 extra days \u2014 MT areas',fmt(bT('MT')),fmt(bM('MT'))],['3 extra days \u2014 SMT/CBV areas',fmt(bT('SMT')),fmt(bM('SMT'))],['Total approved',fmt(bT('MT')+bT('SMT')),fmt(bM('MT')+bM('SMT'))]],
     {x:0.6,y:1.4,w:5.9,fontFace:F,fontSize:12,color:DARK,border:{type:'solid',color:'E2E8F0',pt:0.5},rowH:0.44,fill:{color:'FFFFFF'},align:'left'});
    sl.addText('Day-wise coverage at the approved spots',{x:0.6,y:3.55,w:5.9,h:0.32,fontFace:F,fontSize:12,bold:true,color:TEAL});
-   sl.addText(sp.length?(sp.length+' spots \u00b7 '+fmt(spT)+' teams \u00b7 '+fmt(dT)+' recorded on day '+dayN+' ('+(dT/spT).toFixed(1)+' per team)\nAll in '+DNAME(sp[0][0])):'No spot coverage filed yet',
+   sl.addText(filed.length?(fmt(filed.length)+' of '+fmt(sp.length)+' approved spots \u00b7 '+fmt(fT)+' teams \u00b7 '+fmt(dT)+' recorded on day '+dayN+' ('+(dT/fT).toFixed(1)+' per team)\nIn '+fdv.map(DNAME).join(', ')):'No spot coverage filed yet',
     {x:0.6,y:3.9,w:5.9,h:1.1,fontFace:F,fontSize:11.5,color:DARK,valign:'top'});
    sl.addText('The register',{x:6.9,y:1.4,w:5.85,h:0.32,fontFace:F,fontSize:12,bold:true,color:TEAL});
    sl.addText(reg.length+' district lines: '+doneN+' marked done, '+rest.length+' not ('+rest.map(r=>DNAME(r[0])+', \u201c'+r[4]+'\u201d').join('; ')+').',
@@ -28040,7 +28534,7 @@ async function cdDeck(){
    (isDec?'Coverage and still missed: EOC Reports Campaign Coverage, district view, read '+CDLIVE.read+'; filing continues through the day.':'Coverage and still missed: complete SNID Nov-2026 UC-wise admin table, rolled up to district.')+'\n\n'
    +'Same-day household coverage = houses visited \u00f7 houses planned today, the coverage read\u2019s own daily columns.\n\n'
    +'ICM clusters and recall: IDIMS form 11; MPQA checklist: the campaign checklist; team, fixed-site, transit and supervisor monitoring: NEOC intra-campaign exports of 12-Dec-2026 19:09\u201319:11 PKT; UCs started: the district morning sheet.\n\n'
-   +'Special approved transit teams: the owner-shared \u201c10 days SIA Transit\u201d spreadsheet (approved teams and district-wise tabs), read '+CTRAN.read+'; day-wise coverage has been filed for the Mansehra spots only so far.\n\n'
+   +'Special approved transit teams: the owner-shared \u201c10 days SIA Transit\u201d spreadsheet (approved teams and district-wise tabs), read '+CTRAN.read+'; at day 1, '+fmt(CTRAN.spots.filter(r=>r[6].length).length)+' of '+fmt(CTRAN.spots.length)+' approved spots had filed a coverage figure.\n\n'
    +'Still missed = still not available + still refusals + leftover. Coverage = vaccinated \u00f7 overall target.\n\n'
    +'Peshawar and Khyber run the 0\u201310 extended band this round; every other district is under-5. Their denominators are never added into one total.\n\n'
    +'Made '+cdStamp()+' \u00b7 KP Polio and Synergy Dashboard',
@@ -28564,11 +29058,11 @@ function renderCDay(){
  if(!el('cdKpis'))return;
  if(typeof mdpFeedMaybe==='function'){try{mdpFeedMaybe();}catch(e){}}
  try{
-  cdFillCamp();cdFillDiv();cdFillRank();cdPaintBtns();
+  cdFillCamp();cdFillDay();cdFillDiv();cdFillRank();cdPaintBtns();
   const R=cdScoped(), isDec=CDY.camp==='DEC-26-1';
   el('cdHint').innerHTML='<b>'+esc(cdScopeLabel())+'</b> \u00b7 '+(isDec?'day '+(CDLIVE.day||1):'complete round')+'. '
    +(isDec
-    ?'Coverage, still missed (NA / refusals / leftover), recorded zero dose: <b>EOC Reports Campaign Coverage</b>, district view, read <b>'+CDLIVE.read+'</b> \u2014 filing continues through the day. ICM household-cluster findings: IDIMS form 11 (1,402 UCs), 12-Dec-2026. Supervisor assessment: MPQA. Team monitoring: NEOC exports of 12-Dec-2026 19:09\u201319:11 PKT. <b>Peshawar and Khyber run the 0\u201310 extended band</b>; every other district is under-5, and their denominators are never mixed into one total.'
+    ?'Coverage, still missed (NA / refusals / leftover), recorded zero dose: <b>EOC Reports Campaign Coverage</b>, district view, read <b>'+CDLIVE.read+'</b> \u2014 filing continues through the day. ICM household-cluster findings: IDIMS form 11 (1,402 UCs), 12-Dec-2026. Supervisor assessment: MPQA. Team monitoring: NEOC exports of 12-Dec-2026 19:09\u201319:11 PKT. <b>Peshawar and Khyber run the 0\u201310 extended band</b>; every other district is under-5, and their denominators are never mixed into one total. The Day control compares the filed coverage with an even day-N share of the target (N/8 over the 8-day schedule); days after the filed day are plan checkpoints.'
     :'Complete-round SNID Nov-2026 UC-wise admin table rolled up to district, with the round\u2019s own ICM cluster columns. No age-band split applies \u2014 the whole round was under-5.');
   cdRenderKpis(R);cdRenderD(R);cdRenderU(R);cdCharts(R);cdInsights(R);cdMap(R);cdRenderTran();cdDlBars();
  }catch(e){console.error('cday render',e);}
@@ -28578,14 +29072,15 @@ function cdBind(){
  const on=(id,ev,fn)=>{const x=el(id);if(x)x[ev]=fn;};
  const m=el('cdMod');
  if(m)m.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;CDY.mod=b.dataset.m;cdPaintBtns();renderCDay();};
- on('cdCamp','onchange',()=>{CDY.camp=el('cdCamp').value;CDY.div='';CDY.dist.clear();CDY.teh.clear();CDY.uc.clear();if(CDY.camp!=='DEC-26-1')CDY.mod='all';cdFillDiv();cdFillRank();cdPaintBtns();renderCDay();});
+ on('cdCamp','onchange',()=>{CDY.camp=el('cdCamp').value;CDY.div='';CDY.dist.clear();CDY.teh.clear();CDY.uc.clear();if(CDY.camp!=='DEC-26-1')CDY.mod='all';else if(!(CDY.dayBasis>=1))CDY.dayBasis=1;cdFillDay();cdFillDiv();cdFillRank();cdPaintBtns();renderCDay();});
  on('cdDiv','onchange',()=>{CDY.div=el('cdDiv').value;CDY.dist.clear();CDY.teh.clear();CDY.uc.clear();cdPaintBtns();renderCDay();});
+ on('cdDay','onchange',()=>{CDY.dayBasis=+el('cdDay').value||1;renderCDay();});
  on('cdRkD','onchange',()=>{CDY.rkD=el('cdRkD').value;renderCDay();});
  on('cdRkU','onchange',()=>{CDY.rkU=el('cdRkU').value;renderCDay();});
  on('cdDistB','onclick',()=>cdPickDialog('d'));
  on('cdTehB','onclick',()=>cdPickDialog('t'));
  on('cdUCB','onclick',()=>cdPickDialog('u'));
- on('cdReset','onclick',()=>{CDY.div='';CDY.dist.clear();CDY.teh.clear();CDY.uc.clear();CDY.mod='all';CDY.rkD='cov';CDY.rkU=CDY.camp==='DEC-26-1'?'mi':'cov';cdFillDiv();cdFillRank();cdPaintBtns();renderCDay();toast('Daily analysis reset to all '+cdLbl()+' districts');});
+ on('cdReset','onclick',()=>{CDY.div='';CDY.dist.clear();CDY.teh.clear();CDY.uc.clear();CDY.mod='all';CDY.dayBasis=1;CDY.rkD='cov';CDY.rkU=CDY.camp==='DEC-26-1'?'mi':'cov';cdFillDiv();cdFillRank();cdPaintBtns();renderCDay();toast('Daily analysis reset to all '+cdLbl()+' districts');});
  on('cdCsvD','onclick',()=>cdExport('d'));
  on('cdCsvU','onclick',()=>cdExport('u'));
  on('cdXl','onclick',()=>cdWorkbook());
@@ -28595,7 +29090,7 @@ function cdBind(){
  on('cdMapPng','onclick',()=>cdMapDownload('png'));
  on('cdMapJpg','onclick',()=>cdMapDownload('jpg'));
  ['cdDistB','cdTehB','cdUCB'].forEach(id=>{const b=el(id);if(b&&!b.querySelector('svg'))b.insertAdjacentHTML('beforeend',CDCARET);});
- cdFillCamp();cdFillDiv();cdFillRank();cdPaintBtns();
+ cdFillCamp();cdFillDay();cdFillDiv();cdFillRank();cdPaintBtns();
  {const sp=el('cdMapB')&&el('cdMapB').querySelector('span');if(sp)sp.textContent='Indicators · '+CDMS.size;}
 }
 cdBind();
