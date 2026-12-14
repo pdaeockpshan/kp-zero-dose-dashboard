@@ -1224,7 +1224,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 14-Dec-2026 16:47</span>
+  <span class="hupd" id="hUpd">Updated 14-Dec-2026 17:16</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -2822,7 +2822,7 @@ stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin=
 <section class="pane" id="p-hrat">
 <div class="hint" id="hratHint"></div>
 <div class="cqbar"><b>Compiled after</b><select class="hrc" id="fHRC" aria-label="Campaign"></select><select class="hrc" id="fHRY" aria-label="Year"></select><select class="hrc" id="fHRM" aria-label="Month"></select><span class="cnt" id="hratNote"></span></div>
-<div class="cqbar"><b>Card</b><button class="btn" id="btnHRTBlank" title="The card with the UC roster prefilled in columns A-D and every score cell empty, one worksheet plus a Read-me">Download blank template (Excel)</button><label class="btn" id="hrtFileL" title="An .xlsx of this card, or the CSV of the same columns. The 33 input columns are read back; the 39 score columns in the file are compared with the formulas here and any disagreement is reported">Upload filled sheet<input type="file" id="hrtFile" accept=".xlsx,.xls,.csv" style="display:none"></label><button class="btn" id="btnHRX" title="Every council on this sheet, with all 39 computed columns written as live Excel formulas">Download filled sheet (Excel)</button><button class="btn" id="btnHRTSeed" title="Fill the grid with the councils the dashboard holds for the districts picked in the grid's own division and district boxes">Seed councils in view</button><button class="btn" id="btnHRTRow" title="Append one empty council row">Add one council</button><button class="btn" id="btnHRTCLEAR" title="Empty this period in this browser - a file you already downloaded is untouched">Clear this period</button><button class="btn" id="btnHRTCLEARALL" title="Remove every HRA sheet this browser has saved, for all periods - files you already downloaded are untouched">Clear all periods</button><button class="btn" id="btnHRTOWN" title="Only the owner can delete compiled rows; unlock with the owner key">Owner mode</button><span class="cnt" id="hrtUcnt"></span></div>
+<div class="cqbar"><b>Card</b><button class="btn" id="btnHRTBlank" title="The card for the division / district filter: the UC roster prefilled in columns A-D and every score cell empty, one worksheet plus a Read-me">Download blank template (Excel)</button><label class="btn" id="hrtFileL" title="An .xlsx of this card, or the CSV of the same columns. The 33 input columns are read back; the 39 score columns in the file are compared with the formulas here and any disagreement is reported">Upload filled sheet<input type="file" id="hrtFile" accept=".xlsx,.xls,.csv" style="display:none"></label><button class="btn" id="btnHRX" title="Every council in the division / district filter on this sheet, with all 39 computed columns written as live Excel formulas">Download filled sheet (Excel)</button><button class="btn" id="btnHRTSeed" title="Fill the grid with the councils the dashboard holds for the districts picked in the grid's own division and district boxes">Seed councils in view</button><button class="btn" id="btnHRTRow" title="Append one empty council row">Add one council</button><button class="btn" id="btnHRTCLEAR" title="Empty this period in this browser - a file you already downloaded is untouched">Clear this period</button><button class="btn" id="btnHRTCLEARALL" title="Remove every HRA sheet this browser has saved, for all periods - files you already downloaded are untouched">Clear all periods</button><button class="btn" id="btnHRTOWN" title="Only the owner can delete compiled rows; unlock with the owner key">Owner mode</button><span class="cnt" id="hrtUcnt"></span></div>
 <div class="card" id="hratDel" style="display:none;margin:0 0 14px;padding:10px 12px;border-left:4px solid #b91c1c">
 <div class="tblhdr" style="margin-bottom:6px"><h3 style="margin:0">Delete compiled rows &middot; owner only</h3><span class="cnt" id="hrtDelPer"></span><span style="flex:1"></span><span class="cnt" id="hrtDelCnt"></span></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select class="hrc" id="hrtDelDiv" aria-label="Division to delete"></select><select class="hrc" id="hrtDelDist" aria-label="District to delete"></select><button class="btn" id="btnHRTDEL2" disabled title="Remove the councils of the division or district picked here from this period. The rest of the period and any file you already downloaded are untouched">Delete the selected rows</button></div>
@@ -3440,6 +3440,9 @@ const dsDesigOpts=()=>[...fDist.options].filter(o=>o.value&&!o.hasAttribute('dat
 const dsDesigCount=()=>dsDesigOpts().filter(o=>isDesig(o.value)).length;
 function dsIsDesig(){const n=dsDesigCount();if(!(DSEL&&n&&DSEL.size===n))return false;const av=new Set(dsDesigOpts().map(o=>o.value));for(const d of DSEL){if(!isDesig(d)||!av.has(d))return false;}return true;}
 const dsDesigLabel=()=>dsDesigCount()===12?'12 designated districts':dsDesigCount()+' designated districts';
+/* DESIG12-EXPORT-PATCH */
+const desigDisp=v=>v==='__DESIG12__'?dsDesigLabel():String(v==null?'':v);
+const desigFile=v=>v==='__DESIG12__'?'12_designated_districts':String(v==null?'':v).replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
 function desig12Sync(){const b=el('fDesig12B');if(!b)return;const on=dsIsDesig();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');}
 function desig12Apply(){const on=dsIsDesig();DVSEL=null;fDiv.value='';DSNIL=false;
  if(on){DSEL=null;DSMV='';fDist.value='';fTeh.value='';UCSEL=null;fUC.value='';
@@ -5701,12 +5704,17 @@ SIT_DECK_BTNS.forEach(p=>{const b=el(p[0]); if(b)b.onclick=()=>runSITREP(b,el(p[
 const BR_LV={kp:{key:'dv',lvl:'division',Lvl:'Division',pl:'divisions'},dv:{key:'d',lvl:'district',Lvl:'District',pl:'districts'},d:{key:'t',lvl:'tehsil',Lvl:'Tehsil',pl:'tehsils'}};
 const D2DV={}; [...ZD,...DATA,...VAL].forEach(r=>{if(r.d&&r.dv&&!D2DV[r.d])D2DV[r.d]=r.dv;});
 const brDivs=[...new Set(Object.values(D2DV))].sort(), brDists=Object.keys(D2DV).sort();
-el('bDiv').innerHTML='<option value="__DESIG12__">12 designated districts</option>'+brDivs.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+el('bDiv').innerHTML=brDivs.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')+'<option value="__DESIG12__">12 designated districts</option>';
 el('bDist').innerHTML=brDists.map(x=>`<option value="${esc(x)}">${esc(x)} (${esc(D2DV[x])})</option>`).join('');
+let brDesigPick=false;
 function syncBriefSelects(){
- if(dsIsDesig())el('bDiv').value='__DESIG12__'; else if(fDiv.value&&brDivs.includes(fDiv.value))el('bDiv').value=fDiv.value; else if(fDist.value&&D2DV[fDist.value])el('bDiv').value=D2DV[fDist.value];
+ if(dsIsDesig()){el('bDiv').value='__DESIG12__';brDesigPick=false;}
+ else if(fDiv.value&&brDivs.includes(fDiv.value)){el('bDiv').value=fDiv.value;brDesigPick=false;}
+ else if(fDist.value&&D2DV[fDist.value]){el('bDiv').value=D2DV[fDist.value];brDesigPick=false;}
+ else if(el('bDiv').value==='__DESIG12__'&&!brDesigPick)el('bDiv').value=brDivs[0]||'';
  if(fDist.value&&D2DV[fDist.value])el('bDist').value=fDist.value;
 }
+if(el('bDiv'))el('bDiv').onchange=()=>{brDesigPick=el('bDiv').value==='__DESIG12__';};
 const bp1=v=>v==null||isNaN(v)?'–':v.toFixed(1)+'%', bn0=v=>v==null||isNaN(v)?'–':Math.round(v).toLocaleString('en-US');
 const blist=(a,f,n)=>{n=n||3;const s=a.slice(0,n).map(f).join(', ');return s+(a.length>n?' and '+(a.length-n)+' more':'');};
 function brGroups(zR,dR,vR,key,eR){
@@ -14176,7 +14184,9 @@ let hrtRows=[],hrtLog=[],hrtPage=0,hrtAll=[],_HRTC=null,hrtTimer=null,hrtHide=fa
 const HRT_P=()=>[el('fHRY').value,el('fHRM').value,el('fHRC').value];
 const hrtSlug=()=>{const p=HRT_P();
  return String(p[2]).replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')+'_'+p[0]+'-'+p[1];};
-const hrtTitle=()=>'HRA UC Level '+hrtSlug();
+const hrtScopeSel=()=>{const dv=el('hrtDiv')?el('hrtDiv').value:'',dd=el('hrtDist')?el('hrtDist').value:'';return {dv:dv,dd:dd};};
+const hrtScopeLbl=()=>{const S=hrtScopeSel();return S.dd?desigDisp(S.dd):(S.dv?S.dv+' division':'');};
+const hrtTitle=()=>{const S=hrtScopeSel();return 'HRA UC Level '+hrtSlug()+(S.dv?'_'+desigFile(S.dv):'')+(S.dd?'_'+desigFile(S.dd):'');};
 function hrtPeriods(){
  const out=[],seen={};
  // One entry per round. SND and the campaign list spell the same campaign differently
@@ -14495,7 +14505,7 @@ function hrtTable(V){
  el('hrtPager').querySelectorAll('button').forEach(b=>b.onclick=()=>{hrtPage=+b.dataset.p;
   hrtPaint(hrtVals());el('hrtWrap').scrollTop=0;});
  el('hrtPageNote').textContent=slice.length+' of '+idx.length+' rows on screen \u00b7 the download '
-  +'always carries all '+hrtRows.length+' rows on the sheet.';}
+  +'carries all '+idx.length+' row'+(idx.length===1?'':'s')+' in view.';}
 function hrtTouch(){hrtStore();if(hrtTimer)clearTimeout(hrtTimer);
  hrtTimer=setTimeout(()=>{hrtTimer=null;hrtPaint(hrtVals());},320);}
 function hrtPaint(V){hrtAll=V;hrtTable(V);hrtKpi(V);hrtBadge();hrvRep();}
@@ -14509,7 +14519,7 @@ function hrtKpi(V){
  const bl=R.reduce((s,o)=>s+(o.blanks||0),0);
  el('hk1').textContent=fmt(idx.length);
  el('hk1s').textContent=idx.length===hrtRows.length?'every row on this sheet'
-  :fmt(idx.length)+' of '+fmt(hrtRows.length)+' \u00b7 all '+fmt(hrtRows.length)+' download';
+  :fmt(idx.length)+' of '+fmt(hrtRows.length)+' \u00b7 '+fmt(idx.length)+' download';
  el('hk2').textContent=fmt(done);
  el('hk2s').textContent='of '+fmt(idx.length)+' \u00b7 '+fmt(HRTRAW.length)+' indicators a council, '
   +'a blank in one of them is not a zero';
@@ -14563,7 +14573,7 @@ function renderHRT(){
   +' <b>Nothing here is uploaded:</b> this site is public, so the sheet lives in this browser only, '
   +'under the year, month and campaign above, and travels as the file you download. One division at a '
   +'time: an upload replaces the districts its file covers and leaves every other district on the '
-  +'sheet alone, so one period compiles every division and the download carries them all. Duplicate '
+  +'sheet alone, so one period compiles every division and the sheet holds them all. Duplicate '
   +'rows are ignored, and anything that needs correcting is reported above the grid. The card\u2019s '
   +'Remarks column is not on this grid and not in the dashboard payload.';
  el('hratCap').textContent='One row is one union council; the 33 white cells are the only place a figure '
@@ -14770,7 +14780,7 @@ function hrtCovRowsPub(PB){
    +'browser holds no sheet for this period, so the tracker below has nothing to measure &mdash; '
    +'download the blank card and import a division&rsquo;s file to compile or correct it here. A '
    +'council counts once, by UC code.'
-   +(dv||dd?' Scope: <b>'+esc(dd||dv)+'</b>.':'')};}
+   +(dv||dd?' Scope: <b>'+esc(dd?desigDisp(dd):dv)+'</b>.':'')};}
 function hrtCovRows(){
  const PB=hrtCovRound();
  if(PB)return hrtCovRowsPub(PB);
@@ -14798,7 +14808,7 @@ function hrtCovRows(){
   note:'Measured against the '+fmt(R.n)+' union councils on the HRA card&rsquo;s own roster ('
    +fmt(Object.keys(R.byDist).length)+' districts). A council counts as received when this period&rsquo;s '
    +'sheet carries its UC code - or its district and UC name when the code is blank.'
-   +(dv||dd?' Scope: <b>'+esc(dd||dv)+'</b>.':'')
+   +(dv||dd?' Scope: <b>'+esc(dd?desigDisp(dd):dv)+'</b>.':'')
    +(off?' '+fmt(off)+' row(s) on the sheet name a council outside the register.':'')};}
 function hrtCov(){
  const T=el('hratCovT');if(!T)return;
@@ -14833,7 +14843,7 @@ function hrtCovCSV(){
   o.n?Math.round(o.got/o.n*1000)/10:''];});
  rows.push(['All',C.list.length+' district'+(C.list.length===1?'':'s'),C.N,C.G,C.N-C.G,
   C.N?Math.round(C.G/C.N*1000)/10:'']);
- csvDownload('HRA_coverage_'+(C.dv?C.dv+'_':'')+(C.dd?C.dd+'_':'')+hrtSlug()+'.csv',H,rows);}
+ csvDownload('HRA_coverage_'+(C.dv?desigFile(C.dv)+'_':'')+(C.dd?desigFile(C.dd)+'_':'')+hrtSlug()+'.csv',H,rows);}
 function hrvScope(){const dv=el('hrtDiv')?el('hrtDiv').value:'',dd=el('hrtDist')?el('hrtDist').value:'';
  return {dv:dv,dd:dd,k:HRTN(dv)+'\u0001'+HRTN(dd)};}
 function hrvData(){
@@ -14973,8 +14983,7 @@ function hrvRender(){
 
 function hrvHint(X){
  const dvn=Object.keys(X.div).length,P=X.per||{pub:true,lbl:'published reading'};
- const lead=(X.scope?'<b>'+esc(X.sdv||'All divisions')+(X.sdd?' / '+esc(X.sdd):'')
-  +' selected:</b> ':'')+'<b>'+fmt(X.n)+' councils in '+fmt(X.nd)+' district'
+ const lead=(X.scope?'<b>'+esc(X.sdd&&X.sdv?X.sdv+' / '+desigDisp(X.sdd):X.sdd?desigDisp(X.sdd):(X.sdv||'All divisions'))+' selected:</b> ':'')+'<b>'+fmt(X.n)+' councils in '+fmt(X.nd)+' district'
   +(X.nd===1?'':'s')+' and '+dvn+' division'+(dvn===1?'':'s');
  if(!P.pub&&!P.rnd){
   el('hrvHint').innerHTML=lead+' compiled for '+esc(P.lbl)+'.</b> The scores are read from the copies '
@@ -15239,8 +15248,8 @@ function hrvMap(X){
   C:(el('chrvMap').textContent||''),
   T:'KP district map \u00b7 HRA '+(mk==='mean'?'district score':'High-Risk council share'),
   S:(PM.lbl||'published reading')+(PM.pub?' \u00b7 '+PM.date:'')
-   +' \u00b7 '+(X.sdd?X.sdd:X.sdv?X.sdv+' division':'KP, all '+X.nd+' districts with a reading'),
-  base:('HRA_district_map_'+(mk==='mean'?'score':'highrisk')+'_'+(X.sdd||X.sdv||'KP')+'_'
+   +' \u00b7 '+(X.sdd?desigDisp(X.sdd):X.sdv?X.sdv+' division':'KP, all '+X.nd+' districts with a reading'),
+  base:('HRA_district_map_'+(mk==='mean'?'score':'highrisk')+'_'+(X.sdd?desigFile(X.sdd):X.sdv?desigFile(X.sdv):'KP')+'_'
    +((X.pub||X.rnd)?X.asof:(PM.slug||'compiled'))).replace(/[^A-Za-z0-9]+/g,'_')+'_'
    +new Date().toISOString().slice(0,10),
   rows:X.ann.filter(function(o){return o.n&&(mk==='mean'?o.p!=null:o.hi!=null);})
@@ -15446,7 +15455,7 @@ function hrvCSV(){
   X.posT?Math.round(X.achT/X.posT*1000)/10:'',meanAll==null?'':Math.round(meanAll*10)/10,
   X.achT,X.posT,''];
  rows.push(shape(tot));
- csvDownload('HRA_district_rollup_'+(X.sdv?X.sdv+'_':'')+(X.sdd?X.sdd+'_':'')
+ csvDownload('HRA_district_rollup_'+(X.sdv?desigFile(X.sdv)+'_':'')+(X.sdd?desigFile(X.sdd)+'_':'')
   +((X.pub||X.rnd)?X.asof:X.per.slug)+'.csv',H,rows);}
 
 // HRA AT A GLANCE (3/3): the councils themselves, band by band, under the same
@@ -15508,7 +15517,7 @@ function hrvUPaint(X){
    r.b===3||r.p==null?'':Math.round(r.p*10)/10,lab(r.b),
    ((X.pub||X.rnd)?X.asof:X.per.slug+' (compiled)')];});
   csvDownload('HRA_UC_bands_'+(b==='all'?'all':lab(+b).replace(/\s+/g,''))+'_'
-   +(X.sdv?X.sdv+'_':'')+(X.sdd?X.sdd+'_':'')+((X.pub||X.rnd)?X.asof:X.per.slug)+'.csv',hd,rr);};
+   +(X.sdv?desigFile(X.sdv)+'_':'')+(X.sdd?desigFile(X.sdd)+'_':'')+((X.pub||X.rnd)?X.asof:X.per.slug)+'.csv',hd,rr);};
 }
 // HRA AT A GLANCE (6/6): findings and recommendations from the sheet compiled above.
 // The owner asked, 27-Oct-2026: "it would be good if we can generate a small report based on
@@ -15575,11 +15584,12 @@ function hrvRepData(V){
  return out;}
 
 let _HRVRT='',_HRVRD=null;
+const hrvRepFn=ext=>{const D=_HRVRD||{};return 'HRA_findings_'+(D.dv?desigFile(D.dv)+'_':'')+(D.dd?desigFile(D.dd)+'_':'')+(D.slug||hrtSlug())+ext;};
 function hrvRepSave(){
  if(!_HRVRT){toast('There is nothing to download yet');return;}
  const b=new Blob([_HRVRT],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),
   a=document.createElement('a');
- a.href=u;a.download='HRA_findings_'+((_HRVRD&&_HRVRD.slug)||hrtSlug())+'.txt';
+ a.href=u;a.download=hrvRepFn('.txt');
  document.body.appendChild(a);a.click();a.remove();
  setTimeout(function(){URL.revokeObjectURL(u);},1500);
  toast('Report downloaded');}
@@ -15618,7 +15628,7 @@ function hrvRepFromX(X){
 function hrvRepDraw(D){
  const box=el('hrvRep');if(!box)return;
  const B=D.band,tot=D.comp.length;
- const scope=(D.dv||D.dd?[(D.dv||'All divisions'),(D.dd||'All districts')].join(' / ')
+ const scope=(D.dv||D.dd?(D.dd==='__DESIG12__'&&!D.dv?desigDisp(D.dd):[(D.dv||'All divisions'),(D.dd?desigDisp(D.dd):'All districts')].join(' / '))
   :'All divisions and districts')+' \u00b7 '+D.per
   +(D.n?' \u00b7 '+fmt(D.n)+' of '+fmt(D.tot)+' councils':'');
  const sub=el('hrvRepSub');if(sub)sub.textContent=scope;
@@ -15842,7 +15852,7 @@ async function hrvRepPptx(){
   await loadPptx();
   const pptx=hrvRepDeck(window.PptxGenJS);
   if(!pptx)throw new Error('no report');
-  await saveDeck(pptx,'HRA_findings_'+((_HRVRD&&_HRVRD.slug)||hrtSlug())+'.pptx');
+  await saveDeck(pptx,hrvRepFn('.pptx'));
   toast('Report downloaded as a PowerPoint deck');
  }catch(e){
   console.error(e);
@@ -15875,14 +15885,14 @@ function hrtWire(){
    if(o.dataset.m)M.value=(String(o.dataset.m).length<2?'0':'')+o.dataset.m;
    hrtRefresh();};
   Y.onchange=hrtRefresh;M.onchange=hrtRefresh;
-  el('hrtDiv').onchange=()=>{if(el('hrtDist').value==='__DESIG12__')el('hrtDist').value='';hrtPage=0;hrtScope();hrtPaint(hrtVals());hrtCov();hrvRender();};
-  el('hrtDist').onchange=()=>{if(el('hrtDist').value==='__DESIG12__'&&el('hrtDiv').value){el('hrtDiv').value='';hrtScope();}hrtPage=0;hrtPaint(hrtVals());hrtCov();hrvRender();};
+  el('hrtDiv').onchange=()=>{if(el('hrtDist').value==='__DESIG12__')el('hrtDist').value='';hrtPage=0;hrtScope();hrtPaint(hrtVals());hrtNote();hrvRender();};
+  el('hrtDist').onchange=()=>{if(el('hrtDist').value==='__DESIG12__'&&el('hrtDiv').value){el('hrtDiv').value='';hrtScope();}hrtPage=0;hrtPaint(hrtVals());hrtNote();hrvRender();};
   el('btnHRThide').onclick=()=>{hrtHide=!hrtHide;
    el('btnHRThide').textContent=hrtHide?'Show the computed columns':'Hide the computed columns';
    hrtPaint(hrtVals());};
   el('btnHRTDEL').onclick=()=>hraOwnAsk(hrtDel);
-  el('btnHRTBlank').onclick=()=>hrtExport(hrtRoster(false),true);
-  el('btnHRX').onclick=()=>hrtExport(hrtRows,false);
+  el('btnHRTBlank').onclick=()=>hrtExport(hrtRoster(!!(el('hrtDiv').value||el('hrtDist').value)),true);
+  el('btnHRX').onclick=()=>{const idx=hrtView();hrtExport(idx.map(i=>hrtRows[i]),false);};
   el('btnHRTSeed').onclick=()=>hraOwnAsk(()=>{const R=hrtRoster(true);
    if(!R.length){toast('The dashboard holds no councils for that division and district');return;}
    hrtRows=R;hrtPage=0;hrtStore();hrtScope();hrtPaint(hrtVals());
@@ -16217,6 +16227,7 @@ function hrtExport(rows,blank){
    rr.getCell(1).font={bold:true};rr.alignment={vertical:'top',wrapText:true};};
   add('Card','UC Level High Risk Assessment, '+HRAT.n+' columns in the order the template prints them.');
   add('Compiled after',HRT_P().join(' \u00b7 '));
+  add('Scope',hrtScopeLbl()||(dsIsDesig()?dsDesigLabel():(fDist.value||DSEL)?dLbl():(fDiv.value?fDiv.value+' division':(DVSEL?[...DVSEL].join(' + ')+' divisions':'')))||'All divisions and districts');
   add('Councils on this sheet',rows.length+(blank?' \u00b7 blank: only columns A-D are prefilled':''));
   add('Made','KP Polio and Synergy Dashboard, payload of '+HRAT.asof+'. The '+HRTFX.length
    +' score, subtotal, percentage, maximum, rank and risk columns are live formulas in this file, not '
