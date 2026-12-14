@@ -418,6 +418,7 @@ body.zregmod .content .topbar{display:none}
 .hmcopt input{width:16px;height:16px;accent-color:var(--color-primary);cursor:pointer;flex:none}
 .hmcopt span{flex:1}
 .nsyears{display:flex;gap:6px;flex-wrap:wrap}
+.nsyears .hmcbtn{min-width:170px}
 .nsy{display:inline-flex;align-items:center;gap:6px;font:600 12.5px var(--font-sans);padding:5px 11px;border-radius:16px;border:1px solid var(--color-border);background:#fff;color:var(--color-text-secondary);cursor:pointer}
 .nsy b{font-size:11px;background:#fee2e2;color:#b91c1c;border-radius:8px;padding:0 6px}
 .nsy.hist b{background:#e5e7eb;color:#374151}
@@ -1219,7 +1220,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 14-Dec-2026 14:41</span>
+  <span class="hupd" id="hUpd">Updated 14-Dec-2026 15:10</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -2556,6 +2557,12 @@ stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin=
  <div class="scroll" style="max-height:340px"><table id="tCDayT1"></table></div>
  <div class="tblhdr" style="margin-top:10px"><h4 style="margin:0">Day-wise coverage at the approved spots</h4></div>
  <div class="scroll" style="max-height:380px"><table id="tCDayT2"></table></div>
+ <div class="tblhdr" style="margin-top:10px"><h4 style="margin:0">Day-wise compliance — approved spots that filed</h4><span class="cnt" id="cdTranCompCnt"></span><span style="flex:1"></span><button class="btn" id="cdTranCompCsv" title="CSV of district-day filing">⬇ Compliance CSV</button></div>
+ <div class="scroll" style="max-height:360px"><table id="tCDayTComp"></table></div>
+ <div class="cap" id="cdTranCompCap"></div>
+ <div class="tblhdr" style="margin-top:10px"><h4 style="margin:0" id="cdTranMissH">Spots not yet filed</h4><span class="cnt" id="cdTranMissCnt"></span><span style="flex:1"></span><button class="btn" id="cdTranMissCsv" title="CSV of spots missing that day">⬇ Missing CSV</button></div>
+ <div class="scroll" style="max-height:320px"><table id="tCDayTMiss"></table></div>
+ <div class="cap" id="cdTranMissCap"></div>
  <div class="cap" id="cdTranCap"></div>
 </div>
 </section>
@@ -3048,14 +3055,14 @@ stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin=
    <div class="halarm" id="hA8"></div>
   </div></div><div class="card" id="nsurvCard">
    <div class="tblhdr"><h3 style="margin:0">Polio cases: trend, district spread &amp; case profile</h3><span class="cnt" id="nsurvCnt"></span><span style="flex:1"></span><div class="nsyears" id="nsYears"></div><button class="btn" id="btnNScsv">⬇ Download (CSV)</button></div>
-   <div class="cap" id="nsCap" style="margin-top:0">Confirmed WPV1 cases in KP by year of onset, and how each year's cases spread across districts. Pick a year to focus the district chart, the case-profile table and the trend highlight. 2010&ndash;2018 are district counts from the EOC WPV register (no case line list exists for those years, and the register has no 2021 column); 2019 onward is drawn live from the EOC WPV case line list. The district &times; year matrix below prints the 2010&ndash;2018 register counts as they appear in the source. The case-profile columns are the EOC "Key Social Characteristics" summary.</div>
+   <div class="cap" id="nsCap" style="margin-top:0">Confirmed WPV1 cases in KP by year of onset, and how each year's cases spread across districts. Pick one or more years in the Years menu (the district chart goes side by side for up to four) and the case-profile table, the trend highlight and the register matrix below follow the same selection. 2010&ndash;2018 are district counts from the EOC WPV register (no case line list exists for those years, and the register has no 2021 column); 2019 onward is drawn live from the EOC WPV case line list. The district &times; year matrix below prints the 2010&ndash;2018 register counts as they appear in the source. The case-profile columns are the EOC "Key Social Characteristics" summary.</div>
    <div class="grid2">
     <div><div id="cNsTrend" class="ch"></div><div class="cap" id="capNsTrend"></div></div>
     <div><div id="cNsDist" class="ch"></div><div class="cap" id="capNsDist"></div></div>
    </div>
    <div class="scroll" style="margin-top:10px"><table id="tKSC"></table></div>
    <div class="cap" id="capKSC"></div>
-   <div class="tblhdr" style="margin-top:16px"><h3 style="margin:0;font-size:15px">WPV1 cases by district and year, 2010&ndash;2018</h3><span class="cnt" id="wvHistCnt"></span><span style="flex:1"></span><button class="btn" id="btnWVHcsv">⬇ Download (CSV)</button></div>
+   <div class="tblhdr" style="margin-top:16px"><h3 style="margin:0;font-size:15px" id="wvHistTitle">WPV1 cases by district and year, 2010&ndash;2018</h3><span class="cnt" id="wvHistCnt"></span><span style="flex:1"></span><button class="btn" id="btnWVHcsv">⬇ Download (CSV)</button></div>
    <div class="scroll" style="margin-top:10px"><table id="tWVHist"></table></div>
    <div class="cap" id="capWVHist"></div>
   </div><div class="card"><div class="tblhdr"><h3 style="margin:0">Data triangulation: surveillance</h3><span class="cnt" id="cntSTri"></span><span style="flex:1"></span><button class="btn" id="btnSTricsv">⬇ Download (CSV)</button></div><div class="cap" id="capSTri" style="margin-top:0">AFP reporting, sewage results, polio cases and zero-dose AFP cases compared district by district. A flag shows where they point in different directions (for example virus in sewage where AFP reporting is weak).</div><div class="scroll"><table id="tSTri"></table></div></div>
@@ -18734,7 +18741,12 @@ const KSOC=[
  {y:2025,dist:7,cases:20,m:9,f:11,lt2:13,zrd:0,ref:4,pas:19},
  {y:2026,dist:4,cases:10,m:4,f:6,lt2:7,zrd:0,ref:0,pas:10}
 ];
-let NSY=null; const NSPAL=['#b91c1c','#dc2626','#ef4444','#f87171','#fca5a5','#fecaca'];
+let NSY=null,NSYSEL=null; const NSPAL=['#b91c1c','#dc2626','#ef4444','#f87171','#fca5a5','#fecaca'];
+function nsSel(yrs){
+ let s=NSYSEL?[...NSYSEL].filter(function(y){return yrs.indexOf(y)>=0;}):[];
+ if(!s.length)s=yrs.slice();
+ s.sort(function(a,b){return a-b;});NSYSEL=new Set(s);NSY=s[s.length-1];return s;
+}
 function wpvByYear(){const Y={};WPVH.forEach(x=>{const y=+String(x.on).slice(0,4);const e=Y[y]=Y[y]||{n:0,d:{}};e.n++;e.d[x.d]=(e.d[x.d]||0)+1;});return Y;}
 function wpvHist(){const H={};if(typeof WPVAN==='undefined'||!WPVAN||!WPVAN.rows)return H;WPVAN.rows.forEach(r=>{WPVAN.yrs.forEach((y,i)=>{const v=(r.c||[])[i]||0;if(y>=2019||!v)return;const e=H[y]=H[y]||{n:0,d:{}};e.n+=v;e.d[r.d]=(e.d[r.d]||0)+v;});});return H;}
 function nsDistOpt(d){try{const k=String(d).toUpperCase().replace(/\s+/g,'');const o=[...fDist.options].find(o=>o.value&&!o.hasAttribute('data-syn')&&String(o.value).toUpperCase().replace(/\s+/g,'')===k);return o?o.value:null;}catch(e){return null;}}
@@ -18742,44 +18754,92 @@ function renderNSurv(){
  if(!el('cNsTrend'))return;
  const Y=wpvByYear(), H=wpvHist(), YRS=[...new Set(Object.keys(H).map(Number).concat(Object.keys(Y).map(Number)))].sort();
  if(!YRS.length)return;
- if(NSY==null||YRS.indexOf(NSY)<0)NSY=YRS[YRS.length-1];
  const get=y=>H[y]||Y[y], isH=y=>!!H[y];
+ const sel=nsSel(YRS), selSet=new Set(sel), lastSel=sel[sel.length-1];
  const cases=YRS.map(y=>get(y).n), dists=YRS.map(y=>Object.keys(get(y).d).length), tot=cases.reduce((a,b)=>a+b,0);
- el('nsYears').innerHTML=YRS.map(y=>`<button type="button" class="nsy${y===NSY?' on':''}${isH(y)?' hist':''}" data-y="${y}">${y}<b>${get(y).n}</b></button>`).join('');
- el('nsYears').querySelectorAll('button').forEach(b=>b.onclick=()=>{NSY=+b.dataset.y;renderNSurv();});
- el('nsurvCnt').textContent=`${NSY} focused \u00b7 ${tot} cases ${YRS[0]}\u2013${YRS[YRS.length-1]}`;
- HC('cNsTrend',{chart:{height:280},title:{text:'WPV1 cases by year of onset (KP)'},subtitle:{text:'Bars = cases (grey 2010\u201318 register; red 2019+ line list) \u00b7 line = infected districts \u00b7 click a bar to focus that year'},
+ const ybox=el('nsYears');
+ if(ybox){
+  ybox.innerHTML='<button type="button" class="hmcbtn synmsb" id="nsYearsB" aria-haspopup="true" aria-expanded="false" title="WPV1 years \u2014 pick one or many"><span></span><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  const b=el('nsYearsB');
+  if(b){
+   b.firstChild.textContent=sel.length>=YRS.length?'All years':sel.length===1?('Year '+sel[0]):(sel.length+' years');
+   b.title='Showing '+sel.join(', ');
+   b.onclick=function(e){e.stopPropagation();
+    const items=YRS.map(function(y){return {v:String(y),l:y+' \u00b7 '+get(y).n+' case'+(get(y).n===1?'':'s'),g:isH(y)?'Register 2010\u20132018':'Case line list 2019 onward'};});
+    msOpen(b,{title:'WPV1 years to show',items:items,sel:new Set(sel.map(String)),onApply:function(s2){
+     const pick=s2.map(Number).filter(function(y){return YRS.indexOf(y)>=0;});
+     NSYSEL=pick.length?new Set(pick):new Set(YRS);
+     if(!pick.length)toast('No year picked \u2014 showing all years');
+     renderNSurv();
+    }});
+   };
+  }
+ }
+ const selTot=sel.reduce(function(a,y){return a+(get(y).n||0);},0);
+ el('nsurvCnt').textContent=sel.length>=YRS.length?('all years · '+tot+' cases '+YRS[0]+'–'+YRS[YRS.length-1]):(sel.length===1?(sel[0]+' focused · '+selTot+' cases'):(sel.length+' years selected · '+selTot+' cases in those years'));
+ HC('cNsTrend',{chart:{height:280},title:{text:'WPV1 cases by year of onset (KP)'},subtitle:{text:'Bars = cases (grey 2010\u201318 register; red 2019+ line list) \u00b7 line = infected districts \u00b7 click a bar to add or remove that year'},
   xAxis:{categories:YRS.map(String)},
   yAxis:[{title:{text:'Cases'},allowDecimals:false},{title:{text:'Districts'},opposite:true,allowDecimals:false,min:0,gridLineWidth:0}],
   tooltip:{shared:true},
-  plotOptions:{column:{borderRadius:3,cursor:'pointer',point:{events:{click:function(){NSY=YRS[this.index];renderNSurv();}}}}},
-  series:[{type:'column',name:'WPV1 cases',data:YRS.map((y,i)=>({y:cases[i],color:y===NSY?(isH(y)?'#374151':'#7f1d1d'):(isH(y)?'#d1d5db':'#f0a3a3')})),dataLabels:{...dl,format:'{y}'}},
+  plotOptions:{column:{borderRadius:3,cursor:'pointer',point:{events:{click:function(){const y=YRS[this.index],st=new Set(NSYSEL||YRS);if(st.has(y)){if(st.size>1)st.delete(y);}else st.add(y);NSYSEL=st;renderNSurv();}}}}},
+  series:[{type:'column',name:'WPV1 cases',data:YRS.map((y,i)=>({y:cases[i],color:selSet.has(y)?(isH(y)?'#374151':'#7f1d1d'):(isH(y)?'#d1d5db':'#f0a3a3')})),dataLabels:{...dl,format:'{y}'}},
    {type:'line',name:'Infected districts',yAxis:1,color:'#4338ca',marker:{radius:4},data:dists}]});
- const F=get(NSY), fN=Object.keys(F.d).length;
- el('capNsTrend').textContent=`${NSY}: ${F.n} confirmed WPV1 case${F.n===1?'':'s'} across ${fN} district${fN===1?'':'s'} \u2014 ${isH(NSY)?'EOC WPV register district counts (no case line list for these years)':'EOC WPV case line list'}.`;
- const dd=Object.entries(F.d).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
- HC('cNsDist',{chart:{type:'bar',height:Math.max(200,dd.length*34+90)},title:{text:NSY+' cases by district'},subtitle:{text:dd.length?(isH(NSY)?'EOC WPV register \u00b7 click a bar to open that district\u2019s AFP & polio page':'Click a bar to open that district\'s AFP & polio page'):'No confirmed case in '+NSY},
-  xAxis:{categories:dd.map(x=>x[0]),labels:{style:{fontSize:'11px'}}},
-  yAxis:{title:{text:'Cases'},allowDecimals:false,min:0},
-  legend:{enabled:false},
-  tooltip:{headerFormat:'<b>{point.key}</b><br>',pointFormat:'{point.y} case{point.y:s}'},
-  plotOptions:{bar:{borderRadius:3,cursor:'pointer',point:{events:{click:function(){const d=dd[this.index][0],it=nsDistOpt(d);if(!it){if(typeof toast==='function')toast(d+' is not a current district filter');return;}setTab('afp');fDiv.value='';fDist.value=it;fTeh.value='';q.value='';cascade();if(fDist.value!==it)fDist.value='';render();}}}},
-  series:{dataLabels:{enabled:true,format:'{y}',style:{textOutline:'none',fontWeight:'600',color:'#334155'}}}},
- series:[{name:'Cases',data:dd.map((x,i)=>({name:x[0],y:x[1],color:NSPAL[i%NSPAL.length]}))}]});
- el('capNsDist').textContent=dd.length?`Districts with a confirmed WPV1 case in ${NSY}${isH(NSY)?' (EOC WPV register)':''}.`:`No confirmed WPV1 case was recorded in KP in ${NSY}.`;
+ el('capNsTrend').textContent=sel.length===1
+  ?`${sel[0]}: ${get(sel[0]).n} confirmed WPV1 case${get(sel[0]).n===1?'':'s'} across ${Object.keys(get(sel[0]).d).length} district${Object.keys(get(sel[0]).d).length===1?'':'s'} \u2014 ${isH(sel[0])?'EOC WPV register district counts (no case line list for these years)':'EOC WPV case line list'}.`
+  :sel.map(function(y){const G=get(y),gn=Object.keys(G.d).length;return y+': '+G.n+' case'+(G.n===1?'':'s')+' in '+gn+' district'+(gn===1?'':'s')+(isH(y)?' (register)':' (line list)');}).join(' \u00b7 ')+'. Click a bar in the trend to add or remove that year.';
+ const go=function(d){const it=nsDistOpt(d);if(!it){if(typeof toast==='function')toast(d+' is not a current district filter');return;}setTab('afp');fDiv.value='';fDist.value=it;fTeh.value='';q.value='';cascade();if(fDist.value!==it)fDist.value='';render();};
+ if(sel.length>1&&sel.length<=4){
+  const U={};sel.forEach(function(y){Object.keys(get(y).d).forEach(function(d){U[d]=1;});});
+  const cats=Object.keys(U).sort(function(a,b){const ta=sel.reduce(function(s2,y){return s2+((get(y).d[a])||0);},0),tb=sel.reduce(function(s2,y){return s2+((get(y).d[b])||0);},0);return tb-ta||a.localeCompare(b);});
+  HC('cNsDist',{chart:{type:'bar',height:Math.max(220,cats.length*30+120)},title:{text:sel.join(' & ')+' cases by district'},
+   subtitle:{text:sel.map(function(y){return y+(isH(y)?' register':' line list');}).join(' \u00b7 ')+' \u00b7 click a bar to open that district'},
+   xAxis:{categories:cats,labels:{style:{fontSize:'11px'}}},yAxis:{title:{text:'Cases'},allowDecimals:false,min:0},
+   legend:{enabled:true},tooltip:{shared:true},
+   plotOptions:{bar:{borderRadius:3,cursor:'pointer',point:{events:{click:function(){go(cats[this.index]);}}}}},
+   series:sel.map(function(y,i){return {name:String(y),color:NSPAL[i%NSPAL.length],data:cats.map(function(d){return (get(y).d[d])||0;}),dataLabels:{enabled:true,formatter:function(){return this.y?this.y:'';},style:{textOutline:'none',fontWeight:'600',color:'#334155'}}};})});
+  el('capNsDist').textContent='Districts with a confirmed WPV1 case in the years picked ('+sel.map(function(y){return y+(isH(y)?' register':' line list');}).join('; ')+'). Bars are grouped by year; click any bar to open that district\u2019s AFP & polio page.';
+ }else{
+  const F=get(lastSel), fN=Object.keys(F.d).length;
+  const dd=Object.entries(F.d).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  HC('cNsDist',{chart:{type:'bar',height:Math.max(200,dd.length*34+90)},title:{text:lastSel+' cases by district'},subtitle:{text:dd.length?(isH(lastSel)?'EOC WPV register \u00b7 click a bar to open that district\u2019s AFP & polio page':'Click a bar to open that district\'s AFP & polio page'):'No confirmed case in '+lastSel},
+   xAxis:{categories:dd.map(x=>x[0]),labels:{style:{fontSize:'11px'}}},
+   yAxis:{title:{text:'Cases'},allowDecimals:false,min:0},
+   legend:{enabled:false},
+   tooltip:{headerFormat:'<b>{point.key}</b><br>',pointFormat:'{point.y} case{point.y:s}'},
+   plotOptions:{bar:{borderRadius:3,cursor:'pointer',point:{events:{click:function(){go(dd[this.index][0]);}}}}},
+   series:{dataLabels:{enabled:true,format:'{y}',style:{textOutline:'none',fontWeight:'600',color:'#334155'}}},
+   series:[{name:'Cases',data:dd.map((x,i)=>({name:x[0],y:x[1],color:NSPAL[i%NSPAL.length]}))}]});
+  el('capNsDist').textContent=dd.length?`Districts with a confirmed WPV1 case in ${lastSel}${isH(lastSel)?' (EOC WPV register)':''}.`+(sel.length>4?' '+sel.length+' years are picked, so this chart shows the latest ('+lastSel+'); narrow the Years menu to four years or fewer for side-by-side bars.':''):`No confirmed WPV1 case was recorded in KP in ${lastSel}.`;
+ }
+ const ksoc=KSOC.filter(x=>selSet.has(x.y)).sort((a,b)=>b.y-a.y);
  drawTable('tKSC',[
   {k:'y',l:'Year',f:x=>`<b${x.y===NSY?' style="color:#b91c1c"':''}>${x.y}</b>`},
   {k:'dist',l:'Infected districts',n:1},{k:'cases',l:'WPV cases',n:1,f:x=>`<b>${x.cases}</b>`},
   {k:'m',l:'Male',n:1},{k:'f',l:'Female',n:1},{k:'lt2',l:'Age &lt;2 yr',n:1},
   {k:'zrd',l:'Zero routine dose',n:1},{k:'ref',l:'Refusal',n:1},{k:'pas',l:'Pashto speaking',n:1}
- ],KSOC.slice().sort((a,b)=>b.y-a.y),'y',-1);
+ ],ksoc,'y',-1,'The EOC social-characteristics summary covers 2023\u20132026, and none of the years picked is in it. Add 2023\u20132026 in the Years menu.');
  el('capKSC').textContent='Key social characteristics of confirmed cases (EOC portal, KP & KPTD). "Zero routine dose" = the child had received no routine vaccine; "Refusal" = the household had refused polio vaccine before the case. Both are read from the AFP case record: a blank dose field is not counted as zero-dose, so a 0 does not by itself mean every child had routine doses.';
- el('btnNScsv').onclick=()=>cqCSV('Polio_cases_key_social_characteristics',['Year','Infected districts','WPV cases','Male','Female','Age <2 yr','Zero routine dose','Refusal','Pashto speaking'],KSOC.map(x=>[x.y,x.dist,x.cases,x.m,x.f,x.lt2,x.zrd,x.ref,x.pas]));
+ const ky=ksoc.map(x=>x.y).sort(function(a,b){return a-b;});
+ el('btnNScsv').onclick=()=>{if(!ksoc.length){toast('No year picked is in the social-characteristics summary');return;}
+  cqCSV('Polio_cases_key_social_characteristics'+(ky.length?'_'+ky[0]+'-'+ky[ky.length-1]:''),['Year','Infected districts','WPV cases','Male','Female','Age <2 yr','Zero routine dose','Refusal','Pashto speaking'],ksoc.map(x=>[x.y,x.dist,x.cases,x.m,x.f,x.lt2,x.zrd,x.ref,x.pas]));};
  renderWVHist();
 }
 function renderWVHist(){
  const tb=el('tWVHist'); if(!tb||typeof WPVAN==='undefined'||!WPVAN||!WPVAN.rows)return;
- const HY=WPVAN.yrs.filter(y=>y<2019), yi=y=>WPVAN.yrs.indexOf(y);
+ const ALL=WPVAN.yrs.filter(y=>y<2019), yi=y=>WPVAN.yrs.indexOf(y);
+ const yrList=ys=>{const out=[];let a=null,p=null;ys.forEach(y=>{if(p!==null&&y===p+1){p=y;return;}if(a!==null)out.push(a===p?String(a):a+'\u2013'+p);a=p=y;});if(a!==null)out.push(a===p?String(a):a+'\u2013'+p);return out.join(', ');};
+ const picked=new Set((NSYSEL?[...NSYSEL]:[]).filter(y=>ALL.indexOf(y)>=0));
+ const HY=ALL.filter(y=>picked.has(y));
+ const title=el('wvHistTitle');
+ if(title)title.textContent='WPV1 cases by district and year'+(HY.length?(', '+(HY.length===ALL.length?(ALL[0]+'–'+ALL[ALL.length-1]):yrList(HY))):' – 2010–2018 register hidden');
+ const wrap=tb.closest('.scroll');if(wrap)wrap.style.display=HY.length?'':'none';
+ if(!HY.length){
+  tb.innerHTML='';
+  el('wvHistCnt').textContent='no 2010\u20132018 year picked';
+  el('capWVHist').textContent='The Years menu is showing only case-line-list years (2019 onward), so the 2010\u20132018 register table is hidden. Pick at least one year from 2010\u20132018 to print its register columns.';
+  el('btnWVHcsv').onclick=()=>toast('Pick a register year (2010\u20132018) to download this table');
+  return;
+ }
  const rows=WPVAN.rows.map(r=>{const o={d:r.d,raw:r.d};let tt=0;HY.forEach(y=>{const v=(r.c||[])[yi(y)]||0;o['y'+y]=v;tt+=v;});o.t=tt;return o;});
  const grand=rows.reduce((a,o)=>a+o.t,0);
  const max=Math.max(1,...rows.reduce((a,o)=>a.concat(HY.map(y=>o['y'+y])),[]));
@@ -18788,12 +18848,11 @@ function renderWVHist(){
  const tot={cell:{d:'<b>Total</b>',t:'<b>'+grand+'</b>'}};
  HY.forEach(y=>{tot.cell['y'+y]='<b>'+rows.reduce((a,o)=>a+o['y'+y],0)+'</b>';});
  drawTable('tWVHist',cols,rows,'t',-1,null,tot);
- el('wvHistCnt').textContent=rows.length+' districts \u00b7 '+HY[0]+'\u2013'+HY[HY.length-1]+' \u00b7 '+grand+' cases';
+ el('wvHistCnt').textContent=rows.length+' districts \u00b7 '+yrList(HY)+' \u00b7 '+grand+' cases';
  const Y=wpvByYear(), rsum=y=>WPVAN.rows.reduce((a,r)=>a+((r.c||[])[yi(y)]||0),0);
  const dy=WPVAN.yrs.filter(y=>y>=2019&&rsum(y)!==((Y[y]||{n:0}).n));
  const agree=WPVAN.yrs.filter(y=>y>=2019&&dy.indexOf(y)<0);
- const yrList=ys=>{const out=[];let a=null,p=null;ys.forEach(y=>{if(p!==null&&y===p+1){p=y;return;}if(a!==null)out.push(a===p?String(a):a+'\u2013'+p);a=p=y;});if(a!==null)out.push(a===p?String(a):a+'\u2013'+p);return out.join(', ');};
- let cap='District counts for '+HY[0]+'\u2013'+HY[HY.length-1]+' exactly as printed in the EOC register ('+WPVAN.src+'). District names follow the register: undivided Kohistan, Wazir-S and the Frontier Regions (FR) predate the current district list, so bars for those names do not filter the current district pages. The register has no case line list for these years.';
+ let cap='District counts for the '+HY.length+' register year'+(HY.length===1?'':'s')+' picked in the Years menu ('+yrList(HY)+'), exactly as printed in the EOC register ('+WPVAN.src+'). District names follow the register: undivided Kohistan, Wazir-S and the Frontier Regions (FR) predate the current district list, so bars for those names do not filter the current district pages. The register has no case line list for these years.';
  if(WPVAN.yrs.indexOf(2021)<0&&!Y[2021])cap+=' Neither the register nor the case line list has a 2021 entry, so 2021 is not plotted.';
  if(dy.length){
   const reg19={},ln19=(Y[2019]||{n:0,d:{}}).d;
@@ -18802,7 +18861,7 @@ function renderWVHist(){
   cap+=' From 2019 onward the dashboard plots the EOC case line list'+(agree.length?' (it agrees with the register year totals for '+yrList(agree)+')':'')+'; the register prints '+rsum(2019)+' cases for 2019 against '+(Y[2019]?Y[2019].n:0)+' in the line list'+(difD.length?' ('+difD.join(', ')+' differ)':'')+', so the 2019 column is taken from the line list.';
  }
  el('capWVHist').textContent=cap;
- el('btnWVHcsv').onclick=()=>cqCSV('WPV1_cases_by_district_2010_2018',['District'].concat(HY.map(String)).concat(['Total']),rows.map(o=>[o.raw].concat(HY.map(y=>o['y'+y])).concat([o.t])));
+ el('btnWVHcsv').onclick=()=>cqCSV('WPV1_cases_by_district_'+HY[0]+'_'+HY[HY.length-1]+'_'+HY.length+'yrs',['District'].concat(HY.map(String)).concat(['Total']),rows.map(o=>[o.raw].concat(HY.map(y=>o['y'+y])).concat([o.t])));
 }
 // ---------- Zero dose hub ----------
 function zdTri(){const inD=crInD(), cK=SCOV?'S':ZD.some(r=>r.cM!=null)?'M':'A', Z=groupBy(ZD,'d'), DG={}, VV={}, AF={};
@@ -27869,6 +27928,7 @@ function cdRenderTran(){
   +'The status column is the register\u2019s own cell, shown as written'+(rest.length?' \u2014 '+rest.map(r=>DNAME(r[0])+', \u201c'+r[4]+'\u201d').join('; ')+'.':'.')
   +' These are the register\u2019s spot figures, not the portal\u2019s district coverage, so they are kept out of the table above and never added into it. Source: the owner-shared \u201c10 days SIA Transit\u201d spreadsheet, both tabs, read '+CTRAN.read+'.';
  cdTranMapRender(T);
+ cdTranCompRender(T);
 }
 /* ---------- transit spot coverage map (owner request 13-Dec-2026) ---------- */
 const CDTCOL=['#eef1f4','#fde68a','#fbbf24','#86efac','#0d7d4c'];
@@ -27877,6 +27937,74 @@ let CDTD=0,CDTAGG=null;
 function cdTranBand(p){return p<=0?0:p<25?1:p<50?2:p<75?3:4;}
 function cdTranDayCounts(sp){
  const A=[];for(let d=1;d<=10;d++)A.push(sp.filter(function(r){return r[6][d-1]!=null;}).length);return A;
+}
+function cdTranCompCell(f,ap){
+ if(!ap)return '–';
+ const p=f/ap, al=(0.08+0.5*p).toFixed(2);
+ return '<span title="'+f+' of '+ap+' approved spots ('+Math.round(p*100)+'%)" style="background:rgba(13,125,76,'+al+');color:'+(p>=.6?'#fff':'#134e36')+';display:inline-block;min-width:34px;padding:1px 6px;border-radius:4px;font-weight:600">'+f+' <small style="font-weight:500">'+Math.round(p*100)+'%</small></span>';
+}
+function cdTranCompRender(T){
+ const tb=el('tCDayTComp');if(!tb||!T)return;
+ const sp=T.spots||[];
+ const mt=el('tCDayTMiss'),mh=el('cdTranMissH'),mc=el('cdTranMissCnt'),mp=el('cdTranMissCap');
+ if(!sp.length){
+  tb.innerHTML='';if(mt)mt.innerHTML='';
+  el('cdTranCompCnt').textContent='';
+  el('cdTranCompCap').textContent='No approved transit spot matches this scope.';
+  if(mh)mh.textContent='Spots not yet filed';if(mc)mc.textContent='';if(mp)mp.textContent='';
+  return;
+ }
+ const dayC=cdTranDayCounts(sp);
+ let dN=0;dayC.forEach(function(n,d){if(n)dN=d+1;});if(!dN)dN=1;
+ const D={};sp.forEach(function(r){
+  const o=D[r[0]]=D[r[0]]||{ap:0,fl:[]};o.ap++;
+  for(let i=0;i<10;i++)if(r[6][i]!=null)o.fl[i]=(o.fl[i]||0)+1;
+ });
+ const rows=Object.keys(D).map(function(d){
+  const o={d:d,ap:D[d].ap};
+  for(let i=1;i<=dN;i++)o["d"+i]=D[d].fl[i-1]||0;
+  o.s1=o.ap?o.d1/o.ap:0;
+  return o;
+ });
+ const cols=[{k:'d',l:'District',f:r=>'<b>'+esc(DNAME(r.d))+'</b>'},
+  {k:'ap',l:'Approved spots',n:1},
+  {k:'s1',l:'Day 1',n:1,f:r=>cdTranCompCell(r.d1,r.ap)}];
+ for(let i=2;i<=dN;i++)cols.push({k:"d"+i,l:"Day "+i,n:1,f:r=>cdTranCompCell(r["d"+i],r.ap)});
+ const tot={cell:{d:'<b>Total — '+rows.length+' district'+(rows.length===1?'':'s')+'</b>',ap:'<b>'+fmt(sp.length)+'</b>',s1:cdTranCompCell(dayC[0],sp.length)}};
+ for(let i=2;i<=dN;i++)tot.cell["d"+i]=cdTranCompCell(dayC[i-1],sp.length);
+ drawTable('tCDayTComp',cols,rows,'s1',1,'No approved spot matches this scope',tot);
+ const filedAny=sp.filter(function(r){return r[6].length;}).length;
+ el('cdTranCompCnt').textContent=filedAny+' of '+sp.length+' spots have filed at least one day';
+ el('cdTranCompCap').textContent='Filing compliance counts the approved spots in scope that carry a figure for that day, not the children they recorded. A blank cell is the register’s blank, not a zero, and a spot that skips a day can file on a later one; the columns stop at Day '+dN+', the latest day with any figure in this scope. The Day selector above drives the missing-spot list below. Register read '+CTRAN.read+' with district filters as set.';
+ const cb=el('cdTranCompCsv');
+ if(cb)cb.onclick=function(){
+  const H=['District','Approved spots'],F=[];
+  for(let i=1;i<=dN;i++){H.push('Day '+i+' filed');F.push('Day '+i+' %');}
+  cqCSV("Transit_compliance_by_district_day",H.concat(F),rows.map(function(r){
+   const a=[DNAME(r.d),r.ap],b=[];
+   for(let i=1;i<=dN;i++){a.push(r["d"+i]||0);b.push(r.ap?Math.round((r["d"+i]||0)/r.ap*1000)/10:"");}
+   return a.concat(b);
+  }));
+ };
+ const day=CDTD;
+ const never=sp.filter(function(r){return !r[6].length;}).length;
+ const miss=sp.filter(function(r){return r[6][day-1]==null;}).map(function(r){return {d:r[0],u:r[1],sp:r[3],ty:r[4],t:r[5],fd:r[6].length};});
+ miss.sort(function(a,b){return a.d.localeCompare(b.d)||a.sp.localeCompare(b.sp);});
+ if(mh)mh.textContent='Spots not yet filed — Day '+day;
+ if(mc)mc.textContent=miss.length+' of '+sp.length+' approved spots have no Day-'+day+' figure'+(never?' · '+never+' have never filed':'');
+ drawTable('tCDayTMiss',[
+  {k:'d',l:'District',f:r=>'<b>'+esc(DNAME(r.d))+'</b>'},
+  {k:'u',l:'UC',f:r=>esc(r.u)},
+  {k:'sp',l:'Point (approved spot)',f:r=>esc(r.sp)},
+  {k:'ty',l:'Type',f:r=>esc(r.ty)},
+  {k:'t',l:'Teams',n:1,f:r=>fmt(r.t)},
+  {k:'fd',l:'Days filed so far',n:1,f:r=>r.fd?fmt(r.fd):'<span style="color:#b91c1c;font-weight:600">never</span>'}
+ ],miss,'d',1,'Every approved spot in this scope has a figure for Day '+day);
+ if(mp)mp.textContent='These are the approved spots with no figure for Day '+day+', listed with their point names so a district reminder can name them. A spot that skipped an earlier day stays here until it files. Blank means no figure filed for that day — it is not a zero record. Source: the owner-shared “10 days SIA Transit” register, read '+CTRAN.read+' with district filters as set.';
+ const mb=el('cdTranMissCsv');
+ if(mb)mb.onclick=function(){
+  cqCSV('Transit_spots_not_filed_Day_'+day,['District','UC','Approved spot','Type','Teams','Days filed so far'],miss.map(function(r){return [DNAME(r.d),r.u,r.sp,r.ty,r.t,r.fd];}));
+ };
 }
 function cdTranMapRender(T){
  const box=el('cdTranMap'),leg=el('cdTranLeg'),cap=el('cdTranMapCap'),cnt=el('cdTranMapCnt'),sel=el('cdTranDay');
@@ -27895,7 +28023,7 @@ function cdTranMapRender(T){
    return '<option value="'+(d+1)+'">Day '+(d+1)+(n?' \u2014 '+fmt(n)+' spots':' \u2014 none filed')+'</option>';
   }).join('');
   sel.value=String(CDTD);
-  sel.onchange=function(){CDTD=+sel.value||1;cdTranMapRender(cdTranScoped());};
+  sel.onchange=function(){CDTD=+sel.value||1;var T2=cdTranScoped();cdTranMapRender(T2);cdTranCompRender(T2);};
  }
  const day=CDTD,D={};
  sp.forEach(function(r){
@@ -29322,6 +29450,46 @@ async function cdDeck(){
    hl(sl,(reg.length-doneN)+' of '+reg.length+' district lines are not yet marked done'
     +(reg.length-doneN?' ('+short(reg.filter(r=>!isD(r)).map(r=>DNAME(r[0])+' \u201c'+r[4]+'\u201d').join('; '),150)+')':'')
     +'. '+fmt(dT)+' children are recorded across '+fmt(filed.length)+' filed spots.');
+  }
+
+  // 11b transit compliance (Dec only)
+  if(isDec){
+   const spC=cdTranScoped().spots;
+   if(spC.length){
+    const dayC=[];for(let d=1;d<=10;d++)dayC.push(spC.filter(function(r){return r[6][d-1]!=null;}).length);
+    let dN=0;dayC.forEach(function(n,d){if(n)dN=d+1;});if(!dN)dN=1;
+    const never=spC.filter(function(r){return !r[6].length;}).length;
+    const byD={};
+    spC.forEach(function(r){const o=byD[r[0]]=byD[r[0]]||{ap:0,fl:[0,0,0,0,0,0,0,0,0,0],nv:0};o.ap++;if(!r[6].length)o.nv++;for(let i=0;i<10;i++)if(r[6][i]!=null)o.fl[i]++;});
+    const rowsD=Object.keys(byD).map(function(d){return {d:d,ap:byD[d].ap,fl:byD[d].fl,nv:byD[d].nv};}).sort(function(a,b){return (a.fl[0]/a.ap)-(b.fl[0]/b.ap)||b.ap-a.ap;});
+    const top=rowsD.slice(0,14),restD=rowsD.length-top.length;
+    const pc1=dayC[0]/spC.length*100, pcN=dayC[dN-1]/spC.length*100;
+    sl=p.addSlide();sl.background={color:WHITE};
+    chrome(sl,'Transit compliance — day-wise filing','Approved spots that filed a figure, not the children they recorded · owner-shared “10 days SIA Transit” register · read '+CTRAN.read);
+    row4(sl,[
+     ['DAY-1 FILING',pc1.toFixed(1)+'%',fmt(dayC[0])+' of '+fmt(spC.length)+' approved spots',pc1>=80?GRN:pc1>=50?AMB:RED],
+     ['DAY-'+dN+' FILING',pcN.toFixed(1)+'%',fmt(dayC[dN-1])+' of '+fmt(spC.length)+' approved spots',pcN>=80?GRN:pcN>=50?AMB:RED],
+     ['NEVER FILED',fmt(never),never+' of '+fmt(spC.length)+' spots have no figure on any day',never?RED:GRN],
+     ['SPOTS IN SCOPE',fmt(spC.length),rowsD.length+' district'+(rowsD.length===1?'':'s'),BLU]
+    ]);
+    sec(sl,'District filing, worst Day-1 first',2.20);
+    const showN=dN>1;
+    const head=['District','Spots','Day 1'].concat(showN?['Day '+dN]:[]).concat(['Never filed']);
+    const tr=[head.map(hd)];
+    top.forEach(function(r){
+     const c1=r.fl[0]/r.ap*100, cN=r.fl[dN-1]/r.ap*100;
+     const row=[body(DNAME(r.d),{bold:true}),body(r.ap,{align:"center"}),
+      body(fmt(r.fl[0])+" ("+c1.toFixed(0)+"%)",{align:"center",color:c1?INK:RED,bold:!c1})];
+     if(showN)row.push(body(fmt(r.fl[dN-1])+" ("+cN.toFixed(0)+"%)",{align:"center"}));
+     row.push(body(String(r.nv),{align:"center",color:r.nv?RED:INK,bold:!!r.nv}));
+     tr.push(row);
+    });
+    sl.addTable(tr,{x:0.35,y:2.56,colW:showN?[3.3,1.2,2.0,2.0,1.6]:[3.3,1.2,2.4,1.8],rowH:0.232,fontFace:F,fontSize:8.6,
+     border:{type:'solid',pt:0.5,color:LINE},valign:'middle'});
+    if(restD)sl.addText('And '+restD+' more district'+(restD===1?'':'s')+' with better Day-1 filing, in the dashboard table.',
+     {x:0.35,y:2.56+(top.length+1)*0.232+0.02,w:11,h:0.22,fontFace:F,fontSize:8.0,color:GREY});
+    hl(sl,fmt(dayC[dN-1])+' of '+fmt(spC.length)+' approved spots have no Day-'+dN+' figure and '+fmt(never)+' have never filed; the Daily-analysis card lists the point names per district and exports them for reminders.');
+   }
   }
 
   // 11b appendix - district ledger, lowest coverage first
