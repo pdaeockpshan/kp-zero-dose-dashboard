@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-14T08:49:44+05:00",
-  "chars": 27406633,
-  "internal_md5": "12621f87f9efc75f58788abfa9f77bb9",
-  "master_md5": "5b9096a282958063a4a4e8ed5a4390a7",
-  "note": "Pushed the hand-edited index.html master to preview / public / internal builds (+37 chars). Timestamp refresh 14-Dec-2026 08:49 PKT",
-  "stamp": "14-Dec-2026 08:49"
+  "at": "2026-12-14T14:32:31+05:00",
+  "chars": 27417246,
+  "internal_md5": "9a254443eacfa258f06c1b51917caad6",
+  "master_md5": "2c1238c8510a1a7f3872c4035ccb70b3",
+  "note": "NID Dec-26 day-3 midday refresh: coverage 13:53 PKT (3,388,208 under-5 covered, 35 of 37 districts filed), ICM 14:00 (7,904 clusters, 124,585 recalled), team 25,747 / fixed 2,265 / transit 1,856 / supervisor 4,168, triggers 14:12 (MPQA 55, ICM 283, admin 1,107); WPV1 register 2010-2018 added to surveillance (602 cases, 31 districts).. Timestamp refresh 14-Dec-2026 14:32 PKT",
+  "stamp": "14-Dec-2026 14:32"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",
