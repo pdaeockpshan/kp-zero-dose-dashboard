@@ -101,7 +101,7 @@ assert i_fb <= i_tot and a_fb == 0
 rdy = sum(1 for r in data if s(r[5]) and s(r[7]) == 'Yes')
 assert rdy == 5, rdy
 
-note = ("Read 14-Dec-2026 from the portal's Control Room Trigger Feedback page, province KP, "
+note = ("Read 14-Dec-2026 (evening, 21:30 PKT) from the portal's Control Room Trigger Feedback page, province KP, "
         "UC-wise view (dataview 3), rolled up to districts. The page is on the NID DEC 26 campaign "
         "with campaign_day 1 selected (the selector was not driven in this read-only session). "
         "All three tables print on NID DEC 26: the MPQA table flags %d UCs in %d districts "
@@ -127,7 +127,7 @@ snap = {
                   'cols': ['Coverage < 70%', 'Coverage > 115%'], 'rows': admin_rows, 'tot': t_admin},
     },
 }
-sp = os.path.join(HERE, 'cache', 'trig_2026-12-14_1412.json')
+sp = os.path.join(HERE, 'cache', 'trig_2026-12-14_2130.json')
 with io.open(sp, 'w', encoding='utf-8', newline='') as f:
     f.write(json.dumps(snap, ensure_ascii=False, separators=(',', ':')))
 print('snapshot', sp)
