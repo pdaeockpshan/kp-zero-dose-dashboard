@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-14T21:46:18+05:00",
-  "chars": 27450442,
-  "internal_md5": "8f28d7c795952f1e462b527e156d4d7a",
-  "master_md5": "88df8fdf6957d11f0b2df2b5f19fa640",
-  "note": "Pushed the hand-edited index.html master to preview / public / internal builds (+2086 chars). Timestamp refresh 14-Dec-2026 21:46 PKT",
-  "stamp": "14-Dec-2026 21:46"
+  "at": "2026-12-14T23:00:14+05:00",
+  "chars": 27456744,
+  "internal_md5": "af2eff754db63a43836d484e7431ed9f",
+  "master_md5": "9d9977aa14810f418babb9c5aa0c606d",
+  "note": "NID Dec-26 Day-3 coverage rebuilt from IDIMS district-UC daily export: Daily analysis per-day filed vs daily target (3-day KP / 5-day Peshawar-Khyber), still missed = NA + refusals, DIKHAN fixed in CDLIVE/NDCOV/CQ.adm. Timestamp refresh 14-Dec-2026 23:00 PKT",
+  "stamp": "14-Dec-2026 23:00"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",
