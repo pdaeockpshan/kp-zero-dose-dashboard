@@ -32,6 +32,9 @@ button.btn{font-family:var(--font-sans);font-size:13px;padding:7px 14px;border:1
 button.btn:hover{background:var(--color-surface-hover)}
 button.btn:disabled{opacity:.45;cursor:not-allowed}
 button.btn.pri{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-text-on-primary)}
+button.btn.desig12{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:600;border-color:var(--color-primary);color:var(--color-primary)}
+button.btn.desig12:hover{background:var(--color-primary-bg)}
+button.btn.desig12.on,button.btn.desig12.on:hover{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-text-on-primary)}
 .status{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:12px;color:var(--color-text-secondary)}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 6px 3px 10px;border-radius:var(--radius-pill);background:var(--color-primary-bg);color:var(--color-primary);font-size:12px}
 .chip button{border:none;background:transparent;color:inherit;cursor:pointer;font-size:14px;line-height:1;padding:0 2px}
@@ -1201,6 +1204,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <div class="topbar">
  <div class="filters">
   <label>Division<select id="fDiv"></select></label>
+  <button type="button" class="btn desig12" id="fDesig12B" aria-pressed="false" title="Filter to the 12 designated districts: D.I. Khan, Tank, Wazir-S Lower, Wazir-S Upper, Bannu, Lakki Marwat, Wazir-N, Kurram, Orakzai, Bajaur, Peshawar and Khyber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>12 designated districts</button>
   <label>District<span class="hmcwrap"><button type="button" class="hmcbtn" id="fDistB" aria-haspopup="true" aria-expanded="false" style="min-width:132px;max-width:190px"><span id="fDistBT">All districts</span><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="hmcpop" id="fDistP" hidden style="min-width:286px"></span></span><select id="fDist" style="display:none"></select></label>
   <label>Tehsil<select id="fTeh"></select></label>
   <label class="f-old">Performance band<select id="fBand"></select></label>
@@ -1220,7 +1224,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 14-Dec-2026 15:10</span>
+  <span class="hupd" id="hUpd">Updated 14-Dec-2026 16:47</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -1408,6 +1412,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
  <div class="pdbtns">
   <div><label for="pdDiv">Division</label><select id="pdDiv"></select></div>
   <div><label for="pdDist">District</label><select id="pdDist"></select></div>
+  <button type="button" class="btn desig12" id="pdDesigB" aria-pressed="false" title="List only the 12 designated districts in the district picker"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>12 designated districts</button>
   <button class="btn pri" id="pdPrint">Print / save A4 PDF</button>
   <button class="btn" id="pdDeckBtn">Download 7-slide deck</button>
  </div>
@@ -1683,6 +1688,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <div class="hint">One table, round by round: <b>zero-dose recorded and covered</b> from the IDIMS advance reports, <b>digitized</b> from the Sept-26 linelist-vs-IDIMS exercise, and <b>validated</b> from the zero-dose validation register. The four columns keep their own scopes and vintages, and a dash means the source does not cover that round &mdash; not a zero. The pickers here apply to this page only; the dashboard&rsquo;s own filter bar steps aside while it is open.</div>
 <div class="zrbar">
  <div class="zrf"><label for="zrDiv"><i class="zrstep">1</i>Division</label><select id="zrDiv"></select></div>
+ <div class="zrf"><label>Preset</label><button type="button" class="btn desig12" id="zrDesigB" aria-pressed="false" title="Filter to the 12 designated districts: D.I. Khan, Tank, Wazir-S Lower, Wazir-S Upper, Bannu, Lakki Marwat, Wazir-N, Kurram, Orakzai, Bajaur, Peshawar and Khyber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>12 designated districts</button></div>
  <div class="zrf"><label><i class="zrstep">2</i>District &middot; pick one or many</label><div class="hmcwrap"><button type="button" class="hmcbtn" id="zrDistB" aria-haspopup="true" aria-expanded="false"><span id="zrDistT">All districts</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><div class="hmcpop" id="zrDistP" hidden></div></div></div>
  <div class="zrf"><label><i class="zrstep off">3</i>Tehsil &middot; pick one or many</label><div class="hmcwrap"><button type="button" class="hmcbtn" id="zrTehB" aria-haspopup="true" aria-expanded="false" disabled><span id="zrTehT">Pick a district first</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><div class="hmcpop" id="zrTehP" hidden></div></div></div>
  <div class="zrf"><label><i class="zrstep off">4</i>UC &middot; pick one or many</label><div class="hmcwrap"><button type="button" class="hmcbtn" id="zrUCB" aria-haspopup="true" aria-expanded="false" disabled><span id="zrUCT">Pick a district first</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><div class="hmcpop" id="zrUCP" hidden></div></div></div>
@@ -1875,7 +1881,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <div style="margin:6px 0 2px"><span class="cnt" id="exMonthLab" style="display:block;margin-bottom:4px">Months — tick one or more</span>
 <div id="exMonthBox" role="group" aria-label="Download months" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:3px 14px;max-width:640px;font:13px var(--font-sans)"></div>
 <div id="exHint" style="display:none;margin-top:6px;font:italic 12px var(--font-sans);color:#92400e"></div></div>
-<div class="nbar" style="margin:6px 0"><button class="btn" id="exAll">All months</button> <button class="btn" id="exNone">Clear</button> <button class="btn" id="btnEXxls">Download Excel</button><button class="btn" id="btnEXcsv">Download CSV</button><span class="cnt">Excel: one sheet per month · CSV: the months stacked as rows</span></div>
+<div class="nbar" style="margin:6px 0"><button type="button" class="btn desig12" id="exDesigB" aria-pressed="false" title="Filter to the 12 designated districts: D.I. Khan, Tank, Wazir-S Lower, Wazir-S Upper, Bannu, Lakki Marwat, Wazir-N, Kurram, Orakzai, Bajaur, Peshawar and Khyber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>12 designated districts</button><button class="btn" id="exAll">All months</button> <button class="btn" id="exNone">Clear</button> <button class="btn" id="btnEXxls">Download Excel</button><button class="btn" id="btnEXcsv">Download CSV</button><span class="cnt">Excel: one sheet per month · CSV: the months stacked as rows</span></div>
 <div class="cap">Coverage % = doses ÷ target for the same period (newborns for BCG and OPV-0, surviving infants for the other 17 doses), computed per row — a UC row carries that UC's own rate. A <b>Province total</b> row adds up every district in the chosen division/district and a <b>Tehsil</b> row adds up its UCs — no row averages the rates of the row above it. <b>Nov 2026</b> is the newest complete UC month and <b>Year to date</b> is the Jan–Nov 2026 total — the two describe different periods, so do not add them together. The browser Excel writer handles about a million cells, so a full UC-year fits; larger selections come out as CSV.</div>
 </div>
 </section>
@@ -2148,6 +2154,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
   <div><label for="wpvDist">District</label><select id="wpvDist" aria-label="District"></select></div>
   <div><label for="wpvTeh">Tehsil</label><select id="wpvTeh" aria-label="Tehsil"></select></div>
   <div><label for="wpvUc">Union council</label><select id="wpvUc" aria-label="Union council"></select></div>
+  <button type="button" class="btn desig12" id="wpvDesigB" aria-pressed="false" title="List only the 12 designated districts in the district picker"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>12 designated districts</button>
   <button class="btn" id="wpvCsv" disabled><span data-ic></span> Download profile (CSV)</button>
   <button class="btn" id="wpvXls" disabled><span data-ic></span> Formatted table (Excel)</button>
   <button class="btn" id="wpvPptx" disabled><span data-ic></span> Presentation (PPTX)</button>
@@ -2512,6 +2519,7 @@ stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin=
  <span class="erdaybar" id="cdMod" role="group" aria-label="Age band"><button type="button" data-m="all" class="on">All districts</button><button type="button" data-m="u5">Under-5 (35)</button><button type="button" data-m="ext">EXT 0&ndash;10 (2)</button></span>
  <span class="lbl">Campaign</span><select id="cdCamp" aria-label="Campaign"></select>
  <span id="cdDayWrap"><span class="lbl">Day</span><select id="cdDay" aria-label="Campaign day whose share of the target to compare with"></select></span>
+ <button type="button" class="btn desig12" id="cdDesigB" aria-pressed="false" title="Filter to the 12 designated districts: D.I. Khan, Tank, Wazir-S Lower, Wazir-S Upper, Bannu, Lakki Marwat, Wazir-N, Kurram, Orakzai, Bajaur, Peshawar and Khyber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>12 designated districts</button>
  <span class="lbl">Division</span><button type="button" class="hmcbtn synmsb" id="cdDivB" aria-label="Divisions (multi-select)"><span>All divisions</span><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  <span class="lbl">District</span><button type="button" class="hmcbtn synmsb" id="cdDistB" aria-label="Districts (multi-select)"><span></span></button>
  <span class="lbl">Tehsil</span><button type="button" class="hmcbtn synmsb" id="cdTehB" aria-label="Tehsils (multi-select)"><span></span></button>
@@ -2568,7 +2576,7 @@ stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin=
 </section>
 <!-- ================= SNID NOV-26: MORNING TEAM DEPLOYMENT ================= -->
 <section class="pane" id="p-mdep">
-<div class="cqbar noprint"><b>Morning deployment</b><span class="cnt">Campaign</span><select class="hrc" id="mdpCamp" aria-label="Campaign"></select><span class="erdaybar" id="mdpDays"></span><span class="cnt">Division</span><select id="mdpDiv" aria-label="Division"></select><span class="cnt">District</span><button type="button" class="hmcbtn synmsb" id="mdpDistB" aria-label="Districts (multi-select)"><span></span><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="cnt" id="mdpCnt"></span><span style="flex:1"></span><button class="btn mdpfeed" id="mdpFeed" type="button" title="Read the district form responses">Sheet feed</button><button class="btn" id="btnMDPprint">Print one-pager</button><button class="btn" id="btnMDPcsv">District CSV</button><button class="btn" id="btnMDPx">Workbook (xlsx)</button></div>
+<div class="cqbar noprint"><b>Morning deployment</b><span class="cnt">Campaign</span><select class="hrc" id="mdpCamp" aria-label="Campaign"></select><span class="erdaybar" id="mdpDays"></span><button type="button" class="btn desig12" id="mdpDesigB" aria-pressed="false" title="Filter to the 12 designated districts: D.I. Khan, Tank, Wazir-S Lower, Wazir-S Upper, Bannu, Lakki Marwat, Wazir-N, Kurram, Orakzai, Bajaur, Peshawar and Khyber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>12 designated districts</button><span class="cnt">Division</span><select id="mdpDiv" aria-label="Division"></select><span class="cnt">District</span><button type="button" class="hmcbtn synmsb" id="mdpDistB" aria-label="Districts (multi-select)"><span></span><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="cnt" id="mdpCnt"></span><span style="flex:1"></span><button class="btn mdpfeed" id="mdpFeed" type="button" title="Read the district form responses">Sheet feed</button><button class="btn" id="btnMDPprint">Print one-pager</button><button class="btn" id="btnMDPcsv">District CSV</button><button class="btn" id="btnMDPx">Workbook (xlsx)</button></div>
 <div class="hint noprint" id="mdpHint"></div>
 
 <div id="mdpSheet">
@@ -2717,7 +2725,7 @@ stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin=
 <div class="card">
  <div class="tblhdr"><h3 style="margin:0">District-wise and UC-wise campaign indicators</h3>
   <div class="hmcwrap"><button type="button" class="hmcbtn" id="cinPB" aria-haspopup="true" aria-expanded="false" style="min-width:200px;max-width:270px" title="Choose one campaign or several &mdash; the table and the CSV download then carry every selected campaign"><span id="cinPBT">Campaign</span><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="hmcpop" id="cinPP" hidden style="min-width:250px"></div></div>
-  <label class="cinf">Division<select id="cinDiv" aria-label="Division"></select></label><label class="cinf">District<select id="cinDist" aria-label="District"></select></label><span class="cinf">UC<span class="hmcwrap"><button type="button" class="hmcbtn" id="cinUB" aria-haspopup="true" aria-expanded="false" style="min-width:190px;max-width:250px" title="Choose one UC or several &mdash; the table and both downloads then follow them" disabled><span id="cinUBT">Pick a district first</span><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="hmcpop" id="cinUP" hidden style="min-width:250px"></span></span></span>
+  <button type="button" class="btn desig12" id="cinDesigB" aria-pressed="false" title="Filter to the 12 designated districts: D.I. Khan, Tank, Wazir-S Lower, Wazir-S Upper, Bannu, Lakki Marwat, Wazir-N, Kurram, Orakzai, Bajaur, Peshawar and Khyber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>12 designated districts</button><label class="cinf">Division<select id="cinDiv" aria-label="Division"></select></label><label class="cinf">District<select id="cinDist" aria-label="District"></select></label><span class="cinf">UC<span class="hmcwrap"><button type="button" class="hmcbtn" id="cinUB" aria-haspopup="true" aria-expanded="false" style="min-width:190px;max-width:250px" title="Choose one UC or several &mdash; the table and both downloads then follow them" disabled><span id="cinUBT">Pick a district first</span><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="hmcpop" id="cinUP" hidden style="min-width:250px"></span></span></span>
   <button class="btn pkseg" id="cinLD">Districts</button><button class="btn pkseg" id="cinLU">UC detail</button><button class="btn" id="cinRst" title="Back to SNID Sept 2026, every division and district, district grain">Reset</button>
   <span class="cnt" id="cinCnt"></span><span style="flex:1"></span>
   <button class="btn" id="cinDl" title="The table as CSV, exactly as shown">Download (CSV)</button><button class="btn" id="cinXl" title="The same table as a formatted Excel workbook: numbers stay numbers and percent columns keep their sign">Download (Excel)</button></div>
@@ -2873,7 +2881,7 @@ stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin=
 <div class="card" id="cardNEPD" style="margin-bottom:16px"><div class="tblhdr"><h3 style="margin:0">NID Dec-26 readiness &mdash; live NEAP grid</h3><span class="cnt" id="cntNEPD"></span><span style="flex:1"></span><button class="btn" id="btnNEPDnid" title="Open the NID Dec-26 resource micro-plan">NID Dec-26 plan</button><button class="btn" id="btnNEPDcsv" title="District-wise NID Dec-26 readiness grid as downloaded from the EOC pre-campaign page">Download (CSV)</button></div><div class="hint" id="nepdHint"></div><div class="kpis nepdk"><div class="card"><div class="kl">DPEC held</div><div class="kv" id="nepd1">&ndash;</div><div class="ks" id="nepd1s"></div></div><div class="card"><div class="kl">DC attended DPEC</div><div class="kv" id="nepd2">&ndash;</div><div class="ks" id="nepd2s"></div></div><div class="card"><div class="kl">DHO attended DPEC</div><div class="kv" id="nepd3">&ndash;</div><div class="ks" id="nepd3s"></div></div><div class="card"><div class="kl">UCs with a DPEC update</div><div class="kv" id="nepd4">&ndash;</div><div class="ks" id="nepd4s"></div></div><div class="card"><div class="kl">AIC training started</div><div class="kv" id="nepd5">&ndash;</div><div class="ks" id="nepd5s"></div></div><div class="card"><div class="kl">To campaign start</div><div class="kv" id="nepd6">&ndash;</div><div class="ks" id="nepd6s"></div></div></div><div class="scroll"><table id="tNEPD"></table></div><div class="cap" id="capNEPD"></div></div><div class="card" id="cardNEPDU" style="margin-bottom:16px"><div class="cqbar" style="margin:0 0 10px"><b>UC grid</b><select id="fNEPDUM" aria-label="UC rows to show"><option value="filed">UCs with updated data</option><option value="all">Every UC in the export</option></select><b>District</b><select id="fNEPDU" aria-label="District"></select><span class="cnt" id="cntNEPDU"></span><span style="flex:1"></span><button class="btn" id="btnNEPDUcsv" title="UC-wise NID Dec-26 grid as shown">Download (CSV)</button></div><div class="scroll" style="max-height:560px"><table id="tNEPDU"></table></div><div class="cap" id="capNEPDU"></div></div>
 <div class="hint" id="decHint"></div>
 <div class="card" id="cardNDCOV" style="margin-bottom:16px"><div class="tblhdr"><h3 style="margin:0" id="hNDCOV">NID Dec-26 coverage &mdash; as districts file it</h3><span class="cnt" id="cntNDCOV"></span><span style="flex:1"></span><button class="btn" id="btnNDCOVcsv" title="District-wise NID Dec-26 coverage from the EOC Reports summary-reported-coverage page">Download (CSV)</button></div><div class="hint" id="ndcovHint"></div><div class="kpis"><div class="card"><div class="kl" id="ndc1l">Children vaccinated</div><div class="kv" id="ndc1">&ndash;</div><div class="ks" id="ndc1s"></div></div><div class="card"><div class="kl" id="ndc2l">% of overall target</div><div class="kv" id="ndc2">&ndash;</div><div class="ks" id="ndc2s"></div></div><div class="card"><div class="kl" id="ndc3l">Districts filed</div><div class="kv" id="ndc3">&ndash;</div><div class="ks" id="ndc3s"></div></div><div class="card"><div class="kl" id="ndc4l">Houses visited</div><div class="kv" id="ndc4">&ndash;</div><div class="ks" id="ndc4s"></div></div></div><div class="scroll"><table id="tNDCOV"></table></div><div class="cap" id="capNDCOV"></div></div>
-<div class="card" id="cardBDEC" style="margin-bottom:16px"><div class="tblhdr"><h3 style="margin:0">Core-team briefing — NID Dec-26 pre-campaign progress &amp; push list</h3><span class="cnt" id="cntBDEC"></span><span class="cqbar" style="margin:0;gap:6px"><b>Division</b><select id="fDECdv" aria-label="Division"></select></span><span style="flex:1"></span><button class="btn pri" id="btnSITREPD" title="The NID Dec-26 pre-campaign SITREP deck, built from the live NEAP grid and the countdown calendar">▶ SITREP — NID Dec-26 (pptx)</button><span class="cnt" id="sitStatusD"></span><button class="btn" id="btnBDECcopy">Copy briefing</button></div><div id="bDec" style="font-size:13.5px;line-height:1.6"></div><div class="cap" id="capBDEC"></div></div>
+<div class="card" id="cardBDEC" style="margin-bottom:16px"><div class="tblhdr"><h3 style="margin:0">Core-team briefing — NID Dec-26 pre-campaign progress &amp; push list</h3><span class="cnt" id="cntBDEC"></span><span class="cqbar" style="margin:0;gap:6px"><b>Division</b><select id="fDECdv" aria-label="Division"></select><button type="button" class="btn desig12" id="btnDEC12" aria-pressed="false" title="Filter to the 12 designated districts: D.I. Khan, Tank, Wazir-S Lower, Wazir-S Upper, Bannu, Lakki Marwat, Wazir-N, Kurram, Orakzai, Bajaur, Peshawar and Khyber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>12 designated districts</button></span><span style="flex:1"></span><button class="btn pri" id="btnSITREPD" title="The NID Dec-26 pre-campaign SITREP deck, built from the live NEAP grid and the countdown calendar">▶ SITREP — NID Dec-26 (pptx)</button><span class="cnt" id="sitStatusD"></span><button class="btn" id="btnBDECcopy">Copy briefing</button></div><div id="bDec" style="font-size:13.5px;line-height:1.6"></div><div class="cap" id="capBDEC"></div></div>
 <div class="card" id="cardDACT" style="margin-bottom:16px"><div class="tblhdr"><h3 style="margin:0">Activity countdown — NID Dec-26 calendar vs the live NEAP grid</h3><span class="cnt" id="cntDACT"></span><span style="flex:1"></span><button class="btn" id="btnDACTcsv">Download (CSV)</button></div><div id="dactG" class="scroll" style="max-height:640px"></div><div class="cap" id="capDACT"></div></div>
 <div class="card" id="cardDECCHART" style="margin-bottom:16px"><div class="tblhdr"><h3 style="margin:0">Districts meeting each readiness column — live NID Dec-26 grid</h3><span class="cnt" id="cntDecChart"></span></div><div id="decChart" class="scroll"></div><div class="cap" id="capDecChart"></div></div>
 <div class="card" id="cardDECMAP" style="margin-bottom:16px"><div class="tblhdr"><h3 style="margin:0">Readiness by district — live NID Dec-26 grid</h3><span class="cnt" id="cntDecMap"></span><span style="flex:1"></span><button class="btn" id="btnDecMapimg">Download (PNG)</button></div><div id="decMap"></div><div class="cap" id="decMapNote"></div><div class="cap" id="capDecMap"></div></div></div>
@@ -2899,7 +2907,7 @@ stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin=
 <div class="card"><div class="kl">Teams trained</div><div class="kv" id="nep5">–</div><div class="ks" id="nep5s"></div></div>
 <div class="card"><div class="kl">MT with a female member</div><div class="kv" id="nep6">–</div><div class="ks" id="nep6s"></div></div>
 </div>
-<div class="fipvalert" id="nepFipv" style="margin-bottom:16px"></div><div class="card" id="cardNEPB" style="margin-bottom:16px"><div class="tblhdr"><h3 style="margin:0">Core-team briefing — SNID Nov-26 pre-campaign progress &amp; push list (closed round)</h3><span class="cnt" id="cntNEPB"></span><span class="cqbar" style="margin:0;gap:6px"><b>Division</b><select id="fNEPDV" aria-label="Division"></select></span><span style="flex:1"></span><button class="btn pri" id="btnSITREP" title="The SNID Nov-26 pre-campaign SITREP deck, built from the closed round final NEAP return">▶ SITREP — SNID Nov-26 final (pptx)</button><span class="cnt" id="sitStatus"></span><button class="btn" id="btnNEPBcopy">Copy briefing</button></div><div id="nepB" style="font-size:13.5px;line-height:1.6"></div></div><div class="card" id="cardNACT" style="margin-bottom:16px"><div class="tblhdr"><h3 style="margin:0">Activity timeline — SNID Nov-26 countdown calendar vs the final NEAP return</h3><span class="cnt" id="cntNACT"></span><span style="flex:1"></span><button class="btn" id="btnNACTimg">Download (PNG)</button></div><div id="nactG" class="scroll" style="max-height:640px"></div><div class="cap" id="capNACT"></div></div><div class="card"><div id="ccpN" class="ch"></div><div class="cap" id="capcpN"></div></div>
+<div class="fipvalert" id="nepFipv" style="margin-bottom:16px"></div><div class="card" id="cardNEPB" style="margin-bottom:16px"><div class="tblhdr"><h3 style="margin:0">Core-team briefing — SNID Nov-26 pre-campaign progress &amp; push list (closed round)</h3><span class="cnt" id="cntNEPB"></span><span class="cqbar" style="margin:0;gap:6px"><b>Division</b><select id="fNEPDV" aria-label="Division"></select><button type="button" class="btn desig12" id="btnNEP12" aria-pressed="false" title="Filter to the 12 designated districts: D.I. Khan, Tank, Wazir-S Lower, Wazir-S Upper, Bannu, Lakki Marwat, Wazir-N, Kurram, Orakzai, Bajaur, Peshawar and Khyber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>12 designated districts</button></span><span style="flex:1"></span><button class="btn pri" id="btnSITREP" title="The SNID Nov-26 pre-campaign SITREP deck, built from the closed round final NEAP return">▶ SITREP — SNID Nov-26 final (pptx)</button><span class="cnt" id="sitStatus"></span><button class="btn" id="btnNEPBcopy">Copy briefing</button></div><div id="nepB" style="font-size:13.5px;line-height:1.6"></div></div><div class="card" id="cardNACT" style="margin-bottom:16px"><div class="tblhdr"><h3 style="margin:0">Activity timeline — SNID Nov-26 countdown calendar vs the final NEAP return</h3><span class="cnt" id="cntNACT"></span><span style="flex:1"></span><button class="btn" id="btnNACTimg">Download (PNG)</button></div><div id="nactG" class="scroll" style="max-height:640px"></div><div class="cap" id="capNACT"></div></div><div class="card"><div id="ccpN" class="ch"></div><div class="cap" id="capcpN"></div></div>
 <div class="card" id="cardNEP" style="margin-bottom:16px"><div class="tblhdr"><h3 style="margin:0">SNID Nov-26 pre-campaign activities by district — final NEAP return (round closed)</h3><span class="cnt" id="cntNEP"></span><span style="flex:1"></span><button class="btn" id="btnPendNep" title="District-wise pendency: unmet NEAP readiness indicators, MPQA reports not filed and MPQA trigger feedback still pending">Pendency</button><button class="btn" onclick="window.open('https://www.eoc.gov.pk/analysis/precampaign/NOV-26-1/2','_blank','noopener')" title="Open the EOC pre-campaign page (district-wise)">EOC source</button><button class="btn" id="btnNEPcsv">Download (CSV)</button></div><div class="scroll"><table id="tNEP"></table></div><div class="cap" id="capNEP"></div></div><div class="card" id="cardNEPU" style="margin-bottom:16px;display:none"><div class="cqbar" style="margin:0 0 10px"><b>District</b><select id="fNEPU" aria-label="District"></select><span class="cnt" id="cntNEPU"></span><span style="flex:1"></span><button class="btn" onclick="window.open('https://www.eoc.gov.pk/analysis/precampaign/NOV-26-1/3','_blank','noopener')" title="Open the EOC pre-campaign page (UC-wise)">EOC source</button><button class="btn" id="btnNEPUcsv">Download (CSV)</button></div><div class="scroll" style="max-height:560px"><table id="tNEPU"></table></div><div class="cap" id="capNEPU"></div></div>
 <div class="hint" id="mpqHint"></div>
 <div class="kpis">
@@ -3422,32 +3430,52 @@ Highcharts.setOptions({chart:{backgroundColor:'transparent',style:{fontFamily:g(
 const el=id=>document.getElementById(id);
 const fDiv=el('fDiv'),fDist=el('fDist'),fTeh=el('fTeh'),fBand=el('fBand'),fTr=el('fTr'),fPri=el('fPri'),q=el('q'),fUC=el('fUC');
 const uniq=a=>[...new Set(a)].sort();
+/* DESIG12-PATCH */
+const DESIG12=['DIKHAN','TANK','WAZIR-S Lower','WAZIR-S Upper','BANNU','LAKKIMRWT','WAZIR-N','KURRAM','ORAKZAI','BAJOUR','PESHAWAR','KHYBER'];
+const desigNorm=s=>String(s==null?'':s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const desigKey=d=>{const n=desigNorm(d);const X={DERAISMAILKHAN:'DIKHAN',BAJAUR:'BAJOUR',LAKKIMARWAT:'LAKKIMRWT',KURRUM:'KURRAM',WAZIRNORTH:'WAZIR-N',NORTHWAZIRISTAN:'WAZIR-N',KURRAMLOWERANDCENTRAL:'KURRAM',KURRAMUPPER:'KURRAM',KURRAMLOWERCENTRALANDUPPER:'KURRAM',SWWAZIRBELT:'WAZIR-S Upper',SWMEHSUDBELT:'WAZIR-S Lower'};return X[n]||d;};
+const DESIG12N=new Set(DESIG12.map(desigNorm));
+const isDesig=d=>DESIG12N.has(desigNorm(desigKey(d)));
+const dsDesigOpts=()=>[...fDist.options].filter(o=>o.value&&!o.hasAttribute('data-syn'));
+const dsDesigCount=()=>dsDesigOpts().filter(o=>isDesig(o.value)).length;
+function dsIsDesig(){const n=dsDesigCount();if(!(DSEL&&n&&DSEL.size===n))return false;const av=new Set(dsDesigOpts().map(o=>o.value));for(const d of DSEL){if(!isDesig(d)||!av.has(d))return false;}return true;}
+const dsDesigLabel=()=>dsDesigCount()===12?'12 designated districts':dsDesigCount()+' designated districts';
+function desig12Sync(){const b=el('fDesig12B');if(!b)return;const on=dsIsDesig();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');}
+function desig12Apply(){const on=dsIsDesig();DVSEL=null;fDiv.value='';DSNIL=false;
+ if(on){DSEL=null;DSMV='';fDist.value='';fTeh.value='';UCSEL=null;fUC.value='';
+  DSLOCK=true;try{cascade();}finally{DSLOCK=false;}render();return;}
+ fDist.value='';fTeh.value='';UCSEL=null;fUC.value='';
+ DSLOCK=true;try{cascade();}finally{DSLOCK=false;}
+ const list=dsDesigOpts().filter(o=>isDesig(o.value)).map(o=>o.value);
+ if(list.length){DSEL=new Set(list);DSMV=dsKey(DSEL);DSLOCK=true;try{cascade();}finally{DSLOCK=false;}}
+ render();}
 // ---------- district multi-select ----------
 let DSEL=null, DSMV='', DSLOCK=false, DSNIL=false;
 const dsVal=s=>[...s].join(', ');
 const dsKey=s=>s.size+' districts';
 const dsCnt=()=>DSEL?[...fDist.options].reduce((a,o)=>a+(o.value&&!o.hasAttribute('data-syn')&&DSEL.has(o.value)?1:0),0):0;
-const dLbl=()=>DSEL?dsCnt()+' districts':(fDist.value?fDist.value+' district':'');
+const dLbl=()=>DSEL?(dsIsDesig()?dsDesigLabel():dsCnt()+' districts'):(fDist.value?fDist.value+' district':'');
 const DNAME=d=>{const M={DIKHAN:'DI Khan',LAKKIMRWT:'Lakki Marwat',KOHISTANUPPER:'Kohistan Upper',KOHISTANLOWER:'Kohistan Lower',KOLAIPALAS:'Kohistan Palas',TORGHAR:'Tor Ghar',DIRLOWER:'Dir Lower',DIRUPPER:'Dir Upper',ABOTABAD:'Abbottabad',BAJOUR:'Bajaur',CHITRALUPPER:'Chitral Upper',CHITRALLOWER:'Chitral Lower','WAZIR-N':'Wazir-N','WAZIR-S Lower':'Wazir-S Lower','WAZIR-S Upper':'Wazir-S Upper'}; if(M[d])return M[d]; return d.replace(/^WAZIR-S/,'Wazir-S').split(' ').map(w=>w.charAt(0)+w.slice(1).toLowerCase()).join(' ');};
 const dOK=d=>DSEL?DSEL.has(d):(fDist.value?d===fDist.value:(!DVSEL||DVSEL.has(D2DV[d])));
 function dsBtn(){const t=el('fDistBT'), b=el('fDistB'); if(!t)return;
- t.textContent=DSEL?dsCnt()+' districts':(fDist.value||'All districts');
+ t.textContent=DSEL?(dsIsDesig()?dsDesigLabel():dsCnt()+' districts'):(fDist.value||'All districts');
  const ti=DSEL?'Selected: '+dsVal(DSEL):'Filter by district \u2014 pick one or many';
- t.title=ti; if(b)b.title=ti;}
+ t.title=ti; if(b)b.title=ti; desig12Sync();}
 function dsList(){
  const p=el('fDistP');
  if(fDist.value||DSEL)DSNIL=false;
  const opts=[...fDist.options].filter(o=>o.value&&!o.hasAttribute('data-syn')).map(o=>o.value);
  const byDv={}; opts.forEach(d=>{const dv=D2DV[d]||'Other'; (byDv[dv]=byDv[dv]||[]).push(d);});
- p.innerHTML='<div class="hmcacts"><button type="button" data-a="all">All '+opts.length+'</button><button type="button" data-a="none">Clear</button></div>'
+ p.innerHTML='<div class="hmcacts"><button type="button" data-a="all">All '+opts.length+'</button><button type="button" data-a="none">Clear</button><button type="button" data-desig="1">12 designated</button></div>'
   +'<div class="hmcacts" style="border-bottom:0;margin-bottom:2px">'+UCC.k.map(k=>'<button type="button" data-crit="'+esc(k)+'">'+esc(k)+'</button>').join('')+'</div>'
   +'<input id="fDistQ" placeholder="Search district\u2026" autocomplete="off" style="width:100%;margin:0 0 6px;padding:6px 8px;font:13px var(--font-sans);border:1px solid var(--color-border);border-radius:8px">'
   +Object.keys(byDv).sort().map(dv=>'<div class="hmcgrp">'+esc(dv)+'</div>'+byDv[dv].map(d=>'<label class="hmcopt"><input type="checkbox" value="'+esc(d)+'"'+((dOK(d)&&!DSNIL)?' checked':'')+'><span>'+esc(d)+'</span></label>').join('')).join('');
  p.querySelector('#fDistQ').oninput=e=>{const qq=e.target.value.trim().toLowerCase();
   p.querySelectorAll('.hmcopt').forEach(l=>{l.style.display=l.textContent.toLowerCase().includes(qq)?'':'none';});
   p.querySelectorAll('.hmcgrp').forEach(g=>{let n=g.nextElementSibling,v=false; while(n&&n.classList.contains('hmcopt')){if(n.style.display!=='none')v=true; n=n.nextElementSibling;} g.style.display=v?'':'none';});};
- p.onclick=e=>{const b=e.target.closest('button[data-a],button[data-crit]'); if(!b)return;
+ p.onclick=e=>{const b=e.target.closest('button[data-a],button[data-crit],button[data-desig]'); if(!b)return;
   const boxes=[...p.querySelectorAll('input[type=checkbox]')];
+  if(b.dataset.desig){DSNIL=false;boxes.forEach(x=>x.checked=isDesig(x.value));dsApply(false);dsClose();return;}
   if(b.dataset.a){const on=b.dataset.a==='all'; DSNIL=!on; boxes.forEach(x=>x.checked=on); dsApply(false); if(on)dsClose(); return;}
   const want=new Set(UCC.d.filter(x=>UCC.k[x[1]]===b.dataset.crit).map(x=>x[0]).concat(UCC.al.map(x=>x[0])));
   boxes.forEach(x=>x.checked=want.has(x.value)); DSNIL=false; dsApply(false); dsClose();};
@@ -3466,6 +3494,7 @@ function dsApply(closeIfSingle){
 function dsOpen(){dsList(); el('fDistP').hidden=false; el('fDistB').setAttribute('aria-expanded','true');}
 function dsClose(){const p=el('fDistP'); if(p)p.hidden=true; const b=el('fDistB'); if(b)b.setAttribute('aria-expanded','false');}
 el('fDistB').onclick=e=>{e.stopPropagation(); if(el('fDistP').hidden)dsOpen(); else dsClose();};
+el('fDesig12B').onclick=()=>desig12Apply();
 document.addEventListener('click',e=>{const p=el('fDistP'); if(p&&!p.hidden&&!e.target.closest('#fDistP')&&!e.target.closest('#fDistB'))dsClose();});
 function fill(sel,opts,allLabel){const cur=sel.value;sel.innerHTML=`<option value="">${allLabel}</option>`+opts.map(o=>Array.isArray(o)?`<option value="${esc(o[0])}">${esc(o[1])}</option>`:`<option value="${esc(o)}">${esc(o)}</option>`).join('');const vals=opts.map(o=>Array.isArray(o)?o[0]:o);sel.value=vals.includes(cur)?cur:'';}
 function cascade(){
@@ -3475,7 +3504,7 @@ function cascade(){
  const SRC=(MODE==='s'||MODE==='z')?ZD:MODE==='v'?VAL:MODE==='e'?EPI:DATA;
  fill(fDiv,uniq(SRC.map(r=>r.dv)),'All divisions');
  fill(fDist,uniq(SRC.filter(r=>dvOK(r.dv)).map(r=>r.d)),'All districts');
- if(DSEL){const o=document.createElement('option'); o.value=DSMV; o.setAttribute('data-syn','1'); o.textContent=dsCnt()+' districts selected'; fDist.appendChild(o); fDist.value=DSMV;}
+ if(DSEL){const o=document.createElement('option'); o.value=DSMV; o.setAttribute('data-syn','1'); o.textContent=(dsIsDesig()?dsDesigLabel():dsCnt()+' districts selected'); fDist.appendChild(o); fDist.value=DSMV;}
  fill(fTeh,uniq(SRC.filter(r=>(dvOK(r.dv))&&dOK(r.d)).map(r=>r.t)),'All tehsils');
  dsBtn();
 }
@@ -5672,10 +5701,10 @@ SIT_DECK_BTNS.forEach(p=>{const b=el(p[0]); if(b)b.onclick=()=>runSITREP(b,el(p[
 const BR_LV={kp:{key:'dv',lvl:'division',Lvl:'Division',pl:'divisions'},dv:{key:'d',lvl:'district',Lvl:'District',pl:'districts'},d:{key:'t',lvl:'tehsil',Lvl:'Tehsil',pl:'tehsils'}};
 const D2DV={}; [...ZD,...DATA,...VAL].forEach(r=>{if(r.d&&r.dv&&!D2DV[r.d])D2DV[r.d]=r.dv;});
 const brDivs=[...new Set(Object.values(D2DV))].sort(), brDists=Object.keys(D2DV).sort();
-el('bDiv').innerHTML=brDivs.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+el('bDiv').innerHTML='<option value="__DESIG12__">12 designated districts</option>'+brDivs.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
 el('bDist').innerHTML=brDists.map(x=>`<option value="${esc(x)}">${esc(x)} (${esc(D2DV[x])})</option>`).join('');
 function syncBriefSelects(){
- if(fDiv.value&&brDivs.includes(fDiv.value))el('bDiv').value=fDiv.value; else if(fDist.value&&D2DV[fDist.value])el('bDiv').value=D2DV[fDist.value];
+ if(dsIsDesig())el('bDiv').value='__DESIG12__'; else if(fDiv.value&&brDivs.includes(fDiv.value))el('bDiv').value=fDiv.value; else if(fDist.value&&D2DV[fDist.value])el('bDiv').value=D2DV[fDist.value];
  if(fDist.value&&D2DV[fDist.value])el('bDist').value=fDist.value;
 }
 const bp1=v=>v==null||isNaN(v)?'–':v.toFixed(1)+'%', bn0=v=>v==null||isNaN(v)?'–':Math.round(v).toLocaleString('en-US');
@@ -5691,7 +5720,7 @@ function brGroups(zR,dR,vR,key,eR){
    ...(()=>{const e=aggE(eR.filter(r=>r[key]===k));return {es:e.s, ep1:e.s?e.p_p1:null, ep3:e.s?e.p_p3:null, emr1:e.s?e.p_mr1:null, emr2:e.s?e.p_mr2:null, efi:e.s?e.p_fi:null, ed13:e.d13};})()};});
 }
 function collectBrief(level,val){
- const inS=r=>level==='kp'||(level==='dv'?r.dv===val:r.d===val);
+ const inS=r=>level==='kp'||(level==='dv'?(val==='__DESIG12__'?isDesig(r.d):r.dv===val):r.d===val);
  const zR=ZD.filter(inS), dR=DATA.filter(inS), vR=VAL.filter(inS), eR=EPI.filter(inS), L=BR_LV[level];
  const z=agg(zR), zl=zLatest(z), campL=SCOV?CAMP.S:CAMP.M, v=aggV(vR), fu=dR.filter(r=>r.pr), fc=p=>fu.filter(r=>r.pr===p).length;
  const e=aggE(eR), efc=f=>eR.filter(r=>r.fl.split(',').includes(f)).length;
@@ -5705,7 +5734,7 @@ function collectBrief(level,val){
  const ucVal=Object.values(uv).filter(x=>x.vn||x.rn).sort((a,b)=>b.vn-a.vn||b.rn-a.rn).slice(0,12).map(x=>({...x,p:x.n?x.vy/x.n*100:null}));
  const meth=[1,2,3].map(m=>({m:mName(m),n:v['m'+m],x:v['x'+m]})).filter(x=>x.n);
  const r1=v.m1?v.x1/v.m1*100:null, r2=v.m2?v.x2/v.m2*100:null;
- const scope=level==='kp'?'Khyber Pakhtunkhwa':level==='dv'?(val+' division'):(val+' district'+(D2DV[val]?', '+D2DV[val]+' division':''));
+ const scope=level==='kp'?'Khyber Pakhtunkhwa':level==='dv'?(val==='__DESIG12__'?'12 designated districts':val+' division'):(val+' district'+(D2DV[val]?', '+D2DV[val]+' division':''));
  return {level,val,scope,L,date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),
   z:{rA:z.rA,rM:z.rM,rS:z.rS,cM:z.cM,rcM:z.rcM,lfA:z.lfA,lfM:z.lfM,nL:z.nL,gM:z.gM,crM:z.crM,p:zl.p,cp:zl.cp,g:zl.g,n:zR.length,
     scov:SCOV,Lc:campL,cS:z.cS,rcS:z.rcS,pS:z.pS,gS:z.gS,crS:z.crS,ncS:z.ncS,nS:z.nS,lf3A:z.lf3A,lf3M:z.lf3M,lf3S:z.lf3S,nL3:z.nL3},
@@ -5775,7 +5804,7 @@ function briefActions(B){
  return AA;
 }
 function renderBrief(P,B){
- const kind=B.level==='kp'?'EOC Brief':B.level==='dv'?'Division Brief':'District Brief';
+ const kind=B.level==='kp'?'EOC Brief':B.level==='dv'?(B.val==='__DESIG12__'?'Designated Districts Brief':'Division Brief'):'District Brief';
  const pptx=new P(); pptx.layout='LAYOUT_WIDE'; pptx.title='Zero Dose '+kind+': '+B.scope; pptx.company='KP Polio and Synergy Dashboard';
  const TEAL='0F766E',PUR='6D28D9',GRN='15803D',AMB='B45309',RED='DC2626',GRY='6B7280',TXT='1F2937',F='Segoe UI';
  const HEAD={kp:'1E3A8A',dv:'0F766E',d:'9A3412'}[B.level], BLU='1D4ED8';
@@ -5828,7 +5857,7 @@ function renderBrief(P,B){
  // 1 Title
  {const s=pptx.addSlide(); pg++; s.background={color:HEAD};
   s.addText(kind.toUpperCase(),{x:0.8,y:1.45,w:11.7,h:0.5,fontFace:F,fontSize:16,bold:true,color:'FFFFFF',charSpacing:3});
-  const ttl='Zero Dose: '+(B.level==='kp'?'Khyber Pakhtunkhwa':B.val+(B.level==='dv'?' division':' district'));
+  const ttl='Zero Dose: '+(B.level==='kp'?'Khyber Pakhtunkhwa':B.val==='__DESIG12__'?'12 designated districts':B.val+(B.level==='dv'?' division':' district'));
   s.addText(ttl,{x:0.8,y:1.95,w:11.7,h:1.1,fontFace:F,fontSize:ttl.length>40?28:ttl.length>32?32:38,bold:true,color:'FFFFFF'});
   s.addText([].concat(B.level==='d'&&D2DV[B.val]?[{text:D2DV[B.val]+' division',options:{breakLine:true,bold:true}}]:[]).concat([{text:'ZD Reported & Covered: NID Apr-26 · SNID May-26'+(ZSAME?'':' · SNID Sept-26'),options:{breakLine:true}},
    {text:'Digitization: SNID Sept 2026 linelist vs IDIMS (report of 08-Nov-2026)',options:{breakLine:true}},
@@ -5981,7 +6010,7 @@ function renderBrief(P,B){
  if(B.mis){const s=base('⑨ Missed children & surveillance','C2410C','Who was still missed after the campaign, where refusals persist, and whether surveillance would detect the virus'); misSlide(s,B.mis,B.surv,{kpis,table,note,F,TXT,RED,AMB,n0,p1});}
 
  // 13 Actions
- {const s=base(B.level==='kp'?'Decisions requested from EOC':B.level==='dv'?'Actions for the division team':'Actions for the district team',AMB,'Generated from the data for '+B.scope);
+ {const s=base(B.level==='kp'?'Decisions requested from EOC':B.level==='dv'?(B.val==='__DESIG12__'?'Actions for the 12 designated districts team':'Actions for the division team'):'Actions for the district team',AMB,'Generated from the data for '+B.scope);
   const A=briefActions(B); bullets(s,A,{x:0.5,y:1.4,w:12.3,h:5.45,fs:A.length>8?12:A.length>6?13:15});}
  // 14 Action follow-up
  if(B.act){const s=base('⑩ Action follow-up','0F766E','Who is responsible, by when, and what has been done'); actSlide(s,B.act,{kpis,table,note,F,TXT,RED,AMB,n0},true);}
@@ -5990,9 +6019,9 @@ function renderBrief(P,B){
 async function runBrief(level,val,btn){
  const st=el('brStatus');
  if(level!=='kp'&&!val){toast('Pick a '+(level==='dv'?'division':'district')+' first');return;}
- btn.disabled=true; st.textContent='Preparing '+(level==='kp'?'EOC brief':val+' brief')+'…';
+ btn.disabled=true; st.textContent='Preparing '+(level==='kp'?'EOC brief':(val==='__DESIG12__'?'12 designated districts brief':val+' brief'))+'…';
  try{await loadPptx(); const pptx=renderBrief(window.PptxGenJS,collectBrief(level,val));
-  const fn=('ZD_'+(level==='kp'?'EOC_Brief_KP':(level==='dv'?'Division_Brief_':'District_Brief_')+val)).replace(/[^A-Za-z0-9]+/g,'_')+'_'+new Date().toISOString().slice(0,10)+'.pptx';
+  const fn=('ZD_'+(level==='kp'?'EOC_Brief_KP':(val==='__DESIG12__'?'Designated_12_Districts_Brief':(level==='dv'?'Division_Brief_':'District_Brief_')+val))).replace(/[^A-Za-z0-9]+/g,'_')+'_'+new Date().toISOString().slice(0,10)+'.pptx';
   await saveDeck(pptx,fn); st.textContent='Downloaded '+fn; toast('Brief ready');}
  catch(e){console.error(e); st.textContent=(e&&e.message==='load')?'Could not load the presentation tool. Check your internet connection and try again.':'Could not create the brief: '+((e&&e.message)||e); toast('Brief failed');}
  finally{btn.disabled=false;}
@@ -6276,7 +6305,7 @@ const EXG_F={p:'Province',d:'District',t:'Tehsil',u:'UC'};
 const EXDV={HAZARA:'Hazara',MALAKAND:'Malakand',BANNU:'Bannu',PESHAWAR:'Peshawar',DIKHAN:'DI Khan',KOHAT:'Kohat',MARDAN:'Mardan'};
 const EXMON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const exYears=[2023,2024,2025,2026];
-let EXY=2026,EXG='d',EXDIV='',EXDIST='',EXPER=new Set(['YTD']);
+let EXY=2026,EXG='d',EXDIV='',EXDIST='',EXDESIG=false,EXPER=new Set(['YTD']);
 const exDvL=d=>EXDV[d]||d;
 const exMonName=mo=>EXMON[+mo.slice(5,7)-1];
 const exYearMonths=y=>(EMETA.months||[]).filter(m=>m.mo.slice(0,4)===''+y);
@@ -6302,8 +6331,8 @@ const exAvail=()=>{
 };
 const exPeriods=()=>exAvail().filter(p=>!p.off&&EXPER.has(p.mo||'YTD'));
 const exPerOK=(r,p)=>p.mo?r.mo===p.mo:r.mo.slice(0,4)===''+EXY;
-const exDivOK=r=>!EXDIV||r.dv===EXDIV;
-const exDistOK=r=>!EXDIST||r.ed===EXDIST;
+const exDivOK=r=>EXDESIG?isDesig(r.ed):(!EXDIV||r.dv===EXDIV);
+const exDistOK=r=>EXDESIG?true:(!EXDIST||r.ed===EXDIST);
 const exDistricts=()=>uniq(EPIM.filter(exDivOK).map(r=>r.ed));
 const exUCRows=p=>{
  const f=r=>exDivOK(r)&&exDistOK(r);
@@ -6317,7 +6346,7 @@ const exTehRows=p=>{
  return Object.entries(G).map(([k,v])=>({ed:v[0].ed,t:v[0].t,dv:v[0].dv,...aggE(v)}))
   .sort((a,b)=>a.dv.localeCompare(b.dv)||a.ed.localeCompare(b.ed)||a.t.localeCompare(b.t));
 };
-const exScope=()=>EXDIST||EXDIV||'All_districts';
+const exScope=()=>EXDESIG?'12_designated_districts':(EXDIST||EXDIV||'All_districts');
 const exResetSel=()=>{EXPER.clear();const a=exAvail().filter(p=>!p.off);if(a.length)EXPER.add(a[a.length-1].mo||'YTD');};
 function renderEX(){
  const ys=el('exYear');
@@ -6330,12 +6359,12 @@ function renderEX(){
  gs.value=EXG;
  const ds=el('exDiv');
  if(!ds.options.length)ds.innerHTML='<option value="">All divisions</option>'+uniq(EPIM.map(r=>r.dv)).map(d=>'<option value="'+esc(d)+'">'+esc(exDvL(d))+'</option>').join('');
- ds.value=EXDIV;
+ ds.value=EXDIV;ds.disabled=!!EXDESIG;
  const dl=exDistricts();
  if(EXDIST&&!dl.includes(EXDIST))EXDIST='';
  const dd=el('exDist');
  dd.innerHTML='<option value="">All districts</option>'+dl.map(d=>'<option value="'+esc(d)+'">'+esc(d)+'</option>').join('');
- dd.value=EXDIST;
+ dd.value=EXDIST;dd.disabled=!!EXDESIG;
  const av=exAvail(),box=el('exMonthBox');
  box.innerHTML=av.map(p=>{const k=p.mo||'YTD',pt=!!eucPart(p.mo),pg=!!p.prog;
   return '<label title="'+(p.off?(pg?p.lab+' is in progress — '+(p.rep>=p.nd?'all '+p.nd+' districts have filed, but the month is still being compiled, so there is no coverage or UC month to download yet':'only '+p.rep+' of '+p.nd+' districts had filed when its export was taken, so there is no coverage or UC month to download'):pt?'No complete UC rows for '+p.lab+' — its UC-wise export is a mid-month part-report':'UC month-wise rows are not published for '+p.lab):'')+'" style="display:flex;align-items:center;gap:6px;cursor:'+(p.off?'not-allowed':'pointer')+(p.off?';opacity:.45;':'')+'"><input type="checkbox" value="'+esc(k)+'"'+(p.off?' disabled':'')+(EXPER.has(k)&&!p.off?' checked':'')+'>'+esc(p.mn)+(pg?' · in progress':pt?' · part-report':'')+'</label>';}).join('');
@@ -6349,12 +6378,13 @@ function renderEX(){
   if(pr.length)s.push('No complete UC rows for '+pr.map(p=>p.lab).join(', ')+' — that UC-wise export is a mid-month part-report (about '+pr.map(p=>eucPart(p.mo)).join('%, ')+'% of the district total), so its UC rates would read as a false drop. District rows stay available for it; UC months run Jan–Dec 2023, Jan–Dec 2025 and Jan–Nov 2026, plus the 2026 year-to-date total.');
   else if(ny)s.push('UC rows are published month by month for Jan–Dec 2023, Jan–Dec 2025 and Jan–Nov 2026, so the '+EXY+' months above are switched off. Change Year to 2023, 2025 or 2026 for month-by-month UC rows, or tick "Jan–Nov 2026 (year to date)" for the 2026 UC total.');
   hint.style.display=s.length?'':'none';hint.textContent=s.join(' ');}
+ const b12=el('exDesigB');if(b12){b12.classList.toggle('on',!!EXDESIG);b12.setAttribute('aria-pressed',EXDESIG?'true':'false');}
  exCount();
 }
 const exCount=()=>{
  const n=exPeriods().length;
  ['btnEXxls','btnEXcsv'].forEach(id=>{const b=el(id);if(b){b.disabled=!n;b.title=n?'':'Pick at least one month first';}});
- el('cntEX').textContent=n?n+' period'+(n===1?'':'s')+' · '+EXG_L[EXG]+' rows'+(EXDIV?' · '+exDvL(EXDIV):'')+(EXDIST?' · '+EXDIST:''):'Pick at least one month';
+ el('cntEX').textContent=n?n+' period'+(n===1?'':'s')+' · '+EXG_L[EXG]+' rows'+(EXDESIG?' · 12 designated districts':(EXDIV?' · '+exDvL(EXDIV):'')+(EXDIST?' · '+EXDIST:'')):'Pick at least one month';
 };
 function exData(ps){
  const H=['Period','Period type','Grain and source','Division','District','Tehsil','UC (EPI-MIS)','EPI-MIS code','Target newborns','Target surviving infants',...EAG.flatMap(a=>[a.l+' doses',a.l+' %'])];
@@ -6364,8 +6394,8 @@ function exData(ps){
   const src=' · EPI-MIS '+(p.mo?'single-month':'year to date'),rows=[];
   if(EXG==='p'){
    const r=aggE(EPIM.filter(x=>exPerOK(x,p)&&exDivOK(x)&&exDistOK(x)));
-   const lab=EXDIST?'District total · '+EXDIST:EXDIV?'Division total · '+exDvL(EXDIV):'Province total';
-   rows.push([p.lab,p.type,lab+src,EXDIV?exDvL(EXDIV):'All divisions',EXDIST||'','','','',r.n,r.s,...N(r)]);
+   const lab=EXDESIG?'12 designated districts total':EXDIST?'District total · '+EXDIST:EXDIV?'Division total · '+exDvL(EXDIV):'Province total';
+   rows.push([p.lab,p.type,lab+src,EXDESIG?'12 designated districts':(EXDIV?exDvL(EXDIV):'All divisions'),EXDESIG?'':(EXDIST||''),'','','',r.n,r.s,...N(r)]);
   }else if(EXG==='d'){
    groupE(EPIM.filter(x=>exPerOK(x,p)&&exDivOK(x)&&exDistOK(x)),'ed')
     .sort((a,b)=>a.dv.localeCompare(b.dv)||a.k.localeCompare(b.k))
@@ -6401,7 +6431,7 @@ function exBook(file,H,blocks,ps,skip){
   add('Periods',ps.map(p=>p.lab).join(' · '));
   add('Sheets','One sheet per selected period, named by its month. Months are never added together; the Period column repeats the month on every row if you stack the sheets.');
   add('Rows',EXG==='p'?'One total row per period for the selected division/district; it adds up the district rows, so its % is doses ÷ target for the whole area, not an average of district rates.':EXG==='d'?'One row per district and period':EXG==='t'?'One row per tehsil and period; a tehsil re-adds its UC rows, so its % is doses ÷ target for the whole tehsil.':'One row per EPI-MIS union council and period');
-  add('Division / district filter',(EXDIV?exDvL(EXDIV):'All divisions')+(EXDIST?' · '+EXDIST:''));
+  add('Division / district filter',EXDESIG?'12 designated districts':(EXDIV?exDvL(EXDIV):'All divisions')+(EXDIST?' · '+EXDIST:''));
   add('Sources','2023, 2025 and 2026 months: UC-wise single-month EPI-MIS exports · 2024 months: district-level EPI-MIS monthly exports · 2026 year to date: UC-wise year-to-date export (Jan – Oct, saved 25-Nov-2026) with the November monthly export added (Jan – Nov).');
   add("Coverage %","Doses ÷ the row's own target for the same period, computed by the dashboard: newborns for BCG and OPV-0, surviving infants for the other 17 doses. A UC row therefore carries that UC's rate, not a district average.");
   add('Nov 2026','Nov 2026 is the newest complete single month, at both district and UC grain. The year-to-date row is the Jan – Nov 2026 total — the UC-wise year-to-date export with November added — do not add the two together.');
@@ -6440,8 +6470,9 @@ el('btnEXcsv').onclick=()=>exDownload(0);
 el('exYear').onchange=()=>{EXY=+el('exYear').value;exResetSel();renderEX();};
 el('exAll').onclick=()=>{exAvail().filter(p=>!p.off).forEach(p=>EXPER.add(p.mo||'YTD'));renderEX();};
 el('exNone').onclick=()=>{EXPER.clear();renderEX();};
-el('exDiv').onchange=()=>{EXDIV=el('exDiv').value;EXDIST='';renderEX();};
-el('exDist').onchange=()=>{EXDIST=el('exDist').value;renderEX();};
+el('exDiv').onchange=()=>{EXDESIG=false;EXDIV=el('exDiv').value;EXDIST='';renderEX();};
+el('exDist').onchange=()=>{EXDESIG=false;EXDIST=el('exDist').value;renderEX();};
+el('exDesigB').onclick=()=>{EXDESIG=!EXDESIG;EXDIV='';EXDIST='';renderEX();};
 el('exGrainSel').onchange=()=>{EXG=el('exGrainSel').value;
  // UC rows exist month by month for 2023, 2025 and 2026; 2024 was exported district-level only.
  // Landing on such a year would show every month switched off, so start the reader on the newest
@@ -7589,7 +7620,7 @@ function renderAFP(){
 }
 
 // briefs: add AFP & polio data + actions
-{const _cb=collectBrief; collectBrief=function(level,val){const B=_cb(level,val); const inS=r=>level==='kp'||(level==='dv'?r.dv===val:r.d===val);
+{const _cb=collectBrief; collectBrief=function(level,val){const B=_cb(level,val); const inS=r=>level==='kp'||(level==='dv'?(val==='__DESIG12__'?isDesig(r.d):r.dv===val):r.d===val);
  B.afp=afpStats(AFP.filter(inS),WPV.filter(inS)); B.afp.tot=level==='kp'?afpTot():afpScopeTot(inS);
  B.afp.top=afpDistRows(AFP.filter(inS),WPV.filter(inS),[...new Set(ZD.filter(inS).map(r=>r.d))]).filter(x=>x.p!=null&&x.n).sort((a,b)=>b.p-a.p).slice(0,3); return B;};}
 {const _ba=briefActions; briefActions=function(B){const A=_ba(B), S=B.afp; if(!S)return A; const add=[];
@@ -7831,7 +7862,7 @@ function hmRisk(){
 }
 
 // briefs + deck: risk data and an action line
-{const _cb=collectBrief; collectBrief=function(level,val){const B=_cb(level,val); const inS=r=>level==='kp'||(level==='dv'?r.dv===val:r.d===val);
+{const _cb=collectBrief; collectBrief=function(level,val){const B=_cb(level,val); const inS=r=>level==='kp'||(level==='dv'?(val==='__DESIG12__'?isDesig(r.d):r.dv===val):r.d===val);
  B.risk=riskStats(riskAll().filter(inS),level==='d'?'t':'d'); B.risk.key=level==='d'?'Tehsil':'District'; return B;};}
 const riskAction=S=>S&&S.vh?`Risk: hold joint EPI–polio microplan reviews in the ${S.vh} very-high-risk UC${S.vh>1?'s':''} first (${S.top.slice(0,3).map(r=>r.u+', '+r.d).join('; ')})${S.hi?`, then the ${S.hi} high-risk UCs`:''}.`:'';
 {const _ba=briefActions; briefActions=function(B){const A=_ba(B), t=riskAction(B.risk); if(!t)return A; let i=A.findIndex(x=>!/^Confirmed polio|^Follow up the/.test(x)); if(i<0)i=A.length; A.splice(i,0,t); return A.slice(0,10);};}
@@ -7987,7 +8018,7 @@ function hmWatch(){
 }
 
 // briefs + deck: watch data and an action line
-{const _cb=collectBrief; collectBrief=function(level,val){const B=_cb(level,val); const inS=r=>level==='kp'||(level==='dv'?r.dv===val:r.d===val);
+{const _cb=collectBrief; collectBrief=function(level,val){const B=_cb(level,val); const inS=r=>level==='kp'||(level==='dv'?(val==='__DESIG12__'?isDesig(r.d):r.dv===val):r.d===val);
  const A=watchAll().filter(inS), D=watchD(); B.watch={A,W:A.filter(r=>r.w).sort((a,b)=>a.rk-b.rk),D:D.filter(x=>level==='kp'||(level==='dv'?x.dv===val:x.d===val)),ND:D.length,T:watchBTsum()}; return B;};}
 const watchAction=X=>{if(!X||!X.W.length)return ''; const t=X.W.slice(0,3).map(r=>r.u+', '+r.d).join('; ');
  return `Polio watch list: keep AFP active search, sewage sampling and catch-up focused on the ${X.W.length} watch-list UC${X.W.length>1?'s':''} (${t}).`;};
@@ -8212,7 +8243,7 @@ HMDEF.dq={l:'Data-quality score (0–100)',ty:'dq',go:'crit'};
 {const _hd=hmData; hmData=function(m){ if(m!=='dq')return _hd(m); const o={}; critStats(()=>true,'d').groups.forEach(g=>{o[g.k]={p:g.sc,s:`Score out of 100 · ${g.iss} of ${g.n} UCs with a data problem`};}); return o;};}
 
 // briefs + deck
-{const _cb=collectBrief; collectBrief=function(level,val){const B=_cb(level,val); const inS=r=>level==='kp'||(level==='dv'?r.dv===val:r.d===val);
+{const _cb=collectBrief; collectBrief=function(level,val){const B=_cb(level,val); const inS=r=>level==='kp'||(level==='dv'?(val==='__DESIG12__'?isDesig(r.d):r.dv===val):r.d===val);
  B.crit=critStats(inS,level==='d'?'t':'d',d=>level==='kp'||(level==='dv'?D2DV[d]===val:d===val)); B.crit.key=level==='d'?'Tehsil':'District'; return B;};}
 const critAction=X=>{if(!X)return ''; const p=[];
  if(X.mm.length)p.push(`field-check the ${X.mm.length} UC${X.mm.length>1?'s':''} whose reported ZD coverage is contradicted by other checks (${X.mm.slice(0,3).map(r=>r.u+', '+r.d).join('; ')})`);
@@ -13185,7 +13216,7 @@ function hmSurv(){const A=svAll(), G={}; A.R.forEach(r=>G[r.d]=r); G['BAR SWAT']
   list:A.R.filter(r=>r.r26!=null).sort((a,b)=>a.r26-b.r26).map(r=>[r.d,svRate(r.r26),r.band])});}
 
 // briefs + deck
-{const _cb=collectBrief; collectBrief=function(level,val){const B=_cb(level,val); const inS=r=>level==='kp'||(level==='dv'?r.dv===val:r.d===val), inD=d=>level==='kp'||(level==='dv'?D2DV[d]===val:d===val);
+{const _cb=collectBrief; collectBrief=function(level,val){const B=_cb(level,val); const inS=r=>level==='kp'||(level==='dv'?(val==='__DESIG12__'?isDesig(r.d):r.dv===val):r.d===val), inD=d=>level==='kp'||(level==='dv'?(val==='__DESIG12__'?isDesig(d):D2DV[d]===val):d===val);
  B.mis=misStats(inS,level==='d'?'t':'d'); B.mis.key=level==='d'?'Tehsil':'District'; B.surv=svStats(inD); return B;};}
 const misAction=(M,X)=>{const p=[];
  if(M&&M.pers&&M.pers.length)p.push(`plan community engagement in the ${M.pers.length} UC${M.pers.length>1?'s':''} where refusals persist every campaign (${M.pers.slice().sort((a,b)=>b.srf-a.srf).slice(0,3).map(r=>r.u+', '+r.d).join('; ')})`);
@@ -14332,7 +14363,7 @@ function hrtDelScope(){
  if(!dv&&!dd)return null;
  const idx=hrtView();
  return {dv:dv,dd:dd,n:idx.length,idx:idx,
-  label:dd?dd:(dv+' division')};}
+  label:dd?(dd==='__DESIG12__'?'12 designated districts':dd):(dv+' division')};}
 function hrtDel(){
  const S=hrtDelScope();
  if(!S){toast('Pick a division or a district in the filters first');return;}
@@ -14369,7 +14400,7 @@ function hrtRoster(view){
  const out=[],seen={},inD=view?(()=>true):(typeof crInD==='function'?crInD():(()=>true));
  const dv=view&&el('hrtDiv')?el('hrtDiv').value:'',dd=view&&el('hrtDist')?el('hrtDist').value:'';
  const push=(v,d,u,c)=>{if(!c)return;const k=String(c).trim();
-  if(!k||seen[k]||!inD(d)||(dv&&String(v||'')!==dv)||(dd&&String(d||'')!==dd))return;
+  if(!k||seen[k]||!inD(d)||(dv&&String(v||'')!==dv)||(dd&&(dd==='__DESIG12__'?!isDesig(d):String(d||'')!==dd)))return;
   seen[k]=1;const o=hrtBlankRow();o.A=hrtDiv(v);o.B=d||'';o.C=u||'';o.D=k;out.push(o);};
  try{c3UC().forEach(r=>push(r.dv,r.d,r.u,r.c));}catch(e){}
  if(!out.length&&typeof ZD!=='undefined')ZD.forEach(r=>push(r.dv,r.d,r.u,r.c));
@@ -14396,14 +14427,14 @@ function hrtScope(){
  dv.value=D[k0]?k0:'';
  const ds=dv.value;
  hrtRows.forEach(r=>{if(r.B&&(!ds||String(r.A||'')===ds))B[r.B]=1;});
- dd.innerHTML='<option value="">All districts</option>'+Object.keys(B).sort()
+ dd.innerHTML='<option value="">All districts</option><option value="__DESIG12__">12 designated districts</option>'+Object.keys(B).sort()
   .map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
- dd.value=B[k1]?k1:'';
- const bd=el('btnHRTDEL');if(bd)bd.disabled=!(_hraOwn&&(dv.value||dd.value));
+ dd.value=(k1==='__DESIG12__'||B[k1])?k1:'';
+ const bd=el('btnHRTDEL');if(bd)bd.disabled=!(_hraOwn&&((dv.value||dd.value)&&dd.value!=='__DESIG12__'));
  if(typeof hrtDelFill==='function')hrtDelFill();}
 function hrtView(){
  const dv=el('hrtDiv').value,dd=el('hrtDist').value,out=[];
- hrtRows.forEach((r,i)=>{if(dv&&String(r.A||'')!==dv)return;if(dd&&String(r.B||'')!==dd)return;
+ hrtRows.forEach((r,i)=>{if(dv&&String(r.A||'')!==dv)return;if(dd&&(dd==='__DESIG12__'?!isDesig(r.B):String(r.B||'')!==dd))return;
   out.push(i);});
  return out;}
 function hrtHead(){
@@ -14599,7 +14630,7 @@ function hraOwnUI(){
   if(!x.dataset.bt)x.dataset.bt=x.title||'';
   if(id==='btnHRTDEL'){
    const dv=el('hrtDiv'),dd=el('hrtDist');
-   x.disabled=!(on&&dv&&dd&&(dv.value||dd.value));
+   x.disabled=!(on&&dv&&dd&&((dv.value||dd.value)&&dd.value!=='__DESIG12__'));
   }else x.disabled=!on;
   x.title=on?x.dataset.bt:'Owner only - unlock with the Owner mode button';});
  const p=el('hratDel');if(p)p.style.display=on?'block':'none';
@@ -14729,7 +14760,7 @@ function hrtCovRowsPub(PB){
   return {d:d,dv:o.dv,n:o.n,got:o.got,await:0};})
   .filter(function(o){
   if(sdv&&HRTN(o.dv)!==sdv&&HRTN(o.dv).indexOf(sdv)!==0)return false;
-  if(sdd&&HRTN(DNAME(o.d))!==sdd&&HRTN(o.d)!==sdd&&hrvDk(DNAME(o.d))!==hrvDk(sdd))return false;
+  if(dd==='__DESIG12__'){if(!isDesig(o.d)&&!isDesig(DNAME(o.d)))return false;}else if(sdd&&HRTN(DNAME(o.d))!==sdd&&HRTN(o.d)!==sdd&&hrvDk(DNAME(o.d))!==hrvDk(sdd))return false;
   return true;})
   .sort(function(a,b){return a.dv===b.dv?(DNAME(a.d)<DNAME(b.d)?-1:1):(a.dv<b.dv?-1:1);});
  const N=list.reduce(function(s,o){return s+o.n;},0),G=list.reduce(function(s,o){return s+o.got;},0);
@@ -14759,7 +14790,7 @@ function hrtCovRows(){
   return {d:d,dv:o.dv,n:o.n,got:g,await:o.n-g};})
   .filter(function(o){
    if(sdv&&HRTN(o.dv)!==sdv&&HRTN(o.dv).indexOf(sdv)!==0)return false;
-   if(sdd&&HRTN(DNAME(o.d))!==sdd&&HRTN(o.d)!==sdd&&hrvDk(DNAME(o.d))!==hrvDk(sdd))return false;
+   if(dd==='__DESIG12__'){if(!isDesig(o.d)&&!isDesig(DNAME(o.d)))return false;}else if(sdd&&HRTN(DNAME(o.d))!==sdd&&HRTN(o.d)!==sdd&&hrvDk(DNAME(o.d))!==hrvDk(sdd))return false;
    return true;})
   .sort(function(a,b){return a.dv===b.dv?(DNAME(a.d)<DNAME(b.d)?-1:1):(a.dv<b.dv?-1:1);});
  const N=list.reduce(function(s,o){return s+o.n;},0),G=list.reduce(function(s,o){return s+o.got;},0);
@@ -14823,7 +14854,7 @@ function hrvData(){
  const hvS=function(a,b){a=HRTN(a);b=HRTN(b);
   return a===b||a.indexOf(b+' ')===0||b.indexOf(a+' ')===0;};
  const inS=function(o){return (!SC.dv||hvS(o.dv,SC.dv))
-  &&(!SC.dd||hvS(o.c,SC.dd)||hvS(DNAME(o.c),SC.dd));};
+  &&(SC.dd==='__DESIG12__'?(isDesig(o.c)||isDesig(DNAME(o.c))):(!SC.dd||hvS(o.c,SC.dd)||hvS(DNAME(o.c),SC.dd)));};
  const U=(!SC.dv&&!SC.dd)?U0:U0.filter(function(r){const o=ann[ix[D[r[0]]]];
   return !!o&&inS(o);});
  const div={};
@@ -15844,8 +15875,8 @@ function hrtWire(){
    if(o.dataset.m)M.value=(String(o.dataset.m).length<2?'0':'')+o.dataset.m;
    hrtRefresh();};
   Y.onchange=hrtRefresh;M.onchange=hrtRefresh;
-  el('hrtDiv').onchange=()=>{hrtPage=0;hrtScope();hrtPaint(hrtVals());hrtCov();hrvRender();};
-  el('hrtDist').onchange=()=>{hrtPage=0;hrtPaint(hrtVals());hrtCov();hrvRender();};
+  el('hrtDiv').onchange=()=>{if(el('hrtDist').value==='__DESIG12__')el('hrtDist').value='';hrtPage=0;hrtScope();hrtPaint(hrtVals());hrtCov();hrvRender();};
+  el('hrtDist').onchange=()=>{if(el('hrtDist').value==='__DESIG12__'&&el('hrtDiv').value){el('hrtDiv').value='';hrtScope();}hrtPage=0;hrtPaint(hrtVals());hrtCov();hrvRender();};
   el('btnHRThide').onclick=()=>{hrtHide=!hrtHide;
    el('btnHRThide').textContent=hrtHide?'Show the computed columns':'Hide the computed columns';
    hrtPaint(hrtVals());};
@@ -16258,7 +16289,7 @@ const NEPK=NEAP.k.map(x=>x[0]);
 const NEPRD=['dpec','must','aic','trn','mpv'];
 let NEPUD=-1;
 let MPQUD=-1;
-let NEPDV='';
+let NEPDV='',NEP12=false;
 const nepRows=()=>Object.keys(NEAP.d).map(dn=>{const v=NEAP.d[dn],o={d:dn};NEPK.forEach((k,i)=>o[k]=v[i]<0?null:v[i]);const ms=NEPRD.map(k=>o[k]).filter(x=>x!=null);o.rd=ms.length?ms.reduce((a,b)=>a+b,0)/ms.length:null;return o;});
 const nepPC=v=>v==null||v<0?'–':'<span class="rg '+(v>=100?'g':v>0?'a':'r')+'">'+pc(v)+'</span>';
 // ---------- SNID activity timeline (countdown calendar) ----------
@@ -17069,7 +17100,7 @@ function alertAuto(){
 }
 
 function renderNEP(){
- const R=nepRows(),N=NEAP,n=R.length;
+ const R0=nepRows(),N=NEAP,R=NEP12?R0.filter(r=>isDesig(r.d)):R0,n=R.length;
  const ad=(N.asof||'').replace(/^(\d{4})-(\d{2})-(\d{2})$/,(m,y,mo,d)=>d+'-'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]+'-'+y);
  const at100=k=>R.filter(r=>r[k]!=null&&r[k]>=100).length, any=k=>R.filter(r=>r[k]!=null&&r[k]>0).length;
  const best=k=>{const a=R.map(r=>r[k]).filter(v=>v!=null);return a.length?Math.max.apply(null,a):null;};
@@ -17145,18 +17176,19 @@ function renderNEP(){
  const dvOf=d=>D2DV[d]||'';
  const DVS=[...new Set(R.map(r=>dvOf(r.d)))].filter(Boolean).sort();
  const dvT=s=>s.charAt(0)+s.slice(1).toLowerCase();
- const dvN=NEPDV?dvT(NEPDV):'', dvL=NEPDV?dvN+' division':'';
+ const dvN=NEP12?'12 designated districts':(NEPDV?dvT(NEPDV):''), dvL=NEP12?'12 designated districts':(NEPDV?dvN+' division':'');
  const RA=NEPDV?R.filter(r=>dvOf(r.d)===NEPDV):R, nA=RA.length;
  const mx=k=>{const a=RA.map(r=>r[k]).filter(v=>v!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null;};
  const dvs=el('fNEPDV');
  if(dvs){
   if(dvs.dataset.built!=='1'){
-   dvs.innerHTML='<option value="">All divisions (whole KP)</option>'+DVS.map(x=>'<option value="'+esc(x)+'">'+esc(dvT(x))+' division ('+R.filter(r=>dvOf(r.d)===x).length+')</option>').join('');
-   dvs.dataset.built='1'; dvs.onchange=()=>{NEPDV=dvs.value; renderNEP();};
+   dvs.innerHTML='<option value="">All divisions (whole KP)</option>'+DVS.map(x=>'<option value="'+esc(x)+'">'+esc(dvT(x))+' division ('+R0.filter(r=>dvOf(r.d)===x).length+')</option>').join('');
+   dvs.dataset.built='1'; dvs.onchange=()=>{NEPDV=dvs.value; NEP12=false; renderNEP();};
   }
   if(NEPDV&&DVS.indexOf(NEPDV)<0)NEPDV='';
-  dvs.value=NEPDV;
-  dvs.title=NEPDV?'Briefing scoped to '+dvL+' \u2014 '+nA+' of '+n+' NEAP districts':'Briefing covers every division \u2014 all '+n+' NEAP districts';
+  dvs.value=NEPDV;dvs.disabled=!!NEP12;
+  const b12=el('btnNEP12');if(b12){b12.classList.toggle('on',!!NEP12);b12.setAttribute('aria-pressed',NEP12?'true':'false');b12.onclick=()=>{NEP12=!NEP12;if(NEP12)NEPDV='';renderNEP();};}
+  dvs.title=NEP12?'Briefing scoped to 12 designated districts':(NEPDV?'Briefing scoped to '+dvL+' \u2014 '+nA+' of '+n+' NEAP districts':'Briefing covers every division \u2014 all '+n+' NEAP districts');
  }
  const dTo=(SND&&SND.st)?Math.ceil((new Date(SND.st+'T00:00:00')-new Date())/864e5):null;
  const uBy={}; (NEAP.u?NEAP.u.r:[]).forEach(a=>{const b=uBy[a[0]]||(uBy[a[0]]=[0,0,0]); b[0]++; if(a[3]>=100)b[1]++; if(a[9]>0)b[2]++;});
@@ -17166,12 +17198,12 @@ function renderNEP(){
  const done=aicGo.filter(r=>r.aic>=100).sort((a,b)=>b.aic-a.aic), slow=aicGo.filter(r=>r.aic<90).sort((a,b)=>a.aic-b.aic);
  const T1=RA.filter(r=>r.dpec==null||r.dpec===0), T2=RA.filter(r=>r.dpec===100&&r.aic===0).sort((a,b)=>ucN(b.d)-ucN(a.d));
  const FI2=['PESHAWAR','KHYBER'], T1f=T1.filter(r=>FI2.includes(r.d)), T1o=T1.filter(r=>!FI2.includes(r.d));
- const UR=NEAP.u?(NEPDV?NEAP.u.r.filter(a=>dvOf(a[0])===NEPDV):NEAP.u.r):[];
+ const UR=NEAP.u?(NEP12?NEAP.u.r.filter(a=>isDesig(a[0])):(NEPDV?NEAP.u.r.filter(a=>dvOf(a[0])===NEPDV):NEAP.u.r)):[];
  const ucTot=UR.length, ucHeld=UR.filter(a=>a[3]>=100).length, ucAic=UR.filter(a=>a[9]>0).length;
  const dhoMiss=RA.filter(r=>r.dpec===100&&r.dho===0).map(r=>DNb(r.d));
  const femN=RA.filter(r=>r.fem>0).length, compN=RA.filter(r=>r.adult>0).length;
  const secs=[];
- secs.push(['Progress'+(NEPDV?' \u2014 '+dvL:''),[
+ secs.push(['Progress'+((NEPDV||NEP12)?' \u2014 '+dvL:''),[
   'DPECs held on time in <b>'+nHeld.length+' of '+nA+' districts</b> ('+pc(mx('dpec'))+')'+(ucTot?' \u2014 <b>'+ucHeld+'/'+ucTot+' UCs</b> ('+pcT(ucHeld,ucTot)+') at UC level':'')+'.',
   'DC attended '+pc(mx('dc'))+' \u00b7 DHO attended '+pc(mx('dho'))+(dhoMiss.length?' \u00b7 no DHO on record in '+dhoMiss.join(', '):'')+'.',
   'AIC training started in <b>'+aicGo.length+' of '+nA+' districts</b> ('+pc(mx('aic'))+')'+(ucTot?' \u2014 '+ucAic+'/'+ucTot+' UCs ('+pcT(ucAic,ucTot)+')':'')+(done.length?'. Completed: '+done.map(r=>DNb(r.d)).join(', '):'')+'.',
@@ -17206,11 +17238,11 @@ function renderNEP(){
   'The fIPV launch has passed; this closed-round NEAP return is the record of how their pre-campaign activities ran.'
  ]]);
  const gaps=[];
- if(!(mx('trn')>0))gaps.push('<b>Teams trained 0%</b> \u2014 not started in any district'+(NEPDV?' of '+dvL:'')+'. Biggest risk '+(dTo!=null&&dTo>0?'with '+dTo+' days to campaign start.':'before campaign start.'));
- if(!(mx('mpv')>0))gaps.push('<b>Microplans field-validated 0%</b> \u2014 not reported'+(NEPDV?' in '+dvL:' anywhere')+'.');
+ if(!(mx('trn')>0))gaps.push('<b>Teams trained 0%</b> \u2014 not started in any district'+((NEPDV||NEP12)?' of '+dvL:'')+'. Biggest risk '+(dTo!=null&&dTo>0?'with '+dTo+' days to campaign start.':'before campaign start.'));
+ if(!(mx('mpv')>0))gaps.push('<b>Microplans field-validated 0%</b> \u2014 not reported'+((NEPDV||NEP12)?' in '+dvL:' anywhere')+'.');
  if(!RA.some(r=>r.ucmo>0)&&!RA.some(r=>r.ucsec>0))gaps.push('<b>UCMO / UC secretary attendance not reported</b> by any district.');
- if(femN<=2)gaps.push('Female team members reported by only '+femN+' of '+nA+' districts'+(NEPDV?' in '+dvL:'')+'.');
- secs.push(['Critical gaps'+(NEPDV?' \u2014 zero across '+dvL:' \u2014 zero province-wide'),gaps]);
+ if(femN<=2)gaps.push('Female team members reported by only '+femN+' of '+nA+' districts'+((NEPDV||NEP12)?' in '+dvL:'')+'.');
+ secs.push(['Critical gaps'+((NEPDV||NEP12)?' \u2014 zero across '+dvL:' \u2014 zero province-wide'),gaps]);
  const TLA=(typeof NACT!=='undefined'&&NACT&&NACT.a)?NACT.a:[];
  if(TLA.length){
   const tN=new Date(), tIs=tN.getFullYear()+'-'+String(tN.getMonth()+1).padStart(2,'0')+'-'+String(tN.getDate()).padStart(2,'0');
@@ -17230,7 +17262,7 @@ function renderNEP(){
  // MPQA-BRIEF-START (patch_mpqa_brief.py)
  let mqAsk='';
  if(typeof MPQA!=='undefined'&&MPQA&&MPQA.d){
-  const MQ=MPQA, mqD=Object.keys(MQ.d).filter(d=>!NEPDV||dvOf(d)===NEPDV).sort();
+  const MQ=MPQA, mqD=Object.keys(MQ.d).filter(d=>(!NEPDV||dvOf(d)===NEPDV)&&(!NEP12||isDesig(d))).sort();
   const mqT=[0,0,0,0,0];
   mqD.forEach(d=>MQ.d[d].forEach((x,j)=>{mqT[j]+=x;}));
   const mqA=mqT[0], mqR=mqT[1], mqU=mqA-mqR, mqCam=mqD.reduce((s,d)=>s+ucN(d),0);
@@ -17248,25 +17280,25 @@ function renderNEP(){
    mqB.push('Per-UC desk / field / over-all scores are in the MPQA card below (source <b>'+esc(MQ.src)+'</b>, '+esc(MQ.gen)+').');
    if(mqU>0)mqAsk=fmt(mqU)+' outstanding MPQA review'+(mqU>1?'s':'')+' on the assigned sample'+(mqOwe.length?', starting with '+DNb(mqOwe[0])+' ('+fmt(MQ.d[mqOwe[0]][0]-MQ.d[mqOwe[0]][1])+' still to file)':'')+(mqT[4]>0?' \u2014 file them as reporting, and rework the '+fmt(mqT[4])+' micro-plan'+(mqT[4]>1?'s':'')+' scored under 70.':'.');
   }
-  secs.push(['Micro-plan quality assessment (MPQA)'+(NEPDV?' \u2014 '+dvL:' province-wide'),mqB]);
+  secs.push(['Micro-plan quality assessment (MPQA)'+((NEPDV||NEP12)?' \u2014 '+dvL:' province-wide'),mqB]);
  }
  // MPQA-BRIEF-END
  let t1line;
  if(T1o.length)t1line=[T1o.map(r=>'<b>'+DNb(r.d)+'</b> ('+ucN(r.d)+' UCs)').join(', ')+' \u2014 at 0% on every indicator; no DPEC was held in the round.'+(T1f.length?' <b>Peshawar and Khyber are excluded from this push</b> — both are in fIPV preparation for the 26-Oct launch, so their SNID pre-campaign activities started late.':'')];
  else if(T1f.length){const nm1=T1f.map(r=>DNb(r.d)), rest1=FI2.filter(d=>!T1f.some(r=>r.d===d)).map(d=>DNb(d));
   t1line=['None outside the fIPV districts \u2014 every other district has held its DPEC. '+nm1.join(' and ')+' '+(nm1.length>1?'have':'has')+' not held '+(nm1.length>1?'their':'its')+' DPEC yet'+(rest1.length?' while '+rest1.join(' and ')+' has':'')+' \u2014 fIPV preparation for the 26-Oct launch comes first, so '+(nm1.length>1?'their':'its')+' SNID pre-campaign activities started late.'];}
- else t1line=['None'+(NEPDV?' in '+dvL:'')+' \u2014 every district has held its DPEC.'];
+ else t1line=['None'+((NEPDV||NEP12)?' in '+dvL:'')+' \u2014 every district has held its DPEC.'];
  secs.push(['Tier 1 \u2014 no DPEC in the final return', t1line]);
- secs.push(['Tier 2 — DPEC held, AIC training never started', T2.length? [T2.map(r=>'<b>'+DNb(r.d)+'</b> ('+ucN(r.d)+' UCs)').join(', ')+' \u2014 commence AIC training within 48 hours'+(T2.length>1?'; '+DNb(T2[0].d)+' first (largest UC load).':'.')] : ['None'+(NEPDV?' in '+dvL:'')+'.']]);
- secs.push(['Tier 3 — started but under 90% AICs trained', slow.length? [slow.map(r=>'<b>'+DNb(r.d)+'</b> '+rnd(r.aic)+'%').join(', ')+' \u2014 close out this week.'] : ['None'+(NEPDV?' in '+dvL:'')+' \u2014 every started district is at or above 90%.']]);
+ secs.push(['Tier 2 — DPEC held, AIC training never started', T2.length? [T2.map(r=>'<b>'+DNb(r.d)+'</b> ('+ucN(r.d)+' UCs)').join(', ')+' \u2014 commence AIC training within 48 hours'+(T2.length>1?'; '+DNb(T2[0].d)+' first (largest UC load).':'.')] : ['None'+((NEPDV||NEP12)?' in '+dvL:'')+'.']]);
+ secs.push(['Tier 3 — started but under 90% AICs trained', slow.length? [slow.map(r=>'<b>'+DNb(r.d)+'</b> '+rnd(r.aic)+'%').join(', ')+' \u2014 close out this week.'] : ['None'+((NEPDV||NEP12)?' in '+dvL:'')+' \u2014 every started district is at or above 90%.']]);
  secs.push(['What the final return leaves for NID Dec-26',[
-  (T1o.length?'DC-level push in '+T1o.map(r=>DNb(r.d)).join(', ')+' to hold the first NID Dec-26 DPEC.':(T1f.length?'No DPEC push outside the fIPV districts.':'No DPEC push needed'+(NEPDV?' in '+dvL:'')+'.'))+(T1f.length?' Peshawar and Khyber started SNID pre-campaign activities after the 26-Oct fIPV launch.':''),
-  (T2.length?'AIC training to start in '+T2.map(r=>DNb(r.d)).join(', ')+' before 12-Dec.':'No district is waiting to start AIC training'+(NEPDV?' in '+dvL:'')+'.'),
-  (NEPDV?dvN:'Province')+'-wide start of team training ('+pc(mx('trn'))+') and microplan validation ('+pc(mx('mpv'))+')'+(mx('trn')>0||mx('mpv')>0?' \u2014 scale up now':' \u2014 both at 0%')+(dTo!=null&&dTo>0?' with '+dTo+' days left.':'.'),
+  (T1o.length?'DC-level push in '+T1o.map(r=>DNb(r.d)).join(', ')+' to hold the first NID Dec-26 DPEC.':(T1f.length?'No DPEC push outside the fIPV districts.':'No DPEC push needed'+((NEPDV||NEP12)?' in '+dvL:'')+'.'))+(T1f.length?' Peshawar and Khyber started SNID pre-campaign activities after the 26-Oct fIPV launch.':''),
+  (T2.length?'AIC training to start in '+T2.map(r=>DNb(r.d)).join(', ')+' before 12-Dec.':'No district is waiting to start AIC training'+((NEPDV||NEP12)?' in '+dvL:'')+'.'),
+  (NEP12?'All 12 designated districts':(NEPDV?dvN:'Province'))+'-wide start of team training ('+pc(mx('trn'))+') and microplan validation ('+pc(mx('mpv'))+')'+(mx('trn')>0||mx('mpv')>0?' \u2014 scale up now':' \u2014 both at 0%')+(dTo!=null&&dTo>0?' with '+dTo+' days left.':'.'),
   'Districts to report UCMO / UC-secretary attendance and team composition with their NEAP updates.'].concat(mqAsk?[mqAsk]:[])]);
  el('nepB').innerHTML=secs.map(s=>'<div style="margin:10px 0 2px"><b>'+s[0]+'</b></div><ul style="margin:2px 0 8px;padding-left:18px">'+s[1].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');
- el('cntNEPB').textContent=(N.camp?N.camp+' \u00b7 ':'')+(NEPDV?dvL+' \u00b7 ':'')+'as of '+ad+(dTo!=null&&dTo>0?' \u00b7 '+dTo+' days to start':dTo!=null&&dTo<=0?' \u00b7 round closed':'');
- const TXT=[(N.camp||'SNID Nov-26')+' pre-campaign status'+(NEPDV?' \u2014 '+dvL:'')+' \u2014 as of '+ad+(dTo!=null&&dTo>0?' ('+dTo+' days to campaign start)':'')];
+ el('cntNEPB').textContent=(N.camp?N.camp+' \u00b7 ':'')+((NEPDV||NEP12)?dvL+' \u00b7 ':'')+'as of '+ad+(dTo!=null&&dTo>0?' \u00b7 '+dTo+' days to start':dTo!=null&&dTo<=0?' \u00b7 round closed':'');
+ const TXT=[(N.camp||'SNID Nov-26')+' pre-campaign status'+((NEPDV||NEP12)?' \u2014 '+dvL:'')+' \u2014 as of '+ad+(dTo!=null&&dTo>0?' ('+dTo+' days to campaign start)':'')];
  secs.forEach(s=>{TXT.push('');TXT.push(s[0]+':');s[1].forEach(b=>TXT.push('\u2022 '+b.replace(/<[^>]+>/g,'')));});
  el('btnNEPBcopy').onclick=()=>{const t=TXT.join('\n'); if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Briefing copied to clipboard'),()=>toast('Could not access clipboard')); else toast('Copy not supported in this browser');};
  renderNACT(R);
@@ -17399,7 +17431,7 @@ function renderNEPD(){
 }
 
 // ---------- NID Dec-26 pre-campaign: briefing, countdown, chart and map ----------
-let DECV='',PRAC='nov';
+let DECV='',DECDESIG=false,PRAC='nov';
 const DEC_K=['dpec','dc','dho','must','ucmo','ucsec','aic','trn','mpv','adult','loc','gov','fem','inacc'];
 const DEC_L={dpec:'DPEC held',dc:'DC at DPEC',dho:'DHO at DPEC',must:'Must-members',ucmo:'UCMO present',ucsec:'UC secretary',aic:'AICs trained',trn:'Teams trained',mpv:'Microplans validated',adult:'Members 18+',loc:'Local member',gov:'Govt accountable',fem:'Female member',inacc:'Inaccessible areas'};
 const DEC_BM={dpec:100,dc:100,dho:100,must:100,ucmo:100,ucsec:100,aic:100,trn:100,mpv:100,adult:95,loc:75,gov:75,fem:75};
@@ -17429,7 +17461,7 @@ function decUC(){
 }
 function decScope(){
   const RA=decRows(true), R=RA;
- const S=DECV?R.filter(r=>r.dv===DECV):R;
+ const S=DECDESIG?R.filter(r=>isDesig(r.d)):(DECV?R.filter(r=>r.dv===DECV):R);
  const mx=k=>decAvg(S.map(r=>r[k]));
  const at100=k=>S.filter(r=>r[k]!=null&&r[k]>=100).length;
  const any=k=>S.filter(r=>r[k]!=null&&r[k]>0).length;
@@ -17438,7 +17470,7 @@ function decScope(){
  const UC=decUC();
  const uSum=f=>S.reduce((a,r)=>a+(f(UC[r.d]||{n:0,f:0,dp:0})||0),0);
  return {D:D,RA:RA,R:R,S:S,n:S.length,nAll:R.length,mx:mx,at100:at100,any:any,dTo:dTo,
-  dv:DECV,scope:DECV?decDvT(DECV)+' division':'Khyber Pakhtunkhwa (all districts)',
+  dv:DECV,scope:DECDESIG?'12 designated districts':(DECV?decDvT(DECV)+' division':'Khyber Pakhtunkhwa (all districts)'),
   uN:uSum(u=>u.n),uF:uSum(u=>u.f),uD:uSum(u=>u.dp),
   filed:S.filter(r=>r.nf>0),nothing:S.filter(r=>!r.nf),
   rd:decAvg(S.map(r=>r.rd)),rdAll:decAvg(R.map(r=>r.rd))};
@@ -17458,11 +17490,12 @@ function renderDEC(){
  if(sel){
   if(sel.dataset.built!=='1'){
    sel.innerHTML='<option value="">All divisions (whole KP)</option>'+DVS.map(v=>'<option value="'+esc(v)+'">'+esc(decDvT(v))+' division ('+X.R.filter(r=>r.dv===v).length+')</option>').join('');
-   sel.dataset.built='1'; sel.onchange=()=>{DECV=sel.value;renderDEC();};
+   sel.dataset.built='1'; sel.onchange=()=>{DECV=sel.value;DECDESIG=false;renderDEC();};
   }
   if(DECV&&DVS.indexOf(DECV)<0)DECV='';
-  sel.value=DECV;
-  sel.title=DECV?'Briefing scoped to '+X.scope+' — '+X.n+' of '+X.nAll+' districts':'Briefing covers every division — all '+X.nAll+' districts';
+  sel.value=DECV;sel.disabled=!!DECDESIG;
+  const b12=el('btnDEC12');if(b12){b12.classList.toggle('on',!!DECDESIG);b12.setAttribute('aria-pressed',DECDESIG?'true':'false');b12.onclick=()=>{DECDESIG=!DECDESIG;if(DECDESIG)DECV='';renderDEC();};}
+  sel.title=DECDESIG?'Briefing scoped to 12 designated districts':(DECV?'Briefing scoped to '+X.scope+' — '+X.n+' of '+X.nAll+' districts':'Briefing covers every division — all '+X.nAll+' districts');
  }
  if(!tb)return;
  if(!D){
@@ -17484,7 +17517,7 @@ function renderDEC(){
  const secs=[];
  const t1=X.nothing, t2=X.S.filter(r=>r.nf&&!(r.aic>0)), t3=X.S.filter(r=>r.aic>0&&r.aic<90);
  const held=X.S.filter(r=>r.dpec>=100);
-  secs.push(['Data updated by districts'+(DECV?' · '+X.scope:''),[
+  secs.push(['Data updated by districts'+((DECV||DECDESIG)?' · '+X.scope:''),[
    '<b>'+X.filed.length+' of '+X.n+' districts</b> have updated any pre-campaign column; <b>'+held.length+'</b> report a DPEC held'+(dpecC?' (calendar window '+nepDAd(dpecC.s)+' to '+nepDAd(dpecC.e)+')':'')+', DC attended in <b>'+at('dc')+'</b>, DHO in <b>'+at('dho')+'</b>.',
    'AIC training has started in <b>'+any('aic')+'</b> district'+(any('aic')===1?'':'s')+', team training in <b>'+any('trn')+'</b> and microplan validation in <b>'+any('mpv')+'</b> — '+(any('aic')+any('trn')+any('mpv')===0?'none of the three has begun anywhere.':'the countdown is ahead of the data update.'),
    'At UC level <b>'+fmt(X.uF)+' of '+fmt(X.uN)+' UCs</b> have updated anything and <b>'+fmt(X.uD)+'</b> with a DPEC — '+pc(X.uN?X.uF/X.uN*100:null)+' of the grid has moved at all.',
@@ -17512,9 +17545,9 @@ function renderDEC(){
   '<b>30-Nov–1-Dec</b> microplan desk review and field validation; <b>2-Dec</b> UPEC; <b>2–3 Dec</b> IDIMS entry and real-time MPQA.',
   '<b>4–8 Dec</b> FLW team training; <b>8–9 Dec</b> logistics; <b>9–10 Dec</b> divisional readiness meeting; <b>12–18 Dec</b> campaign.']]);
  tb.innerHTML=secs.map(s=>'<div style="margin:10px 0 2px"><b>'+s[0]+'</b></div><ul style="margin:2px 0 8px;padding-left:18px">'+s[1].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');
- el('cntBDEC').textContent=(D.camp?D.camp+' · ':'')+(DECV?X.scope+' · ':'')+'as of '+asof+(dTo!=null&&dTo>0?' · '+dTo+' days to start':'');
+ el('cntBDEC').textContent=(D.camp?D.camp+' · ':'')+((DECV||DECDESIG)?X.scope+' · ':'')+'as of '+asof+(dTo!=null&&dTo>0?' · '+dTo+' days to start':'');
   el('capBDEC').textContent='Read live from '+D.src+' (district-wise) and '+(D.srcu||'')+' (UC-wise), downloaded '+asof+'. Readiness is the mean of DPEC held, must-members attended, AIC training, team training and microplan validation — it measures what districts have updated, not children reached. Zeros are portal zeros. The count runs over '+n+' district rows: the 36 KP districts plus BAR SWAT, the portal sub-unit for Swat.';
- const TXT=[(D.camp||'NID Dec-26')+' pre-campaign status'+(DECV?' — '+X.scope:'')+' — as of '+asof+(dTo!=null&&dTo>0?' ('+dTo+' days to campaign start)':'')];
+ const TXT=[(D.camp||'NID Dec-26')+' pre-campaign status'+((DECV||DECDESIG)?' — '+X.scope:'')+' — as of '+asof+(dTo!=null&&dTo>0?' ('+dTo+' days to campaign start)':'')];
  secs.forEach(s=>{TXT.push('');TXT.push(s[0]+':');s[1].forEach(b=>TXT.push('• '+b.replace(/<[^>]+>/g,'')));});
  const cp=el('btnBDECcopy');
  if(cp)cp.onclick=()=>{const t=TXT.join('\n'); if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Briefing copied to clipboard'),()=>toast('Could not access clipboard')); else toast('Copy not supported in this browser');};
@@ -17604,7 +17637,7 @@ function renderDECMap(){
   if(!r)return '';
   const out=[DNAME(r.d)];
   out.push(r.dv?decDvT(r.dv)+' division':'');
-  if(X.dv&&r.dv!==X.dv)out.push('outside the selected division');
+  if((X.dv&&r.dv!==X.dv)||(DECDESIG&&!isDesig(r.d)))out.push('outside the selected scope');
   out.push('Updated: '+r.nf+' of 12 columns');
   out.push('DPEC '+(r.dpec==null?'-':rnd(r.dpec,0)+'%')+' · AIC '+(r.aic==null?'-':rnd(r.aic,0)+'%'));
   out.push('Teams '+(r.trn==null?'-':rnd(r.trn,0)+'%')+' · MPs '+(r.mpv==null?'-':rnd(r.mpv,0)+'%'));
@@ -17612,7 +17645,7 @@ function renderDECMap(){
   return out.filter(Boolean).join('\n');};
  const FU=KPGEO.vb[0]/540, LAB=hrvLab();
  let svg='<svg viewBox="0 0 '+KPGEO.vb[0]+' '+KPGEO.vb[1]+'" style="width:100%;display:block;aspect-ratio:'+KPGEO.vb[0]+'/'+KPGEO.vb[1]+'" role="img" aria-label="NID Dec-26 pre-campaign readiness by district">';
- svg+=KPGEO.d.map(p=>{const r=by[p.c], st=(X.dv&&r&&r.dv!==X.dv)?'n':(r?r.stg:'n');
+ svg+=KPGEO.d.map(p=>{const r=by[p.c], st=(r&&((X.dv&&r.dv!==X.dv)||(DECDESIG&&!isDesig(r.d))))?'n':(r?r.stg:'n');
   return '<path d="'+p.p+'" fill="'+CL[st]+'" stroke="#fff" stroke-width="1.1"><title>'+esc(tip(r))+'</title></path>';}).join('');
  svg+=LAB.filter(l=>l.ld).map(l=>'<g pointer-events="none"><line x1="'+l.cx.toFixed(1)+'" y1="'+l.cy.toFixed(1)+'" x2="'+l.x.toFixed(1)+'" y2="'+l.y.toFixed(1)+'" stroke="#334155" stroke-width="'+(0.8*FU).toFixed(2)+'" stroke-opacity=".6"/><circle cx="'+l.cx.toFixed(1)+'" cy="'+l.cy.toFixed(1)+'" r="'+(1.5*FU).toFixed(1)+'" fill="#334155"/></g>').join('');
  svg+=LAB.map(l=>'<text x="'+l.x.toFixed(1)+'" y="'+(l.y+l.fs*0.34).toFixed(1)+'" text-anchor="middle" font-size="'+l.fs.toFixed(1)+'" font-weight="600" fill="#0f172a" stroke="#fff" stroke-width="'+(l.fs*0.3).toFixed(1)+'" stroke-linejoin="round" paint-order="stroke" pointer-events="none">'+esc(l.n)+'</text>').join('');
@@ -19050,7 +19083,7 @@ async function hmDownload(){ try{ const svg=el('hMap'), fills={}; svg.querySelec
  catch(e){console.error(e); toast('Could not create the map image');}}
 
 // ---------- Post-campaign review presentation ----------
-function pcrCollect(ci,scope){ const dk=scope&&scope.indexOf('D:')===0?scope.slice(2):null; const D=cqDist(ci), inS=dk?(d=>d===dk):scope==='KP'?()=>true:(d=>D2DV[d]===scope), R=D.R.filter(r=>inS(r.d)), S=cqSum(R);
+function pcrCollect(ci,scope){ const dk=scope&&scope.indexOf('D:')===0?scope.slice(2):null; const D=cqDist(ci), inS=dk?(d=>d===dk):scope==='KP'?()=>true:scope==='__DESIG12__'?(d=>isDesig(d)):(d=>D2DV[d]===scope), R=D.R.filter(r=>inS(r.d)), S=cqSum(R);
  const lab=D.C?D.C.l:'', key=D.key;
  const UM=misHyd().filter(r=>r.d&&r.ci===D.mi&&inS(r.d)).map(r=>({u:r.u,d:r.d,tg:r.tg,st:misSt(r),srf:r.srf||0,sna:r.sna||0,slo:r.slo||0})).sort((a,b)=>b.st-a.st);
  const LU=LQR.filter(x=>x.ci===D.lqi&&inS(x.d)&&x.r==='F');
@@ -19058,7 +19091,7 @@ function pcrCollect(ci,scope){ const dk=scope&&scope.indexOf('D:')===0?scope.sli
  const digOn=CQK(CQ_DIGC)===key, DG=DATA.filter(r=>inS(r.d)), dr=sum_(DG,r=>r.rep), dl=sum_(DG,r=>r.ll);
  const A=svAll(), SV=A.R.filter(r=>inS(r.d)), yr=D.yr, ES=Object.entries(ESD).filter(([d])=>inS(d)).map(([d,x])=>[d,x[yr]]).filter(x=>x[1]);
  const WD=watchD().filter(x=>x.w&&inS(x.d));
- return {D,R,S,scope,scopeL:dk?DNAME(dk)+' district':scope==='KP'?'Khyber Pakhtunkhwa':scope+' division',lab,UM,LU,VV,digOn,dig:dr?dl/dr*100:null,dnot:Math.max(0,dr-dl),
+ return {D,R,S,scope,scopeL:dk?DNAME(dk)+' district':scope==='KP'?'Khyber Pakhtunkhwa':scope==='__DESIG12__'?'12 designated districts':scope+' division',lab,UM,LU,VV,digOn,dig:dr?dl/dr*100:null,dnot:Math.max(0,dr-dl),
   wpv:WPV.filter(w=>inS(w.d)),afp:AFP.filter(a=>inS(a.d)),lowAFP:SV.filter(r=>r.band==='r'),esPos:ES.filter(x=>x[1][1]>0),esS:sum_(ES,x=>x[1][0]),esP:sum_(ES,x=>x[1][1]),WD,
   date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};}
 function pcrActions(X){const S=X.S, A=[], nm=a=>a.slice(0,4).map(r=>r.d).join(', ')+(a.length>4?' and '+(a.length-4)+' more':'');
@@ -19180,14 +19213,14 @@ async function renderPCR(P,X){ const pptx=new P(); pptx.layout='LAYOUT_WIDE'; pp
  return pptx;}
 async function runPCR(ci,scope,btn){ const st=el('pcrStatus'); btn=btn||el('btnPCR'); btn.disabled=true; if(st)st.textContent='Preparing the post-campaign review…';
  try{await loadPptx(); const X=pcrCollect(ci,scope); const pptx=await renderPCR(window.PptxGenJS,X);
-  const fn=('Post_Campaign_Review_'+X.lab+'_'+(scope==='KP'?'KP':scope.replace(/^D:/,''))).replace(/[^A-Za-z0-9]+/g,'_')+'_'+new Date().toISOString().slice(0,10)+'.pptx';
+  const fn=('Post_Campaign_Review_'+X.lab+'_'+(scope==='KP'?'KP':scope==='__DESIG12__'?'12_Designated_Districts':scope.replace(/^D:/,''))).replace(/[^A-Za-z0-9]+/g,'_')+'_'+new Date().toISOString().slice(0,10)+'.pptx';
   await saveDeck(pptx,fn); if(st)st.textContent='Downloaded '+fn; toast('Post-campaign review ready');}
  catch(e){console.error(e); if(st)st.textContent=(e&&e.message==='load')?'Could not load the presentation tool. Check your internet connection and try again.':'Could not create the review: '+((e&&e.message)||e); toast('Review failed');}
  finally{btn.disabled=false;}}
 {const _rp=renderPresent; renderPresent=function(){_rp(); const c=el('pcrC'), s=el('pcrS'); if(c&&!c.options.length){c.innerHTML=(CQ.camps||[]).map((x,i)=>`<option value="${i}">${esc(x.l)}</option>`).join('');
-  s.innerHTML='<option value="KP">All KP</option>'+[...new Set(Object.values(D2DV))].sort().map(v=>`<option value="${esc(v)}">${esc(v)} division</option>`).join('')+'<optgroup label="Single district">'+Object.keys(D2DV).sort().map(d=>`<option value="D:${esc(d)}">${esc(DNAME(d))}</option>`).join('')+'</optgroup>';
+  s.innerHTML='<option value="KP">All KP</option><option value="__DESIG12__">12 designated districts</option>'+[...new Set(Object.values(D2DV))].sort().map(v=>`<option value="${esc(v)}">${esc(v)} division</option>`).join('')+'<optgroup label="Single district">'+Object.keys(D2DV).sort().map(d=>`<option value="D:${esc(d)}">${esc(DNAME(d))}</option>`).join('')+'</optgroup>';
   el('btnPCR').onclick=()=>runPCR(+c.value,s.value,el('btnPCR'));}
- if(c&&document.activeElement!==c)c.value=String(CQI); if(s&&document.activeElement!==s){if(fDist.value)s.value='D:'+fDist.value; else if(fDiv.value)s.value=fDiv.value;};}}
+ if(c&&document.activeElement!==c)c.value=String(CQI); if(s&&document.activeElement!==s){if(dsIsDesig())s.value='__DESIG12__'; else if(fDist.value&&D2DV[fDist.value])s.value='D:'+fDist.value; else if(fDiv.value)s.value=fDiv.value;};}}
 
 // ================= PROVINCIAL TASK FORCE PRESENTATION =================
 // The pack follows the Task Force meeting's shape and reads only embedded payloads.
@@ -19935,9 +19968,9 @@ function pptKit(pptx,col,foot){const GRY='6B7280',TXT='1F2937',F='Segoe UI'; let
    const body=rows.map((r,i)=>r.map((c,j)=>{const cc=(c&&typeof c==='object')?c:{t:c}; return {text:String(cc.t==null?'–':cc.t),options:{fontSize:fs,bold:!!cc.b,color:cc.c?cc.c[1]:TXT,fill:{color:cc.c?cc.c[0]:(i%2?'FFFFFF':'F9FAFB')},align:j&&!o.left?'center':'left',valign:'middle'}};}));
    s.addTable([hdr,...body],{x:o.x,y:o.y,w:o.w,colW:o.colW,fontFace:F,rowH:[0.4,...rows.map(()=>o.rh||0.28)],border:{type:'solid',pt:0.5,color:'E5E7EB'},autoPage:false,margin:0.04});}};
  return K;}
-function igbCollect(scope){const dk=scope&&scope.indexOf('D:')===0?scope.slice(2):null; const inS=dk?(r=>r.d===dk):scope==='KP'?()=>true:(r=>r.dv===scope), inD=dk?(d=>d===dk):scope==='KP'?()=>true:(d=>D2DV[d]===scope);
+function igbCollect(scope){const dk=scope&&scope.indexOf('D:')===0?scope.slice(2):null; const inS=dk?(r=>r.d===dk):scope==='KP'?()=>true:scope==='__DESIG12__'?(r=>isDesig(r.d)):(r=>r.dv===scope), inD=dk?(d=>d===dk):scope==='KP'?()=>true:scope==='__DESIG12__'?(d=>isDesig(d)):(d=>D2DV[d]===scope);
  const G=gapStats(inS,inS), W=whyDist(0), WR=W.R.filter(r=>inD(r.d)), WK=whyTot(W.X.R.filter(r=>inD(r.d))), CS=closeStats(inS), X=cqSum(cqDist(0).R.filter(r=>inD(r.d)));
- return {scope,scopeL:dk?DNAME(dk)+' district':scope==='KP'?'Khyber Pakhtunkhwa':scope+' division',inS,inD,G,W,WR,WK,CS,X,chain:igChain(inS,inS),O:igOutcomes(),wpv:WPV.filter(w=>inD(w.d)),mc:IGNC(),
+ return {scope,scopeL:dk?DNAME(dk)+' district':scope==='KP'?'Khyber Pakhtunkhwa':scope==='__DESIG12__'?'12 designated districts':scope+' division',inS,inD,G,W,WR,WK,CS,X,chain:igChain(inS,inS),O:igOutcomes(),wpv:WPV.filter(w=>inD(w.d)),mc:IGNC(),
   date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};}
 function igbActions(B){const A=[], G=B.G, nm=a=>a.slice(0,4).join(', ')+(a.length>4?' and '+(a.length-4)+' more':'');
  const p1=G.G.filter(g=>g.P1).sort((a,b)=>b.P1-a.P1);
@@ -20027,11 +20060,11 @@ async function renderIGB(P,B){const pptx=new P(); pptx.layout='LAYOUT_WIDE'; ppt
  return pptx;}
 async function runIGB(scope,btn){const st=el('igbStatus'); btn.disabled=true; st.textContent='Preparing the immunity gap brief…';
  try{await loadPptx(); const B=igbCollect(scope), pptx=await renderIGB(window.PptxGenJS,B);
-  const fn=('Immunity_Gap_Brief_'+(scope==='KP'?'KP':scope.replace(/^D:/,''))).replace(/[^A-Za-z0-9]+/g,'_')+'_'+new Date().toISOString().slice(0,10)+'.pptx';
+  const fn=('Immunity_Gap_Brief_'+(scope==='KP'?'KP':scope==='__DESIG12__'?'12_Designated_Districts':scope.replace(/^D:/,''))).replace(/[^A-Za-z0-9]+/g,'_')+'_'+new Date().toISOString().slice(0,10)+'.pptx';
   await saveDeck(pptx,fn); st.textContent='Downloaded '+fn; toast('Immunity gap brief ready');}
  catch(e){console.error(e); st.textContent=(e&&e.message==='load')?'Could not load the presentation tool. Check your internet connection and try again.':'Could not create the brief: '+((e&&e.message)||e); toast('Brief failed');}
  finally{btn.disabled=false;}}
-{const _rp=renderPresent; renderPresent=function(){_rp(); const s=el('igbS'); if(s&&!s.options.length){s.innerHTML='<option value="KP">All KP</option>'+[...new Set(Object.values(D2DV))].sort().map(v=>`<option value="${esc(v)}">${esc(v)} division</option>`).join('')+'<optgroup label="Single district">'+Object.keys(D2DV).sort().map(d=>`<option value="D:${esc(d)}">${esc(DNAME(d))}</option>`).join('')+'</optgroup>'; el('btnIGB').onclick=()=>runIGB(s.value,el('btnIGB'));}};}
+{const _rp=renderPresent; renderPresent=function(){_rp(); const s=el('igbS'); if(s&&!s.options.length){s.innerHTML='<option value="KP">All KP</option><option value="__DESIG12__">12 designated districts</option>'+[...new Set(Object.values(D2DV))].sort().map(v=>`<option value="${esc(v)}">${esc(v)} division</option>`).join('')+'<optgroup label="Single district">'+Object.keys(D2DV).sort().map(d=>`<option value="D:${esc(d)}">${esc(DNAME(d))}</option>`).join('')+'</optgroup>'; el('btnIGB').onclick=()=>runIGB(s.value,el('btnIGB'));} if(s&&dsIsDesig())s.value='__DESIG12__';};}
 
 
 // ================= (15) collapsible leadership questions =================
@@ -20317,7 +20350,7 @@ try{ pkIni('hc'); pkIni('pc'); }catch(e){ console.warn('data pack init',e); }
 // column a round does not report is dashes, not zero.
 const CINCL=[CIN.camp].concat(INDIC.camps).concat(typeof CINN!=='undefined'&&CINN?[CINN.camp]:[]);
 const CINNI=(typeof CINN!=='undefined'&&CINN)?CINCL.length-1:-9;
-const CINS={one:0,msel:null,lvl:'d',div:'',dist:'',ucs:[]};
+const CINS={one:0,msel:null,lvl:'d',div:'',dist:'',ucs:[],desig:false};
 const CINUMS={};
 let CINIX=null;
 const CINTT={'Administrative Target':'Children in the campaign administrative target',
@@ -20366,6 +20399,9 @@ function cinFSync(){
  if(CINS.dist&&dn.indexOf(CINS.dist)<0)CINS.dist='';
  dd.innerHTML='<option value="">All districts</option>'+dn.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');
  dd.value=CINS.dist||'';
+ const d12b=el('cinDesigB');if(d12b){d12b.classList.toggle('on',!!CINS.desig);d12b.setAttribute('aria-pressed',CINS.desig?'true':'false');}
+ if(CINS.desig){dv.value='';dd.value='';}
+ dv.disabled=!!CINS.desig;dd.disabled=!!CINS.desig;
  cinUSync();
 }
 // UC scope: a UC is one row of a district's roster, so the district has to be chosen first. The list
@@ -20419,8 +20455,11 @@ function cinUBuild(){
 }
 function cinScope(){
  const p=[];
+ if(CINS.desig)p.push('12 designated districts');
+ else{
  if(CINS.div)p.push(sitDv(CINS.div)+' division');
  if(CINS.dist)p.push(CINS.dist+(CINS.div?'':' district'));
+ }
  if(CINS.ucs.length)p.push(CINS.ucs.length===1?cinUCName(CINS.ucs[0])+' UC':CINS.ucs.length+' UCs');
  return p.join(' \u00b7 ');
 }
@@ -20586,7 +20625,7 @@ function cinRows(){
  const sel=cinSel(),multi=sel.length>1,uc=CINS.lvl==='u',ucSel=cinUCSel(),ucOK=ucSel.length>0;
  if(uc&&!ucOK){CINS.lvl='d';CINS.ucs=[];}
  const onD=CINS.lvl==='d',rows=[];
- const inScope=r=>(!CINS.div||cinDivOf(r.d)===CINS.div)&&(!CINS.dist||r.d===CINS.dist)&&(!CINS.ucs.length||CINS.ucs.indexOf(r.c)>=0);
+ const inScope=r=>(!CINS.desig||isDesig(r.d))&&(!CINS.div||cinDivOf(r.d)===CINS.div)&&(!CINS.dist||r.d===CINS.dist)&&(!CINS.ucs.length||CINS.ucs.indexOf(r.c)>=0);
  if(!onD){
   (multi?ucSel:sel).forEach(ci=>{
    cinURows(ci).forEach(pr=>{const u=pkUC(pr[0]);if(!u)return;
@@ -20733,10 +20772,12 @@ try{
  if(dl)dl.onclick=()=>cinCSV();
  if(xl)xl.onclick=()=>cinXlsx();
  const cinDv=el('cinDiv'),cinDs=el('cinDist');
- if(cinDv)cinDv.onchange=()=>{CINS.div=cinDv.value;CINS.dist='';CINS.ucs=[];cinDraw();};
- if(cinDs)cinDs.onchange=()=>{CINS.dist=cinDs.value;CINS.ucs=[];cinDraw();};
+ if(cinDv)cinDv.onchange=()=>{CINS.desig=false;CINS.div=cinDv.value;CINS.dist='';CINS.ucs=[];cinDraw();};
+ if(cinDs)cinDs.onchange=()=>{CINS.desig=false;CINS.dist=cinDs.value;CINS.ucs=[];cinDraw();};
+ const cinD12=el('cinDesigB');
+ if(cinD12)cinD12.onclick=()=>{CINS.desig=!CINS.desig;CINS.div='';CINS.dist='';CINS.ucs=[];cinDraw();};
  const cinRs=el('cinRst');
- if(cinRs)cinRs.onclick=()=>{CINS.one=0;CINS.msel=null;CINS.lvl='d';CINS.div='';CINS.dist='';CINS.ucs=[];cinDraw();};
+ if(cinRs)cinRs.onclick=()=>{CINS.one=0;CINS.msel=null;CINS.lvl='d';CINS.desig=false;CINS.div='';CINS.dist='';CINS.ucs=[];cinDraw();};
 }catch(e){console.warn('campaign indicators init',e);}
 // <<CINJS
 // <<PACKJS
@@ -20888,6 +20929,8 @@ function mdpCalc(r){
 const mdpStat=p=>p==null?'no':(p>=95?'good':p>=85?'watch':p>=70?'low':'crit');
 let _MDSV=null,_MDSK='',_MDDV=null;
 let MDPS=new Set(); // district filter, empty = every district in scope
+function mdpDesigOn(){if(!MDPS.size)return false;const all=mdpScope().filter(o=>isDesig(o.n)).map(o=>o.n);if(!all.length||MDPS.size!==all.length)return false;return all.every(n=>MDPS.has(n));}
+function mdpDesigSync(){const b=el('mdpDesigB');if(b){const on=mdpDesigOn();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');}}
 const mdpDecPlan=r=>{const p=[0,0,0,0,0,0,0,0,0];
  p[0]=+r.mt||0;p[2]=+r.mtf||0;p[3]=+r.mtt||0;p[5]=+r.aic||0;p[7]=+r.dcf||0;return p;};
 function mdpRegPlan(n){
@@ -20928,6 +20971,7 @@ function mdpBase(){const dv=mdpVal('mdpDiv');
 // otherwise the form snaps back to the last day anyone reported.
 function mdpMaxD(){let m=MDD>0?MDD:0;mdpBase().forEach(o=>{if(o.dy>m)m=o.dy;});return m||7;}
 function mdpLbl(R){const dv=mdpVal('mdpDiv');
+ if(mdpDesigOn())return '12 designated districts';
  if(MDPS.size===1)return 'district '+esc(DNAME([...MDPS][0]));
  if(MDPS.size>1){const base=mdpScope().filter(o=>!dv||o.dv===dv).length;return MDPS.size+' of '+base+' districts selected';}
  if(dv)return 'division '+esc(dv)+' ('+R.length+' districts)';
@@ -21000,8 +21044,9 @@ function mdpFillScope(){
 function mdpDistBtn(){
  const b=el('mdpDistB');if(!b)return;
  const dv=mdpVal('mdpDiv'),base=mdpScope().filter(o=>!dv||o.dv===dv);
- b.firstChild.textContent=!MDPS.size?('All districts ('+base.length+')'):MDPS.size===1?DNAME([...MDPS][0]):MDPS.size+' of '+base.length+' districts';
+ b.firstChild.textContent=mdpDesigOn()?'12 designated districts':!MDPS.size?('All districts ('+base.length+')'):MDPS.size===1?DNAME([...MDPS][0]):MDPS.size+' of '+base.length+' districts';
  b.title=!MDPS.size?'Filter by district \u2014 pick one or many':('Selected: '+[...MDPS].map(n=>DNAME(n)).join('; '));
+ mdpDesigSync();
 }
 function mdpChipSub(d){
  const dd=MDPS.size===1?[...MDPS][0]:'';if(dd)return mdpPhase(dd,d);
@@ -22915,7 +22960,8 @@ function mdpBind(){
  mdpBindTeams();
  const on=(id,ev,fn)=>{const x=el(id);if(x)x[ev]=fn;};
  on('mdpCamp','onchange',()=>mdpCampGo(el('mdpCamp').value));
- on('mdpDiv','onchange',()=>{mdpFillScope();renderMDEP();renderMDPBar();});
+ on('mdpDiv','onchange',()=>{if(mdpDesigOn())MDPS=new Set();mdpFillScope();renderMDEP();renderMDPBar();});
+ on('mdpDesigB','onclick',()=>{if(mdpDesigOn()){MDPS=new Set();}else{el('mdpDiv').value='';MDPS=new Set(mdpScope().filter(o=>isDesig(o.n)).map(o=>o.n));}mdpFillScope();renderMDEP();renderMDPBar();});
  {const bd=el('mdpDistB');if(bd)bd.onclick=e=>{e.stopPropagation();
   const dv=mdpVal('mdpDiv'),items=mdpScope().filter(o=>!dv||o.dv===dv).map(o=>({v:o.n,l:DNAME(o.n),g:o.dv}));
   if(!items.length){toast('No district sits under this division');return;}
@@ -22992,6 +23038,10 @@ const WPVC=(function(){
 
  // ---------- geography (current EPI register, division -> district -> tehsil -> UC) ----------
  const DORD=['PESHAWAR','MARDAN','HAZARA','MALAKAND','KOHAT','BANNU','DIKHAN'];
+ var DESIG=false;
+ function dvOfD(d){const g=geo();for(const k in g.D){if(g.D[k].indexOf(d)>=0)return k;}return '';}
+ function desigDists(){const g=geo(),out=[];Object.keys(g.D).forEach(k=>g.D[k].forEach(d=>{if(isDesig(d)&&out.indexOf(d)<0)out.push(d);}));return out.sort();}
+ function desigBtnSync(){const b=el('wpvDesigB');if(b){b.classList.toggle('on',DESIG);b.setAttribute('aria-pressed',DESIG?'true':'false');}}
  function geo(){
   if(G)return G;
   const dv=[],D={},T={},U={};
@@ -23026,7 +23076,9 @@ const WPVC=(function(){
   setOpts('wpvDist',[],'Select a division','');
   setOpts('wpvTeh',[],'Select a district','');
   setUCs('wpvUc',[],'Select a tehsil','');
-  if(el('wpvDiv'))el('wpvDiv').onchange=()=>cascade(1);
+  DESIG=false;if(el('wpvDiv'))el('wpvDiv').disabled=false;desigBtnSync();
+  if(el('wpvDesigB'))el('wpvDesigB').onclick=()=>{DESIG=!DESIG;if(DESIG)el('wpvDiv').value='';el('wpvDiv').disabled=DESIG;desigBtnSync();cascade(1);};
+  if(el('wpvDiv'))el('wpvDiv').onchange=()=>{DESIG=false;el('wpvDiv').disabled=false;desigBtnSync();cascade(1);};
   if(el('wpvDist'))el('wpvDist').onchange=()=>cascade(2);
   if(el('wpvTeh'))el('wpvTeh').onchange=()=>cascade(3);
   if(el('wpvUc'))el('wpvUc').onchange=()=>cascade(4);
@@ -23042,9 +23094,9 @@ const WPVC=(function(){
  }
  function cascade(level){
   const g=geo(),dv=el('wpvDiv').value,d=el('wpvDist').value;
-  if(level<=1)setOpts('wpvDist',dv?(g.D[dv]||[]):[],dv?'— select district —':'Select a division','');
-  if(level<=2){const v2=el('wpvDiv').value,d2=el('wpvDist').value;setOpts('wpvTeh',d2?(g.T[v2+'|'+d2]||[]):[],d2?'— select tehsil —':'Select a district','');}
-  if(level<=3){const v3=el('wpvDiv').value,d3=el('wpvDist').value,t3=el('wpvTeh').value;setUCs('wpvUc',t3?(g.U[v3+'|'+d3+'|'+t3]||[]):[],t3?'— select UC —':'Select a tehsil','');}
+  if(level<=1)setOpts('wpvDist',DESIG?desigDists():(dv?(g.D[dv]||[]):[]),DESIG?'— select designated district —':(dv?'— select district —':'Select a division'),'');
+  if(level<=2){const v2=el('wpvDiv').value||(DESIG?dvOfD(el('wpvDist').value):''),d2=el('wpvDist').value;setOpts('wpvTeh',d2?(g.T[v2+'|'+d2]||[]):[],d2?'— select tehsil —':'Select a district','');}
+  if(level<=3){const v3=el('wpvDiv').value||(DESIG?dvOfD(el('wpvDist').value):''),d3=el('wpvDist').value,t3=el('wpvTeh').value;setUCs('wpvUc',t3?(g.U[v3+'|'+d3+'|'+t3]||[]):[],t3?'— select UC —':'Select a tehsil','');}
   draw();
  }
 
@@ -23935,7 +23987,7 @@ const WPVC=(function(){
    if(el('wpvPptx'))el('wpvPptx').disabled=true;
    return;
   }
-  const g=geo(),dv=el('wpvDiv').value,d=el('wpvDist').value,t=el('wpvTeh').value;
+  const g=geo(),dv=el('wpvDiv').value||(DESIG?dvOfD(el('wpvDist').value):''),d=el('wpvDist').value,t=el('wpvTeh').value;
   const uc=(g.U[dv+'|'+d+'|'+t]||[]).filter(x=>x.c===code)[0];
   if(!uc){body.innerHTML='<div class="cap">That UC is no longer in the EPI register.</div>';return;}
   let P=null;
@@ -25317,6 +25369,8 @@ function deck(pptx,D){
 }
 
 /* ---------- UI ---------- */
+var DESIG=false;
+function pdDesigSync(){var b=document.getElementById('pdDesigB');if(b){b.classList.toggle('on',DESIG);b.setAttribute('aria-pressed',DESIG?'true':'false');}}
 function fillDivisions(){
   if(typeof document==='undefined') return;
   var dv=document.getElementById('pdDiv'), dd=document.getElementById('pdDist');
@@ -25327,7 +25381,8 @@ function fillDivisions(){
   var opts=['<option value="">All divisions</option>'];
   Object.keys(map).sort().forEach(function(k){ opts.push('<option value="'+H(k)+'">'+H(dn(k))+'</option>'); });
   dv.innerHTML=opts.join('');
-  dv.value='PESHAWAR';
+  dv.value=DESIG?'':'PESHAWAR';
+  dv.disabled=DESIG;pdDesigSync();
   fillDistricts();
 }
 function fillDistricts(){
@@ -25335,6 +25390,7 @@ function fillDistricts(){
   var dv=document.getElementById('pdDiv'), dd=document.getElementById('pdDist');
   if(!dd) return;
   var map=window._PDMAP||{}, div=dv?dv.value:'', names=Object.keys(div&&map[div]?map[div]:mapReduce(map));
+  if(DESIG)names=names.filter(isDesig);
   names.sort();
   dd.innerHTML=names.map(function(k){return '<option value="'+H(k)+'">'+H(nm(k))+'</option>';}).join('');
   var want=WIN._PDWANT&&names.indexOf(WIN._PDWANT)>=0?WIN._PDWANT:(names.indexOf('PESHAWAR')>=0?'PESHAWAR':names[0]);
@@ -25382,8 +25438,9 @@ if(typeof document!=='undefined'){
   if(typeof TABS!=='undefined'&&TABS.indexOf('pdis')<0) TABS.push('pdis');
   var nav=document.querySelector('.tab[data-tab="pdis"]'); if(nav) nav.onclick=function(){setTab('pdis');};
   var dv=document.getElementById('pdDiv'), dd=document.getElementById('pdDist');
-  if(dv) dv.onchange=fillDistricts;
+  if(dv) dv.onchange=function(){DESIG=false;dv.disabled=false;pdDesigSync();fillDistricts();};
   if(dd) dd.onchange=render;
+  var d12b=document.getElementById('pdDesigB'); if(d12b) d12b.onclick=function(){DESIG=!DESIG;if(dv){dv.value=DESIG?'':'PESHAWAR';dv.disabled=DESIG;}pdDesigSync();fillDistricts();};
   var pb=document.getElementById('pdPrint'); if(pb) pb.onclick=WIN.pdPrint;
   var db=document.getElementById('pdDeckBtn'); if(db) db.onclick=WIN.pdDeckDownload;
   fillDivisions();
@@ -25474,10 +25531,16 @@ function scopeKeys(o){
 }
 
 /* ---------- state ---------- */
-var S={div:'',dist:new Set(),teh:new Set(),ucs:new Set(),year:'',camp:'',deckCamp:'',vcam:new Set(),grain:'d'};
+var S={div:'',desig:false,dist:new Set(),teh:new Set(),ucs:new Set(),year:'',camp:'',deckCamp:'',vcam:new Set(),grain:'d'};
 var TABSRC=null;
 
 function districtList(){return DISTS.filter(function(d){return !S.div||DIST[d]===S.div;});}
+function zrDesigSync(){var b=$('zrDesigB');if(b){b.classList.toggle('on',!!S.desig);b.setAttribute('aria-pressed',S.desig?'true':'false');}}
+function zrDesigToggle(){
+ if(S.desig){S.desig=false;S.dist=new Set();S.teh=new Set();S.ucs=new Set();refillDistricts();thSync();usSync();dsBtn();draw();return;}
+ S.div='';if($('zrDiv'))$('zrDiv').value='';S.desig=true;
+ S.dist=new Set(DISTS.filter(isDesig));S.teh=new Set();S.ucs=new Set();
+ refillDistricts();thSync();usSync();dsBtn();draw();}
 function ucList(){ // UCs of the chosen districts and tehsils (division when no district is picked)
  var out=[];
  Object.keys(UC).forEach(function(k){var g=UC[k];
@@ -25593,8 +25656,9 @@ function dsBtn(){
  var b=$('zrDistB'),t=$('zrDistT');
  if(!b)return;
  var n=S.dist.size;
- t.textContent=!n?'All districts':n===1?dn([...S.dist][0]):n+' districts';
+ t.textContent=S.desig?'12 designated districts':!n?'All districts':n===1?dn([...S.dist][0]):n+' districts';
  b.title=n?('Selected: '+[...S.dist].map(dn).join(', ')):'Filter by district \u2014 pick one or many';
+ zrDesigSync();
 }
 function dsBuild(){
  var p=$('zrDistP');
@@ -25627,7 +25691,7 @@ function dsOpen(){dsList();$('zrDistP').hidden=false;$('zrDistB').setAttribute('
 function dsClose(){$('zrDistP').hidden=true;$('zrDistB').setAttribute('aria-expanded','false');}
 function readDist(){
  var sel=[...$('zrDistP').querySelectorAll('input[type=checkbox]:checked')].map(function(x){return x.value;});
- S.dist=new Set(sel);
+ S.dist=new Set(sel);S.desig=false;
  if(!sel.length){S.ucs=new Set();S.teh=new Set();}
  dsBtn();thSync();usSync();draw();
 }
@@ -25674,7 +25738,7 @@ function readUC(){
  S.ucs=new Set(sel);usBtn();draw();
 }
 function resetAll(){
- S={div:'',dist:new Set(),teh:new Set(),ucs:new Set(),year:'',camp:'',deckCamp:'',vcam:new Set(),grain:'d'};
+ S={div:'',desig:false,dist:new Set(),teh:new Set(),ucs:new Set(),year:'',camp:'',deckCamp:'',vcam:new Set(),grain:'d'};
  $('zrDiv').value='';$('zrYear').value='';$('zrCamp').value='';
  vzClose();fillCamps();fillDeckCamps();deckLabel();
  dsBtn();thSync();usSync();grainBtn();draw();
@@ -25694,9 +25758,12 @@ function shownRows(){
 }
 function scopeText(){
  var p=[];
+ if(S.desig)p.push('12 designated districts');
+ else{
  p.push(S.div?divLabel(S.div)+' division':'All KP');
  if(S.dist.size===1)p.push(dn([...S.dist][0])+' district');
  else if(S.dist.size>1)p.push(S.dist.size+' districts');
+ }
  if(S.teh.size===1)p.push(tehLab([...S.teh][0]));
  else if(S.teh.size>1)p.push(S.teh.size+' tehsils');
  if(S.ucs.size===1)p.push(ucName([...S.ucs][0]));
@@ -25869,9 +25936,10 @@ function stepState(){
 }
 function trailDraw(K){
  var el=$('zrScope');if(!el)return;
- var h=['<span class="tl'+(S.div?'':' on')+'" data-lv="div" title="Clear the whole geography filter">All KP</span>'];
+ var h=['<span class="tl'+((S.div||S.desig)?'':' on')+'" data-lv="div" title="Clear the whole geography filter">All KP</span>'];
+ if(S.desig)h.push('<span class="tsep">›</span><span class="tl on" data-lv="div" title="Clear the designated-districts filter">12 designated districts</span>');
  if(S.div)h.push('<span class="tsep">›</span><span class="tl on" data-lv="div" title="Clear the division and everything under it">'+esc(divLabel(S.div))+'</span>');
- if(S.dist.size)h.push('<span class="tsep">›</span><span class="tl on" data-lv="dist" title="Clear the district filter">'+(S.dist.size===1?esc(dn([...S.dist][0])):S.dist.size+' districts')+'</span>');
+ if(S.dist.size&&!S.desig)h.push('<span class="tsep">›</span><span class="tl on" data-lv="dist" title="Clear the district filter">'+(S.dist.size===1?esc(dn([...S.dist][0])):S.dist.size+' districts')+'</span>');
  if(S.teh.size)h.push('<span class="tsep">›</span><span class="tl on" data-lv="teh" title="Clear the tehsil filter">'+(S.teh.size===1?esc(tehLab([...S.teh][0])):S.teh.size+' tehsils')+'</span>');
  if(S.ucs.size)h.push('<span class="tsep">›</span><span class="tl on" data-lv="uc" title="Clear the UC filter">'+(S.ucs.size===1?esc(UC[[...S.ucs][0]]?UC[[...S.ucs][0]].u:'1 UC'):S.ucs.size+' UCs')+'</span>');
  h.push('<span class="tcnt">'+esc(S.year||'2022–2026')+(S.camp?' · '+esc(S.camp):'')+' · '+ucN([...K].length)+' in scope</span>');
@@ -25879,8 +25947,8 @@ function trailDraw(K){
  stepState();
 }
 function clearLv(lv){
- if(lv==='div'){S.div='';$('zrDiv').value='';S.dist=new Set();S.teh=new Set();S.ucs=new Set();refillDistricts();}
- else if(lv==='dist'){S.dist=new Set();S.teh=new Set();S.ucs=new Set();}
+ if(lv==='div'){S.div='';S.desig=false;$('zrDiv').value='';S.dist=new Set();S.teh=new Set();S.ucs=new Set();refillDistricts();}
+ else if(lv==='dist'){S.desig=false;S.dist=new Set();S.teh=new Set();S.ucs=new Set();}
  else if(lv==='teh'){S.teh=new Set();S.ucs=new Set();}
  else if(lv==='uc'){S.ucs=new Set();}
  dsBtn();thSync();usSync();draw();
@@ -26192,9 +26260,9 @@ function deckScopes(){
   .concat(DISTS.map(function(d){return {kind:'district',div:DIST[d],dist:d,label:dn(d),sub:divLabel(DIST[d])+' division'};}))};
 }
 function distList(){return DISTS.filter(function(d){return S.dist.has(d);});}
-function distScopeTxt(){var l=distList();if(l.length>3)return l.length+' districts';var n=l.map(dn);
+function distScopeTxt(){if(S.desig)return '12 designated districts';var l=distList();if(l.length>3)return l.length+' districts';var n=l.map(dn);
  return (n.length===2?n.join(' and '):n[0]+', '+n[1]+' and '+n[2])+' districts';}
-function distSlug(){var l=distList();return l.length<=3?l.map(dn).join('_'):l.length+'districts';}
+function distSlug(){if(S.desig)return '12_designated_districts';var l=distList();return l.length<=3?l.map(dn).join('_'):l.length+'districts';}
 function buildDeck(P,camp){
  if(camp)return buildCampDeck(P,camp);
  var pptx=new P();pptx.layout='LAYOUT_WIDE';
@@ -26614,7 +26682,7 @@ function init(){
  fillYears();fillCamps();fillDeckCamps();deckLabel();
  fillSel($('zrDiv'),DIVS.map(function(v){return [v,divLabel(v)];}),'All divisions','');
  dsBuild();usBuild();thBuild();dsBtn();thSync();usSync();grainBtn();
- $('zrDiv').onchange=function(){S.div=this.value;S.dist=new Set();S.teh=new Set();S.ucs=new Set();refillDistricts();thSync();usSync();draw();};
+ $('zrDiv').onchange=function(){S.desig=false;S.div=this.value;S.dist=new Set();S.teh=new Set();S.ucs=new Set();refillDistricts();thSync();usSync();draw();};
  $('zrYear').onchange=function(){S.year=this.value;fillCamps();draw();};
  $('zrCamp').onchange=function(){S.camp=this.value;draw();};
  $('zrVCB').onclick=function(e){e.stopPropagation();if($('zrVCP').hidden)vzOpen();else vzClose();};
@@ -26626,6 +26694,7 @@ function init(){
   readViz();});
  $('zrDeckCp').onchange=function(){S.deckCamp=this.value;deckLabel();};
  $('zrReset').onclick=resetAll;
+ $('zrDesigB').onclick=zrDesigToggle;
  $('zrDistB').onclick=function(e){e.stopPropagation();if($('zrDistP').hidden)dsOpen();else dsClose();};
  $('zrUCB').onclick=function(e){if(this.disabled)return;e.stopPropagation();$('zrUCP').hidden=!$('zrUCP').hidden;this.setAttribute('aria-expanded',$('zrUCP').hidden?'false':'true');};
  $('zrTehB').onclick=function(e){if(this.disabled)return;e.stopPropagation();if($('zrTehP').hidden)thOpen();else thClose();};
@@ -27026,7 +27095,7 @@ function hzBar(pane){
  let bar=pane.querySelector(':scope > .hzbar');
  if(!bar){bar=document.createElement('div');bar.className='hzbar';
   const X='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>';
-  bar.innerHTML='<span class="hzbl">Scope</span><button type="button" class="hmcbtn synmsb hzbd" style="min-width:150px"><span></span>'+CARET+'</button><button type="button" class="hmcbtn synmsb hzbs" style="min-width:150px"><span></span>'+CARET+'</button><button type="button" class="btn hzbr">'+X+'Reset page filters</button><span class="hzbn"></span>';
+  bar.innerHTML='<span class="hzbl">Scope</span><button type="button" class="hmcbtn synmsb hzbd" style="min-width:150px"><span></span>'+CARET+'</button><button type="button" class="hmcbtn synmsb hzbs" style="min-width:150px"><span></span>'+CARET+'</button><button type="button" class="btn desig12 hzbd12" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>12 designated districts</button><button type="button" class="btn hzbr">'+X+'Reset page filters</button><span class="hzbn"></span>';
   const hd=pane.querySelector(':scope > .hubhd');if(hd)hd.insertAdjacentElement('beforebegin',bar);else pane.appendChild(bar);
   bar.querySelector('.hzbd').onclick=e=>{e.stopPropagation();
    const items=uniq(ZD.map(r=>r.dv)).map(v=>({v,l:v}));
@@ -27041,15 +27110,17 @@ function hzBar(pane){
     DSMV=DSEL?dsKey(DSEL):'';fTeh.value='';UCSEL=null;fUC.value='';
     DSLOCK=true;try{cascade();}finally{DSLOCK=false;}
     render();}});};
+  bar.querySelector('.hzbd12').onclick=()=>{desig12Apply();};
   bar.querySelector('.hzbr').onclick=()=>{DVSEL=null;fDiv.value='';DSEL=null;DSMV='';fDist.value='';fTeh.value='';UCSEL=null;fUC.value='';SYNCP.hz=null;
    DSLOCK=true;try{cascade();}finally{DSLOCK=false;}render();};
  }
  const bd=bar.querySelector('.hzbd'),bs=bar.querySelector('.hzbs');
  bd.querySelector('span').textContent=DVSEL?DVSEL.size+' division'+(DVSEL.size===1?'':'s')+' selected':(fDiv.value?'Division: '+fDiv.value:'Division: all');
  bd.title=DVSEL?'Selected: '+[...DVSEL].join(', '):'Filter by division \u2014 pick one or many';
- bs.querySelector('span').textContent=DSEL?dsCnt()+' district'+(dsCnt()===1?'':'s')+' selected':(fDist.value?'District: '+fDist.value:'District: all');
+ bs.querySelector('span').textContent=DSEL?(dsIsDesig()?dsDesigLabel():dsCnt()+' district'+(dsCnt()===1?'':'s')+' selected'):(fDist.value?'District: '+fDist.value:'District: all');
  bs.title=DSEL?'Selected: '+[...DSEL].join(', '):'Filter by district \u2014 pick one or many';
  bar.querySelector('.hzbn').textContent=geoOn()?'The overview line and the tables follow these picks.':'Pick a division or district to narrow this page.';
+ const d12b=bar.querySelector('.hzbd12');if(d12b){d12b.classList.toggle('on',dsIsDesig());d12b.setAttribute('aria-pressed',dsIsDesig()?'true':'false');}
 }
 // ---------- wiring ----------
 let busy=false,tmr=null;
@@ -27088,7 +27159,7 @@ const CDN=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]+/g,'');
 const CDEXT=/^(PESHAWAR|KHYBER)$/;
 const CDDORD=['PESHAWAR','MARDAN','HAZARA','MALAKAND','KOHAT','BANNU','DIKHAN'];
 const CDCARET=(window.msCaret||'');
-const CDY={camp:'DEC-26-1',div:new Set(),dist:new Set(),teh:new Set(),uc:new Set(),mod:'all',rkD:'cov',rkU:'mi',dayBasis:(CDLIVE.day||1)};
+const CDY={camp:'DEC-26-1',desig:false,div:new Set(),dist:new Set(),teh:new Set(),uc:new Set(),mod:'all',rkD:'cov',rkU:'mi',dayBasis:(CDLIVE.day||1)};
 const cdNum=v=>v==null?'\u2013':fmt(v);
 const cdLbl=()=>CDY.camp==='DEC-26-1'?'NID Dec-26':'SNID Nov-26';
 const cdCampOf=()=>(CQ.camps||[]).find(c=>c.v===CDY.camp)||{v:CDY.camp,l:cdLbl()};
@@ -27144,6 +27215,7 @@ function cdHasSel(d){
  return cdRegRows().some(r=>r.d===d&&(!CDY.teh.size||CDY.teh.has(r.d+'|'+r.t))&&(!CDY.uc.size||CDY.uc.has(r.d+'|'+r.t+'|'+r.u)));
 }
 function cdInD(o){
+ if(CDY.desig&&!isDesig(o.d))return false;
  if(CDY.div.size&&!CDY.div.has(o.dv))return false;
  if(CDY.dist.size&&!CDY.dist.has(o.d))return false;
  if(CDY.camp==='DEC-26-1'&&CDY.mod!=='all'){const e=CDEXT.test(o.d);if(CDY.mod==='ext'&&!e)return false;if(CDY.mod==='u5'&&e)return false;}
@@ -27154,7 +27226,7 @@ function cdScopeLabel(){
  const bits=[cdCampOf().l];
  if(CDY.camp==='DEC-26-1')bits.push(CDY.mod==='ext'?'Peshawar & Khyber \u2014 0\u201310 extended band':CDY.mod==='u5'?'under-5 districts':'all districts (0\u201310 band only in Peshawar & Khyber)');
  if(CDY.div.size){const dv=cdDivs().filter(x=>CDY.div.has(x));bits.push(dv.length===1?cdDivName(dv[0])+' division':dv.length+' divisions');}
- bits.push(base+(base===1?' district':' districts'));
+ bits.push(CDY.desig?'12 designated districts':base+(base===1?' district':' districts'));
  if(CDY.teh.size)bits.push(CDY.teh.size+' tehsil'+(CDY.teh.size===1?'':'s')+' selected');
  if(CDY.uc.size)bits.push(CDY.uc.size+' UC'+(CDY.uc.size===1?'':'s')+' selected');
  return bits.join(' \u00b7 ');
@@ -27266,9 +27338,10 @@ function cdFillDay(){
 function cdPaintBtns(){
  const lab=(b,txt)=>{const sp=b.querySelector('span');if(sp)sp.textContent=txt;b.title=txt+' \u2014 click to change';};
  const bd=el('cdDistB'),bt=el('cdTehB'),bu=el('cdUCB');
- if(bd)lab(bd,CDY.dist.size?CDY.dist.size+' of '+cdDistBase().length:'All districts');
+ if(bd)lab(bd,CDY.desig?'12 designated districts':CDY.dist.size?CDY.dist.size+' of '+cdDistBase().length:'All districts');
  if(bt)lab(bt,CDY.teh.size?CDY.teh.size+' selected':'All tehsils');
  if(bu)lab(bu,CDY.uc.size?CDY.uc.size+' selected':'All UCs');
+ const b12=el('cdDesigB');if(b12){b12.classList.toggle('on',!!CDY.desig);b12.setAttribute('aria-pressed',CDY.desig?'true':'false');}
  const m=el('cdMod');
  if(m)[...m.querySelectorAll('button')].forEach(b=>{
   b.classList.toggle('on',b.dataset.m===CDY.mod);
@@ -27295,6 +27368,7 @@ function cdPickDialog(which){
  const all=new Set(items.map(x=>x.v));
  msOpen(btn,{title:isV?'Divisions':isD?'Districts':isT?'Tehsils':'Union councils',items,sel:sel.size?sel:all,onApply:s=>{
   const S=s.length===items.length?new Set():new Set(s);
+  CDY.desig=false;
   if(isV){
    CDY.div=S;
    if(S.size){const keep=new Set();cdDistBase().forEach(o=>{if(S.has(o.dv))keep.add(o.d);});
@@ -30107,15 +30181,16 @@ function cdBind(){
  const on=(id,ev,fn)=>{const x=el(id);if(x)x[ev]=fn;};
  const m=el('cdMod');
  if(m)m.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;CDY.mod=b.dataset.m;cdPaintBtns();renderCDay();};
- on('cdCamp','onchange',()=>{CDY.camp=el('cdCamp').value;CDY.div.clear();CDY.dist.clear();CDY.teh.clear();CDY.uc.clear();if(CDY.camp!=='DEC-26-1')CDY.mod='all';else if(!(CDY.dayBasis>=1))CDY.dayBasis=(CDLIVE.day||1);const kk=cdMindKeys();CDMS=new Set([...CDMS].filter(k=>kk.indexOf(k)>=0));if(!CDMS.size)CDMS=new Set(['cov']);cdFillDay();cdFillDiv();cdFillRank();cdPaintBtns();cdIndBtns();renderCDay();});
+ on('cdCamp','onchange',()=>{CDY.camp=el('cdCamp').value;CDY.desig=false;CDY.div.clear();CDY.dist.clear();CDY.teh.clear();CDY.uc.clear();if(CDY.camp!=='DEC-26-1')CDY.mod='all';else if(!(CDY.dayBasis>=1))CDY.dayBasis=(CDLIVE.day||1);const kk=cdMindKeys();CDMS=new Set([...CDMS].filter(k=>kk.indexOf(k)>=0));if(!CDMS.size)CDMS=new Set(['cov']);cdFillDay();cdFillDiv();cdFillRank();cdPaintBtns();cdIndBtns();renderCDay();});
  on('cdDivB','onclick',()=>cdPickDialog('v'));
+ on('cdDesigB','onclick',()=>{CDY.desig=!CDY.desig;if(CDY.desig){CDY.div.clear();CDY.dist=new Set(cdDistBase().filter(o=>isDesig(o.d)).map(o=>o.d));}else CDY.dist.clear();CDY.teh.clear();CDY.uc.clear();cdFillDiv();cdPaintBtns();renderCDay();});
  on('cdDay','onchange',()=>{CDY.dayBasis=+el('cdDay').value||1;renderCDay();});
  on('cdRkD','onchange',()=>{CDY.rkD=el('cdRkD').value;renderCDay();});
  on('cdRkU','onchange',()=>{CDY.rkU=el('cdRkU').value;renderCDay();});
  on('cdDistB','onclick',()=>cdPickDialog('d'));
  on('cdTehB','onclick',()=>cdPickDialog('t'));
  on('cdUCB','onclick',()=>cdPickDialog('u'));
- on('cdReset','onclick',()=>{CDY.div.clear();CDY.dist.clear();CDY.teh.clear();CDY.uc.clear();CDY.mod='all';CDY.dayBasis=(CDLIVE.day||1);CDY.rkD='cov';CDY.rkU=CDY.camp==='DEC-26-1'?'mi':'cov';cdFillDiv();cdFillRank();cdPaintBtns();renderCDay();toast('Daily analysis reset to all '+cdLbl()+' districts');});
+ on('cdReset','onclick',()=>{CDY.desig=false;CDY.div.clear();CDY.dist.clear();CDY.teh.clear();CDY.uc.clear();CDY.mod='all';CDY.dayBasis=(CDLIVE.day||1);CDY.rkD='cov';CDY.rkU=CDY.camp==='DEC-26-1'?'mi':'cov';cdFillDiv();cdFillRank();cdPaintBtns();renderCDay();toast('Daily analysis reset to all '+cdLbl()+' districts');});
  on('cdCsvD','onclick',()=>cdExport('d'));
  on('cdCsvU','onclick',()=>cdExport('u'));
  on('cdXl','onclick',()=>cdWorkbook());
