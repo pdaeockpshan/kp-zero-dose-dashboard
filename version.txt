@@ -335,3 +335,4 @@ Pushed the hand-edited index.html master to preview / public / internal builds (
 Pushed the hand-edited index.html master to preview / public / internal builds (+1477 chars). Timestamp refresh 14-Dec-2026 17:16 PKT
 Pushed the hand-edited index.html master to preview / public / internal builds (+2086 chars). Timestamp refresh 14-Dec-2026 21:46 PKT
 NID Dec-26 Day-3 coverage rebuilt from IDIMS district-UC daily export: Daily analysis per-day filed vs daily target (3-day KP / 5-day Peshawar-Khyber), still missed = NA + refusals, DIKHAN fixed in CDLIVE/NDCOV/CQ.adm. Timestamp refresh 14-Dec-2026 23:00 PKT
+15-Dec midday: Day-3 coverage, ICM/monitoring, scoped triggers, transit, Dec zero dose and Day-4 deployment fix. Timestamp refresh 15-Dec-2026 13:15 PKT
