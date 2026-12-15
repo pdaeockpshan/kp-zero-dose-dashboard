@@ -711,6 +711,27 @@
    "sheets": [
     "Master Sheet"
    ]
+  },
+  "ucreg": {
+   "const": "UCREG",
+   "exclude": [
+    "~$*"
+   ],
+   "extractor": "extract_ucreg.py",
+   "label": "UC administrative register (EOC admin workbook, Master tab): 1,439 UCs with COMNet / CBV / tier / region / SKP / risk / camp / border / corridor / drainage / HRMP classification",
+   "min_bytes": 5000000,
+   "note": "One row per UC in the EOC administrative register - the province UC universe the campaign, zero-dose, EPI, HRA and SBC sections are measured against (1,439 UCs, 37 districts, 7 divisions, 158 tehsils as of the 14-Dec-2026 vintage). Columns are located by normalized header, and the exact 25-column set is asserted, so a renamed or added column aborts intake instead of silently re-mapping the payload. Only flags, categories and counts are ingested; the four site-name columns (EV Sample Collection Site, ARCamp, Drainage To Site, Composit Site) are counted as dropped and never written, and the `LeftOver` tab (which carries a UserName column) is never read. Off-enum cells abort intake rather than becoming a new option; the source's own `#N/A` risk value maps to an explicit `Not categorized` option so the band total still equals the UC count. Blank numerics stay null (21 UCs carry no ID and no UC Target - the 10 Kohistan-Upper and 11 Abbottabad/Lora rows), and a 0 UC Target is rejected as out of range because the register never legitimately holds one. District is revalidated against the embedded `const EPI` register and district->division must agree with it. `UC Code2` is compared to `UC Code` and disagrees for the 3 Kolai-Palas UCs whose downstream registers carry the other code - that is why ZD/HRA/NOVUC hold codes this register does not. Cross-section joins are deliberately NOT baked into the payload: every other UC-grain payload is already embedded in the page, so the joins are computed at runtime and follow each section's own refresh. This workbook is a newer, wider vintage of the same registry behind `auto.ucc` (1,402 UCs, 19-Oct-2026), and the two Afghan-bordering lists differ (51 here vs 55 there, 48 shared) - UCC still drives the UC-criteria column in the campaign sections, so both are carried and the divergence is shown in the new section instead of one silently overwriting the other.",
+   "patterns": [
+    "Admin Updated V*.xlsx"
+   ],
+   "portal": "EOC admin register workbook (Master tab) - downloaded copy, never edited",
+   "roots": [
+    "C:\\Users\\HD\\Downloads",
+    "D:\\AMAZON DATA"
+   ],
+   "sheets": [
+    "Master"
+   ]
   }
  },
  "identical_group": [

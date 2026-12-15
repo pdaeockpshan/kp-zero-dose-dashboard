@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-15T15:41:07+05:00",
-  "chars": 28475834,
-  "internal_md5": "c614855b0885f8bd210513e818fc8aea",
-  "master_md5": "fbbbd6229070b45d589685116d5d93a8",
-  "note": "Add SBC section: boycott and access-barrier register for NID Dec-26 plus 2022-2026 campaign history, own filters, Excel/CSV/print/deck exports. Timestamp refresh 15-Dec-2026 15:41 PKT",
-  "stamp": "15-Dec-2026 15:41"
+  "at": "2026-12-15T17:46:53+05:00",
+  "chars": 28689876,
+  "internal_md5": "52e09a7c8f6fbe16e98b66641ea168ff",
+  "master_md5": "d936963ff26d06a15ab73307a677d3ba",
+  "note": "Add the UC administrative register hub: 1,439-UC EOC register payload with overview, register and coverage views, live cross-section joins and scope-named exports. Timestamp refresh 15-Dec-2026 17:46 PKT",
+  "stamp": "15-Dec-2026 17:46"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",

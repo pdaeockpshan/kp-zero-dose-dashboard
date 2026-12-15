@@ -1,0 +1,329 @@
+<style id="ucregStyle">
+body.ucreg-mode .content>.topbar{display:none!important}
+#p-ucreg{--tc:#2b4a6f;--ur-ink:#26333f;--ur-muted:#5a6a7a;--ur-line:#d9e2ea;color:var(--ur-ink)}
+#p-ucreg [hidden]{display:none!important}
+#p-ucreg button svg,#p-ucreg .ur-icon svg,.ur-link svg{width:16px;height:16px;flex-shrink:0;vertical-align:middle}
+#p-ucreg .btn,.ur-link{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.ur-hero{background:linear-gradient(115deg,#22384c,#3d5a75);color:#fff;padding:24px;border-radius:14px;margin-bottom:14px;display:flex;gap:22px;justify-content:space-between;align-items:center}
+.ur-hero h2{font-size:27px;color:#fff;margin:3px 0 9px;line-height:1.2}.ur-hero p{color:#dfe8f1;margin:0;max-width:760px;line-height:1.6}.ur-eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9fd0e8}.ur-stamp{font-size:12px;min-width:150px;line-height:1.7}.ur-stamp b{display:block;font-size:17px;color:#fff}
+.ur-toolbar,.ur-tabs,.ur-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.ur-toolbar{padding:14px;background:#f4f7fa;border:1px solid var(--ur-line);border-radius:10px}.ur-toolbar label{font-size:11px;font-weight:700;display:flex;flex-direction:column;gap:5px}.ur-toolbar select,.ur-toolbar input{min-height:35px;max-width:250px;border:1px solid #c4d1de;background:#fff;border-radius:6px;padding:5px 8px;color:var(--ur-ink)}.ur-toolbar .btn{min-height:35px;align-self:flex-end}.ur-tabs button{border:1px solid var(--ur-line);background:#fff;padding:9px 13px;border-radius:7px;cursor:pointer;color:#44586b;font-weight:650}.ur-tabs button[aria-pressed="true"]{background:#2b4a6f;color:#fff;border-color:#2b4a6f}.ur-scope{line-height:1.6;font-size:12px;color:var(--ur-muted);overflow-wrap:anywhere}
+.ur-note{font-size:12px;line-height:1.6;background:#f1f5f9;border-left:3px solid #2b4a6f;padding:11px 14px;margin:12px 0}.ur-note.warning{background:#fff8e8;border-color:#d39b24}
+.ur-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.ur-kpi{border:1px solid var(--ur-line);border-radius:10px;padding:16px;background:#fff}.ur-kpi small{font-size:11px;color:var(--ur-muted);display:block;font-weight:650}.ur-kpi b{display:block;font-size:28px;margin:7px 0;line-height:1.2;color:#2b4a6f}.ur-kpi span{font-size:11px;color:var(--ur-muted);line-height:1.5;display:block}
+.ur-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}.ur-grid>div{min-width:0}.ur-card{border:1px solid var(--ur-line);border-radius:11px;background:#fff;padding:18px;margin-bottom:14px;min-width:0}.ur-card h3{font-size:15px;margin:0 0 7px;color:var(--ur-ink)}.ur-caption{font-size:11px;line-height:1.6;color:var(--ur-muted);margin:5px 0 12px}
+.ur-bars{display:grid;gap:12px}.ur-bar-row{display:grid;grid-template-columns:150px 1fr 78px;gap:9px;align-items:center;font-size:12px}.ur-bar-track{background:#eef3f7;height:13px;border-radius:4px;overflow:hidden}.ur-bar-fill{height:100%;border-radius:4px;background:#2b4a6f}.ur-bar-row b{text-align:right;font-size:13px}.ur-bar-row b small{display:block;font-weight:400;font-size:10px;color:var(--ur-muted)}
+.ur-table{max-height:600px;overflow:auto}.ur-table table{font-size:12px;min-width:760px}.ur-table td{vertical-align:top}
+.ur-prose{min-width:270px}.ur-prose-s{min-width:170px}
+.ur-badge{display:inline-block;background:#eef2f7;color:#2b4a6f;padding:2px 6px;border-radius:4px;font-size:10px;white-space:nowrap;margin:1px 2px 1px 0}
+.ur-dot{display:inline-block;width:24px;height:18px;line-height:18px;text-align:center;border-radius:4px;font-size:9px;font-weight:700;margin-right:2px;background:#eef2f7;color:#94a3b8}
+.ur-dot.y{background:#e2f1ea;color:#15803d}.ur-dot.n{background:#fbeaea;color:#be123c}
+.ur-empty{padding:25px;text-align:center;color:var(--ur-muted)}.ur-source-list{font-size:12px;line-height:1.7}.ur-source-list a{color:#2b4a6f}.ur-link{margin:8px 0}
+.ur-source-list table{font-size:11px}.ur-source-list td,.ur-source-list th{padding:4px 8px}
+.ur-focus{display:grid;grid-template-columns:1fr auto;gap:8px;border-top:1px solid #eaf0f5;padding:11px 0;font-size:12px;align-items:center}.ur-focus button{border:0;background:transparent;color:#2b4a6f;text-align:left;padding:0;cursor:pointer;font-weight:700}.ur-focus small{display:block;color:var(--ur-muted);margin-top:3px;font-weight:400}
+.ur-brief{max-width:1000px;margin:0 auto;background:#fff;padding:25px;border:1px solid var(--ur-line);border-radius:10px}.ur-brief h2{font-size:24px;color:#2b4a6f}.ur-brief table{width:100%;font-size:12px}.ur-brief th,.ur-brief td{padding:8px;text-align:left}.ur-brief .ur-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.ur-brief .ur-kpi{padding:12px}.ur-brief .ur-kpi b{font-size:24px}.ur-brief p,.ur-brief li{font-size:12px;line-height:1.6}.ur-brief footer{font-size:10px;line-height:1.5;border-top:1px solid #ddd;padding-top:9px;margin-top:12px;overflow-wrap:anywhere}
+@media(max-width:800px){.ur-grid{grid-template-columns:1fr}.ur-hero{padding:18px;align-items:flex-start}.ur-hero h2{font-size:23px}.ur-stamp{min-width:120px}.ur-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.ur-hero{display:block}.ur-stamp{margin-top:12px}.ur-toolbar label{max-width:100%}.ur-toolbar select,.ur-toolbar input{max-width:100%;width:100%}.ur-kpi{padding:12px}.ur-kpi b{font-size:24px}.ur-bar-row{grid-template-columns:118px 1fr 62px}.ur-brief{padding:15px}.ur-brief .ur-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hhubs.ur-hubs{grid-template-columns:repeat(6,minmax(0,1fr))}.hhubs.ur-hubs>.hhub{grid-column:span 2}
+@media(max-width:1000px){.hhubs.ur-hubs{grid-template-columns:repeat(2,minmax(0,1fr))}.hhubs.ur-hubs>.hhub{grid-column:span 1}}
+@media(max-width:560px){.hhubs.ur-hubs{grid-template-columns:minmax(0,1fr)}}
+@media print{body.ucreg-print .pane{display:none!important}body.ucreg-print #p-ucreg{display:block!important}body.ucreg-print #p-ucreg>*:not(#urBriefView){display:none!important}body.ucreg-print #urBriefView{display:block!important}body.ucreg-print .ur-brief{border:0;padding:0;margin:0;max-width:none}body.ucreg-print .ur-brief h2{font-size:20px;margin:3px 0}body.ucreg-print .ur-brief .ur-kpi{padding:7px}body.ucreg-print .ur-brief .ur-kpis{grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}body.ucreg-print .ur-brief .ur-kpi b{font-size:20px;margin:4px 0}body.ucreg-print .ur-brief td,body.ucreg-print .ur-brief th{padding:4px;font-size:10px}body.ucreg-print .ur-brief p,body.ucreg-print .ur-brief li{font-size:10px;line-height:1.35}body.ucreg-print .ur-brief footer{font-size:8px}body.ucreg-print .content{padding:0!important;margin:0!important;width:auto!important}body.ucreg-print .ur-brief{break-inside:avoid}}
+</style>
+<section class="pane" id="p-ucreg">
+ <div class="ur-hero"><div><div class="ur-eyebrow">Programme intelligence / Register</div><h2>UC administrative register</h2><p>The province UC universe behind every other area — divisions, districts, tehsils, administrative tier, risk category, corridor and camp status, and which UCs each reporting section actually covers.</p></div><div class="ur-stamp">Register as of<b id="urCurrent"></b><span id="urRead"></span></div></div>
+ <div class="ur-note">This is a stratification and service-presence register. Tier, risk category, COMNet, CBV, corridor, camp, border and drainage values are the register's own entries at its own as-of date — this dashboard does not re-score or derive them. Administrative under-5 targets are not campaign targets and must never be added to campaign numbers.</div>
+ <div class="ur-toolbar">
+  <button class="btn synmsb" id="urDiv" type="button"></button><button class="btn synmsb" id="urDist" type="button"></button><button class="btn synmsb" id="urTeh" type="button"></button><button class="btn synmsb" id="urUC" type="button"></button>
+  <label>Tier<select id="urTier" aria-label="Administrative tier"></select></label>
+  <label>Risk category<select id="urRisk" aria-label="Risk category"></select></label>
+  <label>COMNet<select id="urCm" aria-label="COMNet status"></select></label>
+  <label>Corridor<select id="urCor" aria-label="Corridor"></select></label>
+  <label>Attribute<select id="urFlag" aria-label="Attribute filter"></select></label>
+  <label>Reporting gap<select id="urGap" aria-label="Reporting gap filter"></select></label>
+  <label>Find a UC<input id="urSearch" type="search" placeholder="District, tehsil, UC or code" autocomplete="off"></label><button class="btn" id="urReset" type="button"></button>
+ </div>
+ <div class="ur-scope" id="urScope" aria-live="polite"></div>
+ <div class="ur-tabs" aria-label="Register views"><button class="btn" data-ur-view="overview" type="button"></button><button class="btn" data-ur-view="register" type="button"></button><button class="btn" data-ur-view="coverage" type="button"></button><button class="btn" data-ur-view="brief" type="button"></button></div>
+ <div class="ur-actions"><button class="btn" id="urExcel" type="button"></button><button class="btn" id="urCSV" type="button"></button><button class="btn" id="urPrint" type="button"></button><button class="btn" id="urDeck" type="button"></button></div>
+ <p class="ur-caption">Every download follows the filters on this page and names the scope it was cut at. Nothing here is merged into another section's totals.</p>
+ <div id="urOverviewView"><div id="urKpis" class="ur-kpis"></div><div id="urQuality" class="ur-note warning"></div><div class="ur-grid"><div><div class="ur-card"><h3>Administrative tier and COMNet</h3><p class="ur-caption">Tier is the register's own operational classification of the UC; COMNet marks UCs on the communication network.</p><div id="urTiers" class="ur-bars"></div><div id="urCmBars" class="ur-bars" style="margin-top:14px"></div></div><div class="ur-card"><h3>Risk category and region</h3><p class="ur-caption">Register categories exactly as entered. The register's own #N/A value is reported as Not categorized, not dropped, so each bar set still adds up to the UC count in scope.</p><div id="urRisks" class="ur-bars"></div><div id="urRegions" class="ur-bars" style="margin-top:14px"></div></div></div><div><div class="ur-card"><h3>Service presence and vulnerability flags</h3><p class="ur-caption">UCs carrying each attribute in the selected scope. A blank cell is unknown, never read as absent, so the two Afghan lists are shown separately. The corridor field records the approach direction the register entered for the UC (northern, central, Punjab, GB), so a value here is not a border count.</p><div id="urFlags" class="ur-bars"></div></div><div class="ur-card"><h3>Division roll-up</h3><p class="ur-caption">Each row is summed at division level over the UCs in scope; the total row is the whole selection.</p><div class="ur-table"><table id="urDivisionTable"></table></div></div><div class="ur-card"><h3>Where the register is least covered</h3><p class="ur-caption">Districts ranked by UCs with no row in the zero-dose register, then none in EPI. A missing row is a reporting gap, not a low-priority UC.</p><div id="urFocus"></div></div></div></div></div>
+ <div id="urRegisterView" hidden><div class="ur-card"><h3>District summary</h3><div class="ur-caption">One row per district in scope. Target and under-5 figures are this register's administrative values; presence counts are the UCs that appear in each section's own payload.</div><div class="ur-table"><table id="urDistrictTable"></table></div></div><div class="ur-card"><h3>UC-level register</h3><p class="ur-caption" id="urRegisterCount"></p><div class="ur-table"><table id="urRegisterTable"></table></div></div></div>
+ <div id="urCoverageView" hidden><div class="ur-note">Reconciliation is on the eight-digit UC code held by both sides. Where a code disagrees the UC name is checked, so a re-coding is reported as drift rather than as a new or missing UC. Section figures come from the payloads already embedded in this dashboard, so each row follows that section's own refresh.</div><div class="ur-card"><h3>Section coverage of the register</h3><div class="ur-caption">Codes are unique UCs, not children. "Register UCs with no row" counts administrative UCs that the section does not report on.</div><div class="ur-table"><table id="urJoinTable"></table></div></div><div class="ur-card"><h3>Unmatched UCs — both directions</h3><p class="ur-caption">Pick a section to list the rows that do not join. A name-matched row is a code or tehsil change, not a different UC.</p><div class="ur-toolbar" style="padding:10px"><label>Section<select id="urGapSec" aria-label="Section to inspect"></select></label></div><p class="ur-caption">Register UCs in scope with no row in the selected section:</p><div class="ur-table"><table id="urMissTable"></table></div><p class="ur-caption" id="urExtraCaption"></p><div class="ur-table"><table id="urExtraTable"></table></div></div><div class="ur-card"><h3>Afghan-bordering UCs — two lists, one difference</h3><p class="ur-caption" id="urAfgCaption"></p><div class="ur-table"><table id="urAfgTable"></table></div></div></div>
+ <div id="urBriefView" hidden><article class="ur-brief" id="urBrief"></article></div>
+ <details class="ur-card" id="urSources"><summary><b>Source, definitions &amp; limitations</b></summary><div class="ur-source-list" id="urSourceContent"></div></details>
+</section>
+<script>
+(function(){
+'use strict';
+const UCREG=__UCREG_DATA__;
+const $=id=>document.getElementById(id), E=esc, N=v=>v==null?'—':fmt(v), icon=k=>SVGI(ICO[k]||ICO.list);
+const IX={};UCREG.k.forEach((f,j)=>{IX[f]=j;});
+const enumOf=(f,r)=>{const v=r[IX[f]];return v==null?null:UCREG.e[f][v];};
+const norm=s=>String(s==null?'':s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const rows=UCREG.r.map(r=>({code:r[IX.code],id:r[IX.id],dv:r[IX.dv],d:r[IX.d],t:r[IX.t],u:r[IX.u],cm:enumOf('cm',r),cbv:enumOf('cbv',r),tier:r[IX.tier],rg:enumOf('rg',r),skp:enumOf('skp',r),rk:enumOf('rk',r),camp:enumOf('camp',r),bord:enumOf('bord',r),cor:enumOf('cor',r),dr:enumOf('dr',r),hrmp:enumOf('hrmp',r),htr:enumOf('htr',r),tg:r[IX.tg],u5:r[IX.u5]}));
+const rowsByCode=new Map(rows.map(r=>[r.code,r]));
+const byName=new Map();rows.forEach(r=>{const k=norm(r.u);if(!byName.has(k))byName.set(k,[]);byName.get(k).push(r);});
+const HRLAB=(typeof HRA!=='undefined'&&HRA.lbl)?' ('+HRA.lbl+')':'';
+const SECTIONS=[['EPI',()=>Array.isArray(EPI)?EPI:null,r=>r.c,'EPI-MIS UC list',r=>r.u],['ZD',()=>Array.isArray(ZD)?ZD:null,r=>r.c,'Zero-dose register',r=>r.u],['HRA',()=>Array.isArray(HRA&&HRA.u)?HRA.u:null,r=>r[2],'HRA UC assessment'+HRLAB,r=>r[1]],['NOVUC',()=>Array.isArray(NOVUC&&NOVUC.r)?NOVUC.r:null,r=>r[0],'SNID Nov-26 UC return',r=>r[4]],['NDZD',()=>Array.isArray(NDZD&&NDZD.r)?NDZD.r:null,r=>r[2],'NID Dec-26 zero dose',null],['SBC',()=>typeof SBC==='undefined'?null:(Array.isArray(SBC.rows)?SBC.rows:null),r=>r.c,'SBC barrier register',r=>r.u]];
+// an absent payload returns null, never an empty set: an empty set would read as "no registered UC has
+// a row here", which is a claim about the data rather than about this build
+function codeSet(list,pick,np){try{const arr=list();if(!Array.isArray(arr)||!arr.length)return null;
+ const set=new Set(),names=new Map();arr.forEach(x=>{const c=pick(x);if(c==null||c==='')return;const k=String(c);set.add(k);
+  if(np){const n=String(np(x)||'').trim();if(n&&!names.has(k))names.set(k,n);}});return {set,names};}
+ catch(e){console.error('UCREG join',e);return null;}}
+const SETS={},NAMES={},NAMEABLE={};
+SECTIONS.forEach(([k,get,pick,,np])=>{const r=codeSet(get,pick,np);SETS[k]=r?r.set:null;NAMES[k]=r?r.names:null;NAMEABLE[k]=!!np;});
+// a code that misses the register is checked against the section's own UC name, so a re-coding reads as
+// the same UC under another code instead of as an unknown extra UC
+const nameHit=(k,c)=>{const n=NAMES[k]&&NAMES[k].get(String(c));return n?(byName.get(norm(n))||[]):[];};
+let AFG=null;try{AFG=new Set(UCC.ac.map(String));}catch(e){console.error('UCREG join criteria list',e);}
+rows.forEach(r=>{r.p={};SECTIONS.forEach(([k])=>{r.p[k]=SETS[k]?SETS[k].has(r.code):null;});r.afg=AFG?AFG.has(r.code):null;});
+const state={dv:null,dist:null,teh:null,uc:null,tier:'',rk:'',cm:'',cor:'',flag:'',gap:'',q:'',view:'overview',gapSec:'ZD'};
+const TIERS=[1,2,3,4];
+const LEVELS=[['dv','urDiv','Divisions'],['dist','urDist','Districts'],['teh','urTeh','Tehsils'],['uc','urUC','UCs']];
+const FIELD={dv:'dv',dist:'d',teh:'t',uc:'code'};
+const CODE2NAME=new Map(rows.map(r=>[r.code,r.u]));
+const disp=(k,v)=>k==='uc'?(CODE2NAME.get(v)||v):String(v);
+const selected=(s,v)=>s===null||s.has(v);
+const FLAG={'':()=>true,bord:r=>r.bord!=null,afg:r=>r.afg===true,camp:r=>r.camp!=null,dr:r=>r.dr==='Drainage UC',cbv:r=>r.cbv!=null,skp:r=>r.skp!=null,hrmp:r=>r.hrmp!=null,htr:r=>r.htr!=null,t1:r=>r.tier===1,outbreak:r=>r.rk==='Outbreak Districts',u5miss:r=>r.u5==null};
+const GAP={'':()=>true,zd:r=>r.p.ZD===false,epi:r=>r.p.EPI===false,hra:r=>r.p.HRA===false,ndzd:r=>r.p.NDZD===false,sbc:r=>r.p.SBC===false};
+function scoped(){const f=FLAG[state.flag],g=GAP[state.gap],qq=norm(state.q);
+ return rows.filter(r=>selected(state.dv,r.dv)&&selected(state.dist,r.d)&&selected(state.teh,r.t)&&selected(state.uc,r.code)
+  &&(!state.tier||(state.tier==='0'?r.tier==null:String(r.tier)===state.tier))&&(!state.rk||r.rk===state.rk)&&(!state.cm||r.cm===state.cm)
+  &&(!state.cor||(state.cor==='—'?r.cor==null:r.cor===state.cor))&&f(r)&&g(r)
+  &&!(qq&&!(norm(r.u)+norm(r.t)+norm(r.d)+norm(r.code)+norm(r.dv)).includes(qq)));}
+function sum(rs,k){const v=rs.filter(r=>Number.isFinite(r[k]));return {n:v.length,v:v.length?v.reduce((a,r)=>a+r[k],0):null};}
+function count(rs,f){return rs.filter(f).length;}
+function stats(rs){const n=rs.length;
+ return {n,d:new Set(rs.map(r=>r.d)).size,t:new Set(rs.map(r=>r.d+'|'+r.t)).size,dv:new Set(rs.map(r=>r.dv)).size,
+  tg:sum(rs,'tg'),u5:sum(rs,'u5'),idmiss:count(rs,r=>r.id==null),tgmiss:count(rs,r=>r.tg==null),u5miss:count(rs,r=>r.u5==null),
+  cm:count(rs,r=>r.cm==='COMNet'),tier:Object.fromEntries(TIERS.map(k=>[k,count(rs,r=>r.tier===k)])),tiernull:count(rs,r=>r.tier==null),
+  border:count(rs,r=>r.bord!=null),afg:count(rs,r=>r.afg===true),camp:count(rs,r=>r.camp!=null),dr:count(rs,r=>r.dr==='Drainage UC'),
+  cbv:count(rs,r=>r.cbv!=null),htr:count(rs,r=>r.htr!=null),hrmp:count(rs,r=>r.hrmp!=null),skp:count(rs,r=>r.skp!=null),
+  cor:count(rs,r=>r.cor!=null),out:count(rs,r=>r.rk==='Outbreak Districts'),
+  inSec:Object.fromEntries(SECTIONS.map(([k])=>[k,count(rs,r=>r.p[k]===true)])),
+  joined:count(rs,r=>SECTIONS.every(([k])=>r.p[k]!==false))};}
+function rollup(rs,key){return [...new Set(rs.map(r=>r[key]))].map(k=>{const a=rs.filter(r=>r[key]===k),s=stats(a);
+ return Object.assign({key:k,n:s.n,d:s.d,t:s.t,t1:s.tier[1],cm:s.cm,out:s.out,border:s.border,cor:s.cor,dr:s.dr,camp:s.camp,tg:s.tg.v,u5:s.u5.v,
+  zd:s.inSec.ZD,nozd:s.n-s.inSec.ZD,noepi:s.n-s.inSec.EPI,nohra:s.n-s.inSec.HRA});}).sort((a,b)=>b.nozd-a.nozd||b.n-a.n||String(a.key).localeCompare(String(b.key)));}
+const districts=rs=>rollup(rs,'d');
+const divisions=rs=>rollup(rs,'dv');
+function scope(){const a=[];for(const [k,l] of [['dv','Division'],['dist','District'],['teh','Tehsil'],['uc','UC']])if(state[k]!==null){const v=[...state[k]];a.push(l+': '+(v.length>3?v.length+' selected':v.map(x=>disp(k,x)).join(' + ')));}
+ if(a.length)return a.join(' · ');
+ return 'All '+fmt(rows.length)+' registered UCs (whole province)';}
+const whole=()=>scope().indexOf('All ')===0;
+function stem(){const s=scope(),h=[...s].reduce((a,c)=>((a*31+c.charCodeAt(0))>>>0),0).toString(16);
+ const f=[state.tier&&'tier'+state.tier,state.rk&&norm(state.rk).slice(0,6),state.cm&&norm(state.cm).slice(0,4),state.cor&&norm(state.cor).slice(0,5),state.flag,state.gap].filter(Boolean).join('_');
+ const g=whole()?'KP':s.replace(/[^a-z0-9]+/gi,'_').replace(/^_|_$/g,'');
+ return 'UCREG_'+g.slice(0,58)+(f?'_'+f:'')+(g.length>58?'_'+h:'');}
+function pct(v,n){return n?Math.round(v/n*100)+'%':null;}
+function kpis(s){return [['UCs in scope',N(s.n),N(s.d)+' districts · '+N(s.t)+' tehsils · '+N(s.dv)+' divisions'],
+ ['Administrative target',N(s.tg.v),s.tg.n+'/'+s.n+' UCs carry a register target; this is not a campaign target'],
+ ['Registered under-5',N(s.u5.v),s.u5.n+'/'+s.n+' UCs populated · '+(s.n-s.u5.n)+' blank'],
+ ['Tier 1 UCs',N(s.tier[1]),'Tier 2 '+N(s.tier[2])+' · tier 3 '+N(s.tier[3])+' · tier 4 '+N(s.tier[4])+(s.tiernull?' · '+N(s.tiernull)+' not stated':'')],
+ ['COMNet UCs',N(s.cm),(pct(s.cm,s.n)||'0%')+' of the selection · '+N(s.n-s.cm)+' non-COMNet'],
+ ['In every reporting section',N(s.joined),N(s.n-s.joined)+' UC(s) here are absent from at least one section payload']]
+ .map(([l,v,h])=>'<div class="ur-kpi"><small>'+E(l)+'</small><b>'+E(v)+'</b><span>'+E(h)+'</span></div>').join('');}
+function bars(id,items){const max=Math.max(1,...items.map(x=>x.v));
+ $(id).innerHTML=items.map(x=>'<div class="ur-bar-row"><span>'+E(x.l)+'</span><div class="ur-bar-track"><div class="ur-bar-fill" style="width:'+(x.v/max*100).toFixed(1)+'%;background:'+x.c+'"></div></div><b>'+N(x.v)+(x.p?'<small>'+E(x.p)+'</small>':'')+'</b></div>').join('');}
+function strat(rs,s){
+ bars('urTiers',TIERS.map((k,i)=>({l:'Tier '+k,v:s.tier[k],c:['#22384c','#2b4a6f','#4f7695','#8fb0c8'][i],p:pct(s.tier[k],rs.length)})).concat(s.tiernull?[{l:'Tier not stated',v:s.tiernull,c:'#94a3b8',p:pct(s.tiernull,rs.length)}]:[]));
+ bars('urCmBars',[{l:'COMNet',v:s.cm,c:'#2b4a6f',p:pct(s.cm,rs.length)},{l:'Non COMNet',v:rs.length-s.cm,c:'#94a3b8',p:pct(rs.length-s.cm,rs.length)}]);
+ bars('urRisks',UCREG.e.rk.map((k,i)=>({l:k,v:count(rs,r=>r.rk===k),c:['#9f1239','#b45309','#c2410c','#2b4a6f','#94a3b8'][i%5],p:pct(count(rs,r=>r.rk===k),rs.length)})));
+ bars('urRegions',UCREG.e.rg.map((k,i)=>({l:k,v:count(rs,r=>r.rg===k),c:['#3d5a75','#5b7d99','#8fb0c8'][i%3],p:pct(count(rs,r=>r.rg===k),rs.length)})));
+ bars('urFlags',[{l:'Border (register flag)',v:s.border,c:'#9f1239',p:pct(s.border,rs.length)},
+  {l:'Border (UC criteria)',v:s.afg,c:'#c026d3',p:pct(s.afg,rs.length)},
+  {l:'Corridor value entered',v:s.cor,c:'#b45309',p:pct(s.cor,rs.length)},
+  {l:'Camp present',v:s.camp,c:'#7c2d12',p:pct(s.camp,rs.length)},
+  {l:'Drainage UC',v:s.dr,c:'#0f766e',p:pct(s.dr,rs.length)},
+  {l:'CBV / MT / SMT',v:s.cbv,c:'#4338ca',p:pct(s.cbv,rs.length)},
+  {l:'HRMP value entered',v:s.hrmp,c:'#1d4ed8',p:pct(s.hrmp,rs.length)},
+  {l:'Health facility value entered',v:s.htr,c:'#2f7d6d',p:pct(s.htr,rs.length)},
+  {l:'SKP UC',v:s.skp,c:'#475569',p:pct(s.skp,rs.length)}]);}
+function clearGeo(start){['dv','dist','teh','uc'].slice(start).forEach(k=>state[k]=null);}
+function pick(k,btn){const pos=LEVELS.findIndex(x=>x[0]===k),f=FIELD[k];
+ const rs=rows.filter(r=>LEVELS.slice(0,pos).every(x=>selected(state[x[0]],r[FIELD[x[0]]])));
+ const map=new Map();rs.forEach(r=>map.set(r[f],{v:r[f],l:k==='uc'?r.u+' · '+r.code:k==='teh'?(r.t||'Tehsil not named'):r[f],g:k==='teh'||k==='uc'?r.d:''}));
+ const items=[...map.values()].sort((a,b)=>String(a.g).localeCompare(String(b.g))||String(a.l).localeCompare(String(b.l)));
+ window.msOpen(btn,{title:{dv:'Divisions',dist:'Districts',teh:'Tehsils',uc:'Union councils'}[k],items,sel:state[k],
+  onApply:(v,n)=>{state[k]=v.length===n&&n?null:new Set(v);clearGeo(pos+1);renderUCREG();}});
+ const p=document.querySelector('.synms');if(p){const sq=p.querySelector('.synmsq');if(sq)sq.setAttribute('aria-label','Search registered UCs');
+  p.querySelectorAll('button').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.classList.contains('synok')?'check':b.classList.contains('syncx')?'xc':'list')));
+  p.querySelectorAll('svg').forEach(sg=>{sg.style.width='13px';sg.style.height='13px';sg.style.marginRight='5px';});}}
+const dots=r=>SECTIONS.map(([k,,p,l])=>'<span class="ur-dot '+(r.p[k]===true?'y':r.p[k]===false?'n':'')+'" title="'+E(l)+' — '+(r.p[k]===true?'matched by code':r.p[k]===false?'no row in this section':'section payload not loaded')+'">'+E(k.slice(0,3))+'</span>').join('');
+const dcols=[{k:'key',l:'District',cls:'ur-prose-s',f:r=>E(r.key)},{k:'n',l:'UCs',n:1},{k:'t',l:'Tehsils',n:1},{k:'t1',l:'Tier 1',n:1},{k:'cm',l:'COMNet',n:1},{k:'out',l:'Outbreak risk',n:1},{k:'border',l:'Border',n:1},{k:'dr',l:'Drainage',n:1},{k:'camp',l:'Camp',n:1},{k:'tg',l:'Admin target',n:1,f:r=>N(r.tg)},{k:'u5',l:'Under-5',n:1,f:r=>N(r.u5)},{k:'nozd',l:'No zero-dose row',n:1},{k:'noepi',l:'No EPI row',n:1},{k:'nohra',l:'No HRA row',n:1}];
+const ucols=[{k:'d',l:'District',f:r=>E(r.d)},{k:'t',l:'Tehsil',f:r=>E(r.t||'—')},{k:'u',l:'Union council',f:r=>E(r.u)},{k:'code',l:'Code / ID',f:r=>'<b>'+E(r.code)+'</b><br><small>'+(r.id==null?'no register ID':'ID '+E(String(r.id)))+'</small>'},{k:'tier',l:'Tier',n:1,f:r=>r.tier==null?'—':r.tier},{k:'cm',l:'COMNet',f:r=>E(r.cm||'—')},{k:'rk',l:'Risk category',f:r=>'<span class="ur-badge">'+E(r.rk||'—')+'</span>'},{k:'cor',l:'Corridor',f:r=>E(r.cor||'—')},{k:'flags',l:'Flags',ns:true,f:r=>[r.bord?'border':'',r.camp?'camp':'',r.dr==='Drainage UC'?'drainage':'',r.cbv||'',r.skp||''].filter(Boolean).map(x=>'<span class="ur-badge">'+E(x)+'</span>').join('')||'<span class="ur-badge">no flag</span>'},{k:'tg',l:'Admin target',n:1,f:r=>N(r.tg)},{k:'u5',l:'Under-5',n:1,f:r=>N(r.u5)},{k:'p',l:'Reporting sections',ns:true,f:dots}];
+function tables(rs,s,ds){drawTable('urDistrictTable',dcols,[{key:'Selection total ('+fmt(s.n)+' UCs, '+s.dv+' divisions)',n:s.n,t:s.t,t1:s.tier[1],cm:s.cm,out:s.out,border:s.border,dr:s.dr,camp:s.camp,tg:s.tg.v,u5:s.u5.v,nozd:s.n-s.inSec.ZD,noepi:s.n-s.inSec.EPI,nohra:s.n-s.inSec.HRA}].concat(ds),'nozd',-1,'No UCs match these filters.');
+ drawTable('urRegisterTable',ucols,rs,'tg',-1,'No UCs match these filters.');
+ $('urRegisterCount').textContent=fmt(rs.length)+' registered UCs in view. Presence dots use the eight-digit UC code held by each section; a dash means that payload is not in this build. No site names, households or personal fields are carried.';}
+function joinRows(){return SECTIONS.map(([k,,,l])=>{const st=SETS[k];
+ if(!st)return {sec:l,uniq:null,matched:null,off:null,absent:null,cov:null,read:'section payload is not in this build'};
+ const matched=count(rows,r=>st.has(r.code)),off=[...st].filter(c=>!rowsByCode.has(c)),named=off.filter(c=>nameHit(k,c).length).length;
+ return {sec:l,uniq:st.size,matched,off:off.length,absent:rows.length-matched,cov:st.size?matched/st.size:null,
+  read:off.length?l+' codes not in the register: '+off.length+(NAMEABLE[k]?', of which '+named+' carry a register UC name':', and that payload carries no UC name column so none can be checked by name'):l+': every code joins a register UC code'}})
+ .concat(AFG?[{sec:'UC-criteria Afghan list',uniq:AFG.size,matched:count(rows,r=>AFG.has(r.code)),off:[...AFG].filter(c=>!rowsByCode.has(c)).length,absent:null,cov:AFG.size?count(rows,r=>AFG.has(r.code))/AFG.size:null,read:'presence flag used by the campaign sections, not a reporting section'}]:[]);}
+function joinTable(){drawTable('urJoinTable',[{k:'sec',l:'Embedded section payload',cls:'ur-prose-s'},{k:'uniq',l:'UC codes',n:1,f:r=>N(r.uniq)},{k:'matched',l:'Matched to register',n:1,f:r=>N(r.matched)},
+ {k:'cov',l:'Match rate',n:1,f:r=>r.cov==null?'—':'<b style="color:'+(r.cov>=.99?'#15803d':r.cov>=.95?'#b45309':'#be123c')+'">'+Math.round(r.cov*100)+'%</b>'},
+ {k:'off',l:'Codes outside the register',n:1,f:r=>N(r.off)},{k:'absent',l:'Register UCs with no row',n:1,f:r=>N(r.absent)},{k:'read',l:'Read this as',cls:'ur-prose',f:r=>E(r.read)}],joinRows(),'sec',1,
+ 'No section payloads found in this build.',{cell:{sec:'Register: '+fmt(rows.length)+' administrative UCs · '+fmt(districts(rows).length)+' districts'}});}
+function gapTables(){const k=state.gapSec,st=SETS[k],lab=(SECTIONS.find(x=>x[0]===k)||[])[3]||k;
+ if(!st){$('urMissTable').innerHTML='<tbody><tr><td class="empty">'+E(lab)+' is not in this build.</td></tr></tbody>';
+  $('urExtraTable').innerHTML='';$('urExtraCaption').textContent='';return;}
+ const miss=rows.filter(r=>!st.has(r.code));
+ drawTable('urMissTable',[{k:'d',l:'District'},{k:'t',l:'Tehsil'},{k:'u',l:'Union council'},{k:'code',l:'Register code'},{k:'tier',l:'Tier',n:1,f:r=>r.tier==null?'—':r.tier},
+  {k:'rk',l:'Risk category',f:r=>E(r.rk||'—')},{k:'tg',l:'Admin target',n:1,f:r=>N(r.tg)},{k:'p',l:'Other sections',ns:true,f:dots}],miss,'tier',1,
+  'Every registered UC in this scope has a row in '+lab+'.');
+ const off=[...st].filter(c=>!rowsByCode.has(c)).map(c=>{const hit=nameHit(k,c);
+  return {code:c,cnt:hit.length,nm:hit.map(r=>r.u+' — '+r.d+' / '+(r.t||'—')+' / '+r.code).join('; '),tg:hit.length?sum(hit,'tg').v:null};});
+ drawTable('urExtraTable',[{k:'code',l:'Code used by '+lab},{k:'cnt',l:'Name matches in register',n:1,cls:'ur-prose-s',f:r=>NAMEABLE[k]?(r.cnt?r.cnt+' — re-coding':'0 — unknown to the register'):'not checkable'},
+  {k:'nm',l:'Candidate register UC',cls:'ur-prose',f:r=>E(r.nm||'—')},{k:'tg',l:'Admin target',n:1,f:r=>N(r.tg)}],off,'cnt',-1,
+  'Every '+lab+' code joins to the register by code.');
+ $('urExtraCaption').textContent=off.length?off.length+' code(s) reported by '+lab+' do not match a register code. '+(NAMEABLE[k]
+  ?off.filter(r=>r.cnt).length+' of them match a register UC name, which is a code or tehsil change rather than a different UC; the rest cannot be resolved from these payloads alone.'
+  :'That payload carries no UC name column, so a re-coding cannot be told apart from an unknown code here.')
+  :'Every '+lab+' code matches a register code.';}
+function afgTable(){const reg=rows.filter(r=>r.bord!=null),crit=rows.filter(r=>r.afg===true);
+ const mk=(t,a)=>a.map(r=>({list:t,d:r.d,t:r.t,u:r.u,code:r.code,tier:r.tier,rk:r.rk}));
+ const both=reg.filter(r=>r.afg===true),onlyC=crit.filter(r=>r.bord==null),onlyR=reg.filter(r=>r.afg!==true);
+ drawTable('urAfgTable',[{k:'list',l:'Appears in'},{k:'d',l:'District'},{k:'t',l:'Tehsil'},{k:'u',l:'Union council'},{k:'code',l:'Register code'},{k:'tier',l:'Tier',n:1,f:r=>r.tier==null?'—':r.tier},{k:'rk',l:'Risk category',f:r=>E(r.rk||'—')}],
+  mk('Both lists',both).concat(mk('UC criteria only',onlyC),mk('Register only',onlyR)),'list',1,'No border UCs in this scope.');
+ $('urAfgCaption').textContent='The register flags '+reg.length+' UC(s) as Afghan-bordering; the UC-criteria list used by the campaign sections carries '+crit.length+' code(s). '+both.length+' appear in both, '+onlyC.length+' only in the criteria list and '+onlyR.length+' only in the register. The two lists are kept apart and never added together.';}
+function quality(s){return s.idmiss+' of '+s.n+' registered UCs have no numeric register ID; '+s.tgmiss+' have no administrative target; '+s.u5miss+' have no under-5 figure. '+(s.n-s.joined)+' UC(s) in this scope are absent from at least one reporting section.';}
+function brief(rs,s,ds){const dl=divisions(rs),tot=s.tg.v||0;
+ $('urBrief').innerHTML='<div class="ur-eyebrow" style="color:#2b4a6f">KP / UC administrative register</div><h2>Register snapshot — '+E(scope())+'</h2>'+
+  '<p>Source '+E(UCREG.src)+', sheet '+E(UCREG.sheet)+', as of '+E(UCREG.asof)+'. Filters: '+E([state.tier&&'tier '+state.tier,state.rk,state.cm,state.cor,FLAG[state.flag]&&state.flag,GAP[state.gap]&&state.gap].filter(Boolean).join(' · ')||'none')+'.</p>'+
+  '<div class="ur-kpis">'+kpis(s)+'</div>'+
+  '<h3 style="font-size:14px;margin:14px 0 6px">Division roll-up</h3>'+
+  '<table><thead><tr><th>Division</th><th>Districts</th><th>Tehsils</th><th>UCs</th><th>Tier 1</th><th>COMNet</th><th>Outbreak risk</th><th>Border</th><th>Corridor</th><th>Drainage</th><th>Admin target</th><th>% of scoped target</th></tr></thead><tbody>'+
+  dl.map(o=>'<tr><td>'+E(o.key)+'</td><td>'+fmt(o.d)+'</td><td>'+fmt(o.t)+'</td><td>'+fmt(o.n)+'</td><td>'+fmt(o.t1)+'</td><td>'+fmt(o.cm)+'</td><td>'+fmt(o.out)+'</td><td>'+fmt(o.border)+'</td><td>'+fmt(o.cor)+'</td><td>'+fmt(o.dr)+'</td><td>'+N(o.tg)+'</td><td>'+(o.tg&&tot?(o.tg/tot*100).toFixed(1)+'%':'—')+'</td></tr>').join('')+
+  '<tr><th>Total for this selection</th><th>'+fmt(s.d)+'</th><th>'+fmt(s.t)+'</th><th>'+fmt(s.n)+'</th><th>'+fmt(s.tier[1])+'</th><th>'+fmt(s.cm)+'</th><th>'+fmt(s.out)+'</th><th>'+fmt(s.border)+'</th><th>'+fmt(s.cor)+'</th><th>'+fmt(s.dr)+'</th><th>'+N(s.tg.v)+'</th><th>'+(tot?'100.0%':'—')+'</th></tr></tbody></table>'+
+  '<h3 style="font-size:14px;margin:14px 0 6px">What each section covers</h3>'+
+  '<table><thead><tr><th>Section</th><th>UC codes</th><th>Matched to register</th><th>Codes outside the register</th><th>Register UCs with no row</th></tr></thead><tbody>'+
+  joinRows().map(r=>'<tr><td>'+E(r.sec)+'</td><td>'+N(r.uniq)+'</td><td>'+N(r.matched)+'</td><td>'+N(r.off)+'</td><td>'+N(r.absent)+'</td></tr>').join('')+
+  '</tbody></table>'+
+  '<h3 style="font-size:14px;margin:14px 0 6px">Districts with the largest reporting gaps</h3>'+
+  '<table><thead><tr><th>District</th><th>UCs</th><th>No zero-dose row</th><th>No EPI row</th><th>Tier 1</th><th>Admin target</th></tr></thead><tbody>'+
+  ds.slice(0,12).map(r=>'<tr><td>'+E(r.key)+'</td><td>'+fmt(r.n)+'</td><td>'+fmt(r.nozd)+'</td><td>'+fmt(r.noepi)+'</td><td>'+fmt(r.t1)+'</td><td>'+N(r.tg)+'</td></tr>').join('')+
+  '</tbody></table>'+
+  '<p style="margin-top:12px">'+E(quality(s))+'</p>'+
+  '<footer>Administrative values as entered in '+E(UCREG.src)+' (sheet '+E(UCREG.sheet)+', as of '+E(UCREG.asof)+'). Tier, risk category, COMNet, corridor, camp and border status are the register\'s own — this dashboard does not re-score them. Administrative targets are not campaign targets and are never added to campaign or zero-dose figures. Section joins are computed at page load from the payloads embedded in this dashboard, so they move with each section. No personal, household or site-name fields are carried. Dashboard build: '+E((document.getElementById('hUpd')||{}).textContent||'')+'.</footer>';}
+function sources(){const dv=[...new Set(rows.map(r=>r.dv))].sort();
+ $('urSourceContent').innerHTML='<p><b>Source</b><br>'+E(UCREG.src)+' — sheet '+E(UCREG.sheet)+', read as of '+E(UCREG.asof)+', '+fmt(rows.length)+' UC rows.</p>'+
+  '<p><b>What is ingested</b><br>UC code, register ID, division, district, tehsil, UC name and 14 classification or count fields. Enumerated fields are stored as option indexes and decoded here; blanks stay blank and read as a dash.</p>'+
+  '<p><b>What is never ingested</b><br>Site-name columns (EV sample collection site, AR camp, drainage site, composite site) are counted and dropped, and the workbook\'s second tab is not read. Intake asserts the exact 25-column header and aborts if a column is added, renamed or duplicated, so a new personal field would stop the build rather than reach this page.</p>'+
+  '<p><b>Intake audit</b></p><table><thead><tr><th>Item</th><th>Count</th></tr></thead><tbody>'+Object.keys(UCREG.audit).sort().map(k=>'<tr><td>'+E(k)+'</td><td>'+E(String(UCREG.audit[k]))+'</td></tr>').join('')+'</tbody></table>'+
+  '<p><b>Limitations</b></p><ul>'+UCREG.notes.map(n=>'<li>'+E(n)+'</li>').join('')+'</ul>'+
+  '<p><b>Divisions in the register</b><br>'+E(dv.join(', '))+'</p>';
+ $('urSources').querySelector('summary').innerHTML=icon('book')+' <b>Source, definitions &amp; limitations</b>';}
+function renderUCREG(){if(typeof TAB==='undefined'||TAB!=='ucreg')return;document.body.classList.add('ucreg-mode');
+ const rs=scoped(),s=stats(rs),ds=districts(rs);
+ $('urCurrent').textContent=UCREG.asof;$('urRead').textContent=fmt(rows.length)+' UCs · sheet '+UCREG.sheet;
+ $('urScope').textContent=scope()+' · '+fmt(rs.length)+' of '+fmt(rows.length)+' registered UCs in this view. The register is the province universe, not a campaign scope; filters in other programme areas are unchanged here.';
+ for(const [k,id,l] of LEVELS){const v=state[k],one=v&&v.size===1?disp(k,[...v][0]):null;
+  $(id).innerHTML=icon(k==='dv'?'layers':k==='dist'?'pin':k==='teh'?'map':'table')+E(l+': '+(v===null?'all':one||v.size+' selected'))+(window.msCaret||'');
+  $(id).title=v===null?'All available '+l.toLowerCase():(v.size?[...v].map(x=>disp(k,x)).join(', '):'No locations selected');}
+ document.querySelectorAll('[data-ur-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.urView===state.view?'true':'false'));
+ for(const v of ['overview','register','coverage','brief'])$('ur'+v[0].toUpperCase()+v.slice(1)+'View').hidden=v!==state.view;
+ if(state.view==='overview'){
+  $('urKpis').innerHTML=kpis(s);$('urQuality').textContent=quality(s);strat(rs,s);
+  const dl=divisions(rs);
+  drawTable('urDivisionTable',[{k:'key',l:'Division'},{k:'d',l:'Districts',n:1},{k:'t',l:'Tehsils',n:1},{k:'n',l:'UCs',n:1},{k:'t1',l:'Tier 1',n:1},{k:'cm',l:'COMNet',n:1},{k:'out',l:'Outbreak risk',n:1},{k:'border',l:'Border',n:1},{k:'cor',l:'Corridor',n:1},{k:'tg',l:'Admin target',n:1,f:r=>N(r.tg)},{k:'u5',l:'Under-5',n:1,f:r=>N(r.u5)}],dl,'n',-1,
+   'No UCs match these filters.',{cell:{key:'Selection total',d:N(s.d),t:N(s.t),n:N(s.n),t1:N(s.tier[1]),cm:N(s.cm),out:N(s.out),border:N(s.border),cor:N(s.cor),tg:N(s.tg.v),u5:N(s.u5.v)}});
+  $('urFocus').innerHTML=ds.slice(0,8).map(r=>'<div class="ur-focus"><div><button type="button" data-ur-d="'+E(r.key)+'">'+icon('pin')+' '+E(r.key)+'</button><small>'+r.n+' UCs · '+r.nozd+' with no zero-dose row · '+r.noepi+' with no EPI row · '+r.t1+' tier 1</small></div><b>'+N(r.tg)+'</b></div>').join('')||'<div class="ur-empty">No districts match these filters.</div>';
+  $('urFocus').querySelectorAll('[data-ur-d]').forEach(b=>b.onclick=()=>{state.dist=new Set([b.dataset.urD]);clearGeo(2);state.view='register';renderUCREG();});
+ }
+ if(state.view==='register')tables(rs,s,ds);
+ if(state.view==='coverage'){joinTable();gapTables();afgTable();}
+ brief(rs,s,ds);sources();}
+const H=['Division','District','Tehsil','Union council','UC code','Register ID','Tier','COMNet','CBV/MT/SMT','Region','SKP','Risk category','Camp','Afghan border (register)','Afghan border (UC criteria)','Corridor','Drainage','HRMP','Health facility','Admin target','Under-5','EPI','Zero-dose register','HRA','SNID Nov-26 return','NID Dec-26 zero dose','SBC barrier register'];
+const safe=v=>typeof v==='string'&&/^[\s]*[=+@-]/.test(v)?"'"+v:v;
+const registerRows=rs=>rs.map(r=>[r.dv,r.d,r.t,r.u,r.code,r.id,r.tier,r.cm,r.cbv,r.rg,r.skp,r.rk,r.camp,r.bord||'',r.afg===true?'AFG':'',r.cor,r.dr,r.hrmp,r.htr,r.tg,r.u5].concat(SECTIONS.map(([k])=>r.p[k]===true?'yes':r.p[k]===false?'no row':'')));
+function sheets(){const rs=scoped(),s=stats(rs);
+ return [{sheet:'UC register',H,rows:registerRows(rs).map(r=>r.map(safe))},
+  {sheet:'District summary',H:['District','UCs','Tehsils','Tier 1','COMNet','Outbreak risk','Border UCs','Corridor','Drainage','Camp','Admin target','Under-5','UCs in zero-dose register','No zero-dose row','No EPI row','No HRA row'],
+   rows:districts(rs).map(r=>[r.key,r.n,r.t,r.t1,r.cm,r.out,r.border,r.cor,r.dr,r.camp,r.tg,r.u5,r.zd,r.nozd,r.noepi,r.nohra].map(safe))},
+  {sheet:'Division roll-up',H:['Division','Districts','Tehsils','UCs','Tier 1','COMNet','Outbreak risk','Border','Corridor','Drainage','Admin target','Under-5'],
+   rows:divisions(rs).map(r=>[r.key,r.d,r.t,r.n,r.t1,r.cm,r.out,r.border,r.cor,r.dr,r.tg,r.u5].map(safe))},
+  {sheet:'Section coverage',H:['Section payload','UC codes','Matched to register','Codes outside the register','Register UCs with no row','Read this as'],
+   rows:joinRows().map(r=>[r.sec,r.uniq,r.matched,r.off,r.absent,r.read].map(safe))},
+  {sheet:'Sources and definitions',H:['Item','Detail'],
+   rows:[['Source file',UCREG.src],['Sheet',UCREG.sheet],['Register as of',UCREG.asof],['Selected scope',scope()],
+    ['Attribute filters',[state.tier&&'tier '+state.tier,state.rk,state.cm,state.cor,FLAG[state.flag]&&state.flag,GAP[state.gap]&&state.gap].filter(Boolean).join(' · ')||'none'],
+    ['UCs in view',fmt(rs.length)+' of '+fmt(rows.length)],['Admin target in view',N(s.tg.v)+' ('+s.tg.n+'/'+s.n+' UCs populated)'],
+    ['Under-5 in view',N(s.u5.v)+' ('+s.u5.n+'/'+s.n+' populated)'],['Count basis','Administrative UC rows. Not children, not campaign targets; never added to another section.']]
+    .concat(Object.keys(UCREG.audit).sort().map(k=>['Intake audit: '+k,String(UCREG.audit[k])]),UCREG.notes.map(n=>['Limitation',n])).map(r=>r.map(safe))}];}
+function extraNote(){const st=SETS.ZD;if(!st)return 'Zero-dose register codes all join to the register.';
+ const off=[...st].filter(c=>!rowsByCode.has(c));if(!off.length)return 'Every zero-dose register code matches a register UC code.';
+ const named=off.filter(c=>nameHit('ZD',c).length);
+ return off.length+' zero-dose code(s) ('+off.join(', ')+') do not match a register code; '+(named.length?named.length+' carry a register UC name under a different code or tehsil — the same UC reported twice under two codings, not extra UCs.':'none carry a register UC name, so they cannot be resolved from these payloads alone.');}
+async function deck(){const b=$('urDeck');b.disabled=true;const rs=scoped(),s=stats(rs),ds=districts(rs),sc=scope(),file=stem()+'.pptx';
+ try{await loadPptx();const p=new window.PptxGenJS();p.layout='LAYOUT_WIDE';p.title='UC administrative register — '+sc;p.author='KP Polio and Synergy Dashboard';let pg=0;
+  const slide=(title,sub)=>{const sl=p.addSlide();sl.background={color:'F6F8FA'};
+   sl.addText(title,{x:.45,y:.35,w:12.4,h:.55,fontFace:'Arial',fontSize:25,bold:true,color:'2B4A6F',breakLine:false});
+   sl.addText(sub,{x:.45,y:1,w:12.4,h:.65,fontFace:'Arial',fontSize:11,color:'5A6A7A',fit:'shrink'});
+   sl.addText('Register '+UCREG.asof+' | '+sc+' | '+(++pg),{x:.45,y:7.1,w:12.4,h:.2,fontSize:8,color:'5A6A7A'});return sl;};
+  let sl=slide('UC administrative register',UCREG.src+' · sheet '+UCREG.sheet+' · '+sc);
+  [[fmt(s.n),'UCs in scope'],[N(s.tg.v),'Administrative target'],[fmt(s.tier[1]),'Tier 1 UCs'],[fmt(s.cm),'COMNet UCs']].forEach((x,i)=>{const xx=.5+(i%2)*6.2,yy=1.9+Math.floor(i/2)*1.45;
+   sl.addText(x[0],{x:xx,y:yy,w:5.8,h:.6,fontSize:32,bold:true,color:'2B4A6F'});sl.addText(x[1],{x:xx,y:yy+.65,w:5.8,h:.35,fontSize:14,color:'26333F'});});
+  sl.addText(quality(s),{x:.5,y:5.2,w:12.2,h:1.25,fontSize:13,color:'5A6A7A',fit:'shrink'});
+  sl=slide('Stratification as registered',sc+' · values are the register\'s own, not re-scored here');
+  const tl=TIERS.map(k=>['Tier '+k,fmt(s.tier[k]),pct(s.tier[k],s.n)||'—']);
+  if(s.tiernull)tl.push(['Tier not stated',fmt(s.tiernull),pct(s.tiernull,s.n)||'—']);
+  const rl=UCREG.e.rk.map(k=>[k,fmt(count(rs,r=>r.rk===k)),pct(count(rs,r=>r.rk===k),s.n)||'—']);
+  const blank=['—','—','—'];
+  sl.addTable([['Tier','UCs','% in scope','Risk category as entered','UCs','% in scope'],
+   ...Array.from({length:Math.max(tl.length,rl.length)},(_,i)=>(tl[i]||blank).concat(rl[i]||blank))],
+   {x:.45,y:1.8,w:12.4,h:2.5,fontFace:'Arial',fontSize:12,border:{pt:.5,color:'D9E2EA'},color:'26333F',fill:'FFFFFF',margin:5,rowH:.36,colW:[1.9,1.2,1.3,3.5,1.2,1.3],autoPage:false});
+  sl.addText('Flags in scope — border (register) '+fmt(s.border)+' · border (UC criteria) '+fmt(s.afg)+' · corridor value '+fmt(s.cor)+' · camp '+fmt(s.camp)+' · drainage '+fmt(s.dr)+' · CBV/MT/SMT '+fmt(s.cbv)+' · HRMP value '+fmt(s.hrmp)+' · health facility value '+fmt(s.htr)+' · SKP '+fmt(s.skp)+'. A blank attribute is unknown and never counted as absent.',
+   {x:.5,y:4.7,w:12.2,h:1.6,fontSize:16,color:'5A6A7A',fit:'shrink'});
+  sl=slide('District view',sc+' · '+ds.length+' districts, ordered by zero-dose reporting gaps');
+  sl.addTable([['District','UCs','Tier 1','COMNet','Outbreak risk','Border','Admin target','No zero-dose row','No EPI row'],...ds.slice(0,14).map(r=>[r.key,fmt(r.n),fmt(r.t1),fmt(r.cm),fmt(r.out),fmt(r.border),N(r.tg),fmt(r.nozd),fmt(r.noepi)])],
+   {x:.45,y:1.8,w:12.4,h:4.6,fontFace:'Arial',fontSize:11,border:{pt:.5,color:'D9E2EA'},color:'26333F',fill:'FFFFFF',margin:4,rowH:.3,colW:[2.4,1,1,1.2,1.6,1,1.9,1.8,1.3],autoPage:false});
+  sl=slide('What each section actually covers',sc+' · joined on the eight-digit UC code');
+  sl.addTable([['Section','UC codes','Matched','Codes outside register','Register UCs with no row'],...joinRows().map(r=>[r.sec,N(r.uniq),N(r.matched),N(r.off),N(r.absent)])],
+   {x:.45,y:1.8,w:12.4,h:3.2,fontSize:13,color:'26333F',fill:'FFFFFF',border:{pt:.5,color:'D9E2EA'},margin:6,autoPage:false});
+  sl.addText('A code that does not join is either a re-coding or a UC outside that section\'s reporting footprint — it is not evidence that the UC does not exist. '+extraNote(),{x:.5,y:5.4,w:12.2,h:1.3,fontSize:15,color:'5A6A7A',fit:'shrink'});
+  sl=slide('Reading this register',sc);
+  sl.addText('Source: '+UCREG.src+' — sheet '+UCREG.sheet+', as of '+UCREG.asof+'.\n\n'+quality(s)+'\n\n'+UCREG.notes.join('\n')+'\n\nUse the register to scope teams, micro-plans and monitoring against the full UC universe; use each section\'s own payload for performance.',
+   {x:.5,y:1.8,w:12.2,h:4.9,fontSize:14,color:'26333F',fit:'shrink'});
+  await p.writeFile({fileName:file});toast('Register presentation downloaded');}
+ catch(e){console.error('UCREG deck',e);toast('Could not create the register presentation. Please try again.');}finally{b.disabled=false;}}
+function fillSelects(){
+ $('urTier').innerHTML='<option value="">All tiers</option>'+TIERS.map(k=>'<option value="'+k+'">Tier '+k+'</option>').join('')+'<option value="0">Tier not stated</option>';
+ $('urRisk').innerHTML='<option value="">All risk categories</option>'+UCREG.e.rk.map(k=>'<option>'+E(k)+'</option>').join('');
+ $('urCm').innerHTML='<option value="">COMNet: all</option>'+UCREG.e.cm.map(k=>'<option>'+E(k)+'</option>').join('');
+ $('urCor').innerHTML='<option value="">Corridor: all</option>'+UCREG.e.cor.map(k=>'<option>'+E(k)+'</option>').join('')+'<option value="—">No corridor value entered</option>';
+ $('urFlag').innerHTML='<option value="">Attribute: any</option>'+[['bord','Afghan-bordering (register flag)'],['afg','Afghan-bordering (UC criteria list)'],['camp','Camp present'],['dr','Drainage UC'],['cbv','CBV / MT / SMT'],['skp','SKP UC'],['hrmp','HRMP value entered'],['htr','Health facility value entered'],['t1','Tier 1'],['outbreak','Outbreak risk category'],['u5miss','No under-5 figure']].map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('');
+ $('urGap').innerHTML='<option value="">Reporting gap: any</option>'+[['zd','No row in the zero-dose register'],['epi','No row in the EPI UC list'],['hra','No row in HRA'],['ndzd','No row in NID Dec-26'],['sbc','No SBC barrier record']].map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('');
+ $('urGapSec').innerHTML=SECTIONS.map(([k,,,l])=>'<option value="'+k+'">'+E(l)+'</option>').join('');$('urGapSec').value=state.gapSec;}
+const buttons={urReset:['swap','Reset filters'],urExcel:['download','Excel workbook'],urCSV:['download','Register CSV'],urPrint:['doc','Print / PDF brief'],urDeck:['present','Presentation']};
+Object.entries(buttons).forEach(([id,[ic,l]])=>$(id).innerHTML=icon(ic)+E(l));
+const views={overview:['dash','Overview'],register:['table','UC register'],coverage:['layers','Coverage & joins'],brief:['doc','One-page brief']};
+document.querySelectorAll('[data-ur-view]').forEach(b=>{const [ic,l]=views[b.dataset.urView];b.innerHTML=icon(ic)+E(l);b.onclick=()=>{state.view=b.dataset.urView;renderUCREG();};});
+LEVELS.forEach(([k,id])=>$(id).onclick=()=>pick(k,$(id)));
+['urTier','urRisk','urCm','urCor','urFlag','urGap'].forEach((id,j)=>{$(id).onchange=e=>{state[['tier','rk','cm','cor','flag','gap'][j]]=e.target.value;renderUCREG();};});
+$('urGapSec').onchange=e=>{state.gapSec=e.target.value;renderUCREG();};
+$('urSearch').oninput=e=>{state.q=e.target.value;renderUCREG();};
+const clearAll=()=>{clearGeo(0);['tier','rk','cm','cor','flag','gap'].forEach(k=>state[k]='');state.q='';
+ ['urTier','urRisk','urCm','urCor','urFlag','urGap'].forEach(id=>{$(id).value='';});$('urSearch').value='';};
+$('urReset').onclick=()=>{clearAll();renderUCREG();};
+$('urCSV').onclick=()=>csvRaw(stem()+'.csv',H,registerRows(scoped()));
+$('urExcel').onclick=async()=>{const b=$('urExcel');b.disabled=true;try{await xlWrite(stem()+'.xlsx',sheets(),false);toast('Register workbook downloaded ('+fmt(scoped().length)+' UCs)');}catch(e){console.error('UCREG workbook',e);toast('Excel could not load; use Register CSV for the same UCs.');}finally{b.disabled=false;}};
+$('urDeck').onclick=deck;
+$('urPrint').onclick=()=>{const rs=scoped();brief(rs,stats(rs),districts(rs));document.body.classList.add('ucreg-print');
+ const printStyle=document.createElement('style');printStyle.textContent='@page{size:A4 landscape;margin:11mm}';document.head.appendChild(printStyle);
+ window.print();setTimeout(()=>{document.body.classList.remove('ucreg-print');printStyle.remove();},600);};
+window.renderUCREG=renderUCREG;
+function openUCREG(){clearAll();fillSelects();
+ if(typeof DSEL!=='undefined'&&DSEL&&DSEL.size)state.dist=new Set(DSEL);
+ else if(typeof DVSEL!=='undefined'&&DVSEL&&DVSEL.size)state.dv=new Set(DVSEL);
+ else if(typeof fDist!=='undefined'&&fDist&&fDist.value)state.dist=new Set([fDist.value]);
+ state.view='overview';setTab('ucreg');}
+for(const id of ['p-sbc','p-hzd','p-hepi','p-hrd']){const pane=$(id);if(pane){const b=document.createElement('button');b.type='button';b.className='btn ur-link noprint';
+ b.innerHTML=icon('table')+' UC administrative register';
+ b.title='Open the register at the same geography. Classification and section coverage come from the administrative source, not from this section\'s payload, so counts will not match this page.';
+ b.onclick=()=>{openUCREG();};pane.insertBefore(b,pane.firstChild);}}
+const home=$('hhUCREG');if(home)home.textContent=fmt(rows.length)+' UCs · '+fmt(count(rows,r=>r.tier===1))+' tier 1 · '+fmt(count(rows,r=>r.bord!=null))+' Afghan-bordering';
+const badge=$('bUCREG');if(badge)badge.textContent=fmt(rows.length)+' UCs';
+fillSelects();
+if(typeof TAB!=='undefined'&&TAB==='ucreg')renderUCREG();
+})();
+</script>
