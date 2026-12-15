@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-15T13:15:34+05:00",
-  "chars": 27506791,
-  "internal_md5": "c46d7fccbdbf1b02d1459cd5b1f33dff",
-  "master_md5": "28364bdc1f1c3215aae6023fb97677d6",
-  "note": "15-Dec midday: Day-3 coverage, ICM/monitoring, scoped triggers, transit, Dec zero dose and Day-4 deployment fix. Timestamp refresh 15-Dec-2026 13:15 PKT",
-  "stamp": "15-Dec-2026 13:15"
+  "at": "2026-12-15T15:41:07+05:00",
+  "chars": 28475834,
+  "internal_md5": "c614855b0885f8bd210513e818fc8aea",
+  "master_md5": "fbbbd6229070b45d589685116d5d93a8",
+  "note": "Add SBC section: boycott and access-barrier register for NID Dec-26 plus 2022-2026 campaign history, own filters, Excel/CSV/print/deck exports. Timestamp refresh 15-Dec-2026 15:41 PKT",
+  "stamp": "15-Dec-2026 15:41"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",

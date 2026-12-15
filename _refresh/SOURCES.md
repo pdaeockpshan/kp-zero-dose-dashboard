@@ -269,3 +269,56 @@ superseded; recorded has never moved.
   the filename.
 * Nov-26 validation is in from the 07-Dec-2026 combined export (781 children, 99.0% confirmed);
   the digitization return of 01-Dec-2026 is a separate, 9-district IDIMS exercise and is not the close-out's covered figure.
+
+## SBC boycotts and access barriers (core team Google Sheet, 15-Dec-2026)
+
+The core team asked for an SBC section and shared `1d2kRGXlVPB9V25wAR-P_Gb6b8WanP3jIbYPetw5Dbx8`
+(gid=0), a workbook with one tab per campaign from Nov-2022 to Dec-2026. `extract_sbc.py` reads it
+through anonymous GViz `/gviz/tq` calls only: no cookies, no credentials, and the Sheet is never
+written. The header of each tab is found by a bounded A:C probe, then a server-side `SELECT` returns
+exactly the allowlisted columns. `patch_sbc.py --apply` validates the payload and installs the
+marked `SBC MODULE PANE` / `SBC MODULE SCRIPT` blocks into the master; `refresh.py run` skips this
+source (the route needs the Sheet open and fetches over the network).
+
+**What the section is.** A boycott / access-barrier register, not an SBC activity or impact
+assessment. The workbook records why a UC was blocked and what happened to that barrier, so the page
+answers "which UCs are blocked, on what, and is it open?" It cannot show an SBC effect on coverage,
+and no causal claim is made anywhere on it.
+
+* 27 tabs verified and included, 3,116 records. Per-tab row counts run from 3 (Bordering UC Jul-2025)
+  to 277 (NID Feb-2025); NID Dec-2026 carries 124.
+* Two tabs excluded by name, not requested: **Border UC's** (its source period is ambiguous) and
+  **All Data** (a partial helper copy, not the archive). Four tabs came back unavailable:
+  **fIPV/ CR/ OBR Aug 2023** (period not verified) and **OBR June 2023**, **fIPV/ SNID May 23**,
+  **SNID Mar 23** (no header within the first 12 rows). All six are named on the page's source note
+  rather than counted as zeros.
+* Privacy is enforced at the column allowlist and again in `validate()`: names, CNIC, phone numbers,
+  addresses, Area Name, Demand Boycott, reason narratives, actions, influencers, remarks, dates and
+  helper columns are never selected, and a payload carrying an off-allowlist key, an off-enum barrier
+  or status, a geography value absent from the local EPI register, or a note outside the fixed list is
+  rejected before it reaches the file. Four synthetic payloads (one per rejection) are proved refused.
+* `id` is campaign ID + `:r` + the GViz projection ordinal. It is *not* a physical Sheet row: GViz
+  can drop hidden, filtered or empty rows, so a mismatch with the Sheet grid is expected.
+* Blank numbers stay blank. In NID Dec-26, 110 of 124 records have no vaccination entry and render as
+  a dash, while a keyed `0` renders as 0. Any count that mixes the two would be wrong, so the KPIs
+  report known and unknown separately.
+* `missed` is the source's own *Final Still missed*; `postmissed` is its *Still after NA & Ref*.
+  Neither is computed from missing coverage. "Resolved" is the barrier's status, not a child
+  vaccinated - the two are reported side by side, never added.
+* Security and HR barriers are listed as access barriers, not as SBC failures.
+* The target column is the source's *initial* under-5 figure, so the label follows the tab: recent
+  rounds read "Under-5 target", legacy tabs such as SNID Nov-2022 read "Initial under-5 missed". The
+  KPI, the register header, the CSV and the Excel all take the label from one `targetLabel()`.
+* Rows are records, not unique children, and no cross-campaign child total exists - the page states
+  this wherever a number could be mistaken for one. Repeat-UC analysis is by exact source UC code only.
+
+**The December-2026 read on 15-Dec-2026**: 124 barrier records across 12 districts and 122 coded UCs
+(23 records whose UC label did not match the register), Boycott 90 / Security 31 / HR 3, 110 not
+resolved / 7 partially resolved / 7 resolved, 237,332 known still-missed, and 1,109 reported
+vaccinated in the 14 records that carry a vaccination figure, against a 238,441 under-5 baseline.
+
+**Not done in this round.** The section exists only in the master `index.html`. The other three
+variants, the stamp, the commit and Pages publication were not authorized, so none was touched.
+After the owner says go, `push_master.py` carries the block to the variants; a later data-only
+refresh can use `refresh.py inject --const SBC --from _refresh/out/sbc.json` once all four variants
+carry the const.
