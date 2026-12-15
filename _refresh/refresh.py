@@ -144,7 +144,8 @@ def cmd_status(cfg, a):
     print('MANUAL (export from the portal, then inject - never auto-fetched)')
     for ds, e in cfg['manual'].items():
         rec, desc = source_line(e) if (e.get('roots') and e.get('patterns')) else (None, 'in-dashboard import')
-        consts = ','.join(e.get('const') or []) or 'localStorage'
+        consts = ','.join([e['const']] if isinstance(e.get('const'), str)
+                          else (e.get('const') or [])) or 'localStorage'
         print('  %-6s %-18s %s' % (ds, consts, e['label']))
         print('         portal : %s' % e.get('portal', '-'))
         if desc:

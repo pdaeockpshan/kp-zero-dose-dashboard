@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-15T17:46:53+05:00",
-  "chars": 28689876,
-  "internal_md5": "52e09a7c8f6fbe16e98b66641ea168ff",
-  "master_md5": "d936963ff26d06a15ab73307a677d3ba",
-  "note": "Add the UC administrative register hub: 1,439-UC EOC register payload with overview, register and coverage views, live cross-section joins and scope-named exports. Timestamp refresh 15-Dec-2026 17:46 PKT",
-  "stamp": "15-Dec-2026 17:46"
+  "at": "2026-12-15T22:17:41+05:00",
+  "chars": 28857457,
+  "internal_md5": "44eb3c9d11c540f75152b0c8ec638971",
+  "master_md5": "df4deeae2eb29cefae8119f8b7738ff9",
+  "note": "Pushed the hand-edited index.html master to preview / public / internal builds (+167581 chars). Timestamp refresh 15-Dec-2026 22:17 PKT",
+  "stamp": "15-Dec-2026 22:17"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",
