@@ -106,7 +106,7 @@ python _refresh/refresh.py inject --const ZD --from C:\path\to\zd.json --publish
 | --- | --- | --- | --- |
 | `zd` | `DATA`, `DORDER`, `NOTES`, `DHIST`, `RLOG`, `WMETA` | IDIMS / SMC Tracker | Drop the newest `Comparison_Report_YYYY-MM-DD.xlsx` into `D:\AMAZON DATA` **and** `C:\Users\HD\Downloads`, then harvest from the legacy pipeline (below). |
 | `dnov` | `DNOV` | IDIMS comparison report (UC level) | **Current source (01-Dec-2026):** `C:\Users\HD\Downloads\Comparison_Report_2026-12-01 (1).xlsx` - the same UC-grain comparison report as `zd`, this time for **SNID Nov 2026**. Route: `python _refresh/patch_zdnov01.py` (no generic inject yet; it rebuilds `DNOV` from the workbook with asserts against the report's own Grand Total, against the `DATA` UC set and against district/tehsil identity, so it aborts on a scope drift). 421 UCs across the same 9 districts as the Sept `DATA` view; row shape `[uc code, ZD reported, linelist entered, covered, still zero-dose, duplicates]` = 26 478 / 22 641 / 9 248 / 1 456 / 3. Covered and still-zero-dose are the **report's own columns**, so they are a 9-district figure, not the province-wide covered number (that column is still uncompiled in `ZD`/`NOVF`, whose `zcv` is 0). Rebuilding also flips `HZNOVRET.dig` to true, which turns on the Nov reading of the home digitization card, the `hzdStrip` digitized metric and the c3 deck zero-dose slide. **Superseded:** the 03-Nov-2026 file, which carried only reported/entered for the in-progress round. The Sept `DATA` layer is untouched - `DNOV` is a second, clearly-scoped view shown beside it on the Digitization tab and in the Nov campaign reading. **Do not** merge `DATA` and `DNOV` rows; they are two rounds on the same 421 UCs. |
-| `zdlive` | `ZDLIVE` | IDIMS ZD linelist exports | **Current source (08-Dec-2026):** `C:\Users\HD\Downloads\ZD_Linelist_complete_20261208_095251.xlsx` and `C:\Users\HD\Downloads\ZD_Linelist_digitizedpluspersistent_20261208_095617.xlsx`. Read only `Campaign, District, Tehsil, UC, Vaccination Status, ZD Type` - the exports carry child-level PII, so nothing below UC grain is kept and no child row, name, CNIC or cell number enters the payload. The complete export gives 22,644 entered / 10,082 vaccinated in 376 UCs; the digitized-plus-persistent export adds 1,427 persistent children carried from SNID Sept-2026 (253 vaccinated), 24,071 / 10,335 in all. `ZDLIVE` exists to explain why the live ZD tracker's digitized total runs above the 01-Dec comparison report, which excludes persistent rows. Route: `python _refresh/patch_zdnov01.py` (asserts the two exports reproduce 22,644 + 1,427 and 10,082 + 253 before writing). |
+| `zdlive` | `ZDLIVE` | IDIMS ZD linelist exports | **Current source (08-Dec-2026):** `C:\Users\HD\Downloads\ZD_Linelist_complete_20261208_095251.xlsx` and `C:\Users\HD\Downloads\ZD_Linelist_digitizedpluspersistent_20261208_095617.xlsx`. Read only `Campaign, District, Tehsil, UC, Vaccination Status, ZD Type` - the exports carry child-level PII, so nothing below UC grain is kept and no child row, name, CNIC or cell number enters the payload. The complete export gives 22,644 entered / 10,082 vaccinated in 376 UCs; the digitized-plus-persistent export adds 1,427 persistent children carried from SNID Sept-2026 (253 vaccinated), 24,071 / 10,335 in all. `ZDLIVE` exists to explain why the live ZD tracker's digitized total runs above the 01-Dec comparison report, which excludes persistent rows. Route: `python _refresh/patch_zdnov01.py` (asserts the two exports reproduce 22,644 + 1,427 and 10,082 + 253 before writing). **Superseded (15-Dec-2026 21:52 tracker re-read):** `ZDLIVE` is now restamped from the live SNID Nov-26 funnel cards, not from a linelist export - reported 26,478, 22,651 Nov line-list rows + 1,427 persistent = 24,078 digitized, 11,235 NEIR vaccinated (10,940 newly + 295 persistent), 2,400 reported children not digitized; the entered count moved 22,644 -> 22,651 between the two reads, so the 08-Dec figure is the export vintage and the page shows the tracker's. Route for a later swap: `_refresh/_patch_zdlive_1215e.py` (see the evening re-read section). |
 | `zdcov` | `ZD` | IDIMS zero dose reported/covered | Update `D:\AMAZON DATA\ZERO DOSE REPORTED AND COVERED.xlsx` and/or the `_portal\cov_<campaign>.xls` overlays in the legacy folder, then harvest. Not produced by the Comparison Report. **Current source (23-Oct-2026, designated by the owner):** `C:\Users\HD\Downloads\ucneapreport261023053947.xls` - the portal's one-column UC-wise `ZERO DOSE COVERED` table, taken as SNID Sept-26's coverage measured against the recorded SNID Sept-26 reported counts. Route: `python _refresh/extract_zdcov.py --uc-covered <file> --out _refresh/out/zd_uc.json`, then `python _refresh/refresh.py inject --const ZD --from _refresh/out/zd_uc.json`, then `python _refresh/refresh.py run --only adv --force` because ADV joins `ZD`. 1 402 export rows joined to the 1 417 tracked UCs; 62 128 reported, 39 176 covered (63.1%), 93 explicit zeros, 323 UCs above their own recorded count (286 of them over 110%, banded `Verify (>110%)`), 15 tracked UCs absent from the export. **Superseded:** `C:\Users\HD\Downloads\summary_SNID Sept 2026_2026-10-23_052653.xls` - that campaign's own UC-wise summary coverage report, which carries both the "Zero Routine reported" (→ `rS`) and "Zero Dose Covered" (→ `cS`/`pS`/`bS`) count columns and gave 24 052 covered on the same 62 128 reported (the 22-Oct export gave 19 144). The two disagree UC by UC on 872 of the 975 UCs where the summary carries a figure, and the register column reproduces SNID May-26's per-UC covered on 836 of 921 UCs (its May-scope subtotal is May's 26 620 exactly), so on the evidence it reads as a carried-forward register rather than Sept-only round coverage; the owner directed that it stand as SNID Sept-26 coverage, so both totals are named and the divergence stated wherever the covered column leads. April and May keep the reconciled workbook columns, and the round after Sept (SNID Nov-26) has not run yet, so nothing here is confirmed by a later round. |
 | `val` | `VAL`, `VCH`, `VUC`, `VCAMP` | SMC Tracker form 200 combined export | Save the combined CSV as `_portal\val_<campaign>.csv` in the legacy folder (one file per campaign - each file *replaces* every master row of the campaigns it contains), then harvest. **Never mirror these CSVs into this repo's `_portal/`** - it is published on Pages and they carry child-level PII. **Current source (07-Dec-2026):** `C:/Users/HD/Downloads/Zero_Dose_Coverage_Validation-200_combined_2026-12-07_13-39-35.csv` (38 columns, 793 child rows). The export is filed under `ActivityName` = "NID December 2026" (the round being filled), so the validated round is read from `PerviousActivityName`: 781 rows name "SNID Nov 2026" and 12 late rows name "SNID Sep 2026". Nov-26: 781 children / 113 forms / 96 UCs / 12 districts, 773 confirmed vaccinated (99.0%), entries 20-Nov to 07-Dec-2026. The 12 Sept rows postdate the 18-Nov export and merge UC by UC into SNID Sep-26, taking it to 3 303 children / 520 forms / 325 UCs / 26 districts. Published totals: `VAL` 1 849 UC x campaign rows / 3 077 forms / 21 709 children / 797 UCs / 37 districts, 97.2% confirmed vaccinated; `VCAMP` carries 8 campaigns, NID FEB 2026 to SNID Nov 2026. A future form-200 export adds its round on `PerviousActivityName`, never on `ActivityName`. `VCH` is **not every child**: it holds only the children with at least one issue (not vaccinated, no EPI report, not in the register, a suspected duplicate, or age 5+), 4 470 rows in the internal build (kept verbatim); the public build re-derives the same rule at 4 618 rows after the 07-Dec export. Route: the legacy pipeline rebuilds the internal page from the per-campaign `_portal\val_*.csv`, `harvest_val.py` reads that page, derives the public `VCH` by dropping `nm`/`fn` and blanking `cd`/`mo` (asserted against the live non-Nov rows before writing), then `push_master.py --rebase-internal`. **Disclosure:** the working 711-row `val_SNID_Sep_2026.csv` was overwritten by this combined file before it was archived; the 341 subset reproduces the previously published Sept rows exactly (proved by comparing the embedded `VAL`/`VCH` Sept rows against the prior commit), so nothing was lost and the Sept figures did not move. |
 | `epi` | `EPI`, `EPIYTD` | IDIMS facility-wise report | Export the **year-to-date** `Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women*.xls` (period header `YYYY-MM - YYYY-MM` spanning several months, `Report Type: all_ucs`), then `python _refresh/extract_epi_ytd.py --out _refresh/out/epi_ytd.json --meta-out _refresh/out/epi_ytd.meta.json` and `refresh.py inject --const EPI --from ...` plus `--const EPIYTD --from ...`. The extractor keeps the embedded UC identity and the reviewed polio-UC mapping and only overwrites the numeric fields; it aborts on an unknown UC code, a name/district drift, a district-less row with doses, or a blank/negative dose cell - new UCs need polio matching first, and nothing is ever invented. Rows with a non-numeric `S No.` are the footer/total row (their values shift into `Uncode`), so that filter is load-bearing; 10 Chitral Upper tehsil rows carry district `0` with all-zero doses and are dropped. Each row carries the **19-dose panel** defined once in `_refresh/epi_ag.py` (BCG, OPV-0/1/2/3, Penta-1/2/3, PCV-1/2/3, IPV-1/2, Rota-1/2, MR-1/2, TCV, fully immunized); the eleven flagged *core* there are what the district and UC tables show plus whichever extra dose is clicked, and the UC CSV always holds all 19. The eleven core columns abort when a file lacks them; the other eight are optional, and a dose the export does not carry is stored as missing (rendered '-') and dropped from the aggregate - the extractor deletes antigen keys absent from the current file so last period's number can never be carried forward as if it were current. Deliberately not in the panel: HEP B (reported zero everywhere), DTP (404 doses in 36 UCs - not a routine EPI dose), the TT/PLW maternal block (a different denominator and a different programme), and the portal's own pre-computed `%` columns (recomputed here from doses ÷ target instead). `EPIYTD` is the small metadata const the labels read (`per`, `got`, `ucs`, `dists`, `matched`) - `EPER` in the page is its `per` with an en dash. UC-level `EPI` is YTD-only - `EMETA`/`EPIM` (AUTO above) come from the separate single-month archive and must never be derived from a YTD file, so a fresh YTD export leaves the monthly charts alone. The 22-Oct-2026 YTD file has a complete September, and since 28-Oct-2026 the archived Sep-2026 single-month export is complete too (103,339 BCG; the 65% part-report it replaced is gone, and the *part-report* captions no longer fire). The 2026 monthly exports re-add to this register per dose and per UC, which is what lets `EPIUC` cut 2026 into months. **Current (25-Nov-2026): `Consolidated_Facility_Wise_Vaccination_of_Childern_and_Women (48).xls`, period `2026-01 - 2026-10`, 1,459 UCs in 37 districts, 1,167 matched, 10 district-less all-zero rows dropped; BCG 984,909, Penta-1 983,116, Penta-3 911,499, MR-1 927,217, MR-2 769,766.** October's UC-wise month row is a part-report (52,469 of the district file's 98,985 Penta-1, 53%), so the download card keeps UC and Tehsil October switched off while `EPIM` already carries a complete October (100,728 BCG, from file 46). The UC year-to-date and the district-month archive differ by 22 BCG / 28 Penta-1 doses (about 0.002%), so the hint no longer claims the months add up exactly. The year-to-date labels moved Sep → Oct in all four variants (header, EPI section, year table, download card, workbook notes, brief and deck strings). |
@@ -402,4 +402,154 @@ District -> Tehsil -> UC cascade narrows to one UC, and CSV / Excel / deck / pri
 errors and no page-level horizontal overflow at a 602 px viewport. A later data-only refresh uses
 `refresh.py run --only ucreg` or `refresh.py inject --const UCREG --from _refresh/out/ucreg.json`, since
 all four variants now carry the const.
+
+## Refusal clusters and still-refusal PMCs (core team workbook, 15-Dec-2026)
+
+The core team's second SBC file answers what the barrier register cannot: not *why* a UC was blocked,
+but how much refusal each UC carried and which children were still refusals when the round closed.
+`Ref Clusters & PMCs May to Nov 2026.xlsx` (686,564 B, in `C:\Users\HD\Downloads` since 15-Dec-2026
+19:21) holds a team-level refusal-cluster tab and a still-refusal PMC tab. `extract_refc.py` reads both
+with `openpyxl` - local file only, no portal, no network, the workbook is never written - and emits
+`_refresh/out/refc.json` (148,282 B); `patch_refc_sbc.py --apply` installs `const REFC`, the fifth SBC
+view, its pane markup and its exports, dry run by default and anchoring every edit on a string that
+must occur exactly once. `refresh.py run` / `inject --const REFC` can swap the payload now that the
+block exists; the markup stays owned by the patch script.
+
+* **The fold is recorded, not implied.** 12,672 team-level rows fold into 1,124 UC rows - SNID May-26
+  323, Sep-26 413, Nov-26 388, over 439 distinct UC codes in 15 districts - and the PMC tab gives 976 rows
+  (277 / 356 / 343) over 389 codes in 14 districts. A row is campaign x coded UC: it sums every team report
+  filed against that UC in that round, so it is **not** a count of unique children and is never labelled as
+  one. Each row keeps `srcRows`, the number of team rows folded into it, so the compression is visible.
+  23,375 still-refusal children and 3,842 covered are the register's own filed figures, summed at district
+  level and never presented as a province-wide child total.
+* **Names are excluded at the parser and the exclusion is proved.** The clusters tab lists an AIC name and a
+  team name per row; those two column positions are never selected. `--self-test` (writing
+  `out/refc_selftest.json`) then collects every string cell that reached the registers and aborts unless each
+  one is a campaign id or a district / tehsil / UC name from the UC administrative register, requires every UC
+  code to exist in that register, and fails if the words *aic* or *team name* appear anywhere in the rows. That
+  pass and the published pass produce identical `clusters`, `pmcs` and `campaigns` - only the `read` stamp and
+  `elapsed` differ, 11 seconds apart - so the privacy claim is a structural result, not a promise.
+* **Geography comes from the register, not the workbook.** District, tehsil and UC name are resolved by UC
+  code against `out/ucreg.json`. Where the workbook text disagrees, the difference is reported as drift in
+  the audit and never published as a location.
+* **Blank is not zero.** No SNID Nov-26 covered cell is filed at all, so those groups emit `null` and render
+  as a dash, while the PMCs tab files a literal `0` in all 343 Nov-26 rows. The two registers disagree on
+  the same round; the view states the divergence instead of reconciling it.
+* **Over-coverage is published, not clamped.** Sep-26 is internally inconsistent: 144 team rows file more
+  covered children than reported and 130 more covered clusters than reported, some against a zero reported
+  base. Those figures go out exactly as filed and the affected rows are flagged; nothing is capped at 100%.
+* The view follows the shared SBC campaign / division / district / tehsil / UC / search filters and carries
+  its own CSV and Excel exports named with the applied scope.
+
+## NID Dec-26 evening re-read (EOC portal, live tracker and transit sheet, 15-Dec-2026)
+
+The owner asked for a fresh pass over everything open on the running round - coverages, ICM household
+clusters, team / supervisor / fixed / transit monitoring, triggers, recorded zero dose and the special
+approved transit points - between 19:32 and 21:58 PKT on 15-Dec-2026. Six consts were re-cut and two
+deliberately were not.
+
+* **ICM clusters and the four monitoring tables moved in one pass.** The UC-wise (dataview 5) and district-wise
+  (dataview 3) cluster tables were captured at 21:14-21:15 into `_icm_uc_1215e.json` / `_icm_dist_1215e_full.json`
+  and the four monitoring tables at 21:15-21:16 into `_team_1215e.json`, `_fixed_1215e.json`, `_transit_1215e.json`
+  and `_sv_1215e.json`, all read off the owner's signed-in tab through the DOM - no cookies leave the browser and
+  no external tool fetches the portal. `_icm_val_1215e.py` validates them (leaf columns come from the header
+  colspans on the live page, and a Total row is narrower than a body row, hence the per-table shift), then
+  `_patch_icm_1215e.py` rebuilds `CQ.icm`, `ICMDD`, `NOCD` and `CQ.meta` in one pass so no district figure can
+  disagree with the UC table it was summed from. The read: 1,401 UC rows in 37 districts, 12,420 clusters,
+  86,940 households, 82,620 doors knocked, 4,066 not reached, 195,732 children recorded, 178,110 vaccinated,
+  17,629 still missed, 9,908 GR children with 9,116 vaccinated, 161,940 seen; teams monitored 3,286 in 36 districts
+  (Bannu absent, and the portal never states whether the basis is daily or cumulative), fixed sites monitored
+  4,410 in 37, transit sites visited 2,461 in 35, supervisor 5,685 supervisors over 5,685 clusters in 37.
+* **One UC dropped out of the monitoring register.** Khyber/Bara UC AKAKHEL MAIRA filed an all-zero row in the
+  previous read and is absent from this one, so `ICMDD` holds 1,401 UCs while `NDCOV` keeps the 1,402 of the
+  administrative register. They are shown side by side and never blended, and the reason is in the note.
+* **Triggers: 20:48, day 1 stands.** The roll-up (`_trig_rollup_1215e.json`, written to disk 20:48:24) carries
+  511 UC rows cut on campaign_day 1: MPQA 48 need improvement + 7 serious = 55 UCs in 17 districts, all 55 with
+  feedback and 5 ready for revalidate; ICM 319 poorly covered + 105 missed with 46 meeting both, so 378 distinct
+  UCs in 34 districts, 293 fed back; administrative coverage 122 below 70% + 44 above 115% = 166 UCs in 25
+  districts with no feedback recorded. The day selector was driven through Days 2, 3 and 4 and each returned no UC
+  rows, so the later days are published as an empty query and never as zero triggers. The portal's own total row
+  prints 163 missed and 544 poorly covered **areas** - UC tallies come only from the UC-wise rows.
+  `extract_trig.py` re-checks a+b==total, a+b-both==total for ICM, feedback<=total, both<=min(a,b), the Total row
+  against the column sums, duplicate districts, and the MPQA table against the embedded `MPQA` payload.
+* **The day-4 coverage read cannot feed the day-3 register, so coverage did not move.** `CDLIVE`, `NDCOV` and
+  `CQ.adm` stay on the IDIMS district-UC daily control-room export read 15-Dec 08:00 PKT (as-of 14-Dec): day 3,
+  37 of 37 districts filed, 1,402 UCs, target 6,320,355, vaccinated 5,062,432, and the NID Dec-26 recorded
+  zero-dose figure of 43,176 across 37 districts in 7 divisions. The live portal coverage read taken the same
+  evening is a different column set at a different grain; re-cutting the day-3 tables from it would change the
+  denominator under a table the page labels day 3. A fresh district-UC export from the owner is what advances it.
+* **Recorded zero dose on the closed round did not move either.** The live ZD tracker was re-read at 21:52 for
+  SNID Nov-26 and the three rendered fields are unchanged - reported 26,478, and 22,651 Nov line-list rows +
+  1,427 persistent = 24,078 digitized - so no card on the page altered. Only the NEIR vaccinated split moved,
+  from 11,150 (10,858 newly + 292 persistent) to 11,235 (10,940 + 295) with 9,299 standing not vaccinated and
+  3,544 refusals, and that lives in the source note. The NID DEC 26 tracker view is a separate in-round
+  instrument (15-Dec: 16,612 Form-2B reported, 9,435 digitized including 494 persistent, 710 vaccinated, 781
+  refusals) and is never blended with the 43,176 above. No child row was opened: the tracker's line list is PII.
+* **Special approved transit points: 20:30 read.** `_xfer_transit_1215d.xlsx` (207,287 B) exported from the
+  owner's shared sheet through the anonymous route - no cookies, no owner session, the sheet is never written -
+  then `extract_ctran.py` -> `out/ctran_1215d.json` -> `patch_ctran_2030.py`, which re-derives the day tally with
+  the page's own rule and aborts on drift. 19 register lines / 618 approved teams / 1,236 members; 534 spot rows,
+  430 of which have filed at least one day, carrying 620 teams and 84,797 children: Day-1 430 spots / 34,641,
+  Day-2 426 / 26,276, Day-3 403 / 23,334, Day-4 30 / 546 (DIKHAN, DIRLOWER, HARIPUR, LAKKIMRWT). The Day-N
+  columns are positional (index 0 = Day-1), interior nulls are kept and trailing ones trimmed, so a new filing day
+  needs no UI change. A `0` is a filed zero (8 such cells) and a blank is unfiled - never summed together. On 3
+  rows the sheet's own *Total Coverage During the SIA* cell is blank while its day columns carry 934 children
+  between them; on no row does that cell contradict the day columns, and the day columns rule. 26 rows carry a
+  number in the District column (a stray paste) and are resolved from the UC code against `out/ucreg.json`, with
+  an unlisted code aborting rather than a guess. Transit children stay out of the district coverage totals - this
+  is a separately approved channel, not extra coverage. `refresh.py run` skips the source because the route needs
+  the sheet open.
+
+**Three published-provenance defects came out of the pass.** Each was fixed by a guarded one-shot that re-parses
+the const, refuses to write if anything beyond the intended text moved, and proves the arithmetic it publishes:
+
+* `TRIG` claimed a 21:05 read. Its own roll-up file was written at 20:48:24, so 21:05 cannot be the capture minute;
+  `_patch_trig_note_1215e.py` re-stamped the note to 20:48 and the superseded `cache/trig_2026-12-15_2105.json`
+  was deleted only after proving its three tables equal field for field to the 20:48 cache. A cache filename now
+  carries the minute the read was captured to disk, not the minute the patch ran.
+* `ZDLIVE.src` decomposed the 24,078 digitized total as 19,107 + 1,427. That pair is the QR-scanned subtotal
+  (20,534), not the digitized total, so the note states both sums; `_patch_zdlive_1215e.py` asserts
+  `ll + pers == 24078`, `rep - ll - pers == 2400`, `cov + perscov == 11235` and `19107 + 1427 == 20534` on the new
+  figures, and proves `rep` / `ll` / `pers` unchanged before writing, because those three are all the page renders.
+* `NOCD` and `CQ.meta` described the monitoring tables as "team monitoring 3,286 forms", "fixed sites 4,410" and
+  "transit sites 2,461". The portal's headings are *# Teams Monitored*, *# Fixed Sites Monitored* and
+  *# Sites Visited*, so those counts are teams, sites and visits - not forms. `_patch_nm_word_1215e.py` rewrote
+  all three phrases in both hosts (each must occur exactly twice) and proved nothing else in either payload moved;
+  `_patch_icm_1215e.py` now emits the corrected wording, so a re-run cannot reintroduce the old labels.
+
+**Registered, plus one printer bug.** `sources.json` had no entry at all for `CTRAN`, `REFC`, `ICMDD` or `ZDLIVE`,
+and the `CQ` / `TRIG` notes still narrated SNID Nov-26. `_add_sources_1215e.py` adds the four and retargets the
+two (106,855 B, 20 alphabetical `manual` keys) and refuses to write unless the `indent=1 / ensure_ascii=False`
+round-trip reproduces the file byte for byte and no pre-existing `roots` path style changed. The four new entries
+carry `const` as a single-element list like their siblings, because a bare string broke the status printer:
+`refresh.py` joined it per character, so `ZDLIVE` listed as `Z,D,L,I,V,E` - the same reason the pre-existing `SBC`
+and `MS` rows had always printed wrong. Line 147 now normalises `str` to `[str]` the way the foreign-line guard at
+451-463 already did.
+
+**Carried to all four variants the same day.** On the owner's "make these changes and publish please" the round went
+out through `push_master.py` and nothing else. The dry run first proved the internal build still regenerates byte for
+byte from the master plus its own VCH / AFP / WPV payloads and that the master stood +167,581 chars over the previous
+copy (28,689,876 -> 28,857,457 chars); the real run stamped 15-Dec-2026 22:17 and wrote `index.html`, `preview.html`
+and `public/index.html` under one md5 (`df4deeae…`, 28,869,584 B) with the internal build `44eb3c9d…` (29,075,866 B),
+all four pure CRLF at 30,765 lines. It was committed as `5da62ae` and pushed. `_refresh/_verify_sync_1215.py` is the
+guard for that claim and is re-runnable: it extracts each of the 11 consts the evening touched from all four files and
+aborts unless length and md5 match (REFC 148,281 / UCREG 162,655 / CTRAN 46,661 / CDLIVE 5,797 / TRIG 3,445 /
+ZDLIVE 640 / ICMDD 124,983 / NOCD 10,259 / CQ 73,661 / NDCOV 2,836 / SBC 932,384 chars), asserts the three corrected
+strings are present while `team monitoring 3,286`, `transit sites 2,461` and `21:05` survive nowhere, and proves
+`preview.html` and `public/index.html` are byte clones of the master. The refusal view was then driven on the synced
+public build: NID Dec 2026 - the campaign the picker opens on - shows the honest empty state (the note names the three
+registers the workbook carries and the footprint table lists them), and SNID Nov 2026 fills 388 cluster rows and 343
+PMC rows over 13 districts with 999 clusters reported and covered published blank exactly as the source files it; no
+console errors.
+
+**Which consts a later refresh can swap, and which it cannot.** Tested rather than assumed:
+`refresh.py inject --const REFC --from _refresh/out/refc.json --dry-run` reports `NO_CHANGE`, so a payload-only swap of
+the refusal register is a real route - `dashpatch.payload_span` matches `const NAME=` as well as `const NAME = `, which
+is why it reaches the module-scoped consts written unspaced. `ICMDD` and `ZDLIVE` have no payload file in
+`_refresh/out` at all, so they are re-derived only by `_icm_val_1215e.py` + `_patch_icm_1215e.py` from a fresh portal
+capture, and `ZDLIVE` prose edits go through `_patch_zdlive_1215e.py`. `CTRAN` is written as a JS literal with unquoted
+keys by `patch_ctran_2030.py`, so its producer stays that script rather than an injected JSON file. The trap for the
+next extractor: `_epicache.embedded_const` - which the EPI and trigger consumers read payloads with - matches only the
+*spaced* form, so it cannot see `REFC`, `UCREG`, `CTRAN`, `CDLIVE` or `SBC`; a consumer of those either parses the
+payload file it produced or uses `dashpatch.get_payload`.
 
