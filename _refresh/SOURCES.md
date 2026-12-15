@@ -268,8 +268,10 @@ superseded; recorded has never moved.
   district / UC counts. They follow the Division / District / Tehsil and search filters, not the
   campaign picker (fixed to SNID Nov-26), and the CSV / Excel downloads name the applied scope in
   the filename.
-* Nov-26 validation is in from the 07-Dec-2026 combined export (781 children, 99.0% confirmed);
-  the digitization return of 01-Dec-2026 is a separate, 9-district IDIMS exercise and is not the close-out's covered figure.
+* Nov-26 validation is in from the three 15-Dec-2026 form-200 exports (1,814 children on 249 forms
+  across 187 UCs in 16 districts, 99.3% confirmed, entries 20-Nov to 15-Dec-2026) - the 07-Dec export's
+  781 children is that round's earlier vintage and is superseded, see the day-4 section.
+  The digitization return of 01-Dec-2026 is a separate, 9-district IDIMS exercise and is not the close-out's covered figure.
 
 ## SBC boycotts and access barriers (core team Google Sheet, 15-Dec-2026)
 
