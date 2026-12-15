@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-15T22:17:41+05:00",
-  "chars": 28857457,
-  "internal_md5": "44eb3c9d11c540f75152b0c8ec638971",
-  "master_md5": "df4deeae2eb29cefae8119f8b7738ff9",
-  "note": "Pushed the hand-edited index.html master to preview / public / internal builds (+167581 chars). Timestamp refresh 15-Dec-2026 22:17 PKT",
-  "stamp": "15-Dec-2026 22:17"
+  "at": "2026-12-16T00:41:21+05:00",
+  "chars": 28925731,
+  "internal_md5": "5fb55c671445a3e3edfa14dc3ec4fbdc",
+  "master_md5": "5511153dedbcbf20c9864d5f7d6b288c",
+  "note": "Restate SNID Nov-26 zero-dose validation from the 15-Dec form-200 exports (1,814 children on 249 forms; 22,798 validated across 8 rounds) and carry NID Dec-26 daily coverage to day 4. Timestamp refresh 16-Dec-2026 00:41 PKT",
+  "stamp": "16-Dec-2026 00:41"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",
