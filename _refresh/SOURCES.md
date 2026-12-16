@@ -500,7 +500,10 @@ deliberately were not.
   number in the District column (a stray paste) and are resolved from the UC code against `out/ucreg.json`, with
   an unlisted code aborting rather than a guess. Transit children stay out of the district coverage totals - this
   is a separately approved channel, not extra coverage. `refresh.py run` skips the source because the route needs
-  the sheet open.
+  the sheet open. **Superseded (16-Dec-2026, 04:56 export / 05:01 install):** the owner opened the *10 days SIA
+  Transit* sheet, a fresh anonymous `export?format=xlsx` went through, and `patch_ctran_1216.py` swapped the payload -
+  Day-4 is now 60 spots / 1,163 children over 7 districts and filed children stand at 85,414, so every figure in this
+  bullet is replaced by the 16-Dec transit section below.
 
 **Three published-provenance defects came out of the pass.** Each was fixed by a guarded one-shot that re-parses
 the const, refuses to write if anything beyond the intended text moved, and proves the arithmetic it publishes:
@@ -535,7 +538,8 @@ copy (28,689,876 -> 28,857,457 chars); the real run stamped 15-Dec-2026 22:17 an
 and `public/index.html` under one md5 (`df4deeae…`, 28,869,584 B) with the internal build `44eb3c9d…` (29,075,866 B),
 all four pure CRLF at 30,765 lines. It was committed as `5da62ae` and pushed. `_refresh/_verify_sync_1215.py` is the
 guard for that claim and is re-runnable: it extracts each of the 11 consts the evening touched from all four files and
-aborts unless length and md5 match (REFC 148,281 / UCREG 162,655 / CTRAN 46,661 / CDLIVE 5,797 / TRIG 3,445 /
+aborts unless length and md5 match (REFC 148,281 / UCREG 162,655 / CTRAN 46,661, which is the guard's CRLF-unit span and 533 characters above the patch report's LF-unit
+emitted block for the same payload (46,128); both rose to 46,742 / 46,209 on the 16-Dec read / CDLIVE 5,797 / TRIG 3,445 /
 ZDLIVE 640 / ICMDD 124,983 / NOCD 10,259 / CQ 73,661 / NDCOV 2,836 / SBC 932,384 chars), asserts the three corrected
 strings are present while `team monitoring 3,286`, `transit sites 2,461` and `21:05` survive nowhere, and proves
 `preview.html` and `public/index.html` are byte clones of the master. The refusal view was then driven on the synced
@@ -658,15 +662,55 @@ never states whether the basis is daily or cumulative. So **no published monitor
 strength of a line-list count** - the report tables are the register, the line lists corroborate them, and
 `NOCD` keeps the 21:15-21:16 provenance it already carries. `sources.json`'s `noc` note records the corroboration.
 
-### Special approved transit points: nothing to read, so nothing moved
+### Special approved transit points: the blocked route cleared on 16-Dec
 
-The owner named an "Approved transit points" spreadsheet opened in the built-in browser. `list_pages` shows no
-such tab, and no document id for it is recorded anywhere in `_refresh` - the transit data on the page comes from
-the owner's *10 days SIA Transit* sheet (`approved teams` + `District wise details`) read through the anonymous
-`export?format=xlsx` route. `CTRAN` therefore stands at the 20:30 read documented in the evening section (19
-lines / 618 approved teams / 534 spot rows / 430 filed / 84,797 children) and the round reports it as blocked
-rather than inventing a source. The route for the next refresh is unchanged: `_xfer_transit_<date>.xlsx` ->
-`extract_ctran.py` -> a `patch_ctran_2030.py`-style guarded swap.
+The subsection written at 00:34 concluded *nothing to read, so nothing moved*, because `list_pages` showed no
+transit tab and no document id for one existed anywhere in `_refresh`. That was true when it was written and the
+route it named was the right one; only its outcome is overtaken. At 04:56 the owner opened the *10 days SIA
+Transit* sheet, so the anonymous `export?format=xlsx` route ran again - no cookies, no owner session, the sheet is
+never written - and produced `_xfer_transit_1216.xlsx` (203,476 B). `extract_ctran.py` wrote
+`out/ctran_1216.json`; `patch_ctran_1216.py` installed it.
+
+**What moved, asserted against the previous read rather than eyeballed.** The approved-teams register is
+byte-identical - 19 lines / 618 teams / 1,236 members - so this refresh moves filings, not approvals. The spot tab
+still carries 534 rows in the same identities and the same sheet order (compared positionally, because the tab holds
+one repeated unfilled identity: BANNU / BHARAT / 36106001 / *CFC Center* twice), and exactly 30 rows differ, each
+only by gaining a Day-4 cell. Days 1-3 therefore stand untouched and the maximum filed day stays 4, so no consumer
+needs a new day ceiling.
+
+| day | 15-Dec 20:30 | 16-Dec 04:56 |
+| --- | --- | --- |
+| Day-1 | 430 spots / 34,641 | 430 / 34,641 |
+| Day-2 | 426 / 26,276 | 426 / 26,276 |
+| Day-3 | 403 / 23,334 | 403 / 23,334 |
+| Day-4 | 30 / 546 (4 districts) | **60 / 1,163 (7 districts)** |
+| filed children | 84,797 | **85,414** |
+
+Day-4 districts went from DIKHAN, DIRLOWER, HARIPUR, LAKKIMRWT to those four plus ABOTABAD, KHYBER and MALAKAND -
+and the patch asserts the new filers are exactly those three, so a fourth district filing appears as drift rather
+than passing silently. Filed children rose 617, which the patch asserts equals the Day-4 delta exactly. Filed spots
+stay 430 (499 filed teams of the 620 carried on spot rows). Day-4 filed-zero cells went 1 -> 4, register-wide 11:
+a `0` is a filed zero and a blank is unfiled, and the extractor's own day tally is re-derived with that rule and
+compared against the sheet's day columns before anything is written.
+
+**Nothing about the source defects changed shape.** `district_fixed` 26, `districts` 19, `zero_team_rows` 0,
+`total_gap_rows` 0 / `total_gap` 0 - on no row does the sheet's own *Total Coverage During the SIA* cell contradict
+its day columns - and the same 3 blank-total rows, now carrying 987 children between them rather than the 934 the
+20:30 read showed, because their day columns grew. Transit children stay out of the district coverage totals.
+
+**Guard mechanics worth repeating.** `REPLACED ctran block 46128 -> 46209 chars`, counted as the patch sees it: the emitted block
+normalised to LF. `_verify_sync_1215.py` measures the same payload in CRLF file units, so its number is higher by
+exactly the CR count in the block - 46,128 / 46,661 became 46,209 / 46,742 - and a re-measurement this round first
+quoted one helper's unit against the other's and called the older figure wrong when both were right. The
+patch refuses to run unless the embedded copy is still the 15-Dec read (`const CTRAN={read:'2026-12-15',`), refuses
+if any 16-Dec day-4 signature (`[89,88,71,38]`, `[631,520,371,58]`, `[295,241,205,134]`) is already present, and
+requires those three spots to be frozen at day 3 in the file it is replacing. It then greps every transit line for a
+hardcoded day count or filed-spot figure (`30 spots`, `546 children`, `on day 1`) and aborts if one survives, because
+every transit string on the page is derived at runtime (`cdTranCnt`, `cdTranSrc`, `cdTranDayCounts`) - so no UI copy
+changed for this refresh.
+
+`_patch_trig_1216.py` and the trigger work that followed ran against the same file afterwards; the master now stands
+at 28,939,531 B (see the trigger section below) and `index.html` is the only variant carrying these two reads.
 
 ### Verification and what is still open
 
@@ -683,3 +727,123 @@ the 07-Dec block this read replaced. Closing that gap needs the name columns, wh
 the legacy pipeline's job (`harvest_val.py` derives the public `VCH` from the internal one - never the reverse)
 and is stated here rather than silently patched.
 
+## The 16-Dec trigger read, and why 55 answered MPQA triggers still read as open (16-Dec-2026, 05:13-05:45)
+
+The owner's ask was specific: *"chief update triggers section which i have opened for you in built-in browser and
+check for MPQA triggers which are all answered by concerned districts but in our dashboard we still have 55
+triggers"*. Two things had to be settled: whether the portal had moved, and why an MPQA trigger with every district
+answered still presented as an open problem.
+
+### The payload already said MPQA was closed
+
+The read went through on the portal's Control Room Trigger Feedback page (`https://www.eoc.gov.pk/trigger/feedback/`,
+page 8 of the owner's browser) at 05:13 PKT: campaign NID DEC 26, province KP, UC-wise view (dataview 3), rolled up to
+districts from 511 UC rows, and cached as `cache/trig_2026-12-16_0513.json` - the filename minute is the capture minute,
+per the defect fixed on 15-Dec, not the minute the patch ran. `_patch_trig_1216.py` swapped `const TRIG`:
+
+| table | 15-Dec 20:48 | 16-Dec 05:13 | district rows |
+| --- | --- | --- | --- |
+| MPQA | 48 / 7 / 55 / **55** | 48 / 7 / 55 / **55** | 17 |
+| ICM | 319 / 105 / 378 / 293 | **321 / 109 / 380 / 324** | 34 |
+| Admin coverage | 122 / 44 / 166 / 0 | **120 / 45 / 165 / 0** | 25 -> **26** |
+
+`[flagA, flagB, distinct UCs, feedback]`. So MPQA feedback equalled flagged UCs (55 of 55) on the previous read too:
+the *data* was right, and `alertRows()` already returned `[]`, the reminder generator already produced "nothing
+pending" and the intensity card already counted 55. The `TRIG` object grew 3,445 -> 3,485 chars, district rows 76 ->
+77, and that single extra row is the admin table gaining SHANGLA (`SHANGLA[2] == 1`) and nothing else - asserted, not
+absorbed, because a district appearing or vanishing is a register change, not a feedback change. `day` stays 1,
+`scopeNote` now names Days 2, 3, 4 and 5 as returning no UC rows, and no `u` field is published. Asserted before the
+write: `src`/`asof`/`note` equal between cache and snapshot, the three table ids in order, each district column sum
+equal to its own `tot`, and `feedback <= distinct <= a + b` with `max(a, b) <= distinct`.
+
+### What made it look like 55 open triggers
+
+Six surfaces, all labelling, none numeric. The root cause was arithmetic the page applied to a table the portal has no
+feedback field for: pendency is `T[2] - T[3]`, and for administrative coverage `T[3]` is 0 because the trigger has no
+feedback column, so 165 flagged UCs rendered as 165 *pending*. MPQA's own pill read `Current` rather than answered, so
+a fully closed trigger wore the same badge as a live one.
+
+`const TRIGFB={mpqa:1,icm:1};` is now the register of which trigger tables carry any portal feedback field, and
+`pendTrig` / the home chips derive `hasFb=!!TRIGFB[t.id]` once and branch everything on it:
+
+* **chips** - `tbPill done` "Answered" (MPQA), plain `tbPill` "Open" (ICM, 56 pending), `tbPill na` "Not tracked"
+  (admin), with a steady dot instead of the pulse on the closed one and grey on the untracked one;
+* **bars** - "55 of 55 flagged UCs have feedback" (100 %), "324 of 380 flagged UCs have feedback" (85 %), and for
+  admin a `tbBar flat` hatch titled "The portal keeps no feedback field for this trigger" instead of an empty 0 % bar;
+* **feet** - "55 of 55 feedbacked - nothing pending", "324 feedbacked - 56 pending", "flagged UCs only - no portal
+  feedback field";
+* **the district popover** - MPQA title "MPQA trigger - feedback by district", sub ending "<b>all feedback filed</b>",
+  cap ending "... nothing is pending on this trigger"; ICM unchanged at "pendency by district"; admin retitled
+  "Administrative coverage trigger - flagged UCs by district" and now prints **4 columns instead of 6** - no Feedback
+  and no Pending column - and its CSV header is the same 4 columns with a 4-column KP total row;
+* **the NEAP sub-line** - "... 6 MPQA reports not filed - all MPQA trigger feedbacks filed - NEAP of SNID Nov-26 read
+  01-Nov-2026", so the two different MPQA counts stay distinguishable;
+* **the PTF ask and the home caption** - "MPQA: 55 UCs sit below the 90% microplan benchmark (48 need improvement, 7
+  serious) in 17 districts. Trigger feedback is filed for all 55, so nothing is pending on this trigger." and "Click a
+  trigger for the district table - all three NID Dec-26 triggers are live: MPQA feedback is fully filed, ICM feedback
+  is still arriving, and the admin coverage trigger has no portal feedback field - portal read 16-Dec-2026 - portal Day
+  1 selection".
+
+### The patch, the syntax break it caused, and the repair
+
+`_refresh/_patch_trigui_1216.py` is 18 edits (two CSS, one const insert, eight `pendTrig`/chips, one NEAP sub, one
+PTF ask, one home caption, plus the flags), each anchored on a string that must occur exactly once, with an entry
+guard `assert 'const TRIGFB' not in text` and `text.count(name) == 0` for both `TRIGFB` and `hasFb` so it can only
+ever run against the un-patched state, a timestamped backup, post-write re-read equality and CRLF purity asserted on
+the whole file. It prints "No publishing performed."
+
+**It broke the file first.** The `pend-csv-rows` edit's replacement dropped one closing bracket from the tail of the
+`csv:` array, which left script block 1 (25,059,453 chars) as `SyntaxError: Unexpected token '}'` - the whole app
+would have shipped dead. Caught before any sync by `node --check`, located with `_refresh/_scanjs.py` (a string-aware
+bracket stack) and a node-checked matrix of candidate tails, then repaired the only safe way: restore the master from
+`_bak_index.html_before_trigui_20261216_053621.html` - proven by sha256 against the pre-patch file, by CRLF count, and
+by the absence of `TRIGFB` / `hasFb` - and re-apply with the correct tail
+`:[])])]};`. `python _refresh/_jscheck_1216.py` now prints `block 1 ok (25059453 chars)` through `block 10` and
+`NODE CHECK OK`. This is the standing reason the check is per block: a whole-file check hides a collision, and no
+browser verification is worth anything on a file that cannot parse.
+
+### Verified in the local build, and what is not claimed
+
+Driven on the local `index.html` in the in-app browser by calling the render functions directly (`pendTrig` for all
+three tables, `pendOpen('trig')`, `pendNEAP()`, `ptfAsks(X)`, `remOpen()`): every string above was read back from the
+live DOM, the MPQA and ICM CSVs came out at 6 columns and the admin CSV at 4 - proving both branches of the new code,
+not just the rendered one - and `remOpen()` shows sub "Clear - no MPQA feedback pending - portal read 16-Dec-2026",
+subject "No reminder generated today", body "Nothing is pending against the MPQA trigger today, so no reminder is
+generated...", all three send buttons disabled, stamp "nothing pending - no reminder today". No console messages.
+
+**Not claimed:** no visual review. `take_screenshot` returns `NATIVE_BROWSER_VIEWPORT_UNAVAILABLE (visible=false)`
+while the browser surface is hidden, so this is structural DOM verification only.
+
+**Not done:** nothing was published. `push_master.py` has not run since the owner's earlier round, so
+`preview.html`, `public/index.html` and `Zero_Dose_Digitization_Dashboard.html` still carry the 15-Dec 20:48 `TRIG` and
+the 15-Dec 20:30 `CTRAN`, and `_verify_sync_1215.py` will (correctly) fail on those two consts until the sync runs. The
+master is 28,937,987 -> 28,939,531 B (+1,544 chars, 30,765 -> 30,771 newline-terminated lines) over the state the
+trigger round started from and its stamp is still `Updated 16-Dec-2026 00:41`. Publishing this round needs the owner's
+typed words.
+
+### Published on the owner's words (16-Dec-2026, 06:45)
+
+*"please publish"* cleared the gate, and only that. `push_master.py` ran dry first - it proved the internal build still
+regenerates exactly from `index.html` plus its own `VCH` / `AFP` / `WPV` payloads and that the master stood **+1,665
+chars** over the previous copy (28,925,731 -> 28,927,396), which is the sum of the three changes and nothing else:
+`TRIG` +40, `CTRAN` +81, trigger labelling +1,544. The real run stamped **16-Dec-2026 06:45** and wrote all four files:
+`index.html`, `preview.html` and `public/index.html` under one md5 (`ba9ba336...`, 28,939,531 B each) with the internal
+build `4c0b52c3...` (29,109,478 B), all four pure CRLF at 30,771 lines.
+
+`_refresh/_verify_sync_1216.py` is the new guard for that claim and is re-runnable. It is a sibling of
+`_verify_sync_1215.py`, not an edit to it, because the 15-Dec round's `LIVE` probe *was* the 20:48 trigger note this
+read replaced - the old script now fails on that one string and passes its other 11 const comparisons, which is the
+expected behaviour of a vintage guard rather than a defect. The 16-Dec guard checks one stamp across four files, the 11
+consts' length and md5, CRLF purity, byte-clone equality for the two public builds, `const TRIGFB` occurring exactly
+once and `hasFb=!!TRIGFB[t.id]` exactly twice, then re-parses `const TRIG` as JSON and re-derives the arithmetic it
+publishes (77 district rows, each district column summing to its own `tot`, `feedback <= distinct <= a + b`, MPQA 55
+of 55, ICM 56 pending, admin 165 untracked) instead of trusting the patch's own log. Seven superseded strings are
+proved absent (including both old `tot` arrays and the 15-Dec CTRAN stamp) and three preserved strings present -
+among them `pendency by district`, which is still the honest title for ICM.
+
+**One measurement lesson from this round, recorded because it nearly went out as an erratum.** Before publishing I
+"corrected" the `CTRAN 46,661` on the sync-guard line above as wrong, measured against `46,128` from the patch report.
+Both were right: `_verify_sync_1215.py` spans the payload in **file units** (every line break costs two characters in
+a CRLF file), while `patch_ctran_1216.py` counts the **emitted block normalised to LF**, so the two differ by exactly
+the CR count in the block - 533. The line above now states the units instead of replacing a number that was never
+wrong, and the 16-Dec read is 46,742 / 46,209 in the same two units.

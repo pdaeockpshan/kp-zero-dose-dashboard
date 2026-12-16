@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-16T00:41:21+05:00",
-  "chars": 28925731,
-  "internal_md5": "5fb55c671445a3e3edfa14dc3ec4fbdc",
-  "master_md5": "5511153dedbcbf20c9864d5f7d6b288c",
-  "note": "Restate SNID Nov-26 zero-dose validation from the 15-Dec form-200 exports (1,814 children on 249 forms; 22,798 validated across 8 rounds) and carry NID Dec-26 daily coverage to day 4. Timestamp refresh 16-Dec-2026 00:41 PKT",
-  "stamp": "16-Dec-2026 00:41"
+  "at": "2026-12-16T06:45:14+05:00",
+  "chars": 28927396,
+  "internal_md5": "4c0b52c3702e4108e8f389196b8ec0b4",
+  "master_md5": "ba9ba336f8bf9f4dab793778a7ebbc98",
+  "note": "Refresh TRIG from the 16-Dec 05:13 portal read and relabel trigger pendency (TRIGFB), plus the 16-Dec CTRAN transit read; sync preview / public / internal builds. Timestamp refresh 16-Dec-2026 06:45 PKT",
+  "stamp": "16-Dec-2026 06:45"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",
