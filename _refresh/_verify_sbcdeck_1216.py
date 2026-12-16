@@ -26,7 +26,7 @@ REPO = os.path.dirname(HERE)
 FILES = ["index.html", "preview.html", "public/index.html",
          "Zero_Dose_Digitization_Dashboard.html"]
 
-STAMP = "Updated 16-Dec-2026 12:22"
+STAMP = "Updated 16-Dec-2026 14:45"
 CONSTS = ["SBC", "REFC"]
 
 # Each of these is a thing this round installed; exactly one copy means no block was inserted twice and none
