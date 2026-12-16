@@ -1233,7 +1233,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 16-Dec-2026 06:45</span>
+  <span class="hupd" id="hUpd">Updated 16-Dec-2026 12:22</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -4742,10 +4742,11 @@ const PPT_SLIDES=[['Title','Area, campaigns and date','#4338ca'],['Summary','Fou
  ['⑧ Critical review',"Claims that don't match, data quality and gaps to target",'#475569'],
  ['⑨ Missed children & surveillance','Still missed, refusals and AFP surveillance sensitivity','#c2410c'],
  ['Permanent transit points (2 slides)','IDIMS posts, reporting depth, zero-dose signal and the cross-border counts','#0e7490'],
+ ['SBC boycotts & access barriers (2 slides)','Barrier reasons and unresolved load by district, then the refusal clusters and still-refusal PMCs','#5b4284'],
  ['Recommended actions','Next steps based on the data','#b45309'],
  ['⑩ Action follow-up','Owners, due dates and status of actions','#0f766e']];
 el('pList').innerHTML=PPT_SLIDES.map((x,i)=>`<label class="pitem" style="--pc:${x[2]}"><input type="checkbox" id="px${i+1}" checked><span><b>${i+1}. ${esc(x[0])}</b><small>${esc(x[1])}</small></span></label>`).join('');
-const pptCount=()=>PPT_SLIDES.filter((x,i)=>{const c=el('px'+(i+1));return !c||c.checked!==false;}).length+(()=>{const c=el('px11');return !c||c.checked!==false?1:0;})()+(()=>{const c=el('px16');return !c||c.checked!==false?1:0;})();
+const pptCount=()=>PPT_SLIDES.filter((x,i)=>{const c=el('px'+(i+1));return !c||c.checked!==false;}).length+(()=>{const c=el('px11');return !c||c.checked!==false?1:0;})()+(()=>{const c=el('px16');return !c||c.checked!==false?1:0;})()+(()=>{const c=el('px17');return !c||c.checked!==false?1:0;})();
 el('pList').addEventListener('change',()=>{el('bP').textContent=pptCount()+' slides';});
 el('pAll').onclick=()=>{PPT_SLIDES.forEach((x,i)=>el('px'+(i+1)).checked=true);el('bP').textContent=pptCount()+' slides';};
 el('pNone').onclick=()=>{PPT_SLIDES.forEach((x,i)=>el('px'+(i+1)).checked=false);el('bP').textContent=pptCount()+' slides';};
@@ -4755,6 +4756,14 @@ function renderPresent(){
  el('bP').textContent=pptCount()+' slides';
  syncBriefSelects();
  if(IN_FRAME&&!el('frameWarn'))el('p-present').insertAdjacentHTML('afterbegin','<div class="note" id="frameWarn"><b>Downloads may not work in this preview window.</b> Open the dashboard in Chrome or Edge to download presentations: <a class="lnk" href="https://pdaeockpshan.github.io/kp-zero-dose-dashboard/#present" target="_blank" rel="noopener">pdaeockpshan.github.io/kp-zero-dose-dashboard</a></div>');
+}
+function sbcDeckData(){
+ if(typeof window.SBCAGG!=='function')return null;
+ const dl=(typeof DSEL!=='undefined'&&DSEL&&DSEL.length)?[].slice.call(DSEL):((typeof fDist!=='undefined'&&fDist&&fDist.value)?[fDist.value]:[]);
+ const dv=(typeof DVSEL!=='undefined'&&DVSEL&&DVSEL.length)?[].slice.call(DVSEL):((typeof fDiv!=='undefined'&&fDiv&&fDiv.value)?[fDiv.value]:[]);
+ const nar=((typeof fTeh!=='undefined'&&fTeh&&fTeh.value)||(typeof q!=='undefined'&&q&&String(q.value||'').trim()))?' · the SBC register is read at district level, so tehsil, UC and search filters are not applied here':'';
+ try{const o=window.SBCAGG({match:(typeof CAMP!=='undefined'&&typeof LCP!=='undefined')?CAMP[LCP]:'',districts:dl,divisions:dv,scope:pptScope()});
+  if(o)o.narrow=nar;return o;}catch(e){return null;}
 }
 function collectDeckData(){
  const zR=ZD.filter(matchG), dR=DATA.filter(matchG), vR=VAL.filter(matchG), cR=VCHR.filter(matchG), L=lvlOf();
@@ -4776,7 +4785,7 @@ function collectDeckData(){
  const _af=afpStats(AFP.filter(matchG),WPV.filter(matchG)), _gf=r=>(dvOK(r.dv))&&dOK(r.d);
  _af.tot=(fTeh.value||q.value.trim())?null:(!fDiv.value&&!DVSEL&&!fDist.value?afpTot():afpScopeTot(_gf));
  _af.top=(fTeh.value||q.value.trim())?[]:afpDistRows(AFP.filter(matchG),WPV.filter(matchG),[...new Set(ZD.filter(_gf).map(r=>r.d))]).filter(x=>x.p!=null&&x.n).sort((a,b)=>b.p-a.p).slice(0,3);
- return {act:atRows().filter(atScope()),ptp:ptpDeckData(),mis:(()=>{const X=misStats(matchG,lvlOf().key); X.key=lvlOf().Lvl; return X;})(),surv:svStats(crInD()),crit:(()=>{const X=critStats(matchG,lvlOf().key,crInD()); X.key=lvlOf().Lvl; return X;})(),watch:(()=>{const A=watchAll().filter(matchG), ds=new Set(A.map(r=>r.d)); return {A,W:A.filter(r=>r.w).sort((a,b)=>a.rk-b.rk),D:watchD().filter(x=>ds.has(x.d)),ND:watchD().length,T:watchBTsum()};})(),risk:riskStats(riskAll().filter(matchG),lvlOf().key),afp:_af,e:eD,scope:pptScope(),date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),
+ return {sbc:sbcDeckData(),act:atRows().filter(atScope()),ptp:ptpDeckData(),mis:(()=>{const X=misStats(matchG,lvlOf().key); X.key=lvlOf().Lvl; return X;})(),surv:svStats(crInD()),crit:(()=>{const X=critStats(matchG,lvlOf().key,crInD()); X.key=lvlOf().Lvl; return X;})(),watch:(()=>{const A=watchAll().filter(matchG), ds=new Set(A.map(r=>r.d)); return {A,W:A.filter(r=>r.w).sort((a,b)=>a.rk-b.rk),D:watchD().filter(x=>ds.has(x.d)),ND:watchD().length,T:watchBTsum()};})(),risk:riskStats(riskAll().filter(matchG),lvlOf().key),afp:_af,e:eD,scope:pptScope(),date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),
   L:{lvl:L.lvl,Lvl:L.Lvl,pl:L.pl},camp:{A:CAMP.A,M:CAMP.M,S:CAMP.S},zsame:ZSAME,scov:SCOV,lcp:LCP,campL:CAMP[LCP],clf:'SNID Sept 2026',vcamps:VCAMP.map(x=>x.l).join(', '),
   z:{rA:z.rA,rM:z.rM,rS:z.rS,cM:z.cM,rcM:z.rcM,lfA:z.lfA,lfM:z.lfM,nL:z.nL,gM:z.gM,crM:z.crM,p:zl.p,cp:zl.cp,g:zl.g,pl:zR.filter(r=>r.tr==='Persistent low').length,
     pA:z.pA,pM:z.pM,pS:z.pS,gS:z.gS,cS:z.cS,rcS:z.rcS,crS:z.crS,ncS:z.ncS,nS:z.nS,lf3A:z.lf3A,lf3M:z.lf3M,lf3S:z.lf3S,nL3:z.nL3},
@@ -4956,7 +4965,7 @@ function renderDeck(P,D){
    if(W.length)table(s,['UC (district)','Onset','Zero-dose','Penta-3'],W.map(x=>[cut(x.u+' ('+x.d+')',24),_moL(x.mo),x.zd?'Yes':'No',p1(x.p3)]),{x:8.35,y:3.28,w:4.48,colW:[2.05,0.85,0.8,0.78],col:RED});
    else note(s,'No confirmed polio case in this selection this year.',{x:8.35,y:3.3,w:4.48,fs:11});
    note(s,(S.top&&S.top.length?'Highest zero-dose share of AFP cases: '+S.top.map(x=>x.d+' '+bp1(x.p)+' ('+x.n+' of '+x.t+')').join(', ')+'. ':'')+'Each zero-dose AFP case is a child never reached by routine or campaign vaccination. Prioritise these UCs for catch-up, defaulter tracing and RI outreach.',
-    {x:8.35,y:3.28+(W.length?(W.length+1)*0.32+0.25:0.6),w:4.48,h:1.8,fs:10,i:true});}}
+    {x:8.35,y:Math.min(5.72,3.28+(W.length?(W.length+1)*0.32+0.25:0.6)),w:4.48,h:1.24,fs:10,i:true});}}
  if(D.sel[11]){const s2=base('⑤ Polio cases: trend & case profile',RED,'Confirmed WPV1 cases by year of onset, where they occurred, and who the children were'); nsSlide(pptx,s2,nsDeckIn(),nsDeckKP(),{kpis,note,F,TXT,RED});}
 
  // 12 UC risk score
@@ -5016,8 +5025,75 @@ function renderDeck(P,D){
     {x:8.75,y:1.85,w:4.08,h:4.9,fs:11});}
  }
 
- // 17 Actions
- if(D.sel[17]){const s=base('Recommended actions',AMB,'Suggested next steps, generated from the data for '+D.scope);
+ // 17 SBC boycotts & access barriers
+ if(D.sel[17]){const SBPL='5B4284',SBCD=D.sbc;
+  if(SBCD&&SBCD.found){
+   const S=SBCD.stats,DS=SBCD.districts,RC=SBCD.rstats;
+   const sbCut=(t,n)=>{t=String(t==null?'':t);return t.length>n?t.slice(0,n-1)+'…':t;};
+   const sbRag=v=>v==null?null:(v>=50?['FDECEC','8C3A3A']:(v>=35?['FCF3E1','8A6414']:['E6F2EE','1F5F50']));
+   const sbTbl=(s,head,rows,o)=>{if(!rows.length){note(s,'No rows in this selection.',{x:o.x,y:o.y,w:o.w});return;}
+    const fs=o.fs||9.5;
+    const hdr=head.map((h,j)=>({text:h,options:{bold:true,color:'FFFFFF',fill:{color:o.col||SBPL},fontSize:fs,align:j?'center':'left',valign:'middle'}}));
+    const bd=rows.map((r,i)=>r.map((c,j)=>{const cc=(c&&typeof c==='object')?c:{t:c};
+     return {text:String(cc.t==null||cc.t===''?'–':cc.t),options:{fontSize:fs,bold:cc.b!=null?!!cc.b:!j,color:cc.c?cc.c[1]:TXT,
+      fill:{color:cc.c?cc.c[0]:(i%2?'FFFFFF':'F9FAFB')},align:j?'center':'left',valign:'middle'}};}));
+    s.addTable([hdr,...bd],{x:o.x,y:o.y,w:o.w,colW:o.colW,fontFace:F,rowH:[o.hh||0.32].concat(rows.map(()=>o.rh||0.28)),
+     border:{type:'solid',pt:0.5,color:'E5E7EB'},autoPage:false,margin:0.03});};
+   const s=base('SBC boycotts & access barriers',SBPL,SBCD.campaign.label+' · owner-shared barrier register read '+SBCD.readLbl+' PKT · '+SBCD.scopeText+(SBCD.narrow||''));
+   kpis(s,[{l:'Barrier records',v:n0(S.n),s:n0(S.d)+' reporting districts · '+n0(S.uc)+' coded UCs'},
+    {l:'Not resolved',v:n0(S.open),vc:RED,s:n0(S.partial)+' partially resolved · '+n0(S.unknown)+' status unknown'},
+    {l:'Resolved',v:n0(S.resolved),vc:GRN,s:'status alone does not confirm vaccination'},
+    {l:'Still missed (known)',v:n0(S.missed.v),s:S.missed.n+'/'+S.n+' records filed a figure'},
+    {l:'Reported vaccinated',v:n0(S.covered.v),s:S.covered.n+'/'+S.n+' records filed · blanks are unknown'}],SBPL,1.38);
+   bars(s,SBCD.bar,SBCD.reasons,SBPL,{x:0.5,y:2.92,w:6.2,h:3.32,title:'Barrier records by reason · '+SBCD.campaign.label,fmt:'#,##0',name:'Records'});
+   const TU=DS.slice().sort((a,b)=>(b.n-b.resolved)-(a.n-a.resolved));
+   s.addText('Districts with the most unresolved records',{x:7.1,y:2.92,w:5.73,h:0.3,fontFace:F,fontSize:12,bold:true,color:TXT});
+   sbTbl(s,['District','Records','Unresolved','% unresolved','Still missed'],
+    TU.slice(0,10).map(x=>{const u=x.n-x.resolved;const pu=x.n?u/x.n*100:null;const g=sbRag(pu);
+     return [sbCut(x.dn,20),n0(x.n),n0(u),{t:p1(pu),c:g},n0(x.missed.v)];}),
+    {x:7.1,y:3.28,w:5.73,colW:[2.03,0.86,0.98,1.0,0.86]});
+   note(s,'One row is one barrier report in the register, not one child: the same union council can file several times, and children are never deduplicated across rows or campaigns. This is a boycott and access-barrier log, not a measurement of SBC quality — it does not show whether communication worked. Blank cells are unknown, never zero, and these records are not added to the campaign missed-child or zero-dose counts.',
+    {x:0.5,y:6.42,w:12.3,h:0.52,fs:9.5,i:true});
+   const s2=base(SBCD.rstats.cN>0?'Refusal clusters and still-refusal PMCs':'Union councils carrying the most barrier records',SBPL,
+    SBCD.rstats.cN>0?('second source · '+SBCD.refusal.label+' · refusal workbook read '+SBCD.rreadLbl+' PKT')
+     :('no refusal workbook tab for '+SBCD.campaign.label+' · imported refusal rounds: '+((SBCD.refCamps||[]).length?SBCD.refCamps.map(x=>x.label).join(', '):'none in view')));
+   if(SBCD.rstats.cN>0){
+    kpis(s2,[{l:'Refusal cluster rows',v:n0(RC.cN),s:n0(RC.cD)+' districts · '+n0(RC.cSrc.v)+' team reports folded in'},
+     {l:'Clusters reported',v:n0(RC.repC.v),s:RC.repC.n+'/'+RC.cN+' rows filed a figure'},
+     {l:'Clusters covered',v:n0(RC.covC.v),s:RC.covC.n+'/'+RC.cN+' rows filed · '+(RC.covC.n&&RC.repC.v?(RC.covC.v/RC.repC.v*100).toFixed(1)+'% of reported':'none of these rows files one')},
+     {l:'PMCs still refusal',v:n0(RC.still.v),vc:RED,s:n0(RC.pN)+' coded-UC rows in '+n0(RC.pD)+' districts'},
+     {l:'PMCs covered later',v:n0(RC.pcov.v),vc:GRN,s:RC.pcov.n+'/'+RC.pN+' rows filed · '+(RC.pcov.n&&RC.still.v?(RC.pcov.v/RC.still.v*100).toFixed(1)+'% of still-refusal':'none of these rows files one')}],SBPL,1.38);
+    s2.addText('District roll-up — the refusal registers',{x:0.5,y:2.92,w:6.2,h:0.3,fontFace:F,fontSize:12,bold:true,color:TXT});
+    sbTbl(s2,['District','Rows','Reported','Covered','PMCs still'],
+     SBCD.rdistricts.slice(0,9).map(x=>[sbCut(x.dn,18),n0(x.cN),n0(x.repC.v),n0(x.covC.v),{t:n0(x.still.v),c:['FDECEC','8C3A3A']}]),
+     {x:0.5,y:3.28,w:6.2,colW:[2.5,0.8,1.0,0.95,0.95]});
+    s2.addText('Heaviest cluster rows — union councils',{x:7.1,y:2.92,w:5.73,h:0.3,fontFace:F,fontSize:12,bold:true,color:TXT});
+    sbTbl(s2,['District','UC','Clusters rep.','Covered','Children rep.'],
+     SBCD.clusters.map(x=>[sbCut(x.dn,15),sbCut(x.u,15),n0(x.repC),{t:n0(x.covC)+(x.flag?' ▲':''),c:x.flag?['FDECEC','8C3A3A']:null},n0(x.repCh)]),
+     {x:7.1,y:3.28,w:5.73,colW:[1.55,1.35,0.98,0.85,1.0]});
+    note(s2,(SBCD.warn&&SBCD.warn.length?SBCD.warn[0]+' ':'')
+     +(RC.excC?(n0(RC.excC))+' cluster row'+(RC.excC===1?'':'s')+' file more covered clusters than they report (▲, shown as filed, never capped). ':'')
+     +'A cluster row folds every team-level report for that union council, so rows are not unique clusters and clusters are not children. These counts come from a different workbook with their own denominators and are never added to the barrier records.',
+     {x:0.5,y:6.42,w:12.3,h:0.52,fs:9.5,i:true});
+   }else{
+    kpis(s2,[{l:'Barrier records',v:n0(S.n),s:SBCD.campaign.label+' · '+SBCD.scopeText},
+     {l:'Coded UCs',v:n0(S.uc),s:n0(S.uncoded)+' records without a valid UC code'},
+     {l:'Unresolved',v:n0(S.n-S.resolved),vc:RED,s:((S.n?(S.n-S.resolved)/S.n*100:null)||0).toFixed(1)+'% of records in view'},
+     {l:'Resolved without outcome',v:n0(SBCD.outcome.resNoOut),s:'read resolved, no vaccination figure filed'},
+     {l:'Outcome fields blank',v:n0(S.n-S.covered.n),s:(S.n-S.missed.n)+' also have no still-missed count'}],SBPL,1.38);
+    s2.addText('Union councils carrying the most still-missed children (register rows)',{x:0.5,y:2.92,w:12.3,h:0.3,fontFace:F,fontSize:12,bold:true,color:TXT});
+    sbTbl(s2,['District','Tehsil','UC code','Barrier','Resolution',SBCD.targetLabel,'Vaccinated','Still missed','Households','Campaign day'],
+     SBCD.register.slice(0,10).map(r=>[sbCut(r.dn,14),sbCut(r.t,11),sbCut(r.u,15),sbCut(r.why,9),sbCut(r.st,11),n0(r.tg),n0(r.cov),n0(r.miss),n0(r.hh),sbCut(r.day,9)]),
+     {x:0.5,y:3.28,w:12.3,colW:[1.5,1.15,1.6,0.95,1.15,1.0,1.0,1.0,1.1,0.85],fs:8.6,rh:0.28});
+    note(s2,'Heaviest rows taken from the register as filed. Names, CNICs, phone numbers and addresses are excluded at import, so a row can be traced only to its union council. '+SBCD.quality,
+     {x:0.5,y:6.42,w:12.3,h:0.52,fs:9,i:true});}
+  }else{
+   const s=base('SBC boycotts & access barriers',SBPL,'No barrier register row matches '+D.scope);
+   note(s,'The embedded SBC workbook carries '+((SBCD&&SBCD.campaignCount)||0)+' imported campaign tabs. None matches the campaign in view on this deck, so the slide reports no figures rather than carrying an earlier round forward. The barrier register and the refusal cluster registers are separate sources and are never combined with the campaign missed-child counts.',
+    {x:0.5,y:1.5,w:12.3,h:0.9,fs:11,i:true});}
+ }
+ // 18 Actions
+ if(D.sel[18]){const s=base('Recommended actions',AMB,'Suggested next steps, generated from the data for '+D.scope);
   const A=[], top=(a,f)=>a.slice(0,3).map(f).join(', ')+(a.length>3?' and '+(a.length-3)+' more':'');
   const lowZ=D.zG.filter(x=>x.p!=null&&x.p<80).sort((a,b)=>a.p-b.p);
   if(lowZ.length)A.push('Coverage: focus supervision on '+top(lowZ,x=>x.k+' ('+p1(x.p)+')')+', which are below 80% ZD coverage.');
@@ -5044,8 +5120,8 @@ function renderDeck(P,D){
   const AA=AF.slice(0,2).concat(AR,A.slice(0,4),AE.slice(0,2)).slice(0,10);
   if(!AA.length)AA.push('No major gaps in this selection. Keep monitoring at the next campaign.');
   bullets(s,AA,{x:0.5,y:1.45,w:12.3,h:5.4,fs:AA.length>8?11:AA.length>6?13:15});}
- // 18 Action follow-up
- if(D.sel[18]){const s=base('⑩ Action follow-up','0F766E','Who is responsible, by when, and what has been done'); actSlide(s,D.act||[],{kpis,table,note,F,TXT,RED,AMB,n0},false);}
+ // 19 Action follow-up
+ if(D.sel[19]){const s=base('⑩ Action follow-up','0F766E','Who is responsible, by when, and what has been done'); actSlide(s,D.act||[],{kpis,table,note,F,TXT,RED,AMB,n0},false);}
  return pptx;
 }
 
@@ -9158,6 +9234,63 @@ function renderC3Deck(P){
    'Administrative coverage ('+ad.camp+'): '+n0(ad.tot[0])+' UCs below 70% and '+n0(ad.tot[1])+' above 115% — the portal records no feedback for this trigger.',
    'The portal’s district roll-up page prints ICM area counts, not UCs; this deck uses the UC-wise view so the three rows stay comparable.'],{x:0.5,y:4.75,w:12.3,h:2.05,fs:11,gap:5});}
 
+ // 18b — SBC boycotts, access barriers and refusal clusters
+ {const SBPL='5B4284',SBRT='SNID Nov 2026';
+  const SBCD=(typeof window.SBCAGG==='function')?(function(){try{return window.SBCAGG({match:SBRT,scope:SCOPE});}catch(e){return null;}})():null;
+  const sbCut=(t,n)=>{t=String(t==null?'':t);return t.length>n?t.slice(0,n-1)+'…':t;};
+  const sbRag2=v=>v==null?null:(v>=50?['FEE2E2','991B1B']:(v>=35?['FFEDD5','9A3412']:['DCFCE7','166534']));
+  if(!SBCD){
+   const s=base('SBC boycotts & access barriers — not available','The SBC bridge did not return a register for '+SBRT);
+   note(s,'No SBC figures are shown because the embedded boycott and access-barrier register could not be read for this round. Nothing has been carried over from another campaign.',{x:0.5,y:1.5,w:12.3,h:0.9,fs:11});
+  }else if(!SBCD.found){
+   const s=base('SBC boycotts & access barriers — no tab for '+SBRT,'The imported workbook carries '+SBCD.campaignCount+' campaign tabs; none of them is this round');
+   bullets(s,['This deck reports no barrier or refusal figures for '+SBRT+' rather than substituting another campaign.',
+    'Imported refusal-register rounds: '+(SBCD.refCamps||[]).map(x=>x.label+' ('+n0(x.clusterRows)+' cluster rows, '+n0(x.pmcRows)+' PMC rows)').join('; ')+'.',
+    'A round missing from that list was not reported to the workbook; it is not evidence that no boycott took place.'],
+    {x:0.5,y:1.45,w:12.3,h:2.6,fs:12});
+   note(s,SBCD.notes&&SBCD.notes.length?SBCD.notes[0]:'',{x:0.5,y:4.6,w:12.3,h:1.2,fs:10});
+  }else{
+   const SS=SBCD.stats,SD=(SBCD.districts||[]).slice().sort((a,b)=>(b.n-b.resolved)-(a.n-a.resolved)),SR=SBCD.rstats;
+   const s=base('SBC boycotts & access barriers — '+SBCD.campaign.label,'Barrier register read '+SBCD.readLbl+' PKT · '+SBCD.scopeText+' · one row is one report, not one child');
+   kpis(s,[{l:'Barrier records',v:n0(SS.n),s:n0(SS.d)+' reporting districts · '+n0(SS.uc)+' coded UCs',c:SBPL},
+    {l:'Not resolved',v:n0(SS.open),vc:RED,s:n0(SS.partial)+' partially resolved · '+n0(SS.unknown)+' status unknown',c:RED},
+    {l:'Unresolved share',v:p1(SS.n?(SS.n-SS.resolved)/SS.n*100:null),s:'resolved status does not confirm vaccination'},
+    {l:'Still missed (known)',v:n0(SS.missed.v),s:SS.missed.n+'/'+SS.n+' rows filed a figure',c:AMB},
+    {l:'Reported vaccinated',v:n0(SS.covered.v),s:SS.covered.n+'/'+SS.n+' rows filed · blanks are unknown',c:GRN}],1.35);
+   const sbL=[],sbV=[];
+   (SBCD.bar||[]).forEach((l,i)=>{const v=(SBCD.reasons||[])[i]||0;if(v>0){sbL.push(l);sbV.push(v);}});
+   bars(s,sbL,sbV,{x:0.5,y:2.95,w:6.2,h:3.32,cols:[SBPL],fmt:'#,##0',title:'Barrier records by reason',name:'Records'});
+   table(s,['District','Records','Unresolved','% unresolved','Still missed'],
+    SD.slice(0,9).map(x=>{const u=x.n-x.resolved,pu=x.n?u/x.n*100:null,g=sbRag2(pu);
+     return [sbCut(x.dn,17),n0(x.n),n0(u),{t:p1(pu),c:g},{t:n0(x.missed.v),b:true}];}),
+    {x:7.0,y:2.95,w:5.83,colW:[1.95,0.85,1.05,1.03,0.95],rh:0.3,fs:9.5,col:SBPL});
+   note(s,'Children are never deduplicated across rows, tabs or campaigns, so '+n0(SS.n)+' records are not '+n0(SS.n)+' children. This is a boycott and access-barrier log, not an SBC impact measurement, and it is never added to the missed-child or zero-dose counts in this deck. '+SBCD.quality,
+    {x:0.5,y:6.42,w:12.3,h:0.55,fs:9});
+   const s2=base(SR.cN>0?'Refusal clusters and still-refusal PMCs — '+SBCD.refusal.label:'The heaviest union councils in the barrier register',
+    SR.cN>0?('second source · refusal workbook read '+SBCD.rreadLbl+' PKT · each register keeps its own denominator'):('no refusal tab for '+SBCD.campaign.label+' · imported rounds: '+SBCD.refCamps.map(x=>x.label).join(', ')));
+   if(SR.cN>0){
+    kpis(s2,[{l:'Cluster rows',v:n0(SR.cN),s:n0(SR.cD)+' districts · '+n0(SR.cSrc.v)+' team reports folded in',c:SBPL},
+     {l:'Clusters reported',v:n0(SR.repC.v),s:SR.repC.n+'/'+SR.cN+' rows filed a figure'},
+     {l:'Clusters covered',v:n0(SR.covC.v),s:SR.covC.n+'/'+SR.cN+' rows · '+(SR.covC.n&&SR.repC.v?p1(SR.covC.v/SR.repC.v*100)+' of reported':'none of these rows files one'),c:AMB},
+     {l:'PMCs still refusal',v:n0(SR.still.v),s:n0(SR.pN)+' coded-UC rows in '+n0(SR.pD)+' districts',c:RED},
+     {l:'PMCs covered later',v:n0(SR.pcov.v),s:SR.pcov.n+'/'+SR.pN+' rows · '+(SR.pcov.n&&SR.still.v?p1(SR.pcov.v/SR.still.v*100)+' of still-refusal':'none of these rows files one'),c:GRN}],1.35);
+    table(s2,['District','Rows','Reported','Covered','PMCs still refusal','PMCs covered'],
+     (SBCD.rdistricts||[]).slice(0,9).map(x=>[sbCut(x.dn,16),n0(x.cN),n0(x.repC.v),n0(x.covC.v),{t:n0(x.still.v),c:['FEE2E2','991B1B']},n0(x.pcov.v)]),
+     {x:0.5,y:2.95,w:6.2,colW:[1.6,0.62,0.88,0.85,1.25,1.0],rh:0.3,fs:9,col:SBPL});
+    table(s2,['District','Union council','Clusters rep.','Clusters cov.','Children rep.','Children cov.'],
+     (SBCD.clusters||[]).map(x=>[sbCut(x.dn,14),sbCut(x.u,15),n0(x.repC),{t:n0(x.covC)+(x.flag?' ▲':''),c:x.flag?['FEE2E2','991B1B']:null},n0(x.repCh),n0(x.covCh)]),
+     {x:7.0,y:2.95,w:5.83,colW:[1.15,1.45,0.85,0.85,0.82,0.71],rh:0.3,fs:9,col:SBPL});
+    note(s2,(SBCD.warn&&SBCD.warn.length?SBCD.warn[0]+' ':'')
+     +(SR.excC?n0(SR.excC)+' cluster row'+(SR.excC===1?'':'s')+' file more covered clusters than they report (▲, shown as filed, never capped). ':'')
+     +'A cluster row folds every team-level report filed for that union council, so rows are neither unique clusters nor children. Clusters and PMCs are counted on the refusal workbook\u2019s own denominators and are never added to the barrier records or the campaign return.',
+     {x:0.5,y:6.42,w:12.3,h:0.55,fs:9});
+   }else{
+    table(s2,['District','Tehsil','Union council','UC code','Barrier','Resolution',SBCD.targetLabel,'Vaccinated','Still missed','Households'],
+     (SBCD.register||[]).slice(0,10).map(r=>[sbCut(r.dn,14),sbCut(r.t,12),sbCut(r.u,16),sbCut(r.c,9),sbCut(r.why,10),sbCut(r.st,12),n0(r.tg),n0(r.cov),{t:n0(r.miss),c:['FEE2E2','991B1B']},n0(r.hh)]),
+     {x:0.5,y:1.45,w:12.3,colW:[1.45,1.15,1.6,0.9,1.05,1.2,1.05,1.0,1.0,0.9],rh:0.32,fs:8.6,col:SBPL});
+    note(s2,'The 10 heaviest rows in the barrier register for '+SBCD.campaign.label+', sorted by the register\u2019s own still-missed column. Names, CNICs, phone numbers and addresses are dropped at import, so a row traces only to its union council. '+SBCD.quality,
+     {x:0.5,y:5.6,w:12.3,h:0.9,fs:9.5});}}
+  window.SBCDECK=SBCD;}
 // 19 — actions
  {const s=base('What this means — priority actions','Seven actions that follow directly from the figures in this deck');
   const dd=c3Icm().rows.filter(r=>r.rc>0).sort((a,b)=>(a.rv/a.rc)-(b.rv/b.rc)).slice(0,4).map(r=>r.d);
@@ -9188,11 +9321,11 @@ function renderC3Deck(P){
    ['Zero-dose digitization','IDIMS comparison report, UC level (01-Dec-2026)','01-Dec-2026','UC → 9 districts'],
    ['Zero-dose linelist (live)','ZD Tracker dashboard, KP, SNID Nov 2026 view (26,478 reported; 24,078 digitized); aggregates only','14-Dec-2026','child → district'],
    ['Zero-dose validation','SNID Nov 2026 post-round form 200 exports, combined and extended-age','15-Dec-2026','UC'],
-   ['Triggers','EOC Control Room Trigger Feedback','30-Nov-2026','UC']],
-   {x:0.5,y:1.35,w:12.3,colW:[3.1,5.5,1.7,2.0],rh:0.33,fs:9.5});
+   ['Triggers','EOC Control Room Trigger Feedback','30-Nov-2026','UC']].concat((function(){const Q=window.SBCDECK;return Q&&Q.found?[['SBC barrier register','Owner-shared SBC workbook, tab “'+Q.campaign.tab+'”',Q.readLbl+' PKT','District / UC'],['Refusal clusters and PMCs','Owner-shared refusal register, '+Q.refusal.label,Q.rreadLbl+' PKT','UC × team']]:[['SBC registers','Owner-shared SBC and refusal workbooks — no imported tab for the November round','—','—']];})()),
+   {x:0.5,y:1.35,w:12.3,colW:[3.1,5.5,1.7,2.0],rh:0.26,fs:9});
   note(s,'Coverage is administrative reporting until a post-campaign survey says otherwise. ICM and PCM describe the sites monitors visited, not the whole campaign. '+
-   'LQAS and market survey are samples. Where a figure for November 2026 is not yet compiled, the deck says so rather than substituting an earlier round.',
-   {x:0.5,y:5.6,w:12.3,h:1.1,fs:10});}
+   'LQAS and market survey are samples. Where a figure for November 2026 is not yet compiled, the deck says so rather than substituting an earlier round. The SBC barrier and refusal registers are separate workbooks: one barrier row is one report filed by a team, not one child, and neither register is added to the missed-child counts above.',
+   {x:0.5,y:5.80,w:12.3,h:0.95,fs:10});}
  return pptx;
 }
 async function runC3Deck(){
@@ -29654,6 +29787,52 @@ async function cdDeck(){
    }
   }
 
+  // 10b SBC boycotts & access barriers
+  const SBCD=(typeof window.SBCAGG==='function')?(function(){try{return window.SBCAGG({match:cdCampOf().l,districts:Array.from(new Set(R.map(r=>r.d))),scope:cdScopeLabel()});}catch(e){return null;}})():null;
+  if(SBCD){
+   const SBPL='5B4284',SBD=(SBCD.stats)||{},SBDS=(SBCD.districts||[]).slice().sort((a,b)=>(b.n-b.resolved)-(a.n-a.resolved)),SBRC=SBCD.rstats||{};
+   const sbCell=(t,o)=>body(t,Object.assign({align:'center'},o||{}));
+   const sbRag=v=>v==null?sbCell('\u2013',{fill:{color:'F1F3EF'},color:'8C948B'})
+    :(v>=50?sbCell(v.toFixed(1)+'%',{fill:{color:REDT},color:RED,bold:true})
+     :(v>=35?sbCell(v.toFixed(1)+'%',{fill:{color:AMBT},color:'9A6A00',bold:true})
+      :sbCell(v.toFixed(1)+'%',{fill:{color:GRNT},color:GRN,bold:true})));
+   const sbN=v=>v==null?'\u2013':fmt(v);
+   sl=p.addSlide();sl.background={color:WHITE};
+   chrome(sl,'Boycotts & access barriers \u2014 '+(SBCD.found?SBCD.campaign.label:cdCampOf().l),
+    (SBCD.found?SBCD.scopeText+' \u00b7 owner-shared SBC register read '+SBCD.readLbl+' PKT':'no imported SBC tab for this round')
+    +(SBCD.narrow||''));
+   if(!SBCD.found){
+    sl.addText('The SBC workbook is imported for '+(SBCD.campaignCount||0)+' campaign tabs and none of them is '+cdCampOf().l+', so this slide carries no figures rather than borrowing another round. Imported refusal registers cover '+((SBCD.refCamps||[]).length?(SBCD.refCamps||[]).map(x=>x.label).join(', '):'none of the rounds in view')+'.',
+     {x:0.35,y:1.30,w:12.63,h:1.1,fontFace:F,fontSize:11,color:'3B4339',valign:'top'});
+    hl(sl,'SBC boycotts and access barriers are recorded in a separate register; the dashboard reads it as filed and never infers a barrier where the column is blank.');
+   }else{
+    row4(sl,[
+     ['BARRIER RECORDS',sbN(SBD.n),sbN(SBD.d)+' reporting districts \u00b7 '+sbN(SBD.uc)+' coded UCs',SBPL],
+     ['NOT RESOLVED',sbN(SBD.open),sbN(SBD.partial)+' partially resolved \u00b7 '+sbN(SBD.unknown)+' status unknown',RED],
+     ['STILL MISSED (KNOWN)',sbN(SBD.missed?SBD.missed.v:null),(SBD.missed?SBD.missed.n:0)+'/'+sbN(SBD.n)+' rows filed a figure',AMB],
+     ['REPORTED VACCINATED',sbN(SBD.covered?SBD.covered.v:null),(SBD.covered?SBD.covered.n:0)+'/'+sbN(SBD.n)+' rows filed \u00b7 blanks are unknown',GRN]]);
+    sec(sl,'Barrier reasons as filed, and the districts carrying the unresolved load',2.30);
+    const sbL=[],sbV=[];
+    (SBCD.bar||[]).forEach((l,i)=>{const v=(SBCD.reasons||[])[i]||0;if(v>0){sbL.push(l);sbV.push(v);}});
+    if(sbL.length)sl.addChart(p.ChartType.bar,[{name:'Records',labels:sbL,values:sbV}],
+     {x:0.35,y:2.62,w:5.9,h:2.6,barDir:'bar',showLegend:false,showValue:true,dataLabelPosition:'outEnd',
+      dataLabelFontSize:8.5,dataLabelColor:INK,dataLabelFormatCode:'#,##0',catAxisLabelFontSize:9,catAxisLabelColor:INK,
+      catAxisOrientation:'maxMin',valAxisLabelFontSize:8,valAxisLabelColor:GREY,valGridLine:{color:'E8EAE5'},
+      chartColors:[SBPL],valAxisMinVal:0,barGapWidthPct:42});
+    else sl.addText('No barrier records filed for this round.',{x:0.35,y:3.4,w:5.9,h:0.4,fontFace:F,fontSize:10,color:GREY});
+    const sbH=[['District','Records','Unresolved','% unresolved','Still missed'].map(hd)];
+    SBDS.slice(0,8).forEach(x=>{const u=x.n-x.resolved,pu=x.n?u/x.n*100:null;
+     sbH.push([body(short(x.dn||x.d,20),{bold:true}),sbCell(x.n),sbCell(u),sbRag(pu),sbCell(x.missed?x.missed.v:null)]);});
+    sl.addTable(sbH,{x:6.45,y:2.62,colW:[2.15,0.95,1.15,1.25,1.05],rowH:0.30,fontFace:F,fontSize:8.8,
+     border:{type:'solid',pt:0.5,color:LINE},valign:'middle'});
+    sl.addText('One row is one barrier report, not one child: the same union council can file several times and children are never deduplicated. Blank means unknown, never zero. The register is a boycott and access-barrier log, not a measure of communication quality, and it is never added to the campaign missed-child counts.',
+     {x:0.35,y:5.42,w:12.63,h:0.72,fontFace:F,fontSize:8.4,color:'3B4339',valign:'top',lineSpacingMultiple:1.05});
+    const sbW=Math.max.apply(null,SBDS.map(x=>x.n-x.resolved).concat([0]));
+    hl(sl,(SBDS.length?SBDS[0].dn+' carries the most unresolved barrier reports ('+sbN(sbW)+' of '+sbN(SBDS[0].n)+' records in view)':sbN(SBD.n)+' barrier reports filed')
+     +(SBRC&&SBRC.cN?' \u00b7 the refusal registers for this round add '+sbN(SBRC.cN)+' cluster rows and '+sbN(SBRC.still?SBRC.still.v:null)+' coded UCs still at refusal, counted on their own denominator':'')
+     +'. Resolved status alone does not confirm vaccination.');
+   }
+  }
   // 11 special approved transit teams (Dec only)
   if(isDec){
    const T=cdTranScoped(),reg=T.reg,sp=T.spots;
@@ -29688,7 +29867,7 @@ async function cdDeck(){
      body(fmt(f.reduce((a,r)=>a+r[5],0)),{align:'right'}),
      body(fmt(f.reduce((a,r)=>a+r[6].reduce((x,v)=>x+v,0),0)),{align:'right'})]);
    });
-   sl.addTable(pr,{x:6.45,y:2.62,colW:[2.3,1.0,1.1,1.8],rowH:0.30,fontFace:F,fontSize:9,
+   sl.addTable(pr,{x:6.45,y:2.62,colW:[2.3,1.0,1.1,1.8],rowH:Math.min(0.30,3.55/pr.length),fontFace:F,fontSize:pr.length>12?8.4:9,margin:0.03,
     border:{type:'solid',pt:0.5,color:LINE},valign:'middle'});
    sl.addText('Coverage accumulates spot by spot over the ten approved days. '+fmt(dT)+' children recorded at '
     +fmt(filed.length)+' spots'+(filed.length?' in '+dvs.map(DNAME).join(', '):'')+'.',
@@ -29797,6 +29976,7 @@ async function cdDeck(){
    +'Same-day household coverage = houses visited \u00f7 houses planned on day '+CDY.dayBasis+', from the daily rows. Coverage vs the day plan = cumulative filed through day '+CDY.dayBasis+' \u00f7 the plan through day '+CDY.dayBasis+' (each district\u2019s target over its 3 active days, 5 in Peshawar and Khyber, capped at its full target); the district ledger\u2019s vs-day column is that day\u2019s own vaccinations \u00f7 the daily target.\n\n'
    +'ICM clusters, children missed and recall: IDIMS form 11; MPQA checklist: the campaign checklist; team, fixed-site, transit and supervisor monitoring: NEOC intra-campaign exports of 15-Dec-2026 21:15\u201321:16 PKT; UCs started: the district morning sheet.\n\n'
    +'Special approved transit teams: the owner-shared \u201c10 days SIA Transit\u201d spreadsheet, read '+CTRAN.read+'; its spot figures are kept out of the district coverage table.\n\n'
+   +(SBCD&&SBCD.found?('SBC boycotts and access barriers: the owner-shared SBC workbook, tab “'+SBCD.campaign.tab+'”, read '+SBCD.readLbl+' PKT, plus the refusal cluster and PMC register read '+SBCD.rreadLbl+' PKT. Both are records and cluster counts, never children, and neither is added to the coverage figures above.\n\n'):(SBCD?'SBC boycotts and access barriers: the workbook carries no imported tab for '+cdCampOf().l+', so the SBC slide in this deck states that rather than borrowing another round.\n\n':''))
    +'Still missed = still not available + still refusals'+(isDec?'. ':' + leftover. ')+'Working lines \u2014 coverage 80%, pace 90% of plan, same-day 70%, recall, checklist, support and MPQA 90% \u2014 are benchmarks for the push call, not official thresholds.\n\n'
    +'Peshawar and Khyber run the 0\u201310 extended band this round; every other district is under-5. Their denominators are never added into one total.\n\n'
    +'Aggregates only: no child, household, team or official is named anywhere in this deck. Made '+stamp+' \u00b7 KP Polio & Synergy Dashboard.',
@@ -30473,7 +30653,298 @@ const headers=()=>H.map((h,i)=>i===8?targetLabel():h);
 const safe=v=>typeof v==='string'&&/^[\s]*[=+@-]/.test(v)?"'"+v:v;
 const registerRows=rs=>rs.map(r=>[cp().label,r.d,r._d,r.t,r.u,r.c,r.why,r.status,r.target,r.covered,r.missed,r.hh,r.areas,r.teams,r.day,r.na,r.ref,r.postmissed].map(safe));
 function sheets(){const rs=scoped();return [{sheet:'Selected records',H:headers(),rows:registerRows(rs)},{sheet:'District summary',H:['District','Records','Coded UCs','Not resolved','Partial','Resolved','Known still missed','Missed fields populated','Reported vaccinated','Vaccination fields populated'],rows:districts(rs).map(r=>[r.d,r.n,r.uc,r.open,r.partial,r.resolved,r.missed.v,r.missed.n,r.covered.v,r.covered.n].map(safe))},{sheet:'Campaign history',H:['Campaign','Reporting districts','Records','Coded UCs','Known still missed','Missed fields populated','Reported vaccinated','Vaccination fields populated'],rows:historyRows().map(r=>[r.label,r.d,r.n,r.uc,r.missed.v,r.missed.n,r.covered.v,r.covered.n].map(safe))},{sheet:'Sources and definitions',H:['Item','Detail'],rows:[['Workbook',SBC.src],['Source read (PKT)',SBC.read],['Selected campaign',cp().label],['Selected tab',cp().tab],['Selected scope',scope(true)],['History year',state.year||'All imported years'],['History scope','Year, geography, barrier, status and search; campaign picker does not apply'],['Unknown outcomes','Blank means unknown, never zero. Resolution does not confirm vaccination.'],['Count basis','Source records; not unique children. Do not add counts across campaigns or to campaign/zero-dose totals.'],...SBC.notes.map(n=>['Limitation',n]),...SBC.audit.map(a=>[a.tab,a.status+' — '+a.note])].map(r=>r.map(safe))}];}
-async function deck(){const b=$('sbcDeck');b.disabled=true;const rs=scoped(),s=stats(rs),ds=districts(rs),campaign=cp(),label=campaign.label,sc=scope(),file=stem()+'.pptx';try{await loadPptx();const p=new window.PptxGenJS();p.layout='LAYOUT_WIDE';p.title='SBC — '+label;p.author='KP Polio and Synergy Dashboard';let pg=0;const slide=(title,sub)=>{const sl=p.addSlide();sl.background={color:'F7F8FB'};sl.addText(title,{x:.45,y:.35,w:12.4,h:.55,fontFace:'Arial',fontSize:25,bold:true,color:'423562',breakLine:false});sl.addText(sub,{x:.45,y:1,w:12.4,h:.65,fontFace:'Arial',fontSize:11,color:'58667A',fit:'shrink'});sl.addText('SBC source read '+SBC.read+' | '+label+' | '+(++pg),{x:.45,y:7.1,w:12.4,h:.2,fontSize:8,color:'58667A'});return sl;};let sl=slide('Boycotts & access barriers',label+' · '+sc);[[N(s.n),'Source records'],[N(s.open),'Not resolved'],[N(s.missed.v),'Still missed — known sum'],[N(s.covered.v),'Vaccinated — reported sum']].forEach((x,i)=>{const xx=.5+(i%2)*6.2,yy=1.9+Math.floor(i/2)*1.45;sl.addText(x[0],{x:xx,y:yy,w:5.8,h:.6,fontSize:32,bold:true,color:'423562'});sl.addText(x[1],{x:xx,y:yy+.65,w:5.8,h:.35,fontSize:14,color:'283346'});});sl.addText(quality(s),{x:.5,y:5.2,w:12.2,h:1.25,fontSize:13,color:'58667A',fit:'shrink'});sl=slide('District follow-up priorities',sc+' · top '+Math.min(10,ds.length)+' of '+ds.length+' reporting districts');sl.addTable([['District','Records','Not resolved','Partial','Still missed (known)','Vaccinated (reported)'],...ds.slice(0,10).map(r=>[r.d,String(r.n),String(r.open),String(r.partial),N(r.missed.v)+' ('+r.missed.n+'/'+r.n+')',N(r.covered.v)+' ('+r.covered.n+'/'+r.n+')'])],{x:.45,y:1.8,w:12.4,h:4.6,fontFace:'Arial',fontSize:12,border:{pt:.5,color:'DDE3EC'},color:'283346',fill:'FFFFFF',margin:5,rowH:.36,colW:[2.8,1.1,1.5,1,3,3],autoPage:false});sl=slide('Resolution and outcome completeness',label+' · '+sc);sl.addTable([['Resolution','Records','With vaccination entered'],...['Not resolved','Partially resolved','Resolved','Unknown'].map(k=>{const a=rs.filter(r=>r.status===k);return [k,String(a.length),String(a.filter(r=>r.covered!=null).length)];})],{x:.5,y:1.8,w:12.2,h:2.6,fontSize:17,color:'283346',fill:'FFFFFF',border:{pt:.5,color:'DDE3EC'},margin:8,autoPage:false});sl.addText('Resolution does not establish that every child was vaccinated. Missing outcomes remain unknown. Security and HR barriers require operational follow-up; these figures are not evidence of SBC failure or causal impact.',{x:.5,y:4.9,w:12.2,h:1.3,fontSize:17,color:'58667A',fit:'shrink'});sl=slide('Source, interpretation and next steps',label+' · '+sc);sl.addText('Source tab: '+campaign.tab+'\nWorkbook: '+SBC.src+'\n\n'+quality(s)+'\n\nReview unresolved boycott records with the engagement team; route security / HR issues operationally. Verify vaccination outcomes independently. Compare historical reporting footprints before making trend claims.\n\nGeographic and numeric records only; no personal or narrative fields. December source target is under-5, not the extended 0–10 campaign denominator.',{x:.5,y:1.8,w:12.2,h:4.9,fontSize:16,color:'283346',fit:'shrink'});await p.writeFile({fileName:file});toast('SBC presentation downloaded');}catch(e){console.error('SBC deck',e);toast('Could not create the SBC presentation. Please try again.');}finally{b.disabled=false;}}
+async function deck(){const b=$('sbcDeck');b.disabled=true;
+ try{
+  await loadPptx();
+  const A=window.SBCAGG({live:true});
+  if(!A||A.found===false){toast('The SBC register has no imported tab for this selection.');return;}
+  const S=A.stats,DS=A.districts,RC=A.rstats,CL=A.clusters,PM=A.pmcs,RD=A.rdistricts,CAM=A.campaign;
+  const p=new window.PptxGenJS();p.layout='LAYOUT_WIDE';
+  p.title='SBC boycotts & access barriers — '+CAM.label;
+  p.author='KP Polio and Synergy Dashboard';p.company='KP Polio and Synergy Dashboard';
+  p.subject='Boycott and access-barrier register, refusal clusters and still-refusal PMCs';
+  const PLUM='5B4284',DK='3B2A57',PL2='6B558D',PL4='B9A2D0',INK='2B2740',GRY='6E6880',LINE='E7E3EF',BG='FAF9FC',ZEB='F5F2F9',
+   RED='B85656',AMB='C6962F',GRN='3B8876',BLU='548893',MUT='9AA3AF',F='Segoe UI';
+  const RT=['FDECEC','8C3A3A'],AT=['FCF3E1','8A6414'],GT=['E6F2EE','1F5F50'];
+  const file=stem()+'.pptx';let pg=0;
+  const fx=v=>v==null||v===''||isNaN(+v)?'—':fmt(Math.round(+v));
+  const pc=(a,bb)=>(!bb||a==null)?'—':(a/bb*100).toFixed(1)+'%';
+  const clip=(t,n)=>{t=String(t==null?'':t);return t.length>n?t.slice(0,n-1)+'…':t;};
+  const hdSlide=(t,sbT)=>{const s=p.addSlide();s.background={color:BG};
+   s.addShape(p.ShapeType.rect,{x:0,y:0,w:13.333,h:0.14,fill:{color:PLUM},line:{color:PLUM}});
+   s.addText(String(t),{x:0.5,y:0.28,w:12.3,h:0.52,fontFace:F,fontSize:23,bold:true,color:PLUM});
+   s.addText(String(sbT==null?'':sbT),{x:0.5,y:0.84,w:12.3,h:0.3,fontFace:F,fontSize:10.5,color:GRY,fit:'shrink'});
+   s.addShape(p.ShapeType.line,{x:0.5,y:6.95,w:12.33,h:0,line:{color:'E5E0EE',width:0.75}});
+   s.addText('SBC follow-up pack · '+CAM.label+' · page '+(++pg),{x:0.5,y:6.99,w:9.5,h:0.26,fontFace:F,fontSize:8.5,color:GRY});
+   s.addText(String(pg),{x:12.2,y:6.99,w:0.63,h:0.26,fontFace:F,fontSize:8.5,color:GRY,align:'right'});
+   return s;};
+  const card=(s,x,y,w,h,l,v,li,c)=>{
+   s.addShape(p.ShapeType.rect,{x:x,y:y,w:w,h:h,fill:{color:'FFFFFF'},line:{color:LINE,width:0.75}});
+   s.addShape(p.ShapeType.rect,{x:x,y:y,w:w,h:0.08,fill:{color:c||PLUM},line:{color:c||PLUM}});
+   s.addText(String(l).toUpperCase(),{x:x+0.15,y:y+0.16,w:w-0.3,h:0.26,fontFace:F,fontSize:8.2,bold:true,color:GRY,fit:'shrink'});
+   s.addText(String(v),{x:x+0.15,y:y+0.44,w:w-0.3,h:0.52,fontFace:F,fontSize:25,bold:true,color:c||PLUM});
+   if(li)s.addText(String(li),{x:x+0.15,y:y+0.99,w:w-0.3,h:h-1.08,fontFace:F,fontSize:8,color:GRY,valign:'top',fit:'shrink'});};
+  const note=(s,t,o)=>s.addText(String(t),{x:o.x,y:o.y,w:o.w,h:o.h||0.5,fontFace:F,fontSize:o.fs||9,color:o.c||GRY,italic:!!o.i,valign:'top',lineSpacingMultiple:1.06,fit:'shrink'});
+  const sect=(s,t,y)=>{s.addText(String(t),{x:0.5,y:y,w:9.8,h:0.3,fontFace:F,fontSize:12,bold:true,color:DK});
+   s.addShape(p.ShapeType.line,{x:0.5,y:y+0.33,w:12.33,h:0,line:{color:PL4,width:0.75}});};
+  const hd=(s,t,x,y,w)=>s.addText(String(t),{x:x,y:y,w:w||6,h:0.3,fontFace:F,fontSize:10.5,bold:true,color:DK});
+  const bl=(s,a,o)=>s.addText(a.map(t=>({text:String(t),options:{bullet:{indent:14},breakLine:true}})),
+   {x:o.x,y:o.y,w:o.w,h:o.h,fontFace:F,fontSize:o.fs||10.5,color:o.c||INK,valign:'top',paraSpaceAfter:o.gap==null?6:o.gap,lineSpacingMultiple:1.04,fit:'shrink'});
+  const tb=(s,head,rows,o)=>{const colW=o.colW,W=o.w||12.33,rg=o.rag||[];
+   if(!rows.length){note(s,o.empty||'No rows in this selection.',{x:o.x,y:o.y+0.3,w:W});return o.y;}
+   const h1=head.map((h,j)=>({text:String(h),options:{bold:true,color:'FFFFFF',fill:{color:o.col||PLUM},fontSize:o.fs||8.6,align:(!o.left&&j)?'center':'left',valign:'middle'}}));
+   const rr=rows.map((rw,i)=>rw.map((cc,j)=>{const cell=(cc&&typeof cc==='object'&&!Array.isArray(cc))?cc:{t:cc};
+    let fg=cell.f||(i%2?'FFFFFF':ZEB),ik=cell.c==null?INK:cell.c;
+    if(rg.indexOf(j)>=0&&cell.r!=null){const v=+cell.r;const bd=v>=50?RT:(v>=35?AT:GT);fg=bd[0];ik=bd[1];}
+    return {text:String(cell.t==null||cell.t===''?'—':cell.t),
+     options:{fontSize:o.fs||8.6,bold:cell.b!=null?!!cell.b:(j===0),color:ik,fill:{color:fg},
+      align:(!o.left&&j)?'center':'left',valign:'middle'}};}));
+   const rh=o.rh||0.285,hh=o.hh||0.32;
+   s.addTable([h1].concat(rr),{x:o.x,y:o.y,w:W,colW:colW,fontFace:F,rowH:[hh].concat(rr.map(()=>rh)),
+    border:{type:'solid',pt:0.5,color:LINE},autoPage:false,margin:0.03});
+   return o.y+hh+rr.length*rh;};
+  const trow=(s,cells,o)=>{const colW=o.colW;
+   const h1=o.head.map((h,j)=>({text:String(h),options:{bold:true,color:'FFFFFF',fill:{color:o.col||DK},fontSize:o.fs||8.2,align:j?'center':'left',valign:'middle'}}));
+   const b1=cells.map((cc,j)=>({text:String(cc==null?'—':cc),options:{bold:true,fontSize:o.fs||8.6,color:'FFFFFF',
+    fill:{color:o.col||DK},align:j?'center':'left',valign:'middle'}}));
+   s.addTable([h1,b1],{x:o.x,y:o.y,w:o.w||12.33,colW:colW,fontFace:F,rowH:[0.28,0.34],
+    border:{type:'solid',pt:0.5,color:LINE},autoPage:false,margin:0.03});};
+  const ch=(s,labels,values,o)=>{const pairs=[];
+   labels.forEach((l,i)=>{if((+values[i]||0)>0)pairs.push({l:String(l),v:+values[i]||0});});
+   if(!pairs.length){note(s,'Nothing filed in this selection.',{x:o.x,y:o.y+0.6,w:o.w});return;}
+   s.addChart(p.ChartType.bar,[{name:o.name||'Records',labels:pairs.map(x=>x.l),values:pairs.map(x=>x.v)}],
+    Object.assign({x:o.x,y:o.y,w:o.w,h:o.h,barDir:'bar',chartColors:o.cols||[PLUM],showTitle:false,showLegend:false,showValue:true,
+     dataLabelFontSize:8.5,dataLabelColor:INK,dataLabelFormatCode:o.fmt||'#,##0',dataLabelPosition:'outEnd',
+     catAxisLabelFontSize:8.5,catAxisLabelFontFace:F,catAxisLabelColor:INK,catAxisOrientation:'maxMin',catAxisLabelWrap:true,
+     valAxisLabelFontSize:7.5,valAxisLabelColor:GRY,catAxisLineShow:true,valAxisLineShow:false,
+     valGridLine:{color:'EFEAF5',size:0.5},catGridLine:{style:'none'},barGapWidthPct:o.gap==null?42:o.gap,valAxisMinVal:0},
+     o.max==null?{}:{valAxisMaxVal:o.max}));};
+  const UN=DS.map(x=>x.unres||0),MX=Math.max(1,UN.reduce((a,v)=>Math.max(a,v),0));
+  const BR=[Math.max(1,Math.round(MX*0.6)),Math.max(1,Math.round(MX*0.3)),Math.max(1,Math.round(MX*0.12))];
+  const band=v=>!v?0:(v>BR[0]?3:(v>BR[1]?2:(v>BR[2]?1:0)));
+  const RB=['EFE9F5','D3C2E4','A987C4','6E4E93'];
+  const TU=DS.slice().sort((a,b)=>(b.unres||0)-(a.unres||0));
+  const BCNT=[0,0,0,0,0];DS.forEach(x=>BCNT[band(x.unres)]++);
+  const FILLS={};Object.keys(LBLP||{}).forEach(k=>{FILLS[k]='#eef2f7';});
+  DS.forEach(x=>{if(LBLP&&LBLP[x.d]){FILLS[x.d]='#'+RB[band(x.unres)];}});
+  const unres=S.n-S.resolved,rOK=RC.cN>0;
+  const topW=A.reasonLabels[A.reasons.indexOf(Math.max.apply(null,A.reasons))]||'—';
+  const LBL=['0 – '+BR[2],(BR[2]+1)+' – '+BR[1],(BR[1]+1)+' – '+BR[0],(BR[0]+1)+' and above'];
+  // 1 cover
+  {const s=p.addSlide();pg++;
+   s.addShape(p.ShapeType.rect,{x:0,y:0,w:13.333,h:7.5,fill:{color:PLUM},line:{color:PLUM}});
+   s.addShape(p.ShapeType.rect,{x:0,y:0,w:0.13,h:7.5,fill:{color:'FFD98E'},line:{color:'FFD98E'}});
+   s.addShape(p.ShapeType.rect,{x:6.9,y:0,w:6.433,h:7.5,fill:{color:DK},line:{color:DK}});
+   s.addText('KP POLIO ERADICATION · EOC DATA & REPORTING',{x:0.85,y:1.15,w:5.7,h:0.3,fontFace:F,fontSize:10.5,bold:true,color:'D9C7EE'});
+   s.addText('Boycotts & access barriers',{x:0.85,y:1.62,w:5.85,h:1.5,fontFace:F,fontSize:40,bold:true,color:'FFFFFF',lineSpacingMultiple:0.95});
+   s.addText('SBC follow-up pack — '+CAM.label,{x:0.85,y:3.16,w:5.8,h:0.42,fontFace:F,fontSize:17,color:'F1EAF9'});
+   s.addShape(p.ShapeType.line,{x:0.85,y:3.78,w:5.2,h:0,line:{color:'8E72AE',width:1.25}});
+   s.addText([{text:'Scope  ',options:{bold:true,color:'CBB7E4'}},{text:A.scopeText,options:{color:'FFFFFF',breakLine:true}},
+    {text:'Register read  ',options:{bold:true,color:'CBB7E4'}},{text:A.readLbl+' PKT · '+A.campaignCount+' campaign tabs, '+A.yearRange,options:{color:'FFFFFF',breakLine:true}},
+    {text:'Refusal registers  ',options:{bold:true,color:'CBB7E4'}},{text:(rOK?(A.refusal.label+' · '+fx(RC.cN)+' cluster rows and '+fx(RC.pN)+' still-refusal PMC rows, read '+A.rreadLbl):('no '+CAM.label+' tab — the registers cover '+((A.refCamps||[]).length?A.refCamps.map(c=>c.label).join(', '):'no other round'))),options:{color:'FFFFFF'}}],
+    {x:0.85,y:4.02,w:5.6,h:1.7,fontFace:F,fontSize:11.5,valign:'top',paraSpaceAfter:9,lineSpacingMultiple:1.06});
+   s.addText('Each record is a barrier report filed by a team — not a child, and not a measure of SBC impact.',
+    {x:0.85,y:6.2,w:5.6,h:0.72,fontFace:F,fontSize:10,italic:true,color:'CBB7E4',valign:'top'});
+   [[fx(S.n),'barrier records in view',fx(S.d)+' reporting districts · '+fx(S.uc)+' coded UCs'],
+    [fx(S.open),'not resolved',fx(S.partial)+' partially resolved · '+fx(S.unknown)+' status unknown'],
+    [fx(S.missed.v),'still missed — known sum',S.missed.n+'/'+S.n+' records filed a figure']].forEach((k,i)=>{
+    const y=1.45+i*1.62;
+    s.addShape(p.ShapeType.rect,{x:7.5,y:y,w:5.1,h:1.34,fill:{color:'4A3770'},line:{color:'6B558D',width:0.75}});
+    s.addShape(p.ShapeType.rect,{x:7.5,y:y,w:0.07,h:1.34,fill:{color:'FFD98E'},line:{color:'FFD98E'}});
+    s.addText(String(k[0]),{x:7.75,y:y+0.13,w:4.7,h:0.6,fontFace:F,fontSize:28,bold:true,color:'FFFFFF'});
+    s.addText(String(k[1]).toUpperCase(),{x:7.75,y:y+0.72,w:4.7,h:0.28,fontFace:F,fontSize:9.5,bold:true,color:'E4D7F3'});
+    s.addText(String(k[2]),{x:7.75,y:y+1.0,w:4.7,h:0.28,fontFace:F,fontSize:8.5,color:'B9A2D0',fit:'shrink'});});
+   s.addText('Aggregates and geographic records only — no names, CNICs, phone numbers, addresses or narrative fields.',
+    {x:7.5,y:6.4,w:5.2,h:0.6,fontFace:F,fontSize:8.5,color:'B9A2D0',valign:'top'});}
+  // 2 headline
+  {const s=hdSlide(CAM.label+' — what the register says',A.scopeText+' · register read '+A.readLbl+' · '+fx(S.d)+' reporting districts, '+fx(S.uc)+' coded UCs');
+   card(s,0.5,1.30,3.99,1.5,'Barrier records in view',fx(S.n),DS.length+' reporting districts carry a record');
+   card(s,4.66,1.30,3.99,1.5,'Not resolved',fx(S.open),pc(S.open,S.n)+' of records in view',RED);
+   card(s,8.83,1.30,3.99,1.5,'Partially resolved',fx(S.partial),pc(S.partial,S.n)+' of records · follow-up was incomplete',AMB);
+   card(s,0.5,2.92,3.99,1.5,'Resolved',fx(S.resolved),pc(S.resolved,S.n)+' of records · status alone does not confirm vaccination',GRN);
+   card(s,4.66,2.92,3.99,1.5,'Still missed — known sum',fx(S.missed.v),S.missed.n+'/'+S.n+' records filed a final still-missed figure');
+   card(s,8.83,2.92,3.99,1.5,'Vaccinated — reported sum',fx(S.covered.v),S.covered.n+'/'+S.n+' records filed an outcome',BLU);
+   sect(s,'How to read this slide',4.62);
+   bl(s,[A.quality,
+    'A record is one barrier report, so '+fx(S.n)+' records are not '+fx(S.n)+' children — the same UC can appear again in a later report, and repeats are kept because each was filed separately.',
+    'A blank number means the field was not filed, not zero: '+(S.n-S.covered.n)+' records carry no vaccinated figure and '+(S.n-S.missed.n)+' no still-missed figure.',
+    'Resolution is the status of the barrier. '+A.outcome.resNoOut+' records marked Resolved have no vaccination outcome recorded.',
+    'The refusal clusters later in this pack come from a second register with their own denominators; the two sets are never added together.'],
+    {x:0.5,y:5.05,w:12.33,h:1.8,fs:10.5});}
+  // 3 barrier mix
+  {const s=hdSlide('What stopped the teams','Barrier type recorded on each report · '+CAM.label+' · '+A.scopeText);
+   [[fx(S.n),'Records in view',DS.length+' reporting districts',PLUM],
+    [topW,'Most-recorded barrier',fx(Math.max.apply(null,A.reasons))+' records',PL2],
+    [fx(unres),'Unresolved records',fx(S.open)+' not resolved · '+fx(S.partial)+' partial',RED],
+    [fx(S.missed.v),'Still missed (known)',S.missed.n+'/'+S.n+' records filed',AMB],
+    [fx(A.blankWhy),'No barrier type',A.blankWhy?'left blank in the source':'every record carries a type',A.blankWhy?MUT:GRN]].forEach((k,i)=>
+    card(s,0.5+i*2.4825,1.28,2.4,1.42,k[1],k[0],k[2],k[3]));
+   hd(s,'Barrier mix — records by type',0.5,2.95,5.7);
+   ch(s,A.reasonLabels,A.reasons,{x:0.5,y:3.32,w:5.45,h:2.75,cols:A.colors.bar,name:'Records'});
+   hd(s,'Districts by barrier type — '+Math.min(8,DS.length)+' of '+DS.length+', most still-missed first',6.35,2.95,6.48);
+   tb(s,['District','Boycott','Security','HR','Other','Unclass.','Records'],
+    DS.slice(0,8).map(x=>[x.dn].concat(x.whyN.map(v=>v)).concat([{t:fx(x.n),b:true}])),
+    {x:6.35,y:3.32,w:6.48,colW:[2.03,0.82,0.82,0.66,0.72,0.79,0.64],fs:8.4,rh:0.32,hh:0.42,
+     empty:'No district rows in this selection.'});
+   note(s,'Bars are barrier reports, not children, and one report can cover a household group. Security and HR barriers route to operations rather than communication counselling, and are not automatically SBC failures. Blank barrier fields stay blank: '+(A.blankWhy?(A.blankWhy+' record'+(A.blankWhy===1?'':'s')+' in view carry no type recorded.'):'every record in view carries a barrier type'),
+    {x:0.5,y:6.28,w:12.33,h:0.62,fs:8.8});}
+  // 4 resolution vs outcome
+  {const s=hdSlide('Resolved is not vaccinated','Resolution status read against the vaccination figures filed on the same record · '+A.scopeText);
+   [[fx(S.resolved),'Status = Resolved',pc(S.resolved,S.n)+' of records',GRN],
+    [fx(A.outcome.resNoOut),'Resolved, outcome blank','no vaccination figure filed',RED],
+    [fx(A.outcome.both),'Both outcome fields','vaccinated and still missed filed',BLU],
+    [fx(A.outcome.neither),'Neither outcome field','nothing filed on either column',MUT]].forEach((k,i)=>
+    card(s,0.5+i*3.11,1.28,2.97,1.42,k[1],k[0],k[2],k[3]));
+   hd(s,'Resolution states — records',0.5,2.95,5.7);
+   ch(s,A.statuses,A.statusesN,{x:0.5,y:3.32,w:5.45,h:2.95,cols:A.colors.st,name:'Records'});
+   hd(s,'Records by resolution state',6.35,2.95,6.48);
+   tb(s,['Resolution','Records','Share of view'],
+    [['Not resolved',fx(S.open),pc(S.open,S.n)],['Partially resolved',fx(S.partial),pc(S.partial,S.n)],
+     ['Resolved',fx(S.resolved),pc(S.resolved,S.n)],['Unknown',fx(S.unknown),pc(S.unknown,S.n)]],
+    {x:6.35,y:3.28,w:6.48,colW:[2.6,1.94,1.94],fs:8.6,rh:0.29,hh:0.32});
+   hd(s,'What the outcome columns hold',6.35,4.88,6.48);
+   tb(s,['Outcome columns','Records','Share of view'],
+    [['Vaccinated figure filed',fx(A.outcome.cov),pc(A.outcome.cov,S.n)],
+     ['Still-missed figure filed',fx(A.outcome.miss),pc(A.outcome.miss,S.n)],
+     ['Both filed',fx(A.outcome.both),pc(A.outcome.both,S.n)],
+     ['Neither filed',fx(A.outcome.neither),pc(A.outcome.neither,S.n)]],
+    {x:6.35,y:5.21,w:6.48,colW:[2.6,1.94,1.94],fs:8.6,rh:0.29,hh:0.32});
+   note(s,'A record can read Resolved and still carry no vaccination figure: '+A.outcome.resNoOut+' in this view. '+(A.outcome.neither?(A.outcome.neither+' records carry neither outcome column, so those children are unknown, not zero.'):'Every record files at least one of the two outcome columns.')+' Resolution and vaccination are read as two separate questions, never inferred from one another.',
+    {x:0.5,y:6.3,w:5.45,h:0.62,fs:8.6});}
+  // 5 map
+  {const s=hdSlide('Where the unresolved records sit','District shading counts barrier reports whose status is not Resolved · '+CAM.label);
+   let drew=false;
+   try{const url=await mapPng({fills:FILLS,noLegend:true,labels:true});
+    s.addImage({data:url.replace(/^data:/,''),x:0.5,y:1.25,h:5.65,w:5.65*((Math.round(1290*418/588)+60)/1350)});drew=true;}
+   catch(e){note(s,'The district map could not be drawn in this browser; the table on the right carries the same figures.',{x:0.5,y:3,w:5.6,fs:11});}
+   s.addText('Unresolved records per district',{x:6.6,y:1.3,w:6.2,h:0.28,fontFace:F,fontSize:11,bold:true,color:DK});
+   LBL.forEach((L,i)=>{const y=1.66+i*0.27;
+    s.addShape(p.ShapeType.rect,{x:6.6,y:y,w:0.26,h:0.22,fill:{color:'#'+RB[i]},line:{color:'C9C2D6',width:0.5}});
+    s.addText(L+'  ('+BCNT[i+1]+' district'+(BCNT[i+1]===1?'':'s')+')',{x:6.95,y:y-0.03,w:5.85,h:0.28,fontFace:F,fontSize:9,color:INK,valign:'middle'});});
+   s.addShape(p.ShapeType.rect,{x:6.6,y:2.74,w:0.26,h:0.22,fill:{color:'eef2f7'},line:{color:'C9C2D6',width:0.5}});
+   s.addText('No barrier record in this selection  ('+BCNT[0]+' district'+(BCNT[0]===1?'':'s')+')',{x:6.95,y:2.71,w:5.85,h:0.28,fontFace:F,fontSize:9,color:INK,valign:'middle'});
+   hd(s,'Heaviest unresolved load',6.6,3.16,6.2);
+   tb(s,['District','Unresolved','Not resolved','% not resolved','Still missed'],
+    TU.slice(0,7).map(x=>[x.dn,fx(x.unres),fx(x.open),pc(x.open,x.n),fx(x.missed.v)]),
+    {x:6.6,y:3.5,w:6.23,colW:[2.15,1.06,1.06,1.0,0.96],fs:8.2,rh:0.29,hh:0.42,rag:[3]});
+   note(s,'Shading counts reports, not children; one district can file several reports on the same UC. Bands are cut from the maximum in this view ('+fx(MX)+' unresolved records'+(TU[0]?(' in '+TU[0].dn):'')+'). '
+    +(A.unmapped.length
+      ?(A.unmapped.join(', ')+(A.unmapped.length===1?' has':' have')+' records but no shape on the KP district layer, so '+(A.unmapped.length===1?'it is':'they are')+' counted in the totals and never shaded. ')
+      :(S.unmatchedD
+        ?('Only '+S.unmatchedD+' record'+(S.unmatchedD===1?'':'s')+' in view carry an unmatched district label. ')
+        :'Every reporting district has a shape. '))
+    +'Colour is read on the % not resolved column: '+pc(unres,S.n)+' of records in view are unresolved.',
+    {x:6.6,y:6.05,w:6.23,h:0.85,fs:8.2});}
+  // 6 district follow-up
+  {const s=hdSlide('District follow-up list','Ordered by children still missed as reported, then by unresolved records · '+CAM.label);
+   const yEnd=tb(s,['District','Records','Coded UCs','Unresolved','Unresolved share','Still missed','Vaccinated'],
+    DS.slice(0,12).map(x=>[{t:x.dn},fx(x.n),fx(x.uc),fx(x.unres),{t:pc(x.unres,x.n),r:x.n?x.unres/x.n*100:null},fx(x.missed.v),fx(x.covered.v)]),
+    {x:0.5,y:1.3,w:12.33,colW:[3.5,1.25,1.35,1.45,1.75,1.5,1.53],fs:9,rh:0.33,hh:0.34,rag:[4]});
+   trow(s,['Selected view total — '+clip(A.scopeText,40),fx(S.n),fx(S.uc),fx(unres),pc(unres,S.n),fx(S.missed.v),fx(S.covered.v)],
+    {head:['Scope','Records','Coded UCs','Unresolved','Unresolved share','Still missed','Vaccinated'],
+     x:0.5,y:(yEnd||5.9)+0.12,w:12.33,colW:[3.5,1.25,1.35,1.45,1.75,1.5,1.53],fs:8.4});
+   note(s,'The total row is the roll-up of the '+DS.length+' reporting districts inside this selection, not the province. Still missed and Vaccinated sum only what districts filed: '+S.missed.n+' of '+S.n+' records carry a still-missed figure and '+S.covered.n+' a vaccination figure, so a blank is unknown rather than zero. Unresolved share = reports not marked Resolved, over the district\'s own records.',
+    {x:0.5,y:6.4,w:12.33,h:0.5,fs:8.6});}
+  // 7 register extract
+  {const s=hdSlide('Register extract — heaviest records','Top '+A.register.length+' of '+fx(S.n)+' records by children still missed, then still missed after NA and refusal · '+CAM.label);
+   tb(s,['District','Tehsil','UC','UC code','Barrier','Resolution',A.targetLabel,'Vacc.','Missed','After N/R'],
+    A.register.map(r=>[r.dn,clip(r.t,16),clip(r.u,22),r.c||'—',r.why,r.st,fx(r.tg),fx(r.cov),fx(r.miss),fx(r.pm)]),
+    {x:0.5,y:1.3,w:12.33,colW:[1.35,1.2,1.85,0.95,0.95,1.2,0.85,0.95,0.95,1.08],fs:7.8,rh:0.355,hh:0.36,left:true,
+     empty:'No records in this selection.'});
+   note(s,'Columns are copied from the register exactly as filed. "After N/R" is the reported still-missed count after children not available and refusals were taken out. '
+    +A.targetLabel+' is the target column as reported on this tab. No name, CNIC, phone number, address or narrative field is extracted, so a row identifies a union council, never a child. '
+    +(S.uncoded?('Those '+S.uncoded+' record'+(S.uncoded===1?'':'s')+' in view '+(S.uncoded===1?'has':'have')+' no valid UC code and cannot be traced to a UC.'):'Every record in view carries a UC code.'),
+    {x:0.5,y:6.05,w:12.33,h:0.85,fs:8.4});}
+  // 8 refusal registers
+  {const s=hdSlide('Refusal clusters and still-refusal PMCs',rOK?('Second source: '+A.refusal.label+' · '+fx(RC.cN)+' cluster rows and '+fx(RC.pN)+' PMC rows · read '+A.rreadLbl+' PKT')
+    :('No refusal tab for '+CAM.label+' · the imported registers cover '+((A.refCamps||[]).length?A.refCamps.map(c=>c.label).join(', '):'no round at all')));
+   if(!rOK){
+    bl(s,A.warn.length?A.warn:['The refusal workbook has no tab for '+CAM.label+'.'],{x:0.5,y:1.4,w:12.33,h:1.5,fs:11.5});
+    note(s,'The refusal registers hold '+A.refCamps.map(c=>c.label+' ('+fx(c.clusterRows)+' cluster rows, '+fx(c.pmcRows)+' PMC rows)').join('; ')+'.'
+     +(A.warn.length?' Each register is a separate workbook: cluster rows count team reports, PMC rows count union councils, and neither is added to the barrier record counts on the earlier pages.':' A campaign missing from that list was not reported to this workbook; it is not evidence that no refusal took place.'),
+     {x:0.5,y:3.35,w:12.33,h:0.8,fs:9.5});
+    hd(s,'Boycott records from the barrier register — same campaign',0.5,4.4,8);
+    tb(s,['District','Boycott records','Unresolved','Still missed'],
+     DS.slice(0,6).map(x=>[x.dn,fx(x.whyN[0]),fx(x.unres),fx(x.missed.v)]),
+     {x:0.5,y:4.74,w:12.33,colW:[4.33,2.7,2.6,2.7],fs:9,rh:0.3,hh:0.32});
+   }else{
+    [[fx(RC.cN),'Refusal cluster rows',fx(RC.cD)+' districts · '+fx(RC.cSrc.v)+' team reports folded in'],
+     [fx(RC.repC.v),'Clusters reported',RC.repC.n+'/'+RC.cN+' rows filed a figure'],
+     [fx(RC.covC.v),'Clusters covered',RC.covC.n+'/'+RC.cN+' rows filed · '+(RC.covC.n?pc(RC.covC.v,RC.repC.v)+' of reported':'none of these rows files one')],
+     [fx(RC.repCh.v),'Children in clusters',fx(RC.covCh.v)+' covered · '+pc(RC.covCh.v,RC.repCh.v)+' of reported'],
+     [fx(RC.still.v),'PMCs still refusal',fx(RC.pN)+' coded-UC rows in '+fx(RC.pD)+' districts'],
+     [fx(RC.pcov.v),'PMCs covered',RC.pcov.n+'/'+RC.pN+' rows filed · '+(RC.pcov.n?pc(RC.pcov.v,RC.still.v)+' of still-refusal':'none of these rows files one')]].forEach((k,i)=>
+     card(s,0.5+i*2.08,1.28,1.93,1.42,k[1],k[0],k[2],i===4?RED:(i===5?GRN:PLUM)));
+    hd(s,'District roll-up — '+Math.min(7,RD.length)+' of '+RD.length+', most still-refusal PMCs first',0.5,2.9,6.03);
+    tb(s,['District','Rows','Clusters reported','Clusters covered','PMCs still refusal','PMCs covered'],
+     RD.slice(0,7).map(x=>[x.dn,fx(x.cN),fx(x.repC.v),fx(x.covC.v),fx(x.still.v),fx(x.pcov.v)]),
+     {x:0.5,y:3.24,w:6.03,colW:[1.45,0.7,1.02,1.02,1.06,0.78],fs:7.6,rh:0.3,hh:0.48});
+    hd(s,'Heaviest cluster rows — top '+CL.length,6.35,2.9,6.48);
+    tb(s,['District','Tehsil','UC code','Clusters rep.','Clusters cov.','Children rep.','Children cov.'],
+     CL.map(x=>[x.dn,clip(x.t,14),x.c,fx(x.repC),x.covC==null?'—':(x.flag?fx(x.covC)+' ▲':fx(x.covC)),fx(x.repCh),fx(x.covCh)]),
+     {x:6.35,y:3.24,w:6.48,colW:[1.2,1.02,0.86,0.86,0.9,0.82,0.82],fs:7.6,rh:0.3,hh:0.48,left:true});
+    note(s,(A.warn.length?A.warn[0]+' ':'')
+     +(RC.excC?RC.excC+' cluster row'+(RC.excC===1?'':'s')+' file more covered clusters than they report; those rows carry ▲ and are published as filed, never capped, because the register is the record. ':'')
+     +(PM.length?('Heaviest still-refusal PMCs: '+PM.slice(0,4).map(x=>x.dn+' '+fx(x.still)+' ('+fx(x.cov)+' covered)').join(', ')+'.'):'')
+     +' A cluster row folds every team-level report filed for that UC, so rows are not unique clusters and not children; both registers keep their own denominators and are never added to the barrier record count above.',
+     {x:0.5,y:5.9,w:12.33,h:0.95,fs:8.4});}
+   }
+  // 9 campaign history
+  {const s=hdSlide('Campaign history — records, not children',
+    (A.years.length?('Barrier reports across '+A.years.map(y=>y.y).join(', ')):'No campaign tabs')+' · '+A.campaignCount+' tabs imported · '+A.scopeText);
+   hd(s,'Newest '+Math.min(12,A.hist.length)+' imported tabs',0.5,1.28,6.6);
+   tb(s,['Campaign tab','Districts','Records','Coded UCs','Unresolved','Still missed'],
+    A.hist.slice(0,12).map(h=>[clip(h.label,24),fx(h.d),fx(h.n),fx(h.uc),fx(h.open+h.partial),fx(h.missed.v)]),
+    {x:0.5,y:1.62,w:6.6,colW:[2.05,0.85,0.8,0.75,1.0,1.15],fs:8.2,rh:0.32,hh:0.34,left:true});
+   hd(s,'Barrier reports by year',7.35,1.28,5.45);
+   ch(s,A.years.map(y=>y.y),A.years.map(y=>y.n),{x:7.35,y:1.62,w:5.45,h:2.05,cols:[PL2],name:'Records'});
+   hd(s,'Unresolved reports by year',7.35,3.85,5.45);
+   ch(s,A.years.map(y=>y.y),A.years.map(y=>y.unres),{x:7.35,y:4.19,w:5.45,h:2.05,cols:[RED],name:'Unresolved'});
+   note(s,(A.notes&&A.notes[0]?A.notes[0]+' ':'')
+    +'Year totals add reports, so a UC that filed in two campaigns counts twice: '+fx(A.years.reduce((a,y)=>a+y.n,0))+' reports in view ('
+    +A.years.map(y=>y.y+' '+fx(y.n)).join(', ')+'). Reporting depth changes between tabs — a thinner tab can mean fewer areas reported rather than fewer barriers — so compare shares, not totals, when reading a trend.',
+    {x:0.5,y:5.9,w:6.6,h:1.0,fs:8.2});}
+  // 10 sources, definitions, next steps
+  {const s=hdSlide('Sources, definitions and next steps','Read these with the slide they support · '+A.scopeText);
+   hd(s,'Where these figures come from',0.5,1.26,6.35);
+   bl(s,['Barrier register: the owner-shared SBC workbook, tab "'+CAM.tab+'" — '+fx(CAM.rows)+' imported rows, read '+A.readLbl+' PKT. This deck is a snapshot of that import, not a live connection.',
+    'Refusal registers: the owner-shared refusal cluster and PMC workbook — two tabs (refusal clusters by campaign × UC × team, still-refusal PMCs by campaign × UC), read '+A.rreadLbl+' PKT'
+     +(A.refusal&&A.refusal.id?(' · '+fx(A.refusal.clusterRows)+' cluster rows and '+fx(A.refusal.pmcRows)+' PMC rows for '+A.refusal.label):('; no tab for '+CAM.label))+' · '+fx(A.rstats.cSrc.v)+' and '+fx(A.rstats.pSrc.v)+' team-level reports folded into those rows.',
+    'Fields kept: campaign, district, tehsil, UC, UC code, barrier, resolution, target, vaccinated, still missed, households, areas, teams, campaign day, still NA, still refusal, boycott ID. Names, CNICs, phone numbers, addresses and narrative columns are never extracted; the AIC and team name columns of the refusal tabs are dropped in favour of a report count.',
+    'Grain: one row = one barrier report in the register, or one campaign × coded UC in the refusal registers. Children are never deduplicated across rows, tabs or campaigns.'],
+    {x:0.5,y:1.6,w:6.35,h:3.1,fs:8.8});
+   hd(s,'Definitions used on every slide',0.5,4.86,6.35);
+   bl(s,['Unresolved = records not marked Resolved (not resolved + partially resolved + status unknown). Still missed = the register\'s own final still-missed column, summed only where filed.',
+    'This register is a boycott and access-barrier log. It is not an SBC impact measurement: nothing here scores communication quality or proves why a child was missed.'],
+    {x:0.5,y:5.2,w:6.35,h:1.6,fs:8.8});
+   hd(s,'Next steps the figures support',6.95,1.26,5.88);
+   bl(s,[TU.length?('1. Work the unresolved load first: '+TU.slice(0,3).map(x=>x.dn+' ('+fx(x.unres)+' unresolved of '+fx(x.n)+')').join(', ')+' carry the most in this view.'):'',
+    A.outcome.resNoOut?('2. Close the outcome gap on resolved records: '+A.outcome.resNoOut+' read Resolved with no vaccination figure. Verify those children independently before the next round.'):'',
+    (S.n-S.covered.n)>0?('3. Backfill what was never filed: '+(S.n-S.covered.n)+' records have no vaccination outcome and '+(S.n-S.missed.n)+' no still-missed count.'):'',
+    (S.uncoded||S.unmatchedD)?('4. Fix what cannot be assigned: '+S.uncoded+' record'+(S.uncoded===1?'':'s')+' without a valid UC code'+(S.unmatchedD?(' and '+S.unmatchedD+' with an unmatched district label'):'')+'.'):'',
+    rOK&&RC.excC?('5. Reconcile the refusal register with the campaign return: '+RC.excC+' cluster rows file more covered clusters than they report.'):'',
+    '6. Route security and HR barriers to operations: '+fx(A.reasons[1]+A.reasons[2])+' records in view are of that kind, and communication follow-up alone will not close them.']
+    .filter(Boolean),{x:6.95,y:1.6,w:5.88,h:4.35,fs:9.2,gap:8});
+   note(s,(A.flags&&A.flags.covered_exceeds_reported_target?('The import audit flags '+A.flags.covered_exceeds_reported_target+' record'+(A.flags.covered_exceeds_reported_target===1?'':'s')+' on this tab where the vaccinated column exceeds the reported target; the figures are shown as filed, never capped. '):'')
+    +'December-2026 targets are under-5 everywhere except Peshawar and Khyber, which run the extended 0–10 band; the register keeps its own target column and this deck does not switch it to the campaign denominator.',
+    {x:6.95,y:6.05,w:5.88,h:0.85,fs:8.2});}
+  // 11 thank you
+  {const s=p.addSlide();pg++;
+   s.addShape(p.ShapeType.rect,{x:0,y:0,w:13.333,h:7.5,fill:{color:DK},line:{color:DK}});
+   s.addShape(p.ShapeType.rect,{x:0,y:0,w:0.13,h:7.5,fill:{color:'FFD98E'},line:{color:'FFD98E'}});
+   s.addShape(p.ShapeType.rect,{x:0,y:5.55,w:13.333,h:1.95,fill:{color:PLUM},line:{color:PLUM}});
+   s.addText('Thank you',{x:0.85,y:2.0,w:11.6,h:1.2,fontFace:F,fontSize:48,bold:true,color:'FFFFFF'});
+   s.addText('Boycotts & access barriers — '+CAM.label+' · '+A.scopeText,{x:0.85,y:3.32,w:11.6,h:0.42,fontFace:F,fontSize:16,color:'E4D7F3'});
+   s.addShape(p.ShapeType.line,{x:0.85,y:3.98,w:6.2,h:0,line:{color:'8E72AE',width:1.25}});
+   s.addText('Barrier register read '+A.readLbl+' PKT · refusal registers read '+A.rreadLbl+' PKT · '+A.campaignCount+' campaign tabs, '+A.yearRange,
+    {x:0.85,y:4.16,w:11.6,h:0.34,fontFace:F,fontSize:11,color:'CBB7E4'});
+   s.addText('Figures are reproduced as filed in the owner-shared registers. Resolution and vaccination are read separately, and no child, household, team or official is named anywhere in this pack.',
+    {x:0.85,y:5.9,w:7.4,h:1.0,fontFace:F,fontSize:10.5,color:'E4D7F3',valign:'top',lineSpacingMultiple:1.12});
+   s.addText('KP Polio & Synergy Dashboard\nEOC Khyber Pakhtunkhwa',{x:8.6,y:6.05,w:4.1,h:0.9,fontFace:F,fontSize:11,bold:true,color:'FFFFFF',align:'right',valign:'top',lineSpacingMultiple:1.2});}
+  await p.writeFile({fileName:file});
+  toast('SBC presentation downloaded — 11 slides');
+ }catch(e){console.error('SBC deck',e);toast('Could not create the SBC presentation. Please try again.');}
+ finally{b.disabled=false;}}
 function fillCampaigns(){const avail=campaigns.filter(c=>!state.year||String(c.year)===state.year);if(!avail.some(c=>c.id===state.cp))state.cp=avail[0].id;$('sbcCampaign').innerHTML=avail.map(c=>'<option value="'+E(c.id)+'">'+E(c.label)+'</option>').join('');$('sbcCampaign').value=state.cp;}
 $('sbcYear').innerHTML='<option value="">All imported years</option>'+[...new Set(campaigns.map(c=>c.year))].map(y=>'<option>'+y+'</option>').join('');fillCampaigns();
 $('sbcYear').onchange=e=>{state.year=e.target.value;clearGeo();fillCampaigns();renderSBC();};$('sbcCampaign').onchange=e=>{state.cp=e.target.value;clearGeo();renderSBC();};$('sbcReason').onchange=e=>{state.why=e.target.value;renderSBC();};$('sbcStatus').onchange=e=>{state.status=e.target.value;renderSBC();};$('sbcSearch').oninput=e=>{state.q=e.target.value.trim();renderSBC();};for(const [k,id] of [['div','sbcDiv'],['dist','sbcDist'],['teh','sbcTeh'],['uc','sbcUC']])$(id).onclick=e=>{e.stopPropagation();pick(k,$(id));};
@@ -30482,6 +30953,86 @@ $('sbcReset').onclick=()=>{clearGeo();state.year='';state.cp=campaigns[0].id;sta
 $('sbcRefusalCSV').onclick=()=>csvRaw(rstem()+'-refusal-registers.csv',RH,rrows());
 $('sbcRefusalExcel').onclick=async()=>{const b=$('sbcRefusalExcel');b.disabled=true;try{await xlWrite(rstem()+'-refusal-registers.xlsx',rsheets(),false);toast('Refusal workbook downloaded');}catch(e){console.error('REFC workbook',e);toast('Excel could not load; use the refusal CSV for the same selected rows.');}finally{b.disabled=false;}};
 $('sbcPrint').onclick=()=>{const rs=scoped();brief(rs,stats(rs),districts(rs));document.body.classList.add('sbc-print');const printStyle=document.createElement('style');printStyle.media='print';printStyle.textContent='@page{size:A4 landscape;margin:9mm}';document.body.appendChild(printStyle);const done=()=>{document.body.classList.remove('sbc-print');printStyle.remove();window.removeEventListener('afterprint',done);};window.addEventListener('afterprint',done);try{window.print();}catch(e){done();toast('Use the one-page brief view to print this report.');}};
+const SBAR=['Boycott','Security','HR','Other','Unclassified'];
+const SST=['Not resolved','Partially resolved','Resolved','Unknown'];
+const SBARC=['6B558D','B96542','B28B27','548893','94A3B8'];
+const SSTC=['B85656','C6962F','3B8876','94A3B8'];
+const SBMON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const SBDN=d=>{const L=(typeof LBLP==='object'&&LBLP)?LBLP[d]:null;return L&&L[3]&&L[3].length?L[3].join(' '):String(d==null||d===''?'—':d);};
+function sbcDts(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||''));if(!m)return String(s||'—');
+ return m[3]+'-'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+'-'+m[1];}
+function sbcMatch(q){const s=norm(q==null?'':String(q));if(!s)return null;
+ const ex=campaigns.filter(c=>norm(c.label)===s||norm(c.tab||'')===s||norm(c.id)===s)[0];if(ex)return ex.id;
+ let mm=-1;SBMON.forEach((m,i)=>{if(mm<0&&s.indexOf(m)>=0)mm=i;});
+ let y=(s.match(/20\d\d/)||[])[0];if(!y){const g=s.match(/\d\d/g)||[];if(g.length)y='20'+g[g.length-1];}
+ if(y&&mm>=0){const c=campaigns.filter(c=>String(c.year)===y&&c.month===mm+1)[0];if(c)return c.id;}
+ return null;}
+function sbcFlags(c){const o={};((c&&c.notes)||[]).forEach(n=>{const m=/^([a-z_][a-z0-9_.]*)=(\d+)$/i.exec(String(n));if(m)o[m[1]]=+m[2];});return o;}
+const sbcNum=(r,k)=>r[k]==null?-1:+r[k];
+function tLblOf(camp){return ((camp&&camp.notes)||[]).some(n=>String(n).indexOf('target is the source initial')===0)?'Initial under-5 missed':'Under-5 target';}
+function sbcAgg(o){o=o||{};const live=!!o.live;
+ const refCamps=REFC.campaigns.map(c=>({id:c.id,label:c.label,clusterRows:c.clusterRows,pmcRows:c.pmcRows}));
+ const out={found:false,query:String(o.campaign||o.match||''),refCamps:refCamps,bar:SBAR.slice(),statuses:SST.slice(),
+  colors:{bar:SBARC.slice(),st:SSTC.slice()},read:SBC.read,readLbl:sbcDts(SBC.read),rread:REFC.read,rreadLbl:sbcDts(REFC.read),
+  rsrc:REFC.src,campaignCount:campaigns.length,notes:(SBC.notes||[]).slice(),unmapped:[],
+  yearRange:(function(){const ys=campaigns.map(c=>String(c.year)).sort();return ys.length?(ys.length===1?ys[0]:(ys[0]+'–'+ys[ys.length-1])):'—';})()};
+ const cid=live?state.cp:(o.campaign||sbcMatch(o.match));
+ const camp=campaigns.filter(c=>c.id===cid)[0];if(!camp)return out;
+ let rs,cs,ps,scT,gok=null;
+ if(live){rs=scoped();cs=rscoped('c');ps=rscoped('p');scT=scope(true)||'All reporting areas';}
+ else{
+  const DS=new Set((o.districts||[]).map(rDist)),DV=new Set((o.divisions||[]).map(v=>norm(String(v))));
+  const hasD=DS.size>0,hasV=DV.size>0;
+  gok=r=>(!hasD||DS.has(r._d))&&(!hasV||DV.has(norm(String(r._dv))));
+  rs=rows.filter(r=>r.cp===camp.id&&gok(r));
+  cs=refcC.filter(r=>r.cp===camp.id&&gok(r));
+  ps=refcP.filter(r=>r.cp===camp.id&&gok(r));
+  scT=o.scope||'Khyber Pakhtunkhwa (all districts)';}
+ const s=stats(rs),ds=districts(rs);
+ ds.forEach(x=>{const a=rs.filter(r=>r._d===x.d);x.dn=SBDN(x.d);x.unres=x.n-x.resolved;x.openP=x.n?x.open/x.n*100:0;
+  x.whyN=SBAR.map(l=>a.filter(r=>r.why===l).length);});
+ const rc=rstats(cs,ps),rd=rdistricts(cs,ps);
+ rd.forEach(x=>x.dn=SBDN(x.d));
+ const meta=REFC.campaigns.filter(c=>c.id===camp.id)[0]||null;
+ const rmeta=meta||{label:camp.label,notes:[]};
+ const oc={both:rs.filter(r=>r.covered!=null&&r.missed!=null).length,cov:rs.filter(r=>r.covered!=null).length,
+  miss:rs.filter(r=>r.missed!=null).length,neither:rs.filter(r=>r.covered==null&&r.missed==null).length,
+  resNoOut:rs.filter(r=>r.status==='Resolved'&&r.covered==null).length,
+  openWithOut:rs.filter(r=>r.status==='Not resolved'&&r.covered!=null).length};
+ const reg=rs.slice().sort((a,b)=>(sbcNum(b,'missed')-sbcNum(a,'missed'))||(sbcNum(b,'postmissed')-sbcNum(a,'postmissed'))
+  ||(sbcNum(b,'na')-sbcNum(a,'na'))||String(a._d).localeCompare(String(b._d))).slice(0,12)
+  .map(r=>({dn:SBDN(r._d),t:r.t||'—',u:r.u||'—',c:r.c||'—',why:r.why||'—',st:r.status||'—',miss:r.missed,cov:r.covered,
+   tg:r.target,na:r.na,ref:r.ref,pm:r.postmissed,day:r.day,hh:r.hh}));
+ const cls=cs.slice().sort((a,b)=>(sbcNum(b,'repC')-sbcNum(a,'repC'))||(sbcNum(b,'repCh')-sbcNum(a,'repCh'))||String(a.c).localeCompare(String(b.c))).slice(0,8)
+  .map(r=>({dn:SBDN(r._d),t:r._t||'—',u:r._u||'—',c:r.c,repC:r.repC,covC:r.covC,repCh:r.repCh,covCh:r.covCh,src:r.src,
+   flag:r.covC!=null&&r.repC!=null&&r.covC>r.repC}));
+ const pms=ps.slice().sort((a,b)=>(sbcNum(b,'still')-sbcNum(a,'still'))||(sbcNum(b,'cov')-sbcNum(a,'cov'))||String(a.c).localeCompare(String(b.c))).slice(0,8)
+  .map(r=>({dn:SBDN(r._d),t:r._t||'—',u:r._u||'—',c:r.c,still:r.still,cov:r.cov,src:r.src}));
+ const hrows=live?scoped(true):rows.filter(gok);
+ const hcamp=live?campaigns.filter(c=>!state.year||String(c.year)===String(state.year)):campaigns;
+ const hset=new Set(hcamp.map(c=>c.id));
+ const hist=hcamp.map(c=>Object.assign({label:c.label,id:c.id,order:c.year*12+c.month},stats(hrows.filter(r=>r.cp===c.id))))
+  .sort((a,b)=>b.order-a.order||String(a.id).localeCompare(String(b.id)));
+ const yb={};
+ hrows.filter(r=>hset.has(r.cp)).forEach(r=>{const y=String(r.cp).slice(0,4);
+  const a=yb[y]||(yb[y]={y:y,n:0,open:0,partial:0,resolved:0,ds:new Set(),cps:new Set()});
+  a.n++;a.cps.add(r.cp);if(r._d)a.ds.add(r._d);
+  if(r.status==='Not resolved')a.open++;else if(r.status==='Partially resolved')a.partial++;else if(r.status==='Resolved')a.resolved++;});
+ const years=Object.keys(yb).map(k=>{const a=yb[k];
+  return {y:a.y,n:a.n,open:a.open,partial:a.partial,unres:a.open+a.partial,resolved:a.resolved,d:a.ds.size,camps:a.cps.size};})
+  .sort((a,b)=>String(a.y).localeCompare(String(b.y)));
+ const unmapped=ds.filter(x=>!(typeof LBLP==='object'&&LBLP&&LBLP[x.d])).map(x=>x.dn||x.d);
+ return Object.assign(out,{found:true,
+  campaign:{id:camp.id,label:camp.label,tab:camp.tab||String(camp.label),year:camp.year,month:camp.month,rows:camp.rows},
+  refusal:meta?{id:meta.id,label:meta.label,clusterRows:meta.clusterRows,pmcRows:meta.pmcRows,notes:(meta.notes||[]).slice()}
+   :{id:null,label:camp.label,clusterRows:0,pmcRows:0,notes:[]},
+  scopeText:scT,stats:s,districts:ds,reasons:SBAR.map(l=>rs.filter(r=>r.why===l).length),reasonLabels:SBAR.slice(),
+  statusesN:SST.map(l=>rs.filter(r=>r.status===l).length),
+  blankWhy:rs.filter(r=>!r.why).length,blankStatus:rs.filter(r=>!r.status).length,
+  outcome:oc,register:reg,rstats:rc,rdistricts:rd,clusters:cls,pmcs:pms,warn:rwarn(rmeta,rc),
+  hist:hist,years:years,targetLabel:tLblOf(camp),quality:quality(s),flags:sbcFlags(camp),live:live,unmapped:unmapped});}
+window.SBCAGG=sbcAgg;window.SBCMATCH=sbcMatch;window.SBCDN=SBDN;window.SBCBAR=SBAR;window.SBCST=SST;
+window.SBCCOL={bar:SBARC.slice(),st:SSTC.slice()};window.SBCDTS=sbcDts;
 window.renderSBC=renderSBC;
 window.SBC=SBC;
 function openSBC(){const d=typeof DSEL!=='undefined'&&DSEL?[...DSEL]:(fDist.value?[fDist.value]:[]);clearGeo();state.year='';state.cp=campaigns[0].id;state.why='';state.status='';state.q='';$('sbcYear').value='';$('sbcReason').value='';$('sbcStatus').value='';$('sbcSearch').value='';if(d.length)state.dist=new Set(d);else if(typeof DVSEL!=='undefined'&&DVSEL)state.div=new Set(DVSEL);else if(fDiv.value)state.div=new Set([fDiv.value]);fillCampaigns();state.view='overview';setTab('sbc');}

@@ -847,3 +847,122 @@ Both were right: `_verify_sync_1215.py` spans the payload in **file units** (eve
 a CRLF file), while `patch_ctran_1216.py` counts the **emitted block normalised to LF**, so the two differ by exactly
 the CR count in the block - 533. The line above now states the units instead of replacing a number that was never
 wrong, and the 16-Dec read is 46,742 / 46,209 in the same two units.
+
+## SBC at presentation level - one bridge, four decks (16-Dec-2026)
+
+The SBC section shipped on 15-Dec as a page. The owner then asked for the same material at presentation level:
+*"please check the SBC section PPTX, it is not eye catching like other sections, formatting required, we can include
+charts, graphs, maps and also title slide and thank you slide in the end. Please do check that slides from register
+also included in SBC deck and for overall presentation from dashboard or for daily analysis and post campaign
+presentation a slide or two may be included for SBC section"*, and on the follow-up *"Go build A and B and also add
+a slide for the refusal clusters in the post-campaign deck"*. Both halves are built. Nothing new was fetched for it:
+the deck path reads only the `SBC` and `REFC` consts already installed, so this round changes presentation, not
+provenance.
+
+### The bridge, not four copies of a query
+
+`window.SBCAGG=sbcAgg` (`_refresh/js/sbc_bridge.js`, 80 lines, appended inside the SBC MODULE SCRIPT) is the only
+place a barrier figure is computed. It takes `{live:true}` for the page's own filter state or
+`{match,scope,districts}` for a deck run, and returns one object: `found`, `campaign` (tab, label, period), `stats`,
+`districts`, `notes`, `hist`, the `readLbl` of the imported tab, and the refusal half (`rstats`, `clusters`,
+`pmcs`, `rdistricts`, `rreadLbl`) folded from `const REFC`. Every deck consumer reads that object; none of them
+re-aggregates `SBC.rows`. This is deliberate - four decks each doing their own roll-up is four chances for a slide
+to disagree with the page underneath it, and the owner presents from both in the same meeting.
+
+`window.SBCDECK` is that same object published by the post-campaign deck builder so its sources slide can name the
+PKT the slides were drawn from rather than a stamp typed elsewhere.
+
+### A - the standalone SBC deck (`sbcDeck`, hash `#sbc`)
+
+`_refresh/js/sbc_deck.js` (292 lines) replaces the original deck - four slides, Arial, two tables and a paragraph,
+no cover, no chart, no map, no closing slide - with 11 slides in the house style
+(plum `5B4284`, Segoe UI, `LAYOUT_WIDE`, no invented figure): cover, headline cards, barrier mix (chart plus a
+district x barrier table), *resolved is not vaccinated*, a district choropleth of unresolved records with a numeric
+band legend and an explicit unshaded-district note, the district follow-up table with a scope-total row, the register
+extract, refusal clusters and still-refusal PMCs on their own denominators - and when the selected round has no refusal
+tab, as NID Dec 2026 does not, that slide states the absence and names the rounds that are filed instead of
+borrowing another campaign's clusters - campaign history labelled *records, not
+children*, sources / definitions / next steps, thank you. The register extract slide is the owner's specific ask
+("slides from register also included"); it lists barrier rows scoped to the current selection, non-personal columns
+only, and it is a sample of the register with its row count stated, never the whole workbook.
+
+### B - SBC inside the three shared decks
+
+| Surface | Button | SBC slides | Where they land |
+| --- | --- | --- | --- |
+| Dashboard deck | `btnPPT` | 2 | slides 19-20, ahead of the recommended-actions and follow-up pair |
+| Daily analysis deck | `cdPpt` | 1 | slide 12, **before** the special approved transit teams slide |
+| Post-campaign review deck | `btnC3PPTX` (hash `#c3`) | 2 | barrier register 19, refusal clusters 20, sources 22 |
+
+`_refresh/js/sbc_host_fn.js` exposes `sbcDeckData()` and `_refresh/js/sbc_host_main.js` (67 lines) draws the
+dashboard pair; the deck's `PPT_SLIDES` list gained a *SBC boycotts & access barriers (2 slides)* entry and the
+`px17` checkbox so the section is selectable like the others (`pptCount` now counts both `px16` and `px17`).
+`_refresh/js/sbc_host_daily.js` (47 lines) scopes the daily slide to the districts actually present in that day's
+rows and `cdCampOf().l` as the campaign, and `_refresh/js/sbc_host_c3.js` (58 lines) draws the post-campaign pair for
+SNID Nov 2026 - the round that deck reviews, and its tab *is* imported (118 barrier rows, register read 15-Dec-2026),
+so both slides carry real figures. The *no imported tab for this round* branch the code carries is a fallback for a
+campaign the workbook never filed; the 16-Dec capture shows it was not taken. Each of the three surfaces also gained source rows on its own sources slide
+(none of them was previously listing the SBC workbooks) and a caveat sentence: *one barrier row is one report filed by
+a team, not one child, and neither register is added to the missed-child counts*.
+
+### How it was installed
+
+`python _refresh/patch_sbcdeck_1216.py` rebuilds the master from the pristine pre-SBC state (`_refresh/bak_1216_sbcdeck/index.html.1797391162`,
+sha1 `a411c9ec...`, 28,939,531 B, 30,772 lines) by replaying those six fragments on hard line anchors, with 11
+`rep()` string edits and 8 bottom-up inserts. It asserts every anchor text, refuses to insert once any string edit
+has changed the line count, and re-asserts 9 uniqueness guards on the output before writing. It is a one-shot builder
+for this round, not a repeatable refresh - the anchor set is valid only against that pristine file. Result: master
+**28,994,439 B**, sha1 `d867601c7d700fd0f3d03b2cb626788a1c54a1e3`, 31,323 lines / 31,322 CRLF pairs, all 10 inline
+script blocks passing `node --check`.
+
+### Two off-canvas defects the audit caught, both pre-existing
+
+Auditing this round meant measuring every slide of all four decks, which also measured slides nobody had touched.
+Two real overflows came out of it, fixed in the same pass:
+
+- Dashboard deck slide 11 (zero-dose vs polio): the right-hand note box was placed at `y:3.28+(rows+1)*0.32+0.25`
+  with `h:1.8`, so with a long district list its bottom ran past 7.5 in. Now clamped to
+  `y:Math.min(5.72,...)` with `h:1.24` - bottom 6.96, clearing the footer rule at 6.98.
+- Daily analysis deck transit-teams slide: the district table used a fixed `rowH:0.30` and, at 17 districts, its
+  last row sat on top of the highlight band. Now `rowH:Math.min(0.30,3.55/pr.length)` with `fontSize:8.4` above 12
+  rows - bottom about 6.17 against the band at 6.30.
+
+Two overlaps are reported and **not** changed: the post-campaign deck's slide 4 note box overlaps the footer band at
+the *box* level only (single-line ink ends about 6.83 inside a box drawn to 7.15) and the daily deck's last slide
+subtitle overlaps its sources-table box by 0.618 sq in. Both are pre-existing, both are invisible on screen, and
+neither is in this round's scope.
+
+### What "verified" meant here
+
+There is no rendered file to look at, so the decks were measured in the browser by stubbing the writer
+(`PptxGenJS.prototype.writeFile` / `.write` and `window.saveDeck` push into `window.__CAPS`), clicking each deck
+button, and walking the in-memory objects: `deck._slides[i]._slideObjects[j]`, each exposing `_type`, `text`,
+`options` and - for tables - `arrTabRows`. Two units traps cost time and are worth recording: text and shape
+`x/y/w/h` arrive in **inches** while a table's arrive in **EMU** (`colW` / `rowH` are inches either way), and tables
+report `h:0`, so a table's bottom is `y + sum(rowH)`. With those handled, the audit found zero off-canvas and zero
+ink collisions on the SBC deck (11 slides) and the dashboard deck (22 slides), zero off-canvas on the daily deck
+(18 slides), and only the two box-level overlaps above on the post-campaign deck (22 slides).
+
+### The sync, and the guard that proves it
+
+`push_master.py --dry-run` first: the internal build still regenerates byte-for-byte from `index.html` plus its own
+`VCH` / `AFP` / `WPV` payloads, and the round measures **+54,709 chars** against the previous copy (28,927,396 ->
+28,982,105) - the six fragments less the old one-line deck, and nothing else. The real run stamped
+**16-Dec-2026 12:22** and wrote all four: `index.html`, `preview.html`, `public/index.html` under one md5
+(`803df9ab...`, 28,994,439 B each) with the internal build `e01c6161...` (29,164,386 B), all four pure CRLF at
+31,322 pairs, `node --check` clean on all 10 inline script blocks in both the master and the internal build.
+
+`_refresh/_verify_sbcdeck_1216.py` is the new sibling guard and is re-runnable. It does not trust this write-up: it
+counts the stamp, CRLF and byte-clone equality, then requires each of 15 deck-surface markers exactly once in every
+variant (the bridge export, `sbcDeckData()`, `window.SBCDECK`, the `PPT_SLIDES` entry, the three host blocks, both
+geometry clamps, the `px17` counter, the shifted `D.sel[18]` / `D.sel[19]` indices, the caveat sentence) and the seven
+strings those edits replaced present nowhere. It re-derives the payload arithmetic the slides print - 27 tabs and
+3,116 barrier rows with every tab matching its own declared count, Nov-26 at 118 rows and Dec-26 at 124, 1,124
+cluster rows and 976 PMC rows with every round matching its declaration and every row's campaign id declared - and
+sweeps the 20 SBC / 10 cluster / 8 PMC field names against a person-level pattern. `teams` is the one field the sweep
+trips, so the guard proves it numeric over all 3,116 rows instead of waiving it by name. It ends by re-parsing
+`PPT_SLIDES` and asserting the SBC entry sits between the transit-points entry and Recommended actions at checkbox
+`px17`, which is what makes the two `D.sel` index shifts above correct rather than arbitrary.
+
+**Nothing here is published.** The working copy is synced and committed; the live Pages site still runs the 06:45
+push, and the deck round goes public only when the owner types the publish words.
