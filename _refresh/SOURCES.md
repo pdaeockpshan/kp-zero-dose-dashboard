@@ -966,3 +966,141 @@ trips, so the guard proves it numeric over all 3,116 rows instead of waiving it 
 
 **Nothing here is published.** The working copy is synced and committed; the live Pages site still runs the 06:45
 push, and the deck round goes public only when the owner types the publish words.
+## NID Dec-26 day 5: the portal moved, the control-room export did not (16-Dec-2026, 14:54-19:42)
+
+The owner's instruction of 16-Dec named seven streams - *"kindly check and update special approved transit teams
+coverage data from spreadsheet opened in built-in browser. Also kindly check coverage data, ICM HH clusters data, ICM
+team monitoring, fixed site, transit site, supervisors data, recorded zero dose data and update the dashboard"*. Six
+of them moved, the seventh (coverage) could not, and that asymmetry is the whole story of this round: it is the first
+day of the campaign where the monitoring instruments and the administrative register are at different vintages, and
+the page says so at every place a reader would otherwise infer agreement.
+
+Two patches ran against `index.html` and nothing else: `patch_ctran_1216b.py` (transit sheet, 14:59) then
+`_patch_dec5_1216.py` (portal reads, 19:42). Both went dry first, then `--apply`, each behind a timestamped backup.
+The master stands at **28,999,290 B / sha1 8d168a3672**, 31,322 CRLF pairs, 0 lone CR, and the three clones are
+still at HEAD (28,994,488 B, stamp `Updated 16-Dec-2026 14:45`), so the round is +4,802 B of master-only work.
+
+### Coverage stayed day 4, and the register that changed source mid-round
+
+The 16-Dec IDIMS NID December 2026 district–UC **daily control-room export was not filed**. `CDLIVE` and `NDCOV`
+are cut from that one table, so they stay at read 2026-12-15 23:04 PKT / as-of 15-Dec / **day 4** - byte-identical,
+verified by hash against the pre-patch state rather than asserted. `vo == v1+v2+v3+v4` still holds per district and
+`CDLIVE.zd` is still 46,045.
+
+Recorded zero dose *did* move, because a different instrument carries it: the EOC portal summary-reported-coverage
+UC-wise table read **16-Dec-2026 18:36 PKT**, cumulative campaign day 5. `NDZD` therefore goes 1,316 -> **1,402 UC
+rows** and 46,045 -> **46,524 children**, and `ADV` row 43 (NID Dec 2026) is rebuilt from the same rows so the
+register agrees with itself.
+
+| zero-dose surface | before | after | source |
+| --- | --- | --- | --- |
+| `CDLIVE.zd` (day-attributed grid) | 46,045 | **46,045 (unchanged)** | IDIMS district–UC export, 15-Dec 23:04, day 4 |
+| `NDZD` UC rows | 1,316 / 46,045 | **1,402 / 46,524** | portal coverage view, 16-Dec 18:36, day 5 |
+| `ADV.r[43]` | 1,312 / 43,176 | **1,402 / 46,524** | same rows as `NDZD`, asserted cell for cell |
+| `NDCOV.ucs` | 1,402 | 1,402 | administrative register, unchanged |
+
+Two things fall out of that table and both are published, not hidden:
+
+* **The two zero-dose totals now differ by +479.** Until this round `NDZD` equalled `CDLIVE.zd` exactly, because
+  both came from the 23:04 export. That tie is gone by design: rewriting the day-attributed grid from a view with no
+  campaign-day dimension would have broken the day-sum identity and mislabelled columns, so the split vintage is
+  stated in `ADV.src`, `decZdNote()`, `#adHint`, the round-by-round hint and `cdHint`.
+* **`ADV` was the stale one, not the portal.** Its Dec-26 row still carried 43,176 on 1,312 UCs - the day-3 figure -
+  while `NDZD` had already been re-vintaged to 46,045 at day 4. So the fix here is not "the portal value is newer":
+  it is that one register had been left a round behind its own source. `ADV.asof` moves to 2026-12-16; covered stays
+  null until a later round reports, exactly as the Nov-26 rule already states.
+
+`ZDLIVE` is byte-identical after the patch (checked against the pre-day-5 backup), and the live tracker's NID DEC 26
+funnel is a separate in-round instrument that is never blended with either zero-dose register.
+
+### ICM household clusters (form 11), district 15:40 and UC 15:47
+
+`ICMDD` and `CQ.icm` move to the 16-Dec reads together: 1,401 UC rows in 37 districts, **12,599 clusters** (was
+12,420), 88,193 households, 83,727 doors knocked, 4,164 not reached, **198,475 children recorded** (was 195,732),
+**180,561 vaccinated** (was 178,110 - 91.0 % recall), 17,921 still missed, 10,035 GR / 9,239 GR vaccinated, 164,319
+seen. The district-grain table read at 15:40 agrees with the UC-grain table read at 15:47 on every cluster count, and
+the UC list is the same 1,401 as the 15-Dec read - Khyber/Bara UC AKAKHEL MAIRA is **still absent**, so the monitoring
+register holds 1,401 UCs against the administrative register's 1,402 and the two are shown side by side, never
+blended. `CQ.adm` (37 districts, 5,062,432 vaccinated, 438,555 still missed, 778,700 NA) stays the 15-Dec 23:04 export
+for the same reason `CDLIVE` does.
+
+### Team, fixed-site, transit-site and supervisor monitoring (16:11 snapshot)
+
+`NOCD`'s NID Dec 26 block and `CQ.meta` are re-cut from the 16-Dec 15:40-16:11 window: team-monitoring entries
+**87,433 in 37 districts** (Bannu files again - 36 districts on 15-Dec), fixed sites monitored **4,487 in 37**,
+transit sites visited **2,567 in 35**, supervisor monitoring **5,779 supervisors over 5,781 clusters**.
+
+The teams column is now provably a form counter, not a team register, and the page says so. The same table reported
+3,286 on 15-Dec at 21:15, 43,422 in a 16-Dec 16:00 read and 87,433 at 16:11, against form-24 line lists of 85,819 and
+87,296 rows whose distinct grains are only **295 district-teams, 5,674 UC-teams and 18,997 UC-team-days**
+(`_cap/team_grain_1216.py`). No daily/cumulative basis is stated anywhere on the portal, so `CQ.meta.src.nm` carries
+the restatement rather than a cleaner-sounding claim. Supervisor 5,779 – clusters 5,781 is the first read where the
+two columns disagree; both are published as read instead of one being reconciled into the other. `NOCD.sp` holds
+per-district check/supervise *rate* objects, not counts - a sum of it is meaningless, which is why the supervisor
+figures live in the prose and not in that field.
+
+There was no fixed-site IDIMS export on 16-Dec, so the fixed-site stream is the portal report table only.
+
+### Special approved transit points: the midday re-read opened day 5 and rewrote days 1-4
+
+The sheet was opened again at 14:54, so the anonymous `export?format=xlsx` route ran a second time the same day
+(`_xfer_transit_1216b.xlsx`, 110,873 B - no cookies, no owner session, the sheet is never written). Both reads are
+stamped 2026-12-16, so `patch_ctran_1216b.py` proves which copy is embedded by the day-5 arrays, not by the date.
+
+| day | 16-Dec 04:56 | 16-Dec midday |
+| --- | --- | --- |
+| Day-1 | 430 spots / 34,641 | **446 / 35,398** |
+| Day-2 | 426 / 26,276 | **444 / 26,872** |
+| Day-3 | 403 / 23,334 | **419 / 23,861** |
+| Day-4 | 60 / 1,163 (7 districts) | **104 / 1,895 (10 districts)** |
+| Day-5 | not filed | **6 / 35 (LAKKIMRWT, NOWSHERA)** |
+| filed children | 85,414 | **88,061** |
+
+Days 1-4 were *back-filled*, which is the opposite of the 05:01 read's behaviour (there, exactly 30 rows moved and
+each only gained a Day-4 cell). This time 53 rows moved: 48 extended their day array, 1 changed metadata only, and
+**4 DIKHAN rows were restated in place by the district**. That is a re-key, not a new filing: each row took the
+next-listed spot's figures (wrapping at row 155) and two cells were edited beyond the rotation (day-1 21—19,
+day-2 103—59), so the four arrays go 552—506 and the province's day-2 total *falls* by 44. The dashboard
+follows the tab exactly - nothing is re-keyed by hand - and the patch lists those four rows by index so a future
+refresh sees the restatement rather than absorbing it.
+
+Register-side nothing else moved: 19 lines / 618 teams / 1,236 members identical, 534 spot rows in the same order
+carrying 620 teams. Filed spots 430—447, filed teams 499—519, filed-zero cells 11—14 - including a
+Day-5 filed zero on `MOTORWAY TOLL PLAZA` whose days 1-4 stay blank (`[null,null,null,null,0]`, a leading null the
+page renders as unfiled, never as zero). Three rows gained the UC name/code the earlier read left blank, which is why
+the extractor's `district_fixed` fell 26—2; `total_gap` stays 0, so on no row does the sheet's own total cell
+contradict its day columns, and the 3 blank-total rows still carry 987 children between them. No UI string changed:
+`dayN`, `cdTranDayCounts` and `cdTranCompRender` derive the day ceiling and every transit figure at runtime, and the
+patch greps the transit lines for a hardcoded day or filed-spot figure and aborts if one survives.
+
+### Verification, and what this round did not touch
+
+Figures were not trusted from the patch's own report. `_cap/head_vs_work.py` compares every payload const between
+`git show HEAD:index.html` and the working copy by brace span and hash: **exactly six consts differ** -
+`CQ` 73,672—74,011, `ICMDD` 124,997—125,232, `NOCD` 10,272—10,627, `NDZD` 26,544—28,178,
+`ADV` 485,620—487,022, `CTRAN` 46,209—46,507 emitted block–47,052 object–chars - and four are
+byte-identical (`CDLIVE`, `NDCOV`, `TRIG`, `ZDLIVE`). Note the two CTRAN units are different measures of the same
+payload, not a contradiction. `check_ctran_intact.py` then proves the current `CTRAN` is hash-identical to the
+pre-day-5 backup, so the transit work and the portal work did not overlap.
+
+`verify_dec5_1216.py` is an independent post-apply guard that re-derives every figure from the capture JSONs rather
+than importing the patch, so a shared bug cannot certify itself: **51 passed, 0 failed**, including `NDZD` stamped
+16-Dec day 5, `ADV.r[43]` identical to `NDZD`, `CDLIVE` still day 4 / 23:04 with `vo == v1+v2+v3+v4` and `zd` still
+46,045, the split disclosed as +479, the day-5 window present at all four JS prose sites, no stale 21:15—21:16
+escape left, and the day guards (`dN<=4`, `dayN<=4`, `(CDY.dayBasis||1)<=4`) intact rather than widened.
+`_jscheck_1216.py` re-checks all 10 inline script blocks separately (the single-file app repeats top-level helper
+names across `–script` tags, so a whole-file check would hide a collision): all ok, block 1 at 25,079,242 chars,
+and `VAL` still 1,945 rows / 22,798 children / 97.3 % confirmed with `VCH` 4,828 - this round touched no validation
+payload.
+
+Driven in the in-app browser on the local `index.html`: the Daily analysis tab renders day 5 correctly and degrades
+honestly where nothing is filed ("day 5 not filed yet", "1,116,498 behind"), the transit panel shows the 6-spot /
+35-child Day-5 register with its "no figure filed" card and map caption, and `p-cday`, `p-hcamp`, `p-cpost`, `p-hzd`,
+`p-zreg` / `p-adv` all carry the day-5 values with zero console errors. **Not claimed:** no visual screenshot review
+- `take_screenshot` returns `NATIVE_BROWSER_VIEWPORT_UNAVAILABLE` while the surface is hidden, so this is DOM
+verification.
+
+One pre-existing divergence is reported rather than patched: 24 `ADV` tehsil spellings disagree with the portal's own
+(`_cap/probe_zdjoin_1216.py`), which is why the zero-dose join is keyed on district + UC name + 8-digit UC code and
+never on tehsil.
+
