@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-17T21:40:45+05:00",
-  "chars": 29012291,
-  "internal_md5": "8c9f303ad9b1532f7a8c2b65f2bf933f",
-  "master_md5": "ea75620867bd0b206a4bf17c929ed77f",
-  "note": "Add the Alarm row to the SBC and UC Register hub tiles. Timestamp refresh 17-Dec-2026 21:40 PKT",
-  "stamp": "17-Dec-2026 21:40"
+  "at": "2026-12-17T22:34:33+05:00",
+  "chars": 29013302,
+  "internal_md5": "bbe5c41cd6a6da6144dfda45af3373d2",
+  "master_md5": "10c12beb8d0412659e833c9d3482b197",
+  "note": "SBC boycott/barrier register re-read 17-Dec 22:19 PKT: 3,145 records over 27 campaign tabs (NID Dec-26 149 -> 153). Timestamp refresh 17-Dec-2026 22:34 PKT",
+  "stamp": "17-Dec-2026 22:34"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",

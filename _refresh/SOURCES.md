@@ -279,9 +279,12 @@ The core team asked for an SBC section and shared `1d2kRGXlVPB9V25wAR-P_Gb6b8Wan
 (gid=0), a workbook with one tab per campaign from Nov-2022 to Dec-2026. `extract_sbc.py` reads it
 through anonymous GViz `/gviz/tq` calls only: no cookies, no credentials, and the Sheet is never
 written. The header of each tab is found by a bounded A:C probe, then a server-side `SELECT` returns
-exactly the allowlisted columns. `patch_sbc.py --apply` validates the payload and installs the
-marked `SBC MODULE PANE` / `SBC MODULE SCRIPT` blocks into the master; `refresh.py run` skips this
-source (the route needs the Sheet open and fetches over the network).
+exactly the allowlisted columns. `patch_sbc.py` validates the payload, refuses any intake that loses
+records the master already publishes (see the tripwire below), and writes. With no flag it is a dry run;
+`--apply` installs. On a *first* install it inserts the marked `SBC MODULE PANE` / `SBC MODULE SCRIPT`
+blocks; once the section exists it swaps the `const SBC` literal and nothing else, because replaying the
+block route from `_refresh/sbc_block.html` on a data re-read overwrites hand-built UI. `refresh.py run`
+skips this source (the route needs the Sheet open and fetches over the network).
 
 **What the section is.** A boycott / access-barrier register, not an SBC activity or impact
 assessment. The workbook records why a UC was blocked and what happened to that barrier, so the page
@@ -327,6 +330,43 @@ out through `push_master.py` (dry-run proof first, then the real run), was commi
 pushed, and all four variants now carry `const SBC` under the 15-Dec-2026 15:41 stamp. A later
 data-only refresh can use `refresh.py inject --const SBC --from _refresh/out/sbc.json`, which now
 finds the literal in every variant; the markup stays owned by `patch_sbc.py`.
+
+### Restated by the core team on 17-Dec-2026: three reads, two refused
+
+The owner edited the workbook during the day, so the sheet was re-read anonymously (GViz, no cookies)
+rather than trusted from the morning's payload. Diff two SBC reads by
+`(district, tehsil, UC code, UC name)` plus the numbers - never by the `:q{n}` id, because a mid-tab
+insert shifts every later ordinal and invents a hundred phantom "new" rows.
+
+* **21:46 and 21:56 refused.** Both returned a legal shape and both were filtered views of the same
+  sheet: 2,503 rows against the published 3,141, with four campaigns collapsed to 1-27 rows each. No
+  owner deletion was reported, and `validate()` cannot see the difference - a filtered read passes it.
+  That is exactly the case `patch_sbc.py::guard()` exists for: it reads the `const SBC` back out of the
+  master's bytes and aborts on any per-campaign shrink unless the owner names that campaign with
+  `--allow-shrink`. Neither read was accepted, and no `--allow-shrink` was used.
+* **22:19 accepted: 27 tabs, 3,145 records**, +4 net over the published 3,141, with no campaign losing
+  rows. The register now reads 1,549 barriers not resolved / 340 partially resolved / 1,230 resolved /
+  26 blank; Security 1,999 / Boycott 748 / Unclassified 282 / Other 74 / HR 42; 4,590,298 under-5 target
+  on 3,125 rows, 831,706 reported vaccinated on 2,223, 2,789,830 known still-missed on 2,349.
+* **NID December 2026: 149 -> 153 records** - 14 districts, 145 coded UCs, 120 not resolved / 8 partial /
+  25 resolved, 390,437 still missed on all 153 rows, 5,670 vaccinated on the 39 that carry a figure,
+  against a 396,183 under-5 target. The home SBC alarm reads 120 barriers not resolved / 114 with no
+  outcome entered.
+* **One header relabel, not a new measure.** Column U on the NID Dec-26 tab now reads *Still Leftover*
+  where every other tab says *Final Still missed*. It is the same slot - all 153 cells equal
+  `target - covered - Still NA - Still Ref` - so `extract_sbc.py` aliases it
+  (`"missed": ("Final Still missed", "Still Leftover")`) and follows the series rather than the wording.
+  `--self-test` still passes.
+
+**A stale block template nearly cost live UI.** Before the route was hardened, the 22:19 candidate was
+built through the old whole-block replacement and the line diff against the master showed what that
+would have deleted: the `hsSbc` hub-alarm statement, the `bSBC` badge/tab-initialisation line and the
+`hhSBC` home row, with `hhSBCa` markers falling 4 -> 1. None of those existed in `_refresh/sbc_block.html`,
+because they were hand-built after the template was cut. Two fixes: the template was re-captured from the
+live master only after proving byte-exact idempotence (`_sbc_recap_1217v.py`, old copy kept as
+`_bak_sbc_block_before_recap_20261217_222247.html`), and the re-read branch in `patch_sbc.py` now swaps
+the literal alone, so no future data intake can depend on the template being current. A dry run after the
+change returns the same byte count and SHA256 as the installed master.
 
 ## UC administrative register (EOC admin workbook, 15-Dec-2026)
 
@@ -1731,9 +1771,46 @@ CRLF at 29,022,961 bytes. `sources.json` round-trips byte-for-byte through `json
 as-of 16-Dec, ADV, `zov`, `zreg` and the prose stamps agreeing, the transit day picker at 5 columns, and no
 console messages after the tab sweep.
 
-**Master-only until the owner says so.** `preview.html`, `public/index.html` and the internal build still carry
-the 17-Dec 13:09 coverage read (`preview.html` and `public/index.html` at 29,010,605 chars each, the internal
-build at 29,180,465, all three unmodified at HEAD `6a2d9f0`); `git status` shows 7
-insertions / 7 deletions in `index.html` - tonight's install and nothing else. The owner's message lists sources
-to check and update, not words authorising a publish, so `push_master.py` has not been run and this round waits
-for that instruction.
+**Master-only until the owner says so** - the wording as it stood that evening. `preview.html`,
+`public/index.html` and the internal build still carried the 17-Dec 13:09 coverage read
+(`preview.html` and `public/index.html` at 29,010,605 chars each, the internal build at 29,180,465, all three
+unmodified at HEAD `6a2d9f0`) while `git status` showed 7 insertions / 7 deletions in `index.html` alone. The
+owner's message that night listed sources to check and update, not words authorising a publish, so
+`push_master.py` waited - and cleared when the publish words came: that round went out under the
+17-Dec 21:40 stamp as `ae0f5f6`, and the four variants were byte-identical again.
+
+## 17-Dec-2026 22:19 - the SBC re-read published on "publish please"
+
+The owner restated the boycott / access-barrier workbook during the day and asked for it in. Three reads
+were refused before one was accepted, and the route that would have installed it was itself found unsafe -
+both are written up in the SBC section above (`Restated by the core team on 17-Dec-2026`).
+
+* **Installed**: `extract_sbc.py` -> `_refresh/out/sbc.json` (940,735 B, read `2026-12-17T22:19:02+05:00`,
+  27 tabs, 3,145 rows) -> `patch_sbc.py --apply`, which took the master from 29,024,646 to 29,025,657 bytes
+  by swapping the `const SBC` literal alone. The pre-install master is kept as
+  `_bak_index_before_sbc_20261217_222318_342546.html`, which is what `_sbc_rddiff_1217p.py` diffs against.
+* **Guard**: `guard()` cleared without any `--allow-shrink` being offered, because no campaign lost records.
+* **What moved**: only `2026-12-nid`, 149 -> 153 records. 26 tabs are identical in row count *and* in every
+  numeric sum, so each KP-wide delta equals the NID tab's: target 4,588,481 -> 4,590,298, covered 830,204 ->
+  831,706, known still-missed 2,789,532 -> 2,789,830, status 1,547/342/1,226/26 -> 1,549/340/1,230/26.
+  The 4 new rows are Security barriers (KHYBER/Bara, KHYBER/Tirah Maidan, KURRAM Central x2), so KP-wide
+  Security goes 1,995 -> 1,999 and every other reason category holds. Six older records were restated on
+  status only - four closed to Resolved, one to Partially resolved, one reopened to Not resolved - which is
+  why the tab's NID Dec-26 mix reads 120 / 8 / 25 not resolved / partial / resolved against 118 / 10 / 21.
+* **Untouched**: `const REFC` stays at the 15-Dec 20:08 read (1,124 rows, 3 campaigns) - the refusal-cluster
+  workbook was not restated today - and no other payload, prose figure or transit register moved. Every SBC
+  consumer derives from `const SBC`, so no hard-coded number needed editing.
+* **Verification** (`_sbc_gate_1217q.py`, browser pass on the local master): all four builds pure CRLF with
+  one stamp, the trio byte-identical at 29,025,657 B (md5 `10c12beb8d04…`), the internal build at
+  29,195,604 B, 10 inline script blocks syntax-clean in each, and the hand-built SBC anchors still present
+  (`window.SBCAGG` x8, `sbcDeckData` x2, the `hsSbc` hub-alarm statement, 4 `hhSBCa` markers). In the
+  browser the home SBC tile reads *153 NID Dec 2026 barrier records* with `ALARM 120 barriers not resolved /
+  114 no outcome entered`, all five SBC views draw (14 district rows + totals, 153 UC rows), and
+  `window.SBCAGG({live:true})` returns `{n:153, open:120, partial:8, resolved:25, missed:390437,
+  covered:5670, target:396183}` - the same figures the deck bridge publishes. DOM inspection, not a pixel
+  render.
+* **Synced and published on the owner's typed "publish please"**: `push_master.py` (dry-run proof first,
+  then the real run) carried the master into all four variants under `Updated 17-Dec-2026 22:34`, and
+  `version.txt` records the re-read. `preview.html`, `public/index.html`, `Zero_Dose_Digitization_Dashboard.html`,
+  `state.json` and this round's `_refresh` tooling (`patch_sbc.py`, `sbc_block.html`, `extract_sbc.py`) go in
+  the same commit; the poller logs stay uncommitted as usual.

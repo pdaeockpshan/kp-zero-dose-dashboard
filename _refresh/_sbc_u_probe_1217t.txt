@@ -1,0 +1,6 @@
+returned column ids: ['B', 'C', 'D', 'F', 'O', 'R', 'S', 'U', 'V', 'W', 'AK'] (expected ['B', 'C', 'D', 'F', 'O', 'R', 'S', 'U', 'V', 'W', 'AK'])
+data rows with geography: 153
+U numeric cells: 153 of 153 | sum 390437
+U non-numeric cells: 0, value types {}
+U is zero on 19 rows
+U equals (target - covered - NA - Ref) or target when no outcome: 153 rows match, 0 do not, 0 skipped

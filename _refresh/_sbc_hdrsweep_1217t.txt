@@ -1,0 +1,56 @@
+tab                        cols   missed-label inventory
+NID Dec 26                 37     K=Reason for left-over
+(Boycott, Security, | U=Still Leftover
+SNID Nov 26                37     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+SNID Sep 26                37     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+Aug 2026                   37     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+July 2026                  37     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+SNID May 2026              37     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+NID April 26               37     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+NID FEB 26                 37     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+NID Dec 2025               37     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+NID Oct 2025               37     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+SNID Sep 25                35     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+Bordering UC July 2025     35     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+NID MAY 25                 35     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+NID April 2025             35     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+NID Feb 2025               35     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+SNID DEC 24                35     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+NID Oct 2024               34     K=Reason for left-over
+(Boycott, Security, | U=Final Still missed
+SNID July 24               35     K=Reason for left-over
+(Boycott, Security, | col30=Final still
+SNID June 24               33     K=Reason for left-over
+(Boycott, Security, | col30=Final still
+ SNID APRIL 24             37     K=Reason for left-over
+(Boycott, Security, | col30=Final still
+OBR Nov 2023               20     K=Reason for left-over
+(Boycott, Security,
+RUR Aug 2023               35     K=Reason for left-over
+(Boycott, Security,
+fIPV/ CR/ OBR Aug 2023     34     J=Reason for left-over
+(Boycott, Security,
+RUR July 2023              34     J=Reason for left-over
+(Boycott, Security,
+OBR June 2023              FAILED  header_not_verified_within_rows_1_to_12
+fIPV/ SNID May 23          FAILED  header_not_verified_within_rows_1_to_12
+SNID Mar 23                FAILED  header_not_verified_within_rows_1_to_12
+SNID Feb 23                26     -
+NIDS Jan 2023              18     -
+SNIDs Nov 2022             256    -
+fIPV/ OPV Oct 2022         18     -

@@ -83,13 +83,14 @@ def build(original, allow_shrink=()):
         s = s.replace(old, new, 1)
 
     if '<!-- SBC MODULE PANE -->' in s:
-        for start, end, replacement in [
-            ('<!-- SBC MODULE PANE -->', '<!-- END SBC MODULE PANE -->\r\n', pane),
-            ('<!-- SBC MODULE SCRIPT -->', '<!-- END SBC MODULE SCRIPT -->\r\n', script),
-        ]:
-            a = s.index(start)
-            b = s.index(end, a) + len(end)
-            s = s[:a] + replacement + s[b:]
+        # The section already exists, so this is a data re-read: swap the const SBC literal and
+        # nothing else. Replacing the whole marked blocks was the old route, and it silently
+        # deleted hand-built UI (the 17-Dec hub alarm rows and the tab-init line were not in
+        # sbc_block.html). The template is now recaptured, but a re-read must not depend on it.
+        import dashpatch
+        head, tail = dashpatch.payload_span(s, 'SBC')
+        assert 'window.SBCAGG' in s and 'sbcDeckData' in s, 'deck bridge missing from the master; refusing a block install'
+        s = s[:head] + value + s[tail:]
     else:
         nav = '  <div class="ngrp hs"><div class="nhd">Surveillance</div>'
         one(nav, '  <div class="ngrp" style="--tc:#5b4284"><div class="nhd">SBC</div>\r\n'

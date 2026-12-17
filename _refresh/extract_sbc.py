@@ -74,6 +74,9 @@ def header_key(value):
 # Exact normalized header matches only. Deliberately absent: Demand Boycott
 # (potential subtype/free text), Final still (ambiguous), date, helper/unnamed
 # columns, names, Area Name, reason details, actions, influencers and remarks.
+# "Still Leftover" is the NID Dec 26 relabel of column U (17-Dec): the same slot
+# as "Final Still missed" elsewhere, and its 153 cells each equal
+# target - covered - Still NA - Still Ref, so the alias follows the series, not the wording.
 HEADER_LABELS = {
     "_campaign": ("Campaign", "Activity"),
     "d": ("District",),
@@ -84,7 +87,7 @@ HEADER_LABELS = {
     "status": ("Status", "Status (Resolved/ Not Resolved)"),
     "target": ("<5 Target", "# of < 5 Years Children missed", "< 5 Years Children missed"),
     "covered": ("Coverage", "In Case of Coverage (# of Children Vaccinated)", "In Case of Coverage (Children Vaccinated)"),
-    "missed": ("Final Still missed",),
+    "missed": ("Final Still missed", "Still Leftover"),
     "hh": ("# of Households",),
     "areas": ("Number of areas (Write the number of areas involved)",),
     "teams": ("Number of Teams (Write the number of teams involved)",),
