@@ -1814,3 +1814,12 @@ both are written up in the SBC section above (`Restated by the core team on 17-D
   `version.txt` records the re-read. `preview.html`, `public/index.html`, `Zero_Dose_Digitization_Dashboard.html`,
   `state.json` and this round's `_refresh` tooling (`patch_sbc.py`, `sbc_block.html`, `extract_sbc.py`) go in
   the same commit; the poller logs stay uncommitted as usual.
+* **Live** (`_pages_1217p.py`, 22:43 PKT): `origin/main` is at `353f15a` and the Pages body is byte-equal to
+  the local master - 28,981,900 chars LF-normalised, md5 `a5ba7eed2ba7…` - with `stamp-2234`, `sbc-read-2219`,
+  `nid-q153`, `sbc-derived`, `sbc-alarm-div` and `deck-bridge` all present and neither stale marker (the
+  21:40 stamp, the 10:57 read) found. Driving the published page rather than the local file: stamp
+  *Updated 17-Dec-2026 22:34*, home tile *153 NID Dec 2026 barrier records / 1,124 refusal cluster rows -
+  3 rounds / 976 still-refusal PMC rows*, `hhSBCa` = *120 barriers not resolved, 114 no outcome entered*, and
+  all five views draw - overview KPIs *153 records, 14 reporting districts, 145 distinct coded UCs*, register
+  14 district rows plus 153 UC rows, refusal correctly empty for NID Dec-26 above its three-round campaign
+  table, history 27 campaign rows plus 387 repeat-UC rows, brief 8 district rows - with no console messages.
