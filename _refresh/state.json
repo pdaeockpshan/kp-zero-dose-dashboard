@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-17T19:44:15+05:00",
-  "chars": 29010605,
-  "internal_md5": "21e1bb924fb2304526c773397fac6813",
-  "master_md5": "a053717abcaf9096dceadeb941431f80",
-  "note": "Render the UC Register front-page chip as three pills so its tile matches the other hub tiles. Timestamp refresh 17-Dec-2026 19:44 PKT",
-  "stamp": "17-Dec-2026 19:44"
+  "at": "2026-12-17T21:15:55+05:00",
+  "chars": 29010610,
+  "internal_md5": "e0136f56cd8a11c2c7ca721f4b17e738",
+  "master_md5": "a0afd491f03f9586e388e08b43d20b74",
+  "note": "Install the 17-Dec 19:55 control-room re-capture. Timestamp refresh 17-Dec-2026 21:15 PKT",
+  "stamp": "17-Dec-2026 21:15"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",

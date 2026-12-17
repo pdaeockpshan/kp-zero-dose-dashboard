@@ -1598,3 +1598,142 @@ with `ignoreCache`; no screenshots - the surface was hidden, so this is DOM insp
 **The clones (`preview.html`, `public/index.html`, `Zero_Dose_Digitization_Dashboard.html`) still carry the
 16-Dec reads until `push_master.py` runs** - the owner's typed "publish" in this request authorises that sync,
 commit, push and the Pages byte-identity check.
+
+## The 17-Dec evening round: coverage landed, transit held itself, and the SBC route was found to be loaded (17-Dec-2026, 19:55-20:49)
+
+The same eight asks as the afternoon round, re-issued in the evening: coverage, ICM HH clusters, supervisor,
+fixed and transit monitoring from Downloads, the approved special transit points sheet and the SBC workbook in
+the built-in browser, and recorded zero dose from the NEOC site. One of the four sources the owner named was
+not reachable and one of the files named did not exist tonight, so the round is a mix of an install, two holds,
+one no-change and one honest "could not read" - each with the evidence that made it that way.
+
+### Installed: the 19:55 control-room re-capture (`_patch_1217q.py`)
+
+`Export_tbl_controlroom (11).csv` was re-downloaded at 19:55 (1,016,200 B) - the same table as the 13:09 read
+already on the page, cut 6h46m later, its newest row stamped 15:38:07 against 13:09:15. Four consts move
+together because they share that one table, and `CDLIVE`, `NDCOV` and `NDZD` all re-stamp to 19:55 so recorded
+zero dose stays one number at one vintage:
+
+| | 13:09 read | 19:55 read |
+| --- | --- | --- |
+| districts revised | - | **5 of 37** over 20 cells (CHITRALLOWER, CHITRALUPPER, KHYBER, PESHAWAR, WAZIR-N) |
+| `vo` vaccinated all children | 6,362,020 | **6,363,595** (+1,575; 87.79% -> 87.81% of 7,246,620) |
+| `vh` / `hp` / `hv` | 5,492,775 / 5,078,845 / 5,064,936 | **5,494,476 / 5,083,167 / 5,068,772** |
+| `na` / `ref` / `rm` | 841,843 / 49,737 / 891,580 | **842,188 / 49,744 / 891,932** (`rm` still exactly `na`+`ref`) |
+| recorded zero dose `zd` | 48,646 | **48,653** |
+| day columns v1..v5 | 2,129,920 / 1,910,607 / 1,949,533 / 193,801 / 178,159 | **2,129,153 / 1,910,857 / 1,951,169 / 194,037 / 178,379** |
+
+**The day columns are not frozen and one moved down.** `v1` fell 767 children while `v2` +250, `v3` +1,636,
+`v4` +236 and `v5` +220 rose - and at both vintages the five day columns add to `vo` exactly (re-asserted on
+the installed payload, not assumed). A refresh that only carried the newest day would have left day 1
+overstated by 767 in the export and in every download that reads it. This is the second time today the
+instrument corrected its own history: the 13:09 round restated day 4 upward.
+
+`NDZD` keeps 1,402 UC codes and ordinals with **6 rows moved, net +7**: 33405003 9 -> 16, 33401108 40 -> 34,
+37501002 8 -> 10, 37501004 17 -> 19, 37403003 6 -> 7, 33004009 19 -> 20. Per yesterday's registry rule - a
+`src` rewrite that changes a cited total must move the rows behind it in the same patch - `ADV.r[43]` moves on
+those same six ordinals and reads **48,653 reported across 1,402 cells with `covered` still null in every one
+of them**, which is why the Recorded & Covered Total row shows the figure and a dash. No Cday 6 row exists in
+the export, so day 5 / as-of 16-Dec stand even though the transit sheet already files a day 6; the page says so
+rather than smoothing the one-day gap between the two instruments.
+
+### Held: CTRAN against the 20:05 transit read, after an install had already landed
+
+The 20:05 sheet read is genuinely newer and mostly good: a first day-6 column (32 spots / 371 children), days
+1-5 up (92,949 -> 93,812 filed, +863 across 67 of 560 rows), one sheet-side rename (HARIPUR / Haripur Central /
+31202011 "Abboatabad Adda" -> "Peshawar Adda"), two previously blank Takht-e-Nasrati lines now filing, and the
+approved-teams register byte-identical at 19 lines / 618 teams / 1,236 members. `_patch_ctran_1217r.py`
+installed it - **before I re-read the hold note written at 13:27** - and `_rollback_ctran_1217r.py` reversed
+exactly that one block swap, proving every byte outside the `const CTRAN` span is unchanged so the 19:55
+coverage install survived the undo byte for byte.
+
+The reason is the Karak block, and it is not a row-count quibble: for the seven Karak rows at index 116..122
+the new day array opens with the history of the row **two above it** (`new[i][6][:3] == old[i-2][6][:3]` and
+`!= old[i][6][:3]`), so Karak day-1 would move 159 -> 293 by row order rather than by anything filed. The same
+lag-2 signature sits in the 13:27 capture (`out/ctran_1217d.json`) and again at 20:05, and all nine Karak spot
+names are identical between the reads - so the shift is stable while the attribution is not, which rules out a
+transient save-time artefact. `_patch_ctran_1217r.py` now runs `shift_report()` over lags 1-3 for every district
+before it writes and refuses on `{'KARAK@lag2': 7}`, so the route cannot repeat tonight's install; the same pass
+pins the 19 spot rows that file a UC name with no 8-digit code (110 filed children, the identical set in both
+reads, never merged or re-coded), `total_blank_rows` 28 / 4,547 children, `district_fixed` 2, `total_gap` 0 and
+zero spot rows filing without an approved team. The master therefore still renders the 13:09 register and the
+browser confirms it: `Day 1 - 472 / Day 2 - 471 / Day 3 - 446 / Day 4 - 159 / Day 5 - 119` spots, Day 6
+**none filed**. Waiting on the owner's reading of the Karak block - re-pasted columns or a real re-attribution.
+
+### Held: the 19:57 SBC re-read is a second filtered view, and the route behind it was stale
+
+Two findings, one of them about a fault that had nothing to do with tonight's data.
+
+**The read.** The 19:57 GViz pull returned 2,503 rows against the 3,141 installed - the same 27 campaign tabs,
+no tab emptied, no tab added, while four 2026 tabs collapse to a handful of rows (2026-02-nid 186 -> 1,
+2026-09-snid 169 -> 2, 2026-05-snid 162 -> 4, 2026-04-nid 155 -> 27). A narrowed selection over 638 records that
+keeps every campaign id and every allowlisted column is precisely the shape `extract_sbc.validate()` cannot see,
+so installing it would have deleted 638 barrier records and printed a clean 27-campaign build. `const SBC` keeps
+`"read":"2026-12-17T10:57:56+05:00"` and its 3,141 rows. `patch_sbc.py` now reads the const back out of the
+master bytes (`published()` / `counts()`) and refuses in `guard()` when a campaign drops to zero rows or shrinks
+unless that campaign is named on `--allow-shrink` - a real owner deletion stays possible, a filtered read is not.
+
+**The stale template.** `_refresh/sbc_block.html` was still the 15-Dec 14:32 file at 35,741 chars while the
+installed SBC script block is 1,160,404, because `patch_sbc.py` replaces **both** marker blocks wholesale. One
+`--apply` would have deleted the 16-Dec refusal-cluster and PMC UI - all 19 functions behind it (`rbars`,
+`rdistricts`, `refusal`, `rfootRows`, `rgeo`, `rkpis`, `rrows`, `rscale`, `rscoped`, `rsheets`, `rstats`,
+`rstem`, `rwarn`, `sbcAgg`, `sbcDts`, `sbcFlags`, `sbcMatch`, `tLblOf`) - and reported the same clean build line.
+`_resync_sbcblock_1217r.py` regenerated the template from the marker blocks inside the master itself (234,144
+chars, the stale copy kept as `_bak_sbc_block_before_1217r.html`) and proves it lossless by idempotence:
+`build()` on the published payload returns `index.html` byte-for-byte (29,022,961 bytes, 27 campaigns, 3,141
+records), so the next re-read changes only `const SBC`. Getting that assert to pass took two real fixes - the
+extraction was leaving the END marker inside the script text, and the first lossless attempt came out +10 bytes
+because `build()` re-emits the opening `<script>` tag around the split point, so the template must carry the body
+only.
+
+### No change: the 20:04 refusal-cluster workbook
+
+The owner re-downloaded `Ref Clusters & PMCs May to Nov 2026 (1).xlsx` at 20:04 (686,564 B). `extract_refc.py`
+turns it into 148,282 bytes that are **data-identical to the embedded `const REFC`** - 1,124 campaign x UC
+cluster rows folded from the same 12,672 team rows (May 323 / Sep 413 / Nov 388), 976 PMC rows (277 / 356 / 343),
+439 UC codes over 15 districts, three campaigns, `geo` drift `{}`, the same two parse notes - with only `read`
+(2026-12-15T20:08:37 -> 2026-12-17T20:43:17+05:00) and parse elapsed (2.2 -> 1.2 s) differing. Proof kept as
+`out/refc_1217_2004.json`. Nothing was installed; a re-download is not an update.
+
+### Could not read: the NEOC page and the transit-site report
+
+- **Recorded zero dose from the NEOC site did not happen.** The tab the owner opened was at the EOC login page,
+  and driving an authenticated session is off-limits regardless. The 48,653 above came from the owner's own
+  19:55 IDIMS export instead - the better instrument for it anyway, since it is UC-grain and ties to `NDZD`.
+- **There is no transit-site monitoring export tonight.** Downloads at 19:59-20:02 hold four ICM families
+  (cluster-11, supervisor-10, fixed-12, team-24, each in a full and a scoped copy); no
+  `ICM_Transit_Site_Monitoring*` file exists for 17-Dec. `NOCD.tr` stays 2,567 and no report table moved,
+  because `CQ.icm`, `ICMDD` and `NOCD` are cut from portal report tables and the portal was not open.
+- **The line lists moved and are corroboration only** (`out/_icm_cmp_1217p.txt`): cluster households 88,193
+  published -> 90,390 (13:15 read 90,047, +343), `rc` 198,475 -> 203,793, `rv` 180,561 -> 185,552, `ruc`
+  1,173 -> 1,199; team 87,433 -> 88,194, supervisor 5,779 -> 5,832, fixed 4,487 -> 4,528. Those are row counts
+  from line lists, not the portal's aggregates, so they cannot stand in for a re-read - but the direction is
+  consistent and the scoped `x` copies (69-267 UC keys, 1,008-15,695 rows) are the same filtered-view shape the
+  SBC sheet showed an hour earlier, which is now a pattern worth naming: **an ICM/NEOC export can be a filter
+  of its own form, and nothing in the file says so.**
+
+### Seen, not ingested: the catch-up tables
+
+`Export_tbl_catchup (2).csv` (1,315 rows, 36 districts, 1,293 UCs, Cday 1-2, newest stamp 19:51:40) and
+`Export_tbl_aftercatchup.csv` (405 rows, 16 districts, 329 UCs, newest 19:37:39) both arrived at 19:56 for NID
+December 2026. They carry their own measure families (`CCovNA059`, `CNewBorn`, `CFixSite059`, `CTransit059`,
+`PersistentlyMC*`) and no payload on the page draws them, so they were profiled and left alone rather than
+fitted to an existing card. `More than 8 AICs.xlsx` (20:24, 114 UC rows x `# AICs` over three column groups plus
+an 8-and-above / 10-and-above / 12-and-above pivot) arrived the same evening and is likewise unregistered.
+
+### Guards and verification
+
+`_jscheck_1216.py` reports **NODE CHECK OK** on all 10 inline script blocks after each write; the master is pure
+CRLF at 29,022,961 bytes. `sources.json` round-trips byte-for-byte through `json.dumps(indent=1)` and
+`_add_sources_1217r.py` hashes all 58 entries before and after, so four notes moved (`manual.cday`,
+`manual.ctran`, `manual.sbc`, `manual.refc`) and 54 are provably untouched. Browser pass on the local master
+(DOM inspection, not a pixel render): `CDLIVE.read` 2026-12-17 19:55 PKT, `NDZD` 1,402 rows / 48,653 / day 5 /
+as-of 16-Dec, ADV, `zov`, `zreg` and the prose stamps agreeing, the transit day picker at 5 columns, and no
+console messages after the tab sweep.
+
+**Master-only until the owner says so.** `preview.html`, `public/index.html` and the internal build still carry
+the 17-Dec 13:09 coverage read (`preview.html` and `public/index.html` at 29,010,605 chars each, the internal
+build at 29,180,465, all three unmodified at HEAD `6a2d9f0`); `git status` shows 7
+insertions / 7 deletions in `index.html` - tonight's install and nothing else. The owner's message lists sources
+to check and update, not words authorising a publish, so `push_master.py` has not been run and this round waits
+for that instruction.
