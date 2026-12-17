@@ -300,8 +300,10 @@ and no causal claim is made anywhere on it.
   helper columns are never selected, and a payload carrying an off-allowlist key, an off-enum barrier
   or status, a geography value absent from the local EPI register, or a note outside the fixed list is
   rejected before it reaches the file. Four synthetic payloads (one per rejection) are proved refused.
-* `id` is campaign ID + `:r` + the GViz projection ordinal. It is *not* a physical Sheet row: GViz
-  can drop hidden, filtered or empty rows, so a mismatch with the Sheet grid is expected.
+* `id` is campaign ID + `:q` + the row's own `row` ordinal (corrected 16-Dec-2026 — the text written on
+  15-Dec said `:r`; both reads were re-parsed and every id ends `:q{n}` with `n == row`). It is *not* a
+  physical Sheet row: the ordinal runs over the rows the extractor kept, so a mismatch with the Sheet
+  grid is expected and the id is not a pointer that survives a later edit of the tab.
 * Blank numbers stay blank. In NID Dec-26, 110 of 124 records have no vaccination entry and render as
   a dash, while a keyed `0` renders as 0. Any count that mixes the two would be wrong, so the KPIs
   report known and unknown separately.
@@ -1103,4 +1105,193 @@ verification.
 One pre-existing divergence is reported rather than patched: 24 `ADV` tehsil spellings disagree with the portal's own
 (`_cap/probe_zdjoin_1216.py`), which is why the zero-dose join is keyed on district + UC name + 8-digit UC code and
 never on tehsil.
+
+
+## Leftovers and approved transit teams re-read (16-Dec-2026, 22:50–23:11)
+
+Owner instruction: *"chief check the opened site of leftovers and approved transit teams data and update
+dashboard please."* Both sources were already open in the built-in browser and were read the way they are always
+read - the owner's own shared Google sheets through the anonymous GViz / export route, no cookies, no owner
+session, nothing written back to either sheet. The leftovers workbook is the one `extract_sbc.py` already owns
+(*"Leftovers due to Boycott or Any other reason - details and Status Sheet"*), so this is an SBC re-read rather
+than a new module; the transit register is *"10 days SIA Transit"* behind `CTRAN`. One patch carried both:
+`_refresh/patch_leftover_transit_1216d.py`, dry first, then `--apply` at 23:11 behind
+`_refresh/_bak_index_before_leftoverstransit_20261216_231159.html`.
+
+### The leftovers register moved on one tab, and that tab moved by restating a district
+
+`SBC.read` 2026-12-15T14:17:35+05:00 — **2026-12-16T22:50:48+05:00**; 27 tabs, **3,141 rows** (was 3,116),
+33 audit entries, 12 standing notes. Twenty-six tabs are unchanged *as ordered lists* - the installer compares
+every non-Dec row on the sanitized key tuple and aborts if one moved - so the whole delta is
+**NID Dec 26, 124 — 149 records**.
+
+| NID Dec 26 | 15-Dec read | 16-Dec read |
+| --- | --- | --- |
+| barrier records | 124 | **149** |
+| districts / tehsils / distinct UC codes | 12 / 27 / 122 | **14 / 36 / 141** |
+| initial under-5 target | 238,441 | **394,366** |
+| covered / Final Still missed / after NA & Ref | 1,109 / 237,332 / 206,832 | **4,168 / 390,139 / 342,487** |
+| NA children / rows holding one | 0 on 1 row | **59 on 8 rows** |
+| households / areas / teams | 107,137 / 314 / 1,027 | **109,016 / 330 / 1,066** |
+| status | 110 not resolved / 7 partial / 7 resolved | **118 / 10 / 21** |
+
+**The headline growth is a restatement, not 25 new barriers.** Bannu's per-UC targets went 68,663 —
+**214,800** on 54 — 58 records with covered still 0 - 54.5 % of the tab's target from one district - while
+MANSEHRA and ORAKZAI joined the tab for the first time. Province-wide `SBC` therefore moves 4,432,556 —
+**4,588,481** target, 827,145 — **830,204** covered, 2,636,725 — **2,789,532** Final Still missed, and
+a reader who compares this round with the 15-Dec one without knowing that is what happened will mistake a
+baseline edit for 25 fresh boycotts. The page's own framing stays what it has always been: these are **barrier
+records, not unique children**, no cross-campaign child total is offered, and `missed` / `postmissed` are the
+source's own columns, never derived.
+
+**The 25 added rows are the small part – the tab also rewrote the 124 records it already carried.** Ids held
+as the join key (0 dropped, 25 added at `q126`–`q150`, order of the carried set preserved), but all 124
+carried rows changed their `target`, and geography moved with them: 37 switched from one named district to
+another, 52 from one tehsil to another, 88 from one set UC code to another with 3 losing theirs, and on the UC
+*name* column 12 rows gained a register match while 16 lost one – the mirror of `unmatched_geography.u`
+23 — 28. No district went between blank and named, so this is re-parenting inside the register rather than
+new matching. That is also how
+MANSEHRA and ORAKZAI appear: the district sets went 12 — 14 while BAJOUR 1—2, KHYBER 1—3,
+KURRAM 1—6, MOHMAND 8—11 and TANK 7—11 absorbed rows. Consequence for anyone trending this
+tab: **per-district figures on NID Dec 26 are not comparable row-for-row between the two reads** – only the
+record count and the tab total are – so the 15-Dec district table should not be charted against this one
+without that caveat. The `day` column went the other way from the coverage columns: 73 — 23 rows carry a
+parseable day, and the tab's new `invalid_numeric.day=116` entry is the extractor's own count of day cells that
+held non-numeric text and were nulled rather than guessed (blank cells are not counted there). `covered` filled
+in the opposite direction, 14 — 34 rows.
+
+The tab's audit note carries the data-quality side rather than the page inventing it:
+`campaign_period_match` 116 — **149** with `unrecognized_campaign`=8 gone, `invalid_boycottID`
+107 — **122**, `invalid_numeric.day=116` and `unknown_category.why=2` newly present,
+`rows_without_geography_skipped` 1,022 — **1,005**, `unmatched_geography.u` 23 — **28**, duplicate
+signatures 0. The barrier mix on the tab is Boycott 96 / Security 47 / HR 3 / Unclassified 2 / Other 1, and those
+last two rows are exactly what `unknown_category.why=2` is counting.
+
+### The transit register: same approvals, one district listed twice, and a day 5 that opened up
+
+`CTRAN.read` stays `2026-12-16` – the sheet stamps a date, not a time – so the installer proves which copy
+is embedded by asserting the day-5 arrays (`[131,99,71,20,1]`, `[42,31,25,5,0]`, `[23,21,17,9,0]`,
+`[107,8,35,2]`, `[157,125,103,78,8]`) absent from the file before the swap and present exactly once after, and by
+carrying the identical row `[100,80,52,1,6]` (TARU JABBA STOP) twice, as the tab does.
+
+| transit measure | midday read | evening read |
+| --- | --- | --- |
+| approved register | 19 lines / 618 teams / 1,236 members | **byte-identical** |
+| spot rows / spot identities | 534 / 531 | **560 / 531** |
+| filed rows / filed teams / children | 447 / 519 / 88,061 | **473 / 549 / 92,643** |
+| tab team sum vs district lines | 620 vs 618 | **650 vs 618** |
+| day 1 | 446 / 35,398 | **472 / 37,133** |
+| day 2 | 444 / 26,872 | **471 / 27,784** |
+| day 3 | 419 / 23,861 | **446 / 24,745** |
+| day 4 | 104 / 1,895 | **152 / 2,317** |
+| day 5 | 6 / 35 | **111 / 664** |
+| blank-total rows / their children | 3 / 987 | **28 / 4,547** |
+| filed-zero cells | 14 | **41** |
+
+Row by row against the midday read: **453** of the 534 carried rows arrived with the same day array, **80**
+extended it (MANSEHRA 20, MARDAN 19, DIKHAN 19, MALAKAND 13, ABOTABAD 7, LAKKIMRWT 1, KHYBER 1) and **1** was
+restated rather than extended – NOWSHERA / MANKI SHAREEF / 33202029 / *CAT. D HOSPITAL MANKI SHAREEF*,
+`[108, 73, 48]` — `[107, 8, 35, 2]`, so day 2 lost 65 children in place and that spot's second line reads
+`[107, 8, 35, 2, 0]`. No spot identity is new, and no other district gained a line: the other 18 districts kept
+their **508** rows, so all **+26** are Nowshera listing each of its 26 spots on a second tab line.
+
+**Which part of the growth is first-time filing and which is a second count.** Nowshera went
+**1,205 — 5,001** filed children while those other 508 rows went **86,856 — 87,642**, so the
+re-listed district supplies **82.8 %** of the province's **+4,582**. Per day, and how much of each rise is
+Nowshera's:
+
+| day | KP children | change | Nowshera part |
+| --- | --- | --- | --- |
+| 1 | 35,398 — 37,133 | **+1,735** | **+1,735**, all of it |
+| 2 | 26,872 — 27,784 | +912 | +887 |
+| 3 | 23,861 — 24,745 | +884 | +856 |
+| 4 | 1,895 — 2,317 | +422 | +240 |
+| 5 | 35 — 664 | +629 | +78 |
+
+20 of the 26 spots file on only one of their two lines – 19 because the carried line holds an empty day
+array, and MOTORWAY TOLL PLAZA's holds nothing but a day-5 zero – so their children are first-time figures
+rather than a second count. Six file on both lines (*SHEERNY KOTAY STOP, CAT. D HOSPITAL MANKI SHAREEF,
+DHQ HOSPITAL, HOSPITAL CHUNGI, KABAR BAZAR, TARU JABBA STOP*, the last listed twice with the identical array
+`[100,80,52,1,6]`), and the smaller half of those six is the 982 that cannot both be true.
+
+**The duplication is published, not hidden.** At least **982** of the 92,643 filed children are the same spot
+filed twice – the smaller half of the six Nowshera pairs that file on both lines. Collapsing each repeated
+identity to a single row would
+read **91,661** keeping the larger block or **88,624** keeping the other; the page shows the as-read 92,643
+because the dashboard follows the sheet exactly, and `cdTranCap` now derives its disclosure sentence at runtime
+from the same (district, UC code, spot name) key the patch asserts. What it renders today, verbatim:
+
+> "29 spot rows repeat a spot already listed on the tab (Bannu 3, Nowshera 26), so at least 982 of the children in the day columns are filed twice. The sheet is followed exactly, so those rows are not merged here."
+
+Because that sentence is derived, it shrinks and then vanishes on its own the moment the owner de-duplicates the
+tab – it is not a hardcoded accusation sitting in the page. The three BANNU pairs predate this read (they were
+already duplicated on the 15-Dec and 16-Dec midday reads) and file nothing, so they contribute 0 children to the
+figure while still being named in the row count, and the pre-existing teams clause still reports the
+650-vs-618 gap with its "(Nowshera 60 against 30)" detail.
+
+### Registry corrections applied in this write-up
+
+Two things `manual.*` stated wrongly were fixed here rather than carried forward, both found by re-deriving the
+figures from the payloads instead of from the previous note.
+
+**`CDLIVE` rows are arrays in the literal and objects on the page.** My 16-Dec write-up said the `CDLIVE`
+row-shape note was *"now fixed in the registry"*. It was not – no
+registry edit was made that round – so the correction is applied here and the false claim is on the record.
+In the embedded literal `CDLIVE.r` is a list of **positional arrays** indexed against `CDLIVE.k`
+(`d,dv,tg,...,hv4`), and the statement immediately after the const turns them into keyed objects:
+
+```js
+CDLIVE.r=CDLIVE.r.map(a=>{const o={};CDLIVE.k.forEach((x,i)=>o[x]=a[i]);return o;});
+```
+
+Both halves of the earlier contradiction were real observations of different stages: `_patch_1215h.py` and every
+payload comparison read arrays, while `cdRegRows()`, `cdTranScoped()` and the rest of the page read
+`r.d` / `r.tg`. `manual.cday.note` now states the two-stage shape, which is what the next extractor needs before
+it touches that const. The figures in the 16-Dec write-up were correct either way.
+
+**`SBC` row ids use `:q`, not `:r`.** `manual.sbc.note` described them as *"campaign ID + ':r' + GViz projection
+ordinal"*. Both the installed payload and the pre-patch backup were re-parsed for this write-up: 3,141 and 3,116
+rows respectively, and every id in both ends `:q{ordinal}` with the ordinal equal to the row's own `row` field,
+running contiguously from 2 (header on row 1) inside each campaign tab. The note now says that, and adds the part
+that matters for a future refresh: the ordinal is over the rows the extractor kept, so it is not a pointer that
+survives a later edit of the tab. No id changed between the two reads beyond the 25 added NID Dec-26 records.
+
+### What was checked, and what this round deliberately did not do
+
+Nothing in the transit or SBC prose was edited, because every figure on both surfaces is derived from the two
+consts at runtime; the installer's consumer sweep instead *rejects* hardcoded values on any line that reads
+`CTRAN`, `cdTran*` or `SBC.` (`88,061`, `92,643`, `473 spots`, `560 approved spots`, `day 4 of 10`, and the
+rest). `extract_sbc.validate()` runs before anything is written, and the emitted `CTRAN` block's row count is
+asserted against `len(payload.spots)`, so a truncated emit cannot land. the master went 28,999,290 — **29,009,987 B** (31,322 — **31,348** CRLF pairs, 0 lone CR, sha1 `5f6b87ab6c`); the `SBC` object literal 932,384 — **939,786** chars, a single physical line so the same in either unit, and the `CTRAN` object literal 46,494 — **48,944** chars normalised to LF where the same span reads 47,040 — 49,516 raw because that block carries 546 then 572 internal line breaks (a unit difference, not a lost byte). All 10 inline script blocks
+pass `node --check` on the bundled Electron binary – checked per block, because this single-file app repeats
+top-level helper names across `<script>` tags.
+
+Driven in the built-in browser on the local master, zero console messages. Transit panel: 19/19 lines marked
+done, "473 / 560 … 17 districts · day 5 of 10 filed", 92,643 at 168.7 per team, the Day-1–Day-10 picker with
+days 6–10 reading "none filed", the map caption at "111 of 560 spots filed · Day 5 … recording 664 with 149
+approved teams at them", the compliance card at 473 of 560, and the table's pinned total row
+560 spots / 650 teams / 37,133 / 27,784 / 24,745 / 2,317 / 664 / 92,643. SBC tab: scope line
+"NID Dec 2026 · All reporting areas · 149 records in this view", KPIs 149 records over 14 districts and 141
+distinct coded UCs, 118 not resolved / 10 partial, 21 resolved, 390,139 still missed, 4,168 covered in 34 of 149
+records, 394,366 target; the district table shows 14 rows plus its scoped total, the priority register 149 rows,
+the repeat-UC table 387 rows, and Bannu 58 records / 214,800. The refusal view still blanks honestly, because the
+workbook has no NID Dec 2026 refusal tab – that empty state is correct, not a regression. The home hub and
+badge re-derive ("NID Dec 2026 · 149 barrier records", New) and the one-page brief and `collectDeckData().sbc`
+both carry the new read (`readLbl` 16-Dec-2026). **Not claimed:** no screenshot review
+(`NATIVE_BROWSER_VIEWPORT_UNAVAILABLE` while the surface is hidden, so this is DOM verification), and no deck was
+regenerated this round – `sbcDeck` downloads a file, so that stays the owner's call.
+
+**Nothing was published.** `push_master.py` owns the stamp, the four-variant sync and the commit, and the owner
+has not given publish words for this round, so `preview.html` and `public/index.html` are still unmodified
+against `586f139` (28,999,290 B on disk each, sha1 `c0fb4a2433`; git reports them clean because the blobs are the
+same content with the 31,322 CR bytes normalised away), and the internal build still carries the pre-round
+payloads for the same reason.
+The master header therefore still prints "Updated 16-Dec-2026 20:27" under payloads that postdate it: that is the
+state `push_master.py` resolves, and running it is a publishing decision rather than a formatting one, so it
+stays unrun until asked. One side effect for the owner's awareness: clicking the SBC export buttons during
+verification wrote four files into `Downloads`, each named for the scope it exported rather than a temp name -
+`SBC_refusal_2026-12-nid_All_reporting_areas_read-2026-12-15-refusal-registers.csv` (195 B), `SBC_refusal_2026-12-nid_All_reporting_areas_read-2026-12-15-refusal-registers.xlsx` (11107 B), `SBC_2026-12-nid_All_reporting_areas_history-all-years_2026-12-16.csv` (20448 B), `SBC_2026-12-nid_All_reporting_areas_history-all-years_2026-12-16.xlsx` (24178 B) - and each stamping the read date of its own register, so the two refusal files still carry
+`read-2026-12-15` while the register pair carries `2026-12-16`. They were parsed
+to confirm the exports carry the new read, not deleted – that is the owner's directory and only the owner
+deletes.
 
