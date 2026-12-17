@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-17T21:15:55+05:00",
-  "chars": 29010610,
-  "internal_md5": "e0136f56cd8a11c2c7ca721f4b17e738",
-  "master_md5": "a0afd491f03f9586e388e08b43d20b74",
-  "note": "Install the 17-Dec 19:55 control-room re-capture. Timestamp refresh 17-Dec-2026 21:15 PKT",
-  "stamp": "17-Dec-2026 21:15"
+  "at": "2026-12-17T21:40:45+05:00",
+  "chars": 29012291,
+  "internal_md5": "8c9f303ad9b1532f7a8c2b65f2bf933f",
+  "master_md5": "ea75620867bd0b206a4bf17c929ed77f",
+  "note": "Add the Alarm row to the SBC and UC Register hub tiles. Timestamp refresh 17-Dec-2026 21:40 PKT",
+  "stamp": "17-Dec-2026 21:40"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",
