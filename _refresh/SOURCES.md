@@ -122,7 +122,7 @@ python _refresh/refresh.py inject --const ZD --from C:\path\to\zd.json --publish
 | `afpuc` | `AFPUC` | EOC surveillance > AFP line list, four sheets | `LineList-2023-2024-2025-2026 (2).xlsx` in `C:\Users\HD\Downloads` (sheets `2023`/`2024`/`2025`/`2026 Line List`), then `python _refresh/extract_afpuc.py` and `python _refresh/patch_wpvprof.py` (idempotent: `--check`, `--dry-run`, `--unpatch`). One compact row per AFP case - UC code, district, tehsil, UC, onset, age, sex, stool adequacy, notification / investigation dates, doses and final class - and **no** NAME / ADDRESS / EPID / LABNO in the published payload (`load_data()` fails the patch if any of those strings appear). The 2026 sheet carries no OPV dose cell, so a case's doses stay blank rather than being read as zero. Feeds only the WPV1 case-profile picker on the Surveillance tab; the profile is rendered client-side from `AFPUC`, `CHD`, `ZD`, `LQR`/`LQM`, `PCM`, `EPI`/`EPIYTD` and `EPIUC`. **Current source:** as of 2026-11-12, 20 874 cases across 1 419 UCs; the same file is the 2026 denominator behind the picker's `This UC` / district / province counts. |
 | `dprof` | `DPROF` | EOC dashboard | Refresh `_portal/dprofile.json`. |
 | `neoc` | (none - localStorage) | NEOC | In-dashboard import only: paste the table, import a CSV/TSV/HTML export, or run the copied snippet in your own NEOC console. |
-| `trig` | `TRIG` | EOC dashboard > Control Room Trigger Feedback (`https://www.eoc.gov.pk/trigger/feedback/`) | Read from the signed-in portal with **campaign SNID Nov 2026, province KP, all seven compliance triggers selected**. The **05-Nov-2026** read (Day 4 of the round) carries all three tables on the running round; the older caveat - that ICM and admin coverage print zeros before a round starts - no longer applies. **MPQA**: 53 need-improvement + 5 serious = 58 UCs, 58 feedbacked, 19 districts. **ICM**: 319 poorly-covered + 124 missed = 443 flags across **380 distinct UCs** (63 met both), 285 feedbacked (71 missed-area, 249 poorly-covered), 25 districts; the portal's two ICM results are separate triggers, so a snapshot row stores `[poorly, missed, distinct, feedback, both]` and `total` is the distinct count. **Admin coverage**: the page's own **<70% / >115%** threshold (outside 75-115% on Sept-26), 173 low + 45 high = 218 UCs, **no feedback field**, 20 districts. The other three compliance triggers (missed children covered, still NA, still refusal) carry no feedback and are not extracted, and the NEAP table on the same page is not read. Chitral Upper has no row on the page (the MPQA export holds it at 0 flags) and the extractor tolerates that. Save the three tables to `_refresh/cache/trig_<date>.json` as `{src,asof,note,tables:{mpqa,icm,admin}}` with per-district rows plus `tot`, then `python _refresh/extract_trig.py` and `refresh.py inject --const TRIG --from _refresh/out/trig.json`. The extractor aborts if a district row does not add up (`a+b==total`; `a+b-both==total` for ICM), feedback exceeds its total, `both` exceeds either flag column, the Total row disagrees with the column sums, a district repeats, or the MPQA table does not match the embedded `MPQA` payload district by district. The round is in progress, so the counts move as monitoring and feedback continue. Counts are UCs only - no child names, no feedback text, and no credentials are read or stored. |
+| `trig` | `TRIG` | EOC dashboard > Control Room Trigger Feedback (`https://www.eoc.gov.pk/trigger/feedback/`) | Read from the signed-in portal with **campaign NID DEC 2026, province KP, UC-wise view, all seven compliance triggers selected**. The **05-Nov-2026** read (Day 4 of the round) carries all three tables on the running round; the older caveat - that ICM and admin coverage print zeros before a round starts - no longer applies. **MPQA**: 53 need-improvement + 5 serious = 58 UCs, 58 feedbacked, 19 districts. **ICM**: 319 poorly-covered + 124 missed = 443 flags across **380 distinct UCs** (63 met both), 285 feedbacked (71 missed-area, 249 poorly-covered), 25 districts; the portal's two ICM results are separate triggers, so a snapshot row stores `[poorly, missed, distinct, feedback, both]` and `total` is the distinct count. **Admin coverage**: the page's own **<70% / >115%** threshold (outside 75-115% on Sept-26), 173 low + 45 high = 218 UCs, **no feedback field**, 20 districts. The other three compliance triggers (missed children covered, still NA, still refusal) had no feedback column and were not extracted until 17-Dec-2026, when the portal's own export showed all seven registers in one file and the payload grew to six tables; the NEAP table on the same page is still not read. Chitral Upper has no row on the page (the MPQA export holds it at 0 flags) and the extractor tolerates that. Save the tables to `_refresh/cache/trig_<date>.json` as `{src,asof,note,uc,tables:{mpqa,icm,admin,mcov,stillna,stillref}}` with per-district rows plus `tot` (three tables until 16-Dec, six since the 17-Dec export), then `python _refresh/extract_trig.py` and `refresh.py inject --const TRIG --from _refresh/out/trig.json`. The extractor aborts if a district row does not add up (`a+b==total`; `a+b-both==total` for ICM), feedback exceeds its total, `both` exceeds either flag column, the Total row disagrees with the column sums, a district repeats, or the MPQA table does not match the embedded `MPQA` payload district by district. The round is in progress, so the counts move as monitoring and feedback continue. Counts are UCs only - no child names, no feedback text, and no credentials are read or stored. |
 | `mpqah` | `MPQAH` | EOC dashboard > Campaign > Pre Campaign: **MPQA (NEW)** `https://www.eoc.gov.pk/analysis/mpqa/` for Sept-2026 onward and **MPQA (OLD)** `https://www.eoc.gov.pk/analysis/microplanqualityassessment/` for May-2026 and earlier (Repeat MPQA NEW/OLD and MPQA Validation are different tables and are not read) | One harvest per batch, from the signed-in portal: POST `form.searchform` with `compaignid[]` per round, `province[]` KP, blank `district[]` for all, `dataview=3` for the UC table and `2` for the district summary, and save each round's two tables to `_refresh/cache/mpqa_hist_<date>.json` as `{asof,harvested,src:{new,old},rounds:{<round>:{d,u,a}}}` (`a` is that round's own as-of - a round re-cut from a later export carries the export's date, the rest keep the harvest date) (the 29-Oct-2026 harvest carries 28 rounds, **SNID JAN 2022** to **SNID Nov 2026**, from two passes over the portal - the 11 rounds the plate already showed, then every OLD-page round back to Jan-2022 that still has a table; seven plate rounds in that span are left unharvested and drop the MPQA columns - NID FEB 2024, SNID APR 2024, OBR JUL 2024, SNID NOV (OBR) 2023, SNID JUN 2023 (OBR)-1 and SNID AUG (OBR) 23 return an empty table, and NID AUG 2022 carries data but the portal files that month as SNID Aug 2022 Phase I (the name the ADV payload uses for the Aug-22 round), so it cannot be asserted to be the plate's NID row). The `mpqa_hist_2026-10-30.json` cache leaves those 27 rounds untouched and re-cuts only **NOV-26-1** from the 30-Oct Micro Plan Scoring district/UC pair (27 districts, 402 assigned UCs, 399 reported), so the plate's Nov-26 round and the pre-campaign `MPQA` card are the same cut; then `python _refresh/extract_mpqa_hist.py` (reads the newest cache file) and `refresh.py inject --const MPQAH --from _refresh/out/mpqah.json`. The extractor asserts, per round and district, that planned = UC rows, assessed = Yes + Partial, the three buckets = the portal's own district summary (a reported row with no over-all % bands into serious), UC codes unique and the district sets equal, that the round label exists in `INDIC` (Nov-26 is the one exemption, cross-checked row for row against the embedded `MPQA` instead); it aborts rather than publish a half-reconciled round. Only the nine identity/score columns both formats carry are published - the item columns differ (17 in the NEW UC export, 21 in the OLD one) and the export's header lists 20 checklist questions over its score columns, so no item label can be tied to a column with certainty. Counts only: the district summary's printed percentages are recomputed from them and asserted back against the portal's (0.006 tolerance). `MPQA` stays the single Nov-26 round the Pre-campaign card, the home trigger popover and `extract_trig.py` read; `MPQAH` is what the Campaign indicators plate joins, one round per campaign row. Cache rebuild, not a Downloads pickup - `refresh.py run` cannot find it, so a harvest ends with the extractor and `inject` by hand. |
 | `lqas` | `LQR`, `LQM` | EOC dashboard > post-campaign LQAS, UC-wise and district summary exports | Download **both** grains of a round into `C:\Users\HD\Downloads`: the UC sheet (`lqas_<date>_<time>.xls`, a header that carries a `UC` column) and its district sibling from the same session (header district-only). Run `python _refresh/extract_lqas.py`, then `refresh.py inject --const LQR --from _refresh/out/lqr.json` and `--const LQM --from _refresh/out/lqm.json` - lots and campaigns are two payloads, so `run` cannot drive them. The `.xls` files are HTML tables: the extractor parses `<tr>/<td>` with `html.unescape`, not `xlrd`/`read_html`. The UC sheet's header is two rows (8 row-spanned identity columns, then the label row at offset 8) and the district summary's is three, so both parsers index from the label row. Before anything is written the two grains must reconcile **lot for lot** - per district lots / pass / intermediate / fail, all seven missed-child reasons and the grand total - every UC row's reasons must re-add to its own Grand Total, the exported Grand Total row must re-add, each row must hold exactly one lot, and the export must carry exactly one round; the build aborts otherwise. The district name set must match on both sides exactly, so a renamed district fails loudly instead of silently dropping lots. A campaign is identified by the round named inside the export, never by the filename. New lots enter at `ci=0`, older rounds shift one campaign down, and rows of a re-exported round replace their own round, so a revised export supersedes rather than appends. **Current source (12-Nov-2026):** `lqas_2026-11-12_03-03-54.xls` (UC, 80 lots) + `lqas_2026-11-12_03-04-02.xls` (district, 16 districts), reconciled exactly - 67 pass / 9 intermediate / 4 fail, 157 missed children (44 child away, 9 refused, 14 not visited, 90 team-missed) - taken as **SNID Nov 2026** and added ahead of the six earlier rounds (Sept-26 120 lots, May-26 128, Apr-26 122, Feb-26 124, Dec-25 129, Oct-25 217). `PKX.lqas` (the E-LQAS card on Campaign overview and Post-campaign analysis) and `CINN` (the Campaign indicators plate) are fed from here by `python _refresh/patch_lqas_views.py [--write]`: both carry a 14-column reason taxonomy (`Pass`/`Intermediate`/`Fail`/`Pass %`/`NT`/`TVBMC`/`NA`/`Asleep`/`Migrated`/`Born`/`REF`/`VBNFM`/`FMwoSV`/`Inacessible`), so the patch maps the portal's seven reasons onto it - NT = team did not visit, TVBMC = team missed the child, NA = away, Migrated/Born/REF pass through, and Asleep/VBNFM/FMwoSV/Inacessible are not in the export and print a dash. The plate's **LQAS Total Missed** column (index 15, immediately before `LQAS_NT`) is the round's missed-child total, not the sum of the two columns beside it: SNID Sept 2026 and SNID Nov 2026 carry the export's own Grand Total (`tt`, 210 and 157, proved equal to its seven reasons), while an earlier round sums every reason its data pack records (NT through Inaccessible; the last three only where the round reports them) and keeps a dash when it reports none. The portal's "others" (`ot`) has no column in either reason table but is 0 in all 920 lot rows of the current export, so no figure is lost by leaving it out. `python _refresh/patch_cin_lqtm.py` builds the column at both grains, resolving a lot to its CIN row by code first and district+UC name second (LORA / PAWA), and asserts the 210 / 157 totals. The mapping is **proved, not assumed**: the same builder is re-run over the SNID Sept 2026 lots and must reproduce the 20 district and 120 UC rows already published in `PKX.lqas` exactly, else nothing is written. The Nov-26 join is 80 lots / 16 districts (67/9/4) at both grains - 16 district rows on the plate, 80 UC rows carrying at least one LQAS figure, and the district and UC grains both re-add to 67 pass; two ABOTABAD UCs (LORA, PAWA) carry portal codes the register does not hold and are matched on district and name. A district the sample did not reach keeps dashes, and the 27-district campaign scope is never implied by the 16-district sample. The district brief's LQAS actions stay pinned to September by name - its pre-campaign wording ("re-draw the September lots") is about that round, and an 80-lot sample over 16 districts is not a stand-in for it. |
 
@@ -1361,3 +1361,113 @@ file.
 
 **`preview.html`, `public/index.html` and `Zero_Dose_Digitization_Dashboard.html` still carry the 16-Dec payload.** Only the
 master moved this round; the three clones sync when `push_master.py` runs, which needs fresh typed publish words.
+
+## The 17-Dec second pass: six trigger registers, then the transit and leftovers re-reads (17-Dec-2026, 10:32-11:07)
+
+The owner's instruction was *"i have downloaded triggers fresh file in C:/downloads kindly check and update the dashboard
+as on NEOC dashboard triggers are more. Also check the approved transit points spreadsheet for any updated coverage, SBC
+spread sheet for any updates and publish the changes."* Three sources, one round. The trigger part landed first
+(`_patch_trig6_1217.py`), then the two sheet reads (`_patch_ctran_sbc_1217.py`).
+
+### Why the portal showed more triggers than the dashboard
+
+Because the dashboard had been reading three registers and the portal publishes seven in one export. The owner's
+`CR Trigger Feedback 2026-12-17_10-32-31.xls` (Downloads, read-only parse, district aggregates only) carries 481 UC rows
+across 37 districts and, besides MPQA / ICM / administrative coverage, three more NID DEC-26 registers:
+
+| table | rule | columns | flags | distinct UCs | district rows | feedback |
+| --- | --- | --- | --- | --- | --- | --- |
+| mpqa | UC microplan score below 90% | Need improvement / Serious issues | 55 | 55 | 17 | 55 |
+| icm | poorly covered or missed area | Poorly covered area / Missed area | 429 | 374 | 34 | 356 |
+| admin | UC coverage outside 70-115% | Coverage < 70% / Coverage > 115% | 110 | 110 | 26 | none |
+| mcov | covered < 25% of its missed children | Covered < 15% / Covered 15-25% | 10 | 10 | 5 | none |
+| stillna | >= 10% of tracked children still NA | Still NA 10-12% / Still NA >=12% | 16 | 16 | 4 | none |
+| stillref | >= 5% of tracked children still refusing | Still refusal 5-6% / Still refusal >=6% | 3 | 3 | 2 | none |
+
+**623 flags across 481 union councils, i.e. 568 UC-trigger pairs.** Flags and UCs are different numbers and the dashboard
+now says so everywhere: `tot` is `[flagA, flagB, UCs, feedback]`, flags are `tot[0]+tot[1]`, and the only place the two
+diverge is ICM, where 55 UCs met both conditions (322 + 107 flags on 374 UCs). The new top-level `uc` field is the
+register-wide distinct UC-row count, because adding the per-table UC columns would double-count those 55. Each band table
+carries a `cut` sentence so nobody reads 15%, 12% or 6% as a portal threshold - they are sub-splits of a single flag.
+MPQA is byte-for-byte the 07:53 read (48 / 7 / 55 / 55) and ICM's feedback column moved 355 -> 356, so pendency is 18 not
+19. `TRIGFB` stays `{mpqa:1, icm:1}`: the portal has no feedback column for the other four, so they print *Not tracked*
+rather than a pending count, which the earlier admin table already established.
+
+The owner's ask was specifically to see how many UCs raised how many triggers, so the count is now on every surface:
+`pendTrig()` gained a **Triggers** column next to *Flagged UCs* (with a tooltip stating the double-count rule) and a
+**KP total** row, each chip prints its flag number and its UC number as two figures rather than one, `#trigStatus`
+derives the whole sentence from the payload, `PENDTABS` runs to seven entries, and the deck's trigger slide header is
+`Trigger / Round / Rule / Flagged UCs / Triggers / Feedback`. Nothing is typed - all of it is `tot[0]+tot[1]` at render time.
+
+### Special approved transit teams: an extension, not a restatement
+
+Re-read from the owner's shared *10 days SIA Transit* sheet through the anonymous `export?format=xlsx` route (no cookies,
+no owner session, nothing written back; `_refresh/_xfer_transit_1217.xlsx` -> `extract_ctran.py` ->
+`out/ctran_1217.json` + `out/ctran_block_1217.js`). Against the embedded 16-Dec evening read:
+
+- approved-teams register **byte-identical** (19 lines / 618 teams / 1,236 members), so approvals did not move;
+- spot tab keeps **560 rows in the same order** with the same **531 identities**; **days 1-3 unchanged**
+  (472/37,133, 471/27,784, 446/24,745 in both reads);
+- **8 rows extended only**: seven HANGU spots gained days 4 and 5 (Baland Khel bridage `[155,55,114]` ->
+  `[155,55,114,141,108]`, Tora Wari Adda, Kacha Pakha Adda, CH Hangu, Dr Hamid Akbar Clinic, Abdul Ali CP, DHQ hospital)
+  and DIKHAN / Bannu Road gained day 5. No day-1..3 cell was rewritten;
+- day 4 **152 spots / 2,317 children -> 159 / 2,471**, day 5 **111 / 664 -> 119 / 816**, so filed children
+  **92,643 -> 92,949** (+306) with filed rows steady at 473, filed teams 549 and tab teams 650;
+- the **29 repeated spot identities and 982 double-filed children are unchanged**, so `cdTranCap` still derives the same
+  disclosure sentence and the published figure stays the as-read total rather than a de-duplicated one.
+
+`_ctran_cmp_1217.py` is the diff, and it is **positional on purpose**. Keying the 560 rows by (district, UC code, spot
+name) collapses the 29 duplicates and pairs a row with a district-mate's figures - the first run reported "18 NOWSHERA
+rows went blank" while its own day tallies said nothing had moved. The corrected version asserts the identity order is
+unchanged and then zips, which is what produced the 8-row result above.
+
+### Leftovers / SBC register: two rows re-coded, nothing else
+
+Re-read through `extract_sbc.py` (anonymous GViz, allowlisted columns only, 330 s scan, no cookies, nothing written
+back; `out/sbc.json`, run log `out/sbc_1217_run.log`). 27 tabs and 3,141 rows in both reads, ids identical. Exactly two
+rows moved: `2026-12-nid:q148` and `:q149`, both MANSEHRA / Balakot, `why` re-coded **Unclassified -> Other** by the
+owner. So the NID Dec-26 mix is Boycott 96 / Security 47 / HR 3 / Other 3 / Unclassified 0, KP-wide Other 72 -> 74 and
+Unclassified 284 -> 282, and the tab's audit note lost `unknown_category.why=2`. Every target, covered, missed, NA,
+household, area, team and status figure is identical (NID Dec-26 still 149 records, 394,366 target, 4,168 covered,
+390,139 still missed, 118 / 10 / 21 resolution). This is the ordinary movement on that sheet: restating a classification
+is not new filing, so no coverage claim changed.
+
+A note on the two diff scripts: the SBC row comparison first keyed on a signature tuple, which hid the change as an
+add/remove pair; the stable `id` field is the join key and showed the truth (2 rows, not 25). The byte delta is
+accounted for exactly: -14 (the two category strings) -25 (campaign note) -24 (audit note) = -63, which is what the
+installer asserts before writing.
+
+### Guards on the payload swap
+
+`_patch_ctran_sbc_1217.py` dry-runs by default. It runs `extract_sbc.validate()` on the leftovers payload, proves the
+embedded `const SBC` span equals its own `json.dumps` serialization (so it is not guessing the shape), re-derives the
+transit day tallies with the page's own rule (a 0 cell is filed, a null is not) and refuses to write if they differ from
+159/2,471 and 119/816, asserts the transit register text identical, asserts each of the 8 new row lines unique in the new
+block and absent from the master while each old line is unique in both, sweeps every `cdTran` / `CTRAN` / `SBC.` consumer
+line for a hardcoded figure, keeps pure CRLF and an unchanged line count (31,359), and lands through a temp file +
+`os.replace` after re-verifying the written bytes. Backup
+`_bak_index_before_ctransbc_1217_20261217_110637.html`; `const TRIG` was patched by `_patch_trig6_1217.py` against
+`_bak_index.html_before_trig6_20261217_105011.html`.
+
+### Verified in the browser, master only
+
+`index.html` reloaded from disk on the patched build (built-in browser, no screenshots taken - the surface was hidden, so
+this is DOM and geometry inspection, not a pixel render). Zero console messages on either tab.
+
+- **Daily analysis / transit card**: `#cdTranSrc` = "register read 2026-12-17"; `#cdTranCnt` = "19 district lines - 560
+  approved spots - 473 filed"; cards read 618 teams / 1,236 members / 19 of 19 lines Done / 473 of 560 filed / **92,949**
+  recorded ("549 teams ... across days 1-5 (169.3 per team)"); `#cdTranDay` lists all ten days with the live counts in
+  the labels (Day 4 - 159 spots, Day 5 - 119 spots, Days 6-10 none filed); driving it to Day 4 gives "159 of 560 spots
+  filed - Day 4", legend "Approved spots 560 / Filed that day 159 / Recorded at those spots **2,471** / Approved teams at
+  them 205" and 401 spots still unfiled for that day; the unfiled register header reads "441 of 560 approved spots have no
+  Day-5 figure - 87 have never filed". The duplicate-spot sentence still renders "29 spot rows repeat a spot already
+  listed on the tab (Bannu 3, Nowshera 26), so at least 982 ... are filed twice."
+- **SBC tab**: header "Read 2026-12-17T10:57:56+05:00", NID Dec 2026 selected, "149 records in this view", cards 149
+  records / 118 not resolved / 21 resolved / 390,139 still missed / 4,168 vaccinated / 394,366 under-5 target, barrier
+  mix Boycott 96 / Security 47 / HR 3 / Other **3** / Unclassified **0**, Mansehra follow-up row 2 records / 3,262
+  children. The Barrier filter still offers Unclassified, which is correct - it is a real code on other tabs.
+- **Triggers**: `node --check` passed on all 10 inline script blocks (26,926,936 chars) and the re-patched file re-parses.
+
+**`preview.html`, `public/index.html` and `Zero_Dose_Digitization_Dashboard.html` still carry the 16-Dec reads.** The
+master moved three times this round (TRIG, then CTRAN + SBC); the clones sync when `push_master.py` runs, which needs the
+owner's typed publish words.
