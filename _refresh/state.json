@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-17T16:21:23+05:00",
-  "chars": 29010297,
-  "internal_md5": "36b893d6207dfad577bdce830c6ab587",
-  "master_md5": "80d8ca89e1b56c45821e25dac13f57dd",
-  "note": "Add a Total (all days to date) basis to the Daily analysis day picker across every view and export; fix the doubled PKT stamp on the round-brief head. Timestamp refresh 17-Dec-2026 16:21 PKT",
-  "stamp": "17-Dec-2026 16:21"
+  "at": "2026-12-17T16:58:50+05:00",
+  "chars": 29010525,
+  "internal_md5": "559aac2a2a0b4181e90914a697f50819",
+  "master_md5": "b21fa1e183adff279016b7c28f56f796",
+  "note": "Rename the front-page Register tile to UC Register and add the refusal cluster / still-refusal PMC counts to the SBC tile. Timestamp refresh 17-Dec-2026 16:58 PKT",
+  "stamp": "17-Dec-2026 16:58"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",
