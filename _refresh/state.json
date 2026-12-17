@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-17T16:58:50+05:00",
-  "chars": 29010525,
-  "internal_md5": "559aac2a2a0b4181e90914a697f50819",
-  "master_md5": "b21fa1e183adff279016b7c28f56f796",
-  "note": "Rename the front-page Register tile to UC Register and add the refusal cluster / still-refusal PMC counts to the SBC tile. Timestamp refresh 17-Dec-2026 16:58 PKT",
-  "stamp": "17-Dec-2026 16:58"
+  "at": "2026-12-17T19:44:15+05:00",
+  "chars": 29010605,
+  "internal_md5": "21e1bb924fb2304526c773397fac6813",
+  "master_md5": "a053717abcaf9096dceadeb941431f80",
+  "note": "Render the UC Register front-page chip as three pills so its tile matches the other hub tiles. Timestamp refresh 17-Dec-2026 19:44 PKT",
+  "stamp": "17-Dec-2026 19:44"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",

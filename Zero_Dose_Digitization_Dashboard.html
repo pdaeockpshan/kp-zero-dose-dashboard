@@ -1236,7 +1236,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown — click to dismiss. The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">NID Dec-2026 · starts 12 Dec · 8.16M children</span>
-  <span class="hupd" id="hUpd">Updated 17-Dec-2026 16:58</span>
+  <span class="hupd" id="hUpd">Updated 17-Dec-2026 19:44</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -31390,7 +31390,7 @@ for(const id of ['p-sbc','p-hzd','p-hepi','p-hrd']){const pane=$(id);if(pane){co
  b.innerHTML=icon('table')+' UC administrative register';
  b.title='Open the register at the same geography. Classification and section coverage come from the administrative source, not from this section\'s payload, so counts will not match this page.';
  b.onclick=()=>{openUCREG();};pane.insertBefore(b,pane.firstChild);}}
-const home=$('hhUCREG');if(home)home.textContent=fmt(rows.length)+' UCs · '+fmt(count(rows,r=>r.tier===1))+' tier 1 · '+fmt(count(rows,r=>r.bord!=null))+' Afghan-bordering';
+const home=$('hhUCREG');if(home)home.innerHTML=[[N(rows.length),E('UCs in the register')],[N(count(rows,r=>r.tier===1)),E('tier 1 UCs')],[N(count(rows,r=>r.bord!=null)),E('Afghan-bordering UCs')]].map(([v,l])=>'<span><b>'+v+'</b>'+l+'</span>').join('');
 const badge=$('bUCREG');if(badge)badge.textContent=fmt(rows.length)+' UCs';
 fillSelects();
 if(typeof TAB!=='undefined'&&TAB==='ucreg')renderUCREG();

@@ -350,3 +350,4 @@ Pushed the hand-edited index.html master to preview / public / internal builds (
 Pushed the hand-edited index.html master to preview / public / internal builds (+341 chars). Timestamp refresh 17-Dec-2026 14:13 PKT
 Add a Total (all days to date) basis to the Daily analysis day picker across every view and export; fix the doubled PKT stamp on the round-brief head. Timestamp refresh 17-Dec-2026 16:21 PKT
 Rename the front-page Register tile to UC Register and add the refusal cluster / still-refusal PMC counts to the SBC tile. Timestamp refresh 17-Dec-2026 16:58 PKT
+Render the UC Register front-page chip as three pills so its tile matches the other hub tiles. Timestamp refresh 17-Dec-2026 19:44 PKT
