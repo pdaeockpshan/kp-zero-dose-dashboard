@@ -1471,3 +1471,130 @@ this is DOM and geometry inspection, not a pixel render). Zero console messages 
 **`preview.html`, `public/index.html` and `Zero_Dose_Digitization_Dashboard.html` still carry the 16-Dec reads.** The
 master moved three times this round (TRIG, then CTRAN + SBC); the clones sync when `push_master.py` runs, which needs the
 owner's typed publish words.
+
+## The 17-Dec coverage read: campaign day 5, and recorded zero dose finally cut from the coverage sheet (17-Dec-2026, 13:01-14:05)
+
+The owner re-downloaded seven things for this round - coverage, ICM HH clusters, ICM supervisor monitoring,
+fixed-site, transit-site, the approved special transit points sheet and the SBC workbook - and added the ask
+that shaped it: *check the recorded zero dose data from coverage sheet for NID DEC-2026*. Until today the
+page could not do that. The 16-Dec register total had to come from the EOC portal's UC-wise coverage view
+because no IDIMS district-UC export had been filed for that day, which left two recorded-zero-dose totals on
+the page 479 apart and four prose surfaces explaining the split. This read is one export feeding both
+consumers, so the split is closed rather than re-worded.
+
+### What the coverage export moved
+
+`C:\Users\HD\Downloads\Export_tbl_controlroom (11).csv` - 56 columns, 4,218 UC-day rows, every row
+`ActivityName = NID December 2026`, extraction stamped 17-Dec-2026 13:09 PKT. Three consts move together
+because they share that table:
+
+| | previous (15-Dec 23:04 read) | now (17-Dec 13:09 read) |
+| --- | --- | --- |
+| CDLIVE columns | 28 (`v1-v4`, `hp1-4`, `hv1-4`) | 31 (`v5`/`hp5`/`hv5` inserted after the v4 group) |
+| vaccinated all-children (`vo`) | 6,130,122 | **6,362,020** (87.79% of 7,246,620) |
+| households vaccinated / planned / visited | 5,301,... / 4,896,681 / 4,885,353 | **5,492,775 / 5,078,845 / 5,064,936** |
+| NA / refusals (`rm`) | 811,903 / 44,602 | **841,843 / 49,737** (rm = 891,580) |
+| recorded zero dose (`zd`) | 46,045 | **48,646** |
+| day totals | v1 2,129,920 / v2 1,910,607 / v3 1,949,533 / v4 193,293 | v1-v3 unchanged, **v4 restated to 193,801**, **v5 added 178,159** |
+| districts revised | 24 since the 08:00 read | 15 since the 15-Dec read |
+
+Only the extended-age pair (Peshawar, Khyber) filed days 4 and 5; the other 35 districts are carried at their
+day 1-3 figures, which is what `NDCOV.sub` says. Peshawar alone took +144,545 `vo`; Wazir-N +43,124, Khyber
++35,925, Chitral Upper +6,817, Mansehra +1,179 - and four districts went *down* (Mohmand -378, Swabi -10,
+Batagram -20, Wazir-S Lower -34), so this is restatement plus filing, not growth. Lakki Marwat lost 3 recorded
+zero-dose children. Bannu filed day 1 only.
+
+Two guards earned their keep. `tg`, `tgo` and `left` are **carried**, never re-derived - the build JSON omits
+them by design, so the first `KeyError: 'tg'` was the guard working, not a bug. And NDCOV labels districts in
+display case (`WAZIR-S Lower`) while CDLIVE carries export codes (`WAZIR-S LOWER`): the join runs through the
+same `[^A-Z0-9]+` strip-and-upper the master uses, asserted unique over all 37 districts, after a
+`KeyError: 'WAZIR-S Lower'` showed a naive name join drops a district in silence.
+
+`Export_tbl_controlroom (10).csv` (Ext. Age Peshawar/Khyber, `vo` 1,132,368, `zd` 443) stays out of the
+district grid, and the reason is now measured rather than assumed: 743 of its 745 `(UCID,Cday)` keys also
+appear in `(11)` at different values, so the two files are the same UC-days filed under two activity names.
+Summing them would double-count the numerator against a 0-5 target.
+
+### Vintage: `asof` is the campaign day's own date, not the extraction time
+
+The first install of this read stamped `asof 2026-12-17` because that is when the CSV was pulled. The browser
+caught it: `decZdNote()` rendered "Day 5 (17-Dec-2026)" against prose that says Day 5 is 16-Dec. The export
+settles it - Cday 5 stamps 143 of its 144 rows **16-Dec**, Cday 4 stamps 143 of 144 rows **15-Dec**, the
+17-Dec stamps are late corrections to earlier days, and no Cday 6 exists. NID Dec-26 started 12-Dec, so day N
+is 11+N Dec: day 4 = 15-Dec, day 5 = 16-Dec.
+
+`index.html` was **restored from `_refresh/_bak_index_before_dec17_1217e.html` and re-patched** rather than
+patched a second time on top, so no first-attempt stamp survives anywhere. `read` stays the extraction time
+(`2026-12-17 13:09 PKT` / `17-Dec-2026 13:09 PKT`), `asof` the campaign date (`2026-12-16` / `16-Dec-2026`).
+
+### Recorded zero dose now has one number on every surface
+
+`ZeroRt` accumulated per UC-day row over the days a UC filed: **48,646** across 1,318 filing UCs, held at the
+published 1,402-UC grain as 1,318 filed + 84 explicit zeros. Against the 16-Dec register, 125 UC rows moved,
+net **+2,122** (48,646 - 2,122 = 46,524, the figure being replaced).
+
+Five prose sites carried the old split-vintage caveat and all five were rewritten, not softened - `#adHint`,
+the zero-dose overview hint, `ADV.src`, `decZdNote()` and the `cdHint` line under Daily analysis - plus
+`CQ.meta['DEC-26-1'].src.admin`. `_patch_1217e.py` asserts the stale strings are *absent* rather than merely
+reduced: `portal UC-wise coverage table` x0, `18:36` x0, and every old day bound (`dayN<=4`, `dN<=4`, `n>4`,
+`dayOK<=4`) x0. The `cdHint` site was only found because the assert fired on a surviving occurrence: it is a
+fifth surface, inside `renderCDay()`, that no screenshot of the zero-dose pages would have shown.
+
+**One payload was missed in that pass and this round caught it in the browser.** `ADV.src` was rewritten to
+cite 48,646 while `ADV.r[43]` - the NID Dec 2026 recorded column the Recorded & Covered table actually draws
+at runtime - still summed 46,524 from the 16-Dec portal read. So the page contradicted its own source note two
+lines below it. `_patch_1217f.py` re-bases that column row-for-row on `NDZD`, which shares `ADV.u` ordinals
+positionally (1,402/1,402 verified), and refuses to write unless NDZD grouped by district equals `CDLIVE.zd`
+for all 37 districts and both sides re-add to 48,646. The registry rule that follows: *a `src` rewrite that
+changes a cited total must move the rows behind it in the same patch, and verification must read the Total row,
+not the prose.*
+
+### Held, with the reason - not skipped
+
+- **ICM and the four monitoring tables stay at the 16-Dec portal read.** `CQ.icm`, `ICMDD` and `NOCD` are cut
+  from EOC portal report tables, and the portal was not open this round (`list_pages` showed only the live
+  Pages build, the transit sheet and the local file). The 17-Dec line-list zips in Downloads did move, and are
+  kept as corroboration only: transit 2,567 -> 2,623, supervisor 5,779 -> 5,809, fixed 4,487 -> 4,522, team
+  87,433 -> 88,003, cluster households 88,193 -> 90,047 with ruc 1,173 -> 1,198. Those are line-list row counts,
+  not the portal's report aggregates, so they cannot stand in for a re-read.
+- **SBC stays at the 10:57 read.** A 13:28 GViz re-query returned 2,338/2,352 rows where the installed read
+  carries 3,141 and it lost a campaign outright, while every surviving 2026 record was `why = 'Boycott'` and
+  95 of 96 NID Dec-26 rows were byte-identical. That is a filtered view of the same sheet, not an owner
+  deletion; installing it would delete ~789 barrier records. `const SBC` deliberately keeps
+  `"read":"2026-12-17T10:57:56+05:00"` until the filter is cleared.
+- **CTRAN is held on an integrity finding.** The 17-Dec read keeps 560 spot rows / 531 spot identities and the
+  same 29 duplicated identities, but the Karak block restated its day-1..3 filing history two lines sideways
+  (`new[i][6][:3] == old[i-2][6][:3]` for i = 116..122), Karak day-1 moved 159 -> 293, two previously blank
+  Takht-e-Nasrati lines now file, one UC was renamed (HARIPUR/31202011 "Abboatabad Adda" -> "Peshawar Adda")
+  and the province total went 92,949 -> 93,542. That breaks the documented append-only assertion
+  `new[:len(old)] == old`, so the register waits for the owner's confirmation instead of publishing a row-order
+  shift as new filing.
+
+### Guards and verification
+
+`_patch_1217e.py` and `_patch_1217f.py` both dry-run by default, keep pure CRLF, and land through a verified
+backup. `_jscheck_1216.py` reports **NODE CHECK OK** on all 10 inline script blocks (26,926,939 chars) after
+each write. `sources.json` was round-tripped through `json.dumps(indent=1)` byte-for-byte before the registry
+edit was written, so the update touches no other entry's formatting.
+
+Browser pass on the local master (`file:///C:/Users/HD/Documents/kp-zero-dose-dashboard/index.html`, reloaded
+with `ignoreCache`; no screenshots - the surface was hidden, so this is DOM inspection, not a pixel render):
+
+- **Payloads**: `CDLIVE.day` 5, `read` 2026-12-17 13:09 PKT, `asof` 2026-12-16, 31 keys, 37 rows, `vo`
+  6,362,020, `vh` 5,492,775, `zd` 48,646; `NDCOV.day` 5 with `tot[9]` = 1,402; `NDZD` 1,402 rows / 48,646 /
+  asof 16-Dec-2026.
+- **Daily analysis**: badge "Day 5", day picker `Day 1 ... Day 5 — filed, Day 6, Day 7, Day 8` with value 5,
+  KPI strip `37 · 87.79% · 7.8% · 87.8% · 1,076 · 475,181 · 441,042 · 34,139 · 48,646 · 12,599`, 2,477 grid
+  rows, and `cdHint` reading "... recorded zero dose: the same export summed per UC, read 17-Dec-2026 13:09
+  PKT". The transit day picker still lists `Day 4 — 159 spots / Day 5 — 119 spots`, which is CTRAN's own day
+  grain and correctly untouched.
+- **Zero-dose family**: `#adHint`, `decZdNote` ("cumulative through campaign Day 5 (16-Dec-2026), read
+  17-Dec-2026 13:09 PKT from the IDIMS district-UC daily control-room export"), `decZdSum()` = 1,402 rows /
+  48,646 / 37 districts, and `adv`, `zov`, `zreg`, `zcmp`, `zperf`, `zins`, `er` all render 48,646 with zero
+  occurrences of 46,524, 46,045 or the old 18:36 stamp. The Recorded & Covered Total row for NID Dec 2026 reads
+  **48,646** across 37 districts with `covered` still a dash.
+- Console: no messages after the tab sweep.
+
+**The clones (`preview.html`, `public/index.html`, `Zero_Dose_Digitization_Dashboard.html`) still carry the
+16-Dec reads until `push_master.py` runs** - the owner's typed "publish" in this request authorises that sync,
+commit, push and the Pages byte-identity check.
