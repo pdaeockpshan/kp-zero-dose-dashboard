@@ -342,3 +342,4 @@ Pushed the hand-edited index.html master to preview / public / internal builds (
 Pushed the hand-edited index.html master to preview / public / internal builds (+187 chars). Timestamp refresh 17-Dec-2026 08:21 PKT
 Pushed the hand-edited index.html master to preview / public / internal builds (+4961 chars). Timestamp refresh 17-Dec-2026 11:14 PKT
 Pushed the hand-edited index.html master to preview / public / internal builds (+341 chars). Timestamp refresh 17-Dec-2026 14:13 PKT
+Add a Total (all days to date) basis to the Daily analysis day picker across every view and export; fix the doubled PKT stamp on the round-brief head. Timestamp refresh 17-Dec-2026 16:21 PKT
