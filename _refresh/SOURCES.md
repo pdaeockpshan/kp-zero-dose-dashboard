@@ -2105,7 +2105,7 @@ bytes and syntactically live rather than printed. Both moved `<script>` blocks p
 Qoder Electron binary - that gate, not a prose assert, is what caught a dropped `)` in the card ternary and a
 dropped `'` in the province total line, both recorded in the script's `REPAIRS`.
 
-### Held, not published
+### Held at the time, published on the owner's next word
 
 The owner's words named sources to check, not a publish, so at the time this section was written
 `push_master.py`, git and Pages stayed out of scope and `index.html` held the read alone.
