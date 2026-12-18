@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-18T17:31:33+05:00",
-  "chars": 29015723,
-  "internal_md5": "4cacc5832256859052f7affa8dea6762",
-  "master_md5": "04f1ef822bedfad6dfb99dcb43964df9",
-  "note": "Synced the 18-Dec transit register: Karak rows re-keyed against their spot names, day 6 opened, and the cdTranFix disclosure slot added. Timestamp refresh 18-Dec-2026 17:31 PKT",
-  "stamp": "18-Dec-2026 17:31"
+  "at": "2026-12-18T18:40:23+05:00",
+  "chars": 29015567,
+  "internal_md5": "c0b63bcab68a68dbc8cfc08541e76a1f",
+  "master_md5": "0defdc354f3ec86f4e8d33673620d0c3",
+  "note": "Pushed the hand-edited index.html master to preview / public / internal builds (-156 chars). Timestamp refresh 18-Dec-2026 18:40 PKT",
+  "stamp": "18-Dec-2026 18:40"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",

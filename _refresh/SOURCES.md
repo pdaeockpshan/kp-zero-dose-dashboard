@@ -1925,3 +1925,81 @@ Nothing synced, nothing pushed. `preview.html`, `public/index.html` and `Zero_Do
 still carry the 17-Dec 22:34 trio (29,013,302 chars, md5 `10c12beb8d04`) and the internal build is 29,183,162
 chars (`bbe5c41cd6a6`) - 2,421 chars behind the master, because the round waits on the owner's typed publish
 words and `push_master.py` remains the only sync route.
+
+## The 18-Dec evening round: a seventh transit day opens, and the core team restates five Khyber SBC rows (18-Dec-2026, 18:18-18:40)
+
+One instruction, both sheets, with publishing attached: *"check spreadsheet for approved transit points and SBC
+spreadsheet for updates, both are opened in built-in browser. Publish the changes when done."* Both re-reads moved,
+both were installed into `index.html`, and the sentence carries its own authorization, so this round also syncs.
+
+### Transit (`_patch_ctran_1218i.py`, backup `_bak_index_before_ctran1218i.html`)
+
+The morning register is still the live one at `read 2026-12-18`, which is why the patch identifies the block it is
+replacing by the **morning `rest` text** rather than by the read date - both rounds carry the same date.
+
+| | 18-Dec 10:26 install | 18-Dec 18:19 read, after repair |
+| --- | --- | --- |
+| approved-teams register | 19 lines / 618 teams / 1,236 members | byte-identical |
+| spot rows / identities | 560 / 531 | 560 / 531 - same order, **0** geography changes |
+| filed spots / teams | 492 / 571 | 492 / 571 |
+| filed children | 96,469 | **96,979** (+510) |
+| day 1-4 | 492/38,327 - 492/28,407 - 469/25,434 - 190/2,737 | unchanged |
+| day 5 | 170 spots / 1,034 | **173 / 1,054** |
+| day 6 | 67 / 530 | **97 / 788** |
+| day 7 | did not exist | **48 spots / 232 children** - the column opens |
+| repeats | 29 identities / 3,873 children | 29 / 3,873 - published, disclosed, not merged |
+| code-less rows | 19 | 19 |
+| audit | blank rows 28 / 4,547 children, `zero_cells` 68 | blank rows 28 / **4,571** children, `zero_cells` **75** |
+
+67 rows arrived with a longer day array (DIKHAN 20, MARDAN 19, MALAKAND 13, ABOTABAD 10, NOWSHERA 4, LAKKIMRWT 1)
+and every one of them **gained** - no row lost a child. 5 more rows changed without moving their total because they
+appended a **day-7 zero**: MARDAN/THQ Takht Bai and MALAKAND's CH Thana, Kandao Checkpost, Shin Gat Palai
+Interchange and Gudar Kale Checkpost. Those five matter for the day picker: they are filed at day 7 with 0 children,
+so `day_spots[7]` is 48 while only 43 of them added anything. The patch proves the earlier days are untouched
+(`nsp[n][6][:len(es[n][6])] == es[n][6]` for every changed row), so no filed day was restated downwards on the sly.
+
+Per-district filed children: ABOTABAD 5,495 -> 5,655, DIKHAN 2,266 -> 2,442, LAKKIMRWT 122 -> 139, MALAKAND
+3,713 -> 3,752, MARDAN 4,629 -> 4,730, NOWSHERA 7,909 -> 7,926.
+
+**The Karak repair runs unchanged, and that is the finding.** Rows 114-120 are still filed two rows below the spots
+they belong to, so `shift_runs()` returns the same `(114, 120, lag 2)`, 7 rows re-key, 2 tail rows return to the
+figures the previous read held, and the 316 children sitting on the two Nowshera copies still come off. KARAK
+publishes **423**, and the as-filed tab would have said 739. `repair_untested` is empty again: the tab kept 560 rows
+in the same order, so row-index continuity existed to test.
+
+**`rest` is legitimately empty this round, so the disclosure shrank on purpose.** `repair_restated` came back `[]` -
+no district changed a figure already published. The two morning restatements (NOWSHERA rows 91/92 as a twin, WAZIR-N
+row 532 as a new figure) are now the installed history, so `restatement_lines()` has nothing left to flag. The
+consumer at `cdTranKpis` splits `CTRAN.rest` on `' | '` and simply renders no restatement lines for an empty string,
+and the scoped `keep()` filter plus `dot()` terminator are untouched, so no page code changed for this read - only
+the Karak `fix` sentence, which is identical text on a new read.
+
+### SBC (`patch_sbc.py --apply`, literal-only swap)
+
+Read 2026-12-18T18:18:18+05:00: **27 campaigns and 3,145 records - both unchanged**, no tab gained or lost a row, so
+the shrink guard and the filtered-read guard both had nothing to refuse. What moved is five **NID Dec 26 records,
+all KHYBER**, restated at source between the 10:35 and 18:18 reads:
+
+| UC code | tehsil | target | covered | missed | hh |
+| --- | --- | --- | --- | --- | --- |
+| 33401108 | JANBAZ B | 38 -> **75** | 22 -> **45** | 16 -> **30** | - -> **42** |
+| 33401123 | TAUDA CHEENA | 34 -> **54** | - -> **0** | 34 -> **54** | - |
+| 33401113 | MILWARD A | 64 -> **162** | - -> **19** | 64 -> **143** | - |
+| 33401112 | MASTAK | - | - | - | - -> **142** |
+| 33405005 | TIRAH MAIDAN | 510 -> **1,040** | - -> **0** | 510 -> **1,040** | - -> **689** |
+
+Roll-up: target **+685** (4,590,298 -> 4,590,983), covered **+42**, missed **+643**, households **+873**, post-NA
+missed **+34**. Three records received their first `covered` value, and two of those are keyed **0** rather than
+left blank, so the register shows `1,040 / 0 / 1,040` for TIRAH MAIDAN - a genuinely reported zero, distinct from
+the 115-odd records that still carry no coverage figure and read as a dash. The only audit delta is NID Dec 26
+`invalid_numeric.day` 116 -> 117 (one more day cell holds non-numeric text); `duplicate_safe_signature_groups`,
+`rows_without_geography_skipped` 1,005 and `unmatched_geography.u` 29 all hold.
+
+### Verified before publishing
+
+`_syntax_check.py` on all 10 inline blocks (Qoder's own Node) returned rc 0 for each, and the master is pure CRLF at
+29,027,922 B / 29,015,567 chars (31,417 CRLF, 0 bare LF). The browser drove `#cday` -> special approved transit
+teams: `register read 2026-12-18`, **492 of 560 spots filed**, **96,979 children recorded**, the day picker offering
+and correctly reporting **day 7** at 48 spots / 232 children, both Takht-e-Nasrati lines still reading **never**, and
+the Karak-scoped view at 423 with the other districts' disclosure lines hidden. The SBC priority-register view shows
+the restated `TIRAH MAIDAN 33405005 ... 1,040 / 0 / 1,040` row against `Read 2026-12-18T18:18:18+05:00`.
