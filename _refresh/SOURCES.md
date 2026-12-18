@@ -2112,9 +2112,8 @@ The owner's words named sources to check, not a publish, so at the time this sec
 
 That state no longer describes the file. The owner then typed "publish all the changes", and the read went out:
 `9cbe04e` (18-Dec-2026 21:51 PKT) carries `index.html`, `preview.html`, `Zero_Dose_Digitization_Dashboard.html` and
-`public/index.html` at one stamp, `origin/main` matches it, and the Pages deploy was verified live. Everything this
-section describes is therefore published - except the recorded-zero disclosure below, which came after it and is
-uncommitted.
+`public/index.html` at one stamp, `origin/main` matches it, and the Pages deploy was verified live. The
+recorded-zero disclosure below was built on top of it and published the same evening in `3722bb8`.
 
 ## The 18-Dec recorded-zero check: 101 NDZD rows read 0 because the return has not arrived (18-Dec-2026)
 
@@ -2200,10 +2199,18 @@ had to be narrowed to punctuation-bearing literals; and the deck notes shipped a
 terminal period, invisible to both `node --check` and the prose asserts, which is why slide text was captured by
 hooking `PptxGenJS.prototype.addSlide` rather than trusted.
 
-### Held, not published
+### Published
 
-The read this section discloses went out in `9cbe04e`; this disclosure did not. It sits in `index.html` master alone -
-no `push_master.py`, no sync, no commit, no push, no Pages - so the other three variants still carry the read with
-the silent zeros. Known residual limits to carry into the next round: the table CSV/Excel downloads built by
-`addTblDl` still carry the zeros with no header note, and every variant but the master still treats both columns as
-filed.
+The owner's next word was "publish", so this disclosure went out the same evening: `push_master.py` carried the
+master to all four variants at the 22:58 stamp (+4,963 chars), `_verify_sync_1218n.py` proved on the written files
+- not on `index.html` alone - that each carries the helper, the 101-zero premise, both repaired literals from the
+covered round, pure CRLF and a clean `node --check` on all three moved blocks, with the internal build still holding
+its own VCH / AFP / WPV payloads. `3722bb8` is on `origin/main`, and the served page is md5-identical to
+`public/index.html` after the CRLF normalisation Pages applies (29,011,107 B). Driven live: the zero-dose card reads
+"1,301 of 1,402 UCs filed - 37 districts - 101 writing 0", `decZdGap()` returns 1,402 / 101 / 50,159 / 13 districts /
+5 whole-tehsil blocks / Nov 81 of 5,190 / Sept 91 of 7,668 with no `gTgt`, the sync strip and `decZdGapTxt()` carry
+the sentences, and the register deck rebuilds to 48 slides in which every slide carries the disclosure and the
+province total line reads "covered not installed as a round figure". No console errors.
+
+Carried into the next round: the table CSV/Excel downloads built by `addTblDl` still export the zeros with no header
+note, so a downloaded grid can still be read as if a 0 were a nil.
