@@ -25,12 +25,14 @@ separate instrument from CDLIVE, which is still campaign day 5: the sheet alread
 fielding while the IDIMS daily export has no Cday 6 row yet, and that one-day lead is stated in the
 source notes rather than smoothed over.
 
-STATUS: this block was installed on 17-Dec evening, then rolled back by _rollback_ctran_1217r.py the
-same night.  The Karak lines are mis-aligned in the sheet - 7 of 9 rows carry the day-1..3 history
-that the row two above them held on 16-Dec, verbatim, while all 560 spot names stay in place - so the
-register waits for the owner's reading of it, exactly as the 13:27 read did.  The shift_report() guard
-above is why: it refuses the install instead of publishing a neighbour's history as a district's
-filing.  Re-run this module only after the Karak block is confirmed at source.
+STATUS: superseded on 18-Dec, and this module is no longer the route.  It installed on 17-Dec evening and
+_rollback_ctran_1217r.py undid it the same night, because 7 of the 9 Karak lines carry the day-1..3 history
+that the row two above them held on 16-Dec, verbatim, while all 560 spot names stay in place.  The hold was
+resolved on 18-Dec without waiting for the owner's reading: extract_ctran.py's shift_runs()/repair() settle
+the direction from the tab itself - the run returns (114, 120, lag 2), i.e. the copies sit on the lines
+counted 116-122 - and _patch_ctran_1218e.py installs the re-keyed block.  Re-running this module would
+publish the paste as filed, so it stands only as the record of the shift_report() refusal, which is what made
+the defect visible in the first place.
 
 Run with --apply to write; without it the report is printed and nothing is saved.
 """

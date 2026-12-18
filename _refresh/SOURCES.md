@@ -1823,3 +1823,105 @@ both are written up in the SBC section above (`Restated by the core team on 17-D
   all five views draw - overview KPIs *153 records, 14 reporting districts, 145 distinct coded UCs*, register
   14 district rows plus 153 UC rows, refusal correctly empty for NID Dec-26 above its three-round campaign
   table, history 27 campaign rows plus 387 repeat-UC rows, brief 8 district rows - with no console messages.
+
+## The 18-Dec round: the Karak transit hold resolved on the tab's own evidence, and three re-reads that moved nothing (18-Dec-2026, 09:40-10:40)
+
+Two asks in one round: *"please resolve karak transit row issue from 116-122"*, then a sweep of everything open
+for a data update - Downloads, the NEOC trigger page, the leftovers sheet and the transit sheet. The first
+closed without waiting for the owner's reading, because the tab carries the evidence itself, and CTRAN is now
+installed at `read 2026-12-18`. The sweep found nothing else worth installing, and each no-change is a diff
+rather than an impression.
+
+### The Karak paste: 116-122 and 114-120 are one window seen from either side
+
+The 17-Dec hold was written from the **receiving** side - `new[i][6][:3] == old[i-2][6][:3]` for i = 116..122.
+The 18-Dec read reproduces it, and the extractor now names the **displaced** side: `shift_runs()` calls a row
+displaced when it contradicts the history published against its own spot name **and** the row two below it
+reproduces that history, so the run returns `(114, 120, lag 2)`. Payload rows 114-120 are the seven Karak spots
+whose figures were pushed down; the misplaced copies are the lines the owner counted at 116-122. Same window, two
+counting conventions, and the disclosure publishes both - because the paste begins two rows early, rows 114-115
+hold copies of **NOWSHERA CAT. D HOSPITAL MANKI SHAREEF** and **NOWSHERA KABAR BAZAR**, which is what "the copy
+reaches back into NOWSHERA" means.
+
+**Re-keying, not reverting, is the reading the data supports.** Pulled back onto its own name, each of the seven
+rows reproduces its published day-1..3 history and adds genuinely new day-4/day-5 figures (`[25,23,35] ->
+[25,23,35,13,0]`, `[18,2,7] -> [18,2,7,2,1]`). Left as-filed, the same seven rows would have published Karak at
+**739 children** - double-counting two Nowshera spots and crediting Karak with 316 children none of its spot
+names ever filed. KARAK therefore moves **387 -> 423** (+36 across 7 re-keyed rows), and the two
+Takht-e-Nasrati lines that appeared to "start filing" in the held read go back to unfiled; the browser confirms
+both read **never**. Nothing was merged - the 29 repeated spot identities and their double-filed children publish
+exactly as the tab lists them, per the standing rule.
+
+### Installed: the 18-Dec register (`_patch_ctran_1218e.py` payload at 10:26, `_patch_ctran_1218f.py` wording at 10:29)
+
+| | 17-Dec 13:09 register (was live) | 18-Dec read, after repair |
+| --- | --- | --- |
+| spot rows / identities | 560 / 531 | 560 / 531 - same order, same 29 repeats |
+| filed spots | 473 | **492** |
+| filed children | 92,949 | **96,469** (+3,520; as-filed the same tab reads 96,785) |
+| day 1 | 472 spots / 37,133 | **492 / 38,327** |
+| day 2 | 471 / 27,784 | **492 / 28,407** |
+| day 3 | 446 / 24,745 | **469 / 25,434** |
+| day 4 | 159 / 2,471 | **190 / 2,737** |
+| day 5 | 119 / 816 | **170 / 1,034** |
+| day 6 | none filed | **67 / 530** - a first day-6 column |
+| approved-teams register | 19 lines / 618 teams / 1,236 members | byte-identical |
+| districts filing | 17 of 19 | 17 of 19 |
+
+100 of the 560 rows arrived with a changed day array (NOWSHERA 26, MARDAN 19, KOHAT 13, MALAKAND 13, HARIPUR 10,
+HANGU 7, KARAK 7, LAKKIMRWT 2, WAZIR-N 2, KHYBER 1) and one row was renamed at source (HARIPUR / Haripur Central
+/ 31202011 "Abboatabad Adda" -> "Peshawar Adda"). The audit still holds every invariant the hold note pinned -
+`district_fixed` 2, `total_gap_rows` 0 / `total_gap` 0, `total_blank_rows` 28 carrying 4,547 children,
+`zero_team_rows` 0, `zero_cells` 68 - and `repair_untested` is empty, which is the whole precondition: the tab
+kept 560 rows in the same order with the same (district, UC code, spot type, teams) identities, so row-index
+continuity exists to test. Had a row been added or removed anywhere, `repair()` reports every district untested
+and publishes the tab as-read instead of re-keying anything.
+
+### Two restatements outside the run - published, disclosed, not smoothed
+
+`repair()` then classifies every row that *still* contradicts its own published history once the runs are
+re-keyed, and refuses to guess between the reasons a row can do that:
+
+* **NOWSHERA rows 91 and 92 - a twin.** Each row's new figures reproduce what a **second listing of the same
+  spot** files (row 537 and row 538), so the tab simply kept its two copies in step: **105 children and 80
+  children are counted twice**. They publish, because the sheet is followed exactly.
+* **WAZIR-N row 532 - a new figure.** DHQ Hospital Miranshah had filed `96, 98` and files `24, 31, 10, 14`, with
+  no twin and no other spot's history behind it, so the cell is followed and the district moves **337 -> 236**.
+  Chashma CP Miranshah extends `72, 71` -> `72, 71, 14, 0` in the same district, and the two reconcile exactly:
+  -115 + 14 = -101.
+
+Both sentences render in the new disclosure slot `#cdTranFix` under the transit KPIs. Each line opens with the
+district key the extractor wrote it for, so a scoped view carries only the corrections belonging to the rows it
+is showing - Karak's pane hides the Nowshera and Waziristan lines. The consumer terminates each line once
+(`dot()` appends a period only when one is missing) so the closing sentence reads as a sentence: the sheet's own
+cell is followed, therefore a corrected figure **replaces** the one published earlier instead of adding to it.
+
+### The sweep: three sources open, none of them moved
+
+* **Downloads** - nothing newer than 17-Dec 22:23. The two files at that minute are `Ref Clusters & PMCs May to
+  Nov 2026 (1).xlsx` (686,489 B), already the REFC source and re-extracting byte-identical, and
+  **`Resource Plan KP NID-DEC-26 fed.xlsx` (528,421 B) - a new file with no registered consumer**, flagged to the
+  owner rather than ingested.
+* **Leftovers / SBC sheet** - the GViz re-read at 10:35 PKT is byte-identical to the installed payload in rows,
+  audit, campaigns and notes (27 tabs, 3,145 rows, 940,735 B); only the read timestamp moved, so no install. The
+  baseline is kept as `out/sbc_1217_installed.json` and the re-read log is `_sbc_read_1218b.txt`.
+* **NEOC `/trigger`** - the MPQA area register on the page equals the published `TRIG.t.mpqa` exactly (48 poorly
+  / 7 missed / 55 open / 55 feedback across 17 districts). The live **area-grain** ICM totals have moved since the
+  17-Dec 10:32 export printed 563 / 167 - now **567 poorly / 165 missed / 419 feedback of 732 (57.24%)** - but
+  TRIG publishes the **UC-grain** register built from the owner's `/trigger/feedback` export, so refreshing it
+  needs a fresh export, not a page read. No install.
+* **Transit sheet** - became this round's CTRAN install.
+
+### Verified, deliberately not published
+
+All 10 inline script blocks pass `_syntax_check.py` (Qoder's own Node), and the master is pure CRLF at 29,028,078
+B / 29,015,723 chars (31,417 CRLF, 0 bare LF). The browser drove `#cday` -> special approved transit teams:
+register read 2026-12-18, KPIs 618 teams / 1,236 members / 19 of 19 district lines / 492 of 560 spots filed over
+17 districts at day 6 of 10 / 96,469 children (168.9 per team over the 571 teams on filed rows), the day picker
+matching the extractor's per-day spot counts, both Takht-e-Nasrati rows reading "never", `dblPeriod:false` in the
+disclosure, and the Karak-scoped view showing 423 with the other districts' lines hidden.
+
+Nothing synced, nothing pushed. `preview.html`, `public/index.html` and `Zero_Dose_Digitization_Dashboard.html`
+still carry the 17-Dec 22:34 trio (29,013,302 chars, md5 `10c12beb8d04`) and the internal build is 29,183,162
+chars (`bbe5c41cd6a6`) - 2,421 chars behind the master, because the round waits on the owner's typed publish
+words and `push_master.py` remains the only sync route.
