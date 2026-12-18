@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-17T22:34:33+05:00",
-  "chars": 29013302,
-  "internal_md5": "bbe5c41cd6a6da6144dfda45af3373d2",
-  "master_md5": "10c12beb8d0412659e833c9d3482b197",
-  "note": "SBC boycott/barrier register re-read 17-Dec 22:19 PKT: 3,145 records over 27 campaign tabs (NID Dec-26 149 -> 153). Timestamp refresh 17-Dec-2026 22:34 PKT",
-  "stamp": "17-Dec-2026 22:34"
+  "at": "2026-12-18T17:31:33+05:00",
+  "chars": 29015723,
+  "internal_md5": "4cacc5832256859052f7affa8dea6762",
+  "master_md5": "04f1ef822bedfad6dfb99dcb43964df9",
+  "note": "Synced the 18-Dec transit register: Karak rows re-keyed against their spot names, day 6 opened, and the cdTranFix disclosure slot added. Timestamp refresh 18-Dec-2026 17:31 PKT",
+  "stamp": "18-Dec-2026 17:31"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",

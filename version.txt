@@ -354,3 +354,4 @@ Render the UC Register front-page chip as three pills so its tile matches the ot
 Install the 17-Dec 19:55 control-room re-capture. Timestamp refresh 17-Dec-2026 21:15 PKT
 Add the Alarm row to the SBC and UC Register hub tiles. Timestamp refresh 17-Dec-2026 21:40 PKT
 SBC boycott/barrier register re-read 17-Dec 22:19 PKT: 3,145 records over 27 campaign tabs (NID Dec-26 149 -> 153). Timestamp refresh 17-Dec-2026 22:34 PKT
+Synced the 18-Dec transit register: Karak rows re-keyed against their spot names, day 6 opened, and the cdTranFix disclosure slot added. Timestamp refresh 18-Dec-2026 17:31 PKT
