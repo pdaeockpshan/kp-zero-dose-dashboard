@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-18T21:47:06+05:00",
-  "chars": 29025225,
-  "internal_md5": "1aba1a7c7404d148571b25b041281aee",
-  "master_md5": "a138fc2fdb4b786e72d4284c6cd45adb",
-  "note": "Pushed the hand-edited index.html master (deck covered-attribution fix, +9658 chars). Timestamp refresh 18-Dec-2026 21:47 PKT",
-  "stamp": "18-Dec-2026 21:47"
+  "at": "2026-12-18T22:58:29+05:00",
+  "chars": 29030188,
+  "internal_md5": "ccf6ab7f0fb2cafac6b0e4e573f5be76",
+  "master_md5": "b3c7add4aae3bd2a84eaf1aca09c4fb9",
+  "note": "Syncs the NID Dec-26 recorded-zero disclosure: 101 of 1,402 NDZD UC rows read 0 for unfiled returns, so 50,159 is labelled a floor on every surface, plus the division/district deck UC label grain fix. Timestamp refresh 18-Dec-2026 22:58 PKT",
+  "stamp": "18-Dec-2026 22:58"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",

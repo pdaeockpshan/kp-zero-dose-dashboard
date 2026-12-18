@@ -2107,5 +2107,103 @@ dropped `'` in the province total line, both recorded in the script's `REPAIRS`.
 
 ### Held, not published
 
-The owner's words named sources to check, not a publish. `push_master.py`, git and Pages stayed out of scope, so
-the other three variants do not carry this read yet and `index.html` holds it alone, uncommitted.
+The owner's words named sources to check, not a publish, so at the time this section was written
+`push_master.py`, git and Pages stayed out of scope and `index.html` held the read alone.
+
+That state no longer describes the file. The owner then typed "publish all the changes", and the read went out:
+`9cbe04e` (18-Dec-2026 21:51 PKT) carries `index.html`, `preview.html`, `Zero_Dose_Digitization_Dashboard.html` and
+`public/index.html` at one stamp, `origin/main` matches it, and the Pages deploy was verified live. Everything this
+section describes is therefore published - except the recorded-zero disclosure below, which came after it and is
+uncommitted.
+
+## The 18-Dec recorded-zero check: 101 NDZD rows read 0 because the return has not arrived (18-Dec-2026)
+
+### Asked
+
+"check the Bannu 101 zeros issue first" - the same read as the section above, but the other column of it. NDZD
+(NID Dec 2026, read 18-Dec-2026 18:41-18:42 PKT from `summary_NID DEC 26_2026-12-18_064055.xls`) holds 1,402 UC
+rows that sum to 50,159 recorded zero-dose children. 1,301 of them are non-zero; the other 101 read 0, and 81 of
+those 101 sit in Bannu (49) and Lakki Marwat (32). The question was whether a 0 there is a measured nil - a UC
+that counted and found nobody - or a UC whose return has not arrived and whose cell the export filled with 0
+anyway. The second reading would make 50,159 a floor rather than a total and would make Bannu and Lakki Marwat
+look like low zero-dose burden districts when the honest statement is that they have not reported.
+
+### Found: not measured nils
+
+Five independent proofs, each read out of the files rather than argued:
+
+- The export cannot express the difference. In the raw `sheet001.htm` cells of the .xls, a 0 arrives with the same
+  cell style as a filed figure and no marker of any kind, so 0 and "no return" are not separable inside the file.
+  This is the same shape that made the covered column withholdable in the section above.
+- None of the 101 changed between the 17-Dec-2026 19:55 read and this one, while 456 other rows moved. A newly
+  filed nil would have had to move; not one of them did.
+- They demonstrably report in other rounds: 81 of the 101 filed a non-zero recorded count in SNID Nov 2026 (5,190
+  children between them) and 91 in SNID Sept 2026 (7,668). Cross-read through `ADV.r` in the shared ordinal space,
+  so no geography join is needed to make the claim.
+- They arrive whole-tehsil, not scattered. 5 tehsils read 0 across every row they list - Bannu/BANNU (23),
+  Lakki Marwat/GHAZNI KHEL (11), Lakki Marwat/LAKKI MARWAT (11), Bannu/KAKKI (5), Wazir-North/RAZMAK (1) - and the
+  two host districts' totals moved by +0 and +7 between the reads. A field that genuinely found zero children in 5
+  whole tehsils while its neighbours found hundreds is a reporting gap, not an epidemiological result.
+- All 101 are ordinary UCs in the administrative register: none flagged skipped, combined target 483,768 children
+  under five. So this is not a register of excluded or inaccessible areas, which is the only benign explanation the
+  shape would otherwise have.
+
+### Changed
+
+`_src_1218n.py` (14 anchors + 9 repairs, `--check` / `--apply` / `--gate` / `--repair`) installs the disclosure on
+every surface that had been treating a 0 as a nil, and takes its figures from a new derived helper rather than from
+typed prose:
+
+- `decZdGap()` (block 0) counts the zeros at round grain, groups them by the districts and tehsils that carry them,
+  and cross-reads them against `ADV.r` for the Nov-26 and Sept-26 rounds. `decZdSum()` gained a scoped `zero` count
+  so the figure follows the page's own geography filter. `zdHold()` merges the helper onto the object the deck
+  builder already uses, so block 5 still never reaches for NDZD by hand.
+- `decZdNote()`, the home hub tile, the register-deck scope panel, the hzd strip's `.syncpn`, `ADV.src` and the
+  Daily analysis `#adHint` hint now name the zeros instead of counting filing UCs silently. The home tile reads
+  "NID Dec 2026 - campaign Day 7 - 1,301 of 1,402 UCs filed - 37 districts - 101 writing 0".
+- The division/district deck subtitle claimed "1,402 of 1,417 UCs in the register filed". Only 1,301 filed, so the
+  clause is gone: the line now states how many rows in scope carry a recorded count, names the round-list/register
+  grain split when they differ (the label alignment from the round before), and appends that N of those rows read 0,
+  "which this export also writes for a UC whose return has not arrived".
+- The deck notes for the round add the recorded column to the ambiguity already disclosed for covered: N of 1,402 UC
+  rows read 0, M of them having filed a non-zero recorded count in SNID Nov 2026, "so a 0 is an absent return rather
+  than a nil and the recorded total stands as a floor".
+
+### Deliberately unchanged
+
+- The 0s are not rewritten as dashes. `add()` at the UC and district grids drops null rows, so replacing 0 with null
+  would silently remove those rows from the sums and change what the source reported - the same reason the covered
+  column was disclosed rather than installed.
+- No recorded share, ranking or gap is computed against the zeros, and no per-UC or per-district covered figure is
+  printed anywhere.
+- `cdHint` is left alone: it describes the 17-Dec control-room grid, a different file at a different grain.
+- The register finding (none skipped, 483,768 under-5 targets) stays in typed provenance prose rather than in the
+  helper. `UCREG` is declared inside the UC Register module's IIFE, so block 0 cannot reach it - a try/catch that
+  attempted the join silently yielded nothing, which is how it stayed invisible - and its `tg` column is an
+  administrative target the module itself labels "not a campaign target", so it would have printed a children
+  figure the source does not support. The dead join and its sentence were removed by repair.
+
+### Verified
+
+File level: `premise()` re-parses the finished bytes against the export, `proof()` holds the literal counts, the
+removed-register-join literals appear zero times, and `node --check` passes on the three moved blocks (0, 5, 6)
+through the Qoder Electron binary; the file is 29,030,188 chars, pure CRLF, byte-identical after a re-apply.
+Runtime, on the reloaded local page: `decZdGap()` returns gRows 1,402 / gZero 101 / gRep 50,159 / gDists 13 /
+gTop "Bannu 49, Lakki Marwat 32" / gTehN 5 / gNov [81, 5,190] / gSept [91, 7,668] with no `gTgt` key,
+`decZdSum()` returns rep 50,159, fil 1,301, n 1,402, zero 101, dists 37, and the campaign deck rebuilt to 48 slides
+carrying the grain-correct subtitles and both cleaned notes sentences.
+
+Three defects were caught only by the gates, not by reading the patch: `gDists` first counted all 37 districts in
+the read because `byD` was seeded from every row rather than only the zeros - the naive fix would have printed NaN,
+so the increment was made self-initialising; an assert on `gTgt` matched inside a base64 photo blob (line 1327) and
+had to be narrowed to punctuation-bearing literals; and the deck notes shipped a double full stop plus a missing
+terminal period, invisible to both `node --check` and the prose asserts, which is why slide text was captured by
+hooking `PptxGenJS.prototype.addSlide` rather than trusted.
+
+### Held, not published
+
+The read this section discloses went out in `9cbe04e`; this disclosure did not. It sits in `index.html` master alone -
+no `push_master.py`, no sync, no commit, no push, no Pages - so the other three variants still carry the read with
+the silent zeros. Known residual limits to carry into the next round: the table CSV/Excel downloads built by
+`addTblDl` still carry the zeros with no header note, and every variant but the master still treats both columns as
+filed.
