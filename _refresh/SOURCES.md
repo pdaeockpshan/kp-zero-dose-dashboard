@@ -2003,3 +2003,109 @@ teams: `register read 2026-12-18`, **492 of 560 spots filed**, **96,979 children
 and correctly reporting **day 7** at 48 spots / 232 children, both Takht-e-Nasrati lines still reading **never**, and
 the Karak-scoped view at 423 with the other districts' disclosure lines hidden. The SBC priority-register view shows
 the restated `TIRAH MAIDAN 33405005 ... 1,040 / 0 / 1,040` row against `Read 2026-12-18T18:18:18+05:00`.
+
+## The 18-Dec zero-dose round: the portal summary sheets land recorded 50,159, and December files a covered column for the first time (18-Dec-2026, 18:41-18:42)
+
+The owner's instruction was to check the summary sheets downloaded in c:/downloads for zero dose reported and
+covered for NID DEC-2026. Two files arrived a minute apart and both were used; nothing else in Downloads was
+newer for these datasets.
+
+- `summary_NID DEC 26_2026-12-18_064055.xls` - UC-wise, 1,402 rows, file stamp 2026-12-18 18:42
+- `summary_NID DEC 26_2026-12-18_064048.xls` - district-wise, 37 rows, file stamp 2026-12-18 18:41
+
+Both are the portal's advance report for the round in progress: cumulative through campaign Day 7, as-of
+18-Dec-2026 (NID Dec-26 started 12-Dec, so day N is 11+N Dec). They are a different instrument from the IDIMS
+district-UC daily control-room CSV behind CDLIVE/NDCOV, and they carry a covered column that instrument never
+filed for December. The UC-wise and district-wise files agree on both totals, which is what made the pair usable.
+
+### Installed (`_ndzd_1218.py --apply`, backup `_bak_index_before_ndzd1218.html`)
+
+- NDZD re-based onto `[ordinal, recorded, ucCode, covered]` from the 18-Dec read: **50,159 recorded**, 1,301 UCs
+  non-zero, 101 explicit zeros, 37 districts, as-of 18-Dec-2026, campaign Day 7.
+- ADV.r[43] - the NID Dec 2026 recorded column on Recorded & Covered - re-based row-for-row on the same ADV.u
+  ordinals, so the table and its own source note carry one figure. ADV.sm['NID Dec 2026'] reads d 2026-12-18 over
+  n 1,402 with f 30 covered-filing UCs, and ADV.src cites the summary export instead of an advance report.
+- The covered column is carried at UC grain only: **283 children over 30 UCs in 2 districts - HANGU 194,
+  KURRAM 89**. `decZdRows()` maps `cD:x[3]` and `decZdSum()` returns cov / covUc / covD, which feeds the zero-dose
+  strip cards and the register panel.
+
+### Withheld, and why
+
+The 283 is not this round's covered figure on any comparison surface. ADV's covered cells stay null, the Recorded
+& Covered grid renders a dash for NID Dec 2026, the deck reads "Recorded only", and the NOT COVERED card renders a
+dash rather than 49,876. The reason is the export's own shape: covered writes 0 for a district that has not filed
+it, so 35 districts' zeros cannot be told apart from a real nil, 283 of 50,159 (0.56%) measures reporting lag
+rather than children reached, and any share, not-covered count or district ranking built on it would be a
+fabricated statistic. This is the treatment SNID Nov 2026's first covered column got when it arrived.
+
+### Two vintages, disclosed instead of resolved
+
+- NDZD / ADV: 50,159, read 18-Dec-2026 18:41-18:42 PKT, day 7, UC grain.
+- CDLIVE / NDCOV / CQ: 48,653, read 17-Dec-2026 19:55 PKT, day 5, day-attributed. Those consts were left
+  byte-identical on purpose - the summary export has no day dimension, so it cannot refresh a day grid.
+- the +1,506 gap is 456 UC rows that moved and exactly 2 that fell: `33006011 140 -> 137 (-3)` and
+  `36302011 171 -> 53 (-118)`. At district grain 29 rose, 7 held and 1 fell - TANK 882 -> 784 (-98).
+  Keeping only the newest total would have hidden three restatements inside a rise.
+- 24 of the export's tehsil labels disagree with the register's (Abbotabad UCs come out as LORA / LOWER TANAWAL,
+  Dassu as HARBAN BHASHA / KANDIA / SEO, Palas as BATAIRA). The install kept the register's geography and left the
+  export's spellings in the capture, because re-labelling tehsils would move every tehsil-level join that sits
+  outside this round's scope. The UC codes and the 1,402 ordinals are identical between the two reads.
+- Prose surfaces naming both reads: `decZdNote`, `cdHint`, the hzd strip's `.syncpn`, the deck's "How to read"
+  card, and ADV.src. The old one-read-feeds-both sentences are gone and the STALE gate keeps them gone.
+
+### Verified
+
+`_ndzd_1218.landed()` re-parses the finished bytes and proves NDZD, ADV, CDLIVE, NDCOV and CQ against every
+literal figure the new prose asserts; the count gates hold the superseded read's name at its stated mentions;
+`node --check` passes on the 4 script blocks carrying patched JS (0, 6, 7, 9) through the Qoder Node binary; and
+in the reloaded page `decZdSum()` returned {rep:50159, n:1402, fil:1301, cov:283, covUc:30, covD:2, dists:37} with
+no console errors, the strip cards read 50,159 / 283 / dash / dash, ADV rendered 1,402 UC rows with covered as
+dashes and the note "44 campaigns - 2022-2026 - register as of 2026-12-18", and cdHint carried the 50,159 against
+48,653 sentence. The register deck's Dec-26 source line resolves from the live payload to "Recorded only: the
+UC-wise summary coverage export for NID Dec 2026 of 2026-12-18: whose covered column is not installed as a round
+figure, because the export writes 0 wherever a district has not filed it" - ADV.r[43]'s covered cells are all
+null, so `smCov` is false and the conditional takes the "only" branch. The PPTX binary was not re-downloaded this
+round. Measured on the same page: `JSZip.generateAsync` resolves, but pptxgenjs `write()` never completes
+while `document.visibilityState` is `hidden` - no `requestAnimationFrame` callback fires at all - so nothing
+lands in Downloads. That is an environment limit on the same deck path that produced files in earlier
+rounds, not a changed code path. Slide *content* was captured instead, by wrapping `PptxGenJS.prototype.addSlide`
+and each slide's `addText`/`addTable`, which is the route that found the contradiction below.
+
+### The deck contradicted its own source line, and was patched (18-Dec, after the payload install)
+
+Capturing the deck's text rather than its binary showed the register deck still attributing the covered dash to a
+source that had not reported: "covered not yet reported" on the province KPI caption, the province scope line, the
+province "Total:" line and the Recorded & Covered chart title, "no covered figure yet" on the How to read Covered
+card and the division/district footnote. Several of those sit on the same slide as ADV.src, which says the column
+does exist and writes 0 wherever a district has not filed - so the deck argued with itself about the very round this
+task was set for.
+
+`_src_1218c.py` (11 anchors, `--apply`, then `--repair` for the two typos it shipped with) fixes the attribution
+without installing the withheld column anywhere:
+
+- Summary-sourced rounds (`ADV.sm`) now read "covered not installed as a round figure". A round whose source truly
+  has no covered column keeps the old wording, so nothing is overstated in the other direction.
+- The Recorded & Covered chart title spans a whole selection, so it names no cause at all: "no covered figure
+  installed for this round" / "... in this selection".
+- The How to read Covered card for the round NDZD actually holds quotes the filed column through a new
+  `zdHold(camp)` -> `decZdSum()` helper, so the figures are read at run time under the page's own geography filter
+  instead of being typed into the deck: "files 283 covered on 30 of 1,402 UCs but writes 0 where a district has not
+  filed, so it is not installed as a round figure: a dash here is not a measured nil." Nothing on any slide divides
+  by it, ranks districts on it, or prints a per-district covered figure. Division and district slides stop lying and
+  print nothing more.
+- The all-rounds deck's typed "for SNID Nov 2026" became a derived list of the 2026 rounds in scope that carry no
+  installed covered figure.
+
+Verified in the reloaded local page: `zdHold('NID Dec 2026')` returns cov 283 / covUc 30 / n 1,402 / covD 2 /
+dists 37 and `zdHold('SNID Nov 2026')` returns null. The campaign deck rebuilt to 48 slides in which "covered not
+yet reported" and "no covered figure yet" occur zero times, "covered not installed as a round figure" 47 times, and
+the derived 283 / 30 / 1,402 sentence once. The all-rounds deck rebuilt to 50 slides with zero stale claims; its own
+2026 line takes the covered branch (36,085 recorded, 69.5% covered), so its new fallback is proved present in the
+bytes and syntactically live rather than printed. Both moved `<script>` blocks pass `node --check` through the
+Qoder Electron binary - that gate, not a prose assert, is what caught a dropped `)` in the card ternary and a
+dropped `'` in the province total line, both recorded in the script's `REPAIRS`.
+
+### Held, not published
+
+The owner's words named sources to check, not a publish. `push_master.py`, git and Pages stayed out of scope, so
+the other three variants do not carry this read yet and `index.html` holds it alone, uncommitted.
