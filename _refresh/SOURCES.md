@@ -2214,3 +2214,95 @@ province total line reads "covered not installed as a round figure". No console 
 
 Carried into the next round: the table CSV/Excel downloads built by `addTblDl` still export the zeros with no header
 note, so a downloaded grid can still be read as if a 0 were a nil.
+
+## The 20-Dec round: the trigger register falls to 472 UCs, transit days 8-9 open, and the recorded-zero read lands on campaign day 9 (20-Dec-2026)
+
+Three payloads moved and two sources were read but deliberately not installed. The owner asked to check the open
+spreadsheets in the built-in browsers and the NEOC dashboard for triggers and data-coverage updates, plus the
+recorded zero dose whose fresh files were downloaded in c:/downloads, make the changes and publish. TRIG and CTRAN
+were re-based in one pass (`_refresh/_trigctran_1220.py`), NDZD and the matching ADV column earlier the same evening
+(`_refresh/_ndzd_1220.py`), two payload wordings were corrected after install (`_refresh/_note_1220.py` for the TRIG
+note, `_refresh/_rdstamp_1220.py` for the read-stamp range), and no
+JavaScript was edited: every trigger chip, popover, home strip, deck note, transit day cell and zero-dose disclosure
+derives its figures from the payloads at render time. The SBC leftovers tabs and the open NEOC coverage page were
+re-read and both stood still, as recorded below.
+
+### Trigger - the portal's register shrank, and the fall is honest
+
+20-Dec-2026 built-in-browser read of the portal's Control Room Trigger Feedback page, installed by _trigctran_1220.py in the same pass as const CTRAN (backup _bak_index_before_trigctran_20261220_220937.html), note corrected the same evening by _note_1220.py. Capture _cap/trig_live_1220.tsv, 472 UC rows over 36 districts, rolled up to six district tables; the installer re-derives every published figure from that TSV and aborts if the derivation disagrees with out/trig_1220.json or with what the master already carries. Register 481 -> 472 UC rows and 37 -> 36 districts: Chitral Lower left the page entirely and no district entered any register, proved per table. Table totals mpqa 48/7/55/55 -> 48/7/55/55; icm 322/107/374/356 -> 325/106/375/368; admin 60/50/110/0 -> 57/58/115/0; mcov 4/6/10/0 -> 3/3/6/0; stillna 11/5/16/0 -> 2/2/4/0; stillref 1/2/3/0 -> 0/1/1/0. District rows fell only where Chitral Lower and Chitral Upper left: admin coverage 26 -> 24 district rows, missed children covered 5 -> 4 district rows, still NA 4 -> 3 district rows, still refusing 2 -> 1 district rows (admin coverage lost CHITRALLOWER and CHITRALUPPER; missed children covered lost WAZIR-N; still NA lost PESHAWAR; still refusing lost PESHAWAR); every other district row carried over. ICM 325 + 106 flags sit on 375 distinct UCs (56 met both) of which 368 carry feedback, so pending 18 -> 7 after 12 feedbacks entered since 17-Dec. Three ICM district cells moved (CHITRALUPPER 1/1/2/2 -> 1/0/1/1; WAZIR-N 16/10/19/10 -> 19/10/21/21; WAZIR-S Lower 29/14/33/31 -> 29/14/33/33) - note Chitral Upper's answered count falls 2 -> 1 because its flagged UC left the register, not because an answer was withdrawn. MPQA is row-for-row unchanged (48/7/55/55, 5 marked ready for revalidate), which is the standing answer on open MPQA triggers: feedback means answered and a trigger stays on the portal register until the control room revalidates it. 612 flags over 472 UCs = 556 UC-trigger pairs (was 568): a council appears in more than one table. The portal's own total row prints 165 missed and 567 poorly covered AREAS, never UC counts. Published cut stays portal Day 1: TRIG.asof 2026-12-17 -> 2026-12-20 with day 1, and the scopeNote states that days 2-9 of the NID DEC 26 window were not queried, which does not establish zero triggers on them. Counts are UCs and flags only - no UC code, no child name, no feedback text, no credential read or stored.
+
+### Transit - filing progress, plus two rows the tab renamed
+
+INSTALLED 20-Dec-2026 by _trigctran_1220.py in the same pass as const TRIG, from out/ctran_1220.json over the anonymous export?format=xlsx read of the owner's sheet (never written by us). The approved-teams register is byte-identical to the installed 18-Dec read - 19 lines over 18 districts, 618 teams, 1236 members, every line still marked done - and so are CTRAN.fix (500 chars, the Karak sentence) and CTRAN.rest (empty in both vintages), so this refresh moved filings, not approvals and not disclosures. The spot tab keeps 560 rows, 531 distinct (district, UC code, spot name) identities, 650 tab teams and 29 identities still listed twice (58 rows), so cdTranCap derives the same double-filing sentence at runtime instead of restating it. Nothing was restated: 0 of the 560 rows changed a carried day cell, the team column is unchanged row-for-row, so the read only extends arrays - 186 new day cells, day columns 7 -> 9, filed children 96,979 -> 97,989 (+1,010). Per day (spots/filed children): day 1 492/38,327 -> 492/38,327, day 2 492/28,407 -> 492/28,407, day 3 469/25,434 -> 469/25,434, day 4 190/2,737 -> 190/2,737, day 5 173/1,054 -> 174/1,057, day 6 97/788 -> 131/968, day 7 48/232 -> 99/618, day 8 0/0 -> 69/365, day 9 0/0 -> 31/76. The Karak run reproduced exactly: audit repair_runs again [[114, 120, lag 2]], 7 rows re-keyed, 2 tail rows returned to what the previous read held, 316 children dropped with repair_delta 316, nothing restated and nothing left untested - so the fix window moves -316 while the province total still rises. Audit: blank rows 28 -> 28 carrying 4,571 -> 4,611 children, filed-zero cells 75 -> 121, district_fixed 2, total_gap_rows 0 / total_gap 0, zero_team_rows 0, spot districts 19. Two Abbottabad rows arrived with the tab's own spot label rewritten and publish as filed: row 177 (ABOTABAD / 31001025): tehsil 'MIRPUR' -> 'Mirpur( Shifted to Salhad interchange)', spot 'Chishma Stand' -> 'moterway Interchange', type 'Main Suzuki Stand' -> 'Havelian Interchange', teams 2 -> 2, day array [89, 88, 71, 38] -> [89, 88, 71, 38]; row 179 (ABOTABAD / 31001018): tehsil 'JHANGI' -> 'JHANGI (Shifted to Pluck)', spot 'Shimla Hill Check Post' -> 'Barian Check post', type 'Tehsil Lower Tanawal Check Post' -> 'Checkpost', teams 1 -> 1, day array [16, 16, 15, 9] -> [16, 16, 15, 9, 3, 2, 4, 4, 3]. Both keep their district and UC code and their team count, so these are 2 identities leaving and 2 arriving, which is why the distinct count holds at 531 rather than rising; the geography is the tab renaming a stand, not spots added or dropped. Day columns stay positional (index 0 = Day-1, interior nulls kept, trailing trimmed) and every consumer derives its own day ceiling, so days 8-9 opening needed no JavaScript edit: cdTranDayCounts scans a fixed 1-10 and the picker now offers Day 1-10 (Day 10 printing "none filed"), defaulting on its own to Day 9 - the last day with filings, which is what the map caption shows.
+
+### Recorded zero dose - campaign day 9, two days past the window
+
+20-Dec-2026 campaign-day-9 read, installed by _ndzd_1220.py (backup _bak_index_before_ndzd1220.html) from summary_NID DEC 26_2026-12-20_085400.xls: 50,543 recorded across 1,301 of 1,402 UC rows in 37 districts. NID Dec-26 runs 2026-12-12 -> 2026-12-18 (NACD), so 20-Dec is campaign day 9, two days past the window; read stamp 20-Dec-2026 20:54-20:55 PKT. Recorded rose 50,159 -> 50,543 (+384) over the day-7 read of 18-Dec-2026: 82 UC rows moved, 81 up and 1 down (33401116 (KHYBER / BARA / NOGAZI BABA) 65 -> 56). The covered column widened from 283 children on 30 UCs in 2 districts to 695 on 66 UCs in 3 districts (36 rows moved, +412) - that is 66 of the 1,301 UCs with a return, 5.1% of them, so it is never a share and never divided against recorded. The 101 rows that write 0 are the same 101 UC codes the 18-Dec read carried, spread over 13 district codes (310 / 314 / 320 / 323 / 330 / 334 / 352 / 353 / 361 / 362 / 363 / 364 / 367), and none of them recorded non-zero on that read either, so the 18-Dec finding stands unchanged and is not re-derived here: a 0 in NDZD is an absent return, not a measured nil, which makes 50,543 a floor. const ADV's NID Dec-2026 column (index 43 of 44) is re-based on the same rows cell-for-cell and its covered slot stays None for all 1402 entries, so no surface divides by it; ADV.asof and ADV.sm both point at this summary_NID DEC 26_2026-12-20_085400.xls. CDLIVE's 48,653 at the 17-Dec 19:55 day-5 read stays a separate, older instrument - the summary export has no day dimension, so days 6-9 cannot be derived from it - and the two figures carry their own vintage wherever both appear.
+
+### Why the note was patched after it was installed
+
+The 20-Dec TRIG note read "the whole fall sits in the three registers that carry no portal feedback field" and
+"The three unfeedbacked registers now read 10.29-24.05%". Both say three where the payload has four: TRIGFB is
+mpqa and icm, so admin coverage is the fourth register with no portal feedback field, and it grew
+110 -> 115 while the other three fell. Read the second way,
+the note hides a register that moved the other direction and mislabels admin as if it published our own severity
+cuts. `_note_1220.py` changes only those two sentences: the
+installer's note was 2106 chars, the corrected one 2145 (+39);
+the round as a whole replaced HEAD's 1743-char note of the 17-Dec read. The patch script asserts
+the counts it now quotes, and this doc re-derives the pre-fix note by undoing its two substitutions, so the change
+is proved to be wording only - the six tables, the scopeNote and every rendered figure stayed untouched. The runtime
+strings were already correct: `renderTRIG` builds its own split (`NF=TB.filter(x=>!TRIGFB[x.id])`, which is why the
+chip strip prints "4 registers") and the deck string lists `TG.filter(t=>t.id!=='admin'&&!TRIGFB[t.id])` ahead of
+"none with a portal feedback field" - so the defect existed only in the payload note, where nothing recomputes.
+
+### The read stamp ran backwards, and was re-ordered
+
+`_ndzd_1220.py` installed the recorded-zero read stamp as "20:55-20:54 PKT" - descending. Both Downloads
+exports are 10,155 bytes and their local mtimes are 20:54:50 for the UC-grain file
+(summary_NID DEC 26_2026-12-20_085400.xls) and 20:55:27 for the district-grain cross-check
+(..._085333.xls), so the read runs 20:54 -> 20:55; the stamp it
+replaced on HEAD, "18-Dec-2026 18:41-18:42 PKT", is ascending (18:41 < 18:42), which is the convention the page already
+sets. `_rdstamp_1220.py` re-orders the 5 literal occurrences (const NDZD.read, const ADV.src and three
+display strings) to "20-Dec-2026 20:54-20:55 PKT" and asserts each const is otherwise field-for-field byte-equal, the byte count
+is unchanged, and the master stays uniformly CRLF. Nothing parses this string - it is printed, never compared - so the
+fix is presentation only, and it landed before the round went out rather than after.
+
+### Verified before publishing
+
+- `_trigctran_1220.py` proves the splice structurally: the master stays uniformly CRLF, the three untouched
+  segments (before TRIG, between the two consts, after CTRAN) compare byte-equal, the emitted block carries
+  exactly 560 spot lines, and the per-day children recompute to
+  [38327, 28407, 25434, 2737, 1057, 968, 618, 365, 76].
+- All ten inline `<script>` blocks pass `node --check` on the patched master, re-run after `_note_1220.py` and again
+  after `_rdstamp_1220.py`, which holds the file at 29,044,328 bytes because both replacements are
+  character-length neutral.
+- `_refresh/_verify_ctran_1220.py` evaluates the installed const in the bundled node runtime and compares the dump
+  row-for-row against `out/ctran_1220.json`, including the 650-team spot tab and the 500-character
+  Karak `fix` string.
+- `_refresh/_ctrancmp_1220.py` diffs disk against `git show HEAD:index.html`: `reg`, `fix` and `rest` identical,
+  `read` 2026-12-18 -> 2026-12-20, 0 carried day cells restated, 186 new day cells,
+  2 spot labels rewritten by the tab.
+- Browser, patched master loaded as a `file://` page: `#trigAsof` reads "20-Dec-2026 . portal Day 1 selection" and
+  `#trigStatus` renders "all 6 NID Dec-26 portal triggers carried - 612 flags across 472 union councils (556 UC-trigger pairs): MPQA all 55 answered, ICM 7 feedbacks pending; 4 registers (Admin coverage, Missed children covered, Still NA, Still refusal) have no portal feedback field" - recomputed here from `TRIG.t` plus `TRIGFB` with the renderer's own
+  table order, label trim and answered/pending branch, not retyped from the page. All 6 `.trigbtn`
+  chips rendered and enabled. Each popover was opened and its district rows hashed against
+  `TRIG.t[*].d` on the page: mpqa 17 rows, icm 34,
+  admin 24, mcov 4, stillna
+  3, stillref 1 - equal canonical string length and
+  char-code sum, zero row diffs, and each footer total equal to the payload `tot`.
+- Transit card: `#cdTranSrc` "register read 2026-12-20", `#cdTranCnt` 19 district lines /
+  560 approved spots / 492 filed, `#cdTranKpis`
+  618 teams / 1236 members /
+  19 of 19 lines done / 492 of 560 spots filed
+  / 97,989 recorded, the day picker offering Day 1-10, `#cdTranMapCnt`
+  "31 of 560 spots filed . Day 9", `#tCDayT1` 21 rows and
+  `#tCDayT2` 562 rows, `#cdTranMissCnt` 529 of 560
+  without a Day-9 figure.
+- Deliberately unmoved, and proved so: `#cdDay` still reads "Total - days 1-5 filed" because CDLIVE/NDCOV/CQ stay on
+  the 17-Dec 19:55 read; the SBC leftovers tabs re-read on 20-Dec compare equal, field-group by field-group, to const
+  SBC as installed from the 2026-12-18T18:18:18+05:00 read (27 tabs, 3,145 rows,
+  12 notes, 33 audit lines and the source URL all equal, only the read stamp
+  differing), so const SBC did not move - `sbc_facts()` in this script *is* that comparison, so documenting the round
+  re-runs the proof. A line scan over the master's code - payload const lines and
+  lines over 4,000 chars excluded - finds no hard-coded 17-Dec trigger figure or 18-Dec transit figure left in any
+  render or deck string.
