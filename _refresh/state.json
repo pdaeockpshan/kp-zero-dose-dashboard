@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-21T16:56:14+05:00",
-  "chars": 29049580,
-  "internal_md5": "5400c7b260e935ee1d40619c89eb45ef",
-  "master_md5": "7fd0854d600b160f9ceb694c9e82c98a",
-  "note": "21-Dec round: SNID Nov-26 and NID Dec-26 campaign overview re-based on their concluded close-out exports (Nov 4,183,183 target / 4,071,582 vaccinated = 97.33%, Dec 6,320,085 / 5,895,194 = 93.28%), the Day 4 and Day 5 reading labels removed from every CQ surface, NID Dec-2026 added to the comparison at district grain, insights given a December story that derives each figure at render time, and the front-page sticker replaced by an undated NID Jan-2027 chip. Timestamp refresh 21-Dec-2026 16:56 PKT",
-  "stamp": "21-Dec-2026 16:56"
+  "at": "2026-12-21T17:29:40+05:00",
+  "chars": 29100153,
+  "internal_md5": "04ccb26c1f778e622230378440a21995",
+  "master_md5": "da4dfa5813610c50a111b3b1e4845136",
+  "note": "Add the NID Dec-2026 market survey round to the campaign data pack (PKX.ms). Timestamp refresh 21-Dec-2026 17:29 PKT",
+  "stamp": "21-Dec-2026 17:29"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",
