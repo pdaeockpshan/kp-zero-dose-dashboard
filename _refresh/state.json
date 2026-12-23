@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-21T17:29:40+05:00",
-  "chars": 29100153,
-  "internal_md5": "04ccb26c1f778e622230378440a21995",
-  "master_md5": "da4dfa5813610c50a111b3b1e4845136",
-  "note": "Add the NID Dec-2026 market survey round to the campaign data pack (PKX.ms). Timestamp refresh 21-Dec-2026 17:29 PKT",
-  "stamp": "21-Dec-2026 17:29"
+  "at": "2026-12-23T17:33:46+05:00",
+  "chars": 29161368,
+  "internal_md5": "49a11e916a328a9a71ef95e9ff5cee9f",
+  "master_md5": "16a4d8431b22eb6e9f248b1473c5afc5",
+  "note": "Expand source-supported campaign history across comparison, indicators, monitoring, missed children and synergy insights; refresh December close-out coverage, ICM, SBC and transit reads. Timestamp refresh 23-Dec-2026 17:33 PKT",
+  "stamp": "23-Dec-2026 17:33"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",

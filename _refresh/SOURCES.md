@@ -49,6 +49,18 @@ by an overwrite. It then bumps the PKT stamp in all four files, appends the vers
 records the push under `state.json → last_push`. Payload-only changes go through
 `refresh.py run` / `refresh.py inject` instead, which swap a single `const` literal in all four.
 
+## 23-Dec-2026 campaign expansion and source refresh
+
+The campaign directory now exposes every distinct activity available in its source: 91 campaign identities in campaign quality, indicators and comparison; 127 source-specific monitoring datasets; and all 44 ADV rounds in the zero-dose overview, comparison, insights and performance history. Same-month special activities remain separate. Existing native source indices are preserved, selectors display newest first, and unavailable counts remain blank rather than being inferred from percentages.
+
+NID Dec-26 uses the owner's open EOC district summary and regular under-5 ICM tables, read 23-Dec-2026. Household coverage is 5,896,536 / 6,320,085 (93.3%); overall coverage uses the separate 7,246,620 target. Still missed reconciles as 478,658 = 73,749 NA + 14,992 refusals + 389,917 leftover. ICM carries 12,713 clusters, 1,177 / 1,402 UCs reporting, 182,627 / 200,636 recall verification (91.0%) and 162,041 / 166,090 finger-mark verification (97.6%). Historical readiness, surveillance and current UC geography are not invented for older rounds. District-only sources return no results under Tehsil/UC filters and disclose their grain. December has no concluded UC-grain coverage, PCM or LQAS return; the separately dated market survey remains available.
+
+The zero-dose history preserves the NDZD source: 50,543 recorded is a floor, 695 self-reported covered on 66 positive-covered rows whose own recorded cohort is 2,188; the other 1,336 covered cells remain unavailable. The portal's routine-dose fields (48,548 administrative / 1,857 ICM) are not substituted into that register. Daily analysis keeps its own day-wise vintage; a district summary without a day dimension does not restamp it.
+
+SBC was refreshed from the owner's anonymous, read-only sheet intake at 2026-12-23T16:35:07+05:00: 27 campaign tabs and 3,148 barrier records, with no shrinking tab accepted. The transit sheet read of 23-Dec retains 560 rows / 531 spot identities, now files 99,557 team-children over days 1-10, and retains duplicate/repair disclosures. Both sheets were read without cookies and never edited. Installation changes only their payload literals, preserving the existing SBC/deck interfaces.
+
+Applied through `_apply_1223_data.py` and the scoped `_patch_1223_campaigns.py`, `_patch_1223_monitor.py`, `_patch_1223_missed.py`, `_patch_1223_zdhistory.py` builders, followed by null/grain/identity corrections in the master. These are one-shot builders, not repeatable refresh routes. Synchronization uses `push_master.py`, preserving the internal build's private payloads; browser and four-variant checks precede publication.
+
 ## AUTO - `refresh.py run` handles these end to end
 
 | id | const | source file (newest match wins) | sheet(s) | notes |
