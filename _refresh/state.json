@@ -15,18 +15,18 @@
    "summary": "manual inject"
   },
   "afpd": {
-   "at": "2026-11-08T22:39:29+05:00",
-   "chars": 73540,
-   "file_id": "manual|afpd_rec.json",
-   "payload_sha1": "80c1aaa8b69612ca",
+   "at": "2026-12-23T23:35:09+05:00",
+   "chars": 73752,
+   "file_id": "C:\\Users\\HD\\Downloads\\AFPLAB (1).DBF|1797600688|64492544",
+   "payload_sha1": "4b508a71244e1bff",
    "source": {
-    "mtime": 1794159477.5972977,
-    "name": "afpd_rec.json",
-    "path": "C:\\Users\\HD\\Documents\\kp-zero-dose-dashboard\\_refresh\\out\\afpd_rec.json",
-    "size": 73540
+    "mtime": 1797600688.9545288,
+    "name": "AFPLAB (1).DBF",
+    "path": "C:\\Users\\HD\\Downloads\\AFPLAB (1).DBF",
+    "size": 64492544
    },
-   "stamp": "08-Nov-2026 22:39",
-   "summary": "manual inject"
+   "stamp": "23-Dec-2026 23:35",
+   "summary": "26111 KP AFP cases 2022-2026, 5220 in 2026 (onset to 2026-12-11, entered to 2026-12-17): adequacy 86.7%, notified <7d 80.2%, investigated <48h 93.1%, 105 zero-dose, 10 WPV1, 277 pending; lab 2026: 13946 specimens, 14041 results (to 2026-12-14), 12 PV1 / 1472 NPEV isolations, median turnaround 15d (31.6% within 14d); month matrix 10 indicators x 37 districts x 5 years"
   },
   "can": {
    "at": "2026-11-26T10:16:34+05:00",
@@ -576,19 +576,19 @@
   }
  },
  "last_push": {
-  "at": "2026-12-23T21:53:02+05:00",
-  "chars": 29163196,
-  "internal_md5": "35566b073989463048fbe760fb089403",
-  "master_md5": "ebc3bae9b9901d0898e0414c603adf38",
-  "note": "Add Bajour/Tali WPV1 case: 11 KP cases in 5 districts; update watch-list metadata and source caveats.. Timestamp refresh 23-Dec-2026 21:52 PKT",
-  "stamp": "23-Dec-2026 21:52"
+  "at": "2026-12-23T23:56:32+05:00",
+  "chars": 29172221,
+  "internal_md5": "5554d25eabf8d66bd59ac33417d31411",
+  "master_md5": "62cdc260b743b737628f71380e42a443",
+  "note": "Surveillance sync: 18-Dec AFP/AFPLAB master plus the register-scoped confirmed-case fix pushed to preview / public / internal builds.. Timestamp refresh 23-Dec-2026 23:56 PKT",
+  "stamp": "23-Dec-2026 23:56"
  },
  "last_run": {
-  "at": "2026-12-11T09:25:22+05:00",
+  "at": "2026-12-23T23:35:09+05:00",
   "datasets": [
-   "nepd"
+   "afpd"
   ],
   "dry_run": false,
-  "stamp": "10-Dec-2026 20:52"
+  "stamp": "23-Dec-2026 23:35"
  }
 }

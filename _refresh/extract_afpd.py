@@ -10,6 +10,10 @@ and polio lab database):
   * `AFPLAB.DBF` / `AFPLAB.REC` - Polio lab database: one row per stool
                    specimen (cases, contacts and hotcases), 2022-2026.
 
+A re-download lands as `AFP (1).DBF`: the dedup suffix is a browser artefact, so it is
+stripped before name matching and in the emitted src/lsrc labels. Each slot only accepts
+its own canonical name, which is why `AFPLAB (1).DBF` can never fill the case slot.
+
 Two master formats are accepted, newest wins: dBase III (32-byte header,
 32-byte field descriptors, then fixed-width space-padded ASCII records; the
 portal writes non-standard field type codes, but every value is a string;
@@ -234,6 +238,21 @@ def surv_scope(repo):
     return dists, (lambda s: rev.get(nk(s)))
 
 
+DEDUP = re.compile(r'^(.+?) \(\d+\)(\.[A-Z0-9]+)$')
+
+
+def canon(name):
+    """Canonical export filename: uppercase, browser download dedup suffix removed.
+
+    Chrome writes a second copy of the same export as `AFP (1).DBF`. That suffix is a
+    download artefact, not provenance, so it must neither hide the newest master from
+    discovery nor leak into the published source caption.
+    """
+    n = name.upper()
+    m = DEDUP.match(n)
+    return m.group(1) + m.group(2) if m else n
+
+
 def pick(entry, which, override=None):
     """Newest master of either format under the entry, or the override."""
     pats = ('AFP.DBF', 'AFP.REC') if which == 'afp' else ('AFPLAB.DBF', 'AFPLAB.REC')
@@ -241,7 +260,7 @@ def pick(entry, which, override=None):
         return override
     best = None
     for rec in srcutil.discover(entry):
-        if rec['name'].upper() in pats:
+        if canon(rec['name']) in pats:
             if best is None or rec['mtime'] > best['mtime']:
                 best = rec
     if best is None:
@@ -452,7 +471,7 @@ def main():
     a = ap.parse_args()
     cfg = srcutil.load_sources()
     entry = cfg['auto'][DS]
-    srcbase = os.path.basename(a.source).upper() if a.source else ''
+    srcbase = canon(os.path.basename(a.source)) if a.source else ''
     afp = a.afp or (a.source if srcbase in AFPSRC else None)
     lab = a.lab or (a.source if srcbase in LABSRC else None)
     afp = pick(entry, 'afp', afp)
@@ -465,9 +484,9 @@ def main():
     y, mon, d, dy, dm, mm, zm, wpv, maxon, maxen, skip = build_case(afp, cfg['repo'])
     labd, maxc, maxr = build_lab(lab)
 
-    afpd = {'src': os.path.basename(afp), 'asof': maxen.strftime('%d-%b-%Y'),
+    afpd = {'src': canon(os.path.basename(afp)), 'asof': maxen.strftime('%d-%b-%Y'),
             'onset': maxon.isoformat(),
-            'lsrc': os.path.basename(lab), 'lcoll': maxc.isoformat(), 'lres': maxr.isoformat(),
+            'lsrc': canon(os.path.basename(lab)), 'lcoll': maxc.isoformat(), 'lres': maxr.isoformat(),
             'yrs': YRS, 'k': CK,
             'y': {str(yr): [y[yr][k] for k in CK] for yr in YRS},
             'mon26': mon, 'd': {k: [d[k][x] for x in DK] for k in d},

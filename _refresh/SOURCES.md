@@ -2649,3 +2649,82 @@ outcome. The backtest cannot test ② or ③ for past years and is not a sensiti
 scoring is only as complete as the SBC sheet, which is a core-team working register - a UC with no
 row is "no barrier recorded", not "no barrier". The list is a watch list: it says where to look, not
 what will happen.
+
+
+## The 18-Dec AFP master refresh: the database reaches December, and the confirmed-case figure moves to the register (23-Dec-2026)
+
+The originating instruction is task #581 - *"i have downloaded fresh files for surveillance section in c:/downlaods kindly check and update the surveillance section please"* - scoped to *"diff them against the embedded surveillance consts and install what moved. No publish words yet."* Nothing from this round entered git: `HEAD` is still `d6c7884` and the four builds, `version.txt` and `_refresh/` are modified in the working tree only.
+
+### What arrived, and how it was proved usable
+
+Four files in `Downloads`: `AFP (1).DBF` + `AFP (2).ZIP` and `AFPLAB (1).DBF` + `AFPLAB (2).ZIP`. Each ZIP carries the `.REC` + `.MDX` pair for the same database, so the two formats were parsed independently as a cross-check rather than treated as two candidate vintages.
+
+- **Cross-format agreement.** The DBF read and the REC read produce identical district rows, monthly onset series and lab aggregates. This is one database exported twice. The `.DBF` was installed and labelled canonically (`AFPD.src = AFP.DBF`, `AFPD.lsrc = AFPLAB.DBF`) because it parses without the index sidecar.
+- **Superset proof.** Every 2022-2025 row in the new export is identical to the value already embedded, so the refresh only adds and revises 2026. Full-year 2025 still reads 5,411 on the KPI card, and no historical caption needed re-basing.
+
+`extract_afpd.py` needed one change to accept the drop: `canon()` now strips the browser's ` (n)` dedup suffix before matching. `sources.json` gained `AFP (*).DBF` / `AFPLAB (*).ZIP` in the afpd `patterns` list plus the 18-Dec vintage note.
+
+### What moved
+
+`refresh.py run --only afpd` swapped the `AFPD` const in all four variants, bumped the PKT stamp to 23-Dec-2026 23:35 and appended the version note. It touches no git. KP-wide 2026, committed 04-Nov build against installed 17-Dec build:
+
+| measure | 04-Nov build | 17-Dec build |
+| --- | --- | --- |
+| source files | `AFP.REC` / `AFPLAB.REC` | `AFP.DBF` / `AFPLAB.DBF` |
+| entered to / latest onset | 04-Nov-2026 / 2026-10-28 | 17-Dec-2026 / **2026-12-11** |
+| lab collection and results as of | 2026-11-02 | 2026-12-14 |
+| AFP cases | 4,445 | **5,220** |
+| stool adequate | 3,857 (86.8%) | 4,525 (86.7%) |
+| notified within 7 days | 3,587 (80.7%) | 4,186 (80.2%) |
+| investigated within 2 days | 4,152 (93.4%) | 4,858 (93.1%) |
+| zero-dose AFP | 91 | 105 |
+| pending classification | 291 | 277 |
+| CLASS-1 in the master | 7 | 10 |
+| discarded | 4,147 | 4,933 |
+| specimens / results | 11,955 / 11,983 | 13,946 / 14,041 |
+| PV1 / NPEV positive records | 8 / 1,265 | 12 / 1,472 |
+| median turnaround / within 14 days | 15 d / 31.6% | 15 d / 31.6% |
+
+The monthly onset series went from `[413, 367, 374, 475, 436, 440, 490, 502, 569, 379, 0, 0]` to `[413, 367, 374, 475, 437, 442, 493, 508, 587, 564, 482, 78]`. Two readings of that chart are easy to get wrong, so both are stated here:
+
+- November and December are **newly populated, not newly observed**. October itself was re-based upward from 379 to 564 as cases with an October onset were entered after the 04-Nov export. The rising right edge of the series is entry lag closing, not a December surge.
+- The three quality percentages **fell** while every count rose 17.4%. The cases arriving since November are notified and investigated slightly less often within their windows than the year-to-date average, so the KPI cards moving down is the honest read of the new rows, not a regression in the arithmetic.
+
+All 36 district rows in `d` changed, and with them the 37-entry `mm` / `dm` matrices whose 37th row is the KP-wide roll-up - that roll-up row is why the `version.txt` line reads "37 districts" where the table renders 36. No district was added or removed, so the map, the district table and the reporting-proxy denominators needed no structural change. Peshawar leads at 659 cases.
+
+### The 10-against-11 gap, and the fix that followed it
+
+The refreshed master classifies 10 cases as CLASS-1 for 2026. The EOC WPV register carries 11 confirmed cases with a 2026 onset (Bannu 4, Khyber 4, Bajour 1, Karak 1, Waziristan-N 1). The difference is the Bajour case `KP/33/26/162` (onset 2026-12-05): it is present in the master as an AFP record, but its classification field is still blank, so the register remains authoritative for confirmed counts. This is the direction the previous round ran the other way, and the reason the two sources now disagree by one rather than four.
+
+`capAFPD` (11116) states the lag in the caption and derives both numbers at runtime (`AFPD.y['2026'][k.indexOf('cw')]` against `WPV.length`), so the caption cannot go stale against either source. The KPI sub-label (11106) now reads *"classified WPV1 in the master"* rather than implying a programme-wide confirmed count.
+
+The substantive part is that the disagreement was not only captioned but removed from the consumers that had been silently mixing sources. `rbData()` (24952) feeds the Round brief, the programme brief and deck slide 13, and its `cases` field had been reading `sv.s.w` - the sum of the master's per-district `c1` - while every other confirmed-case figure on the site reads the register. Line 25046 now reads the register through the same scope predicate the rest of the brief uses:
+
+```
+cases:(typeof WPV!=='undefined'&&WPV?WPV.filter(function(c){return dIn(c.d);}).length:null)
+```
+
+Verified through `window._RBD`: 11 at KP scope, and 1 in Bajaur where the master-based figure showed 0 - the case that had been invisible in the brief. The deck card label (25323) and the programme brief sentence (25188, which also had a run-on repaired) now name the EOC register explicitly. Lines 9242 and 9608, which had hard-coded the source names in the source list and the section table, now derive them from `AFPD.src` / `AFPD.lsrc`, so the next format change cannot leave the provenance text naming `AFP.REC` behind a `AFP.DBF` payload.
+
+Everything else that says "confirmed polio" was checked and already read the register: `WPVL.length` (9449), `new Set(WPV.map(w=>w.d))` in the home alarm row (19678), `WPV.filter(...)` in the triangulation and district brief (19833, 20712), and the hub strip's `W.length`. The two master-only zero-dose subsets (`zw`, 7927 and 7947) are captioned as the master database and were deliberately left on the master, because that is the only source that links a zero-dose flag to a classification field.
+
+### Checked, and deliberately not moved
+
+- `SURVW` - the weekly log's newest row is 02-Dec-2026 and no fresher weekly export is in `Downloads`. The weekly-log as-of in the MSRM captions stays where the 23-Dec round put it.
+- `AFP` (UC-grain line list) - `llasof` 2026-11-26. The DBF is the case database; the line list is a different export of a different view and did not arrive in this drop.
+- `SOPS` - its five xlsx inputs are unchanged, newest 02-Dec.
+- `WPV`, `WPVH`, `WPVAN` - register and history payloads, not derived from these files.
+- `WMETA.ref` is 2026-12-23, which already postdates the new newest onset of 2026-12-11, so the watch-list vintage set in the 23-Dec round still holds and the scoring did not need re-basing.
+
+`tAFPD` (8001-8002) is fed by an empty `const DR = []` at 7999. That view is dead in all four builds and predates this round; it was left alone rather than quietly deleted.
+
+### What was verified before stopping
+
+- Gate on the patched master: 10 inline blocks, 0 syntax failures, `crlf=31,964`, `loneLf=0`, 29,184,751 bytes.
+- The `AFPD` const line is byte-identical across all four builds (73,767 chars, md5 prefix `d9d6584ba1`), so the payload sync is complete even though the prose is not.
+- Browser probe of the reloaded master: clean console; `AFPD` meta reads asof 17-Dec-2026, onset 2026-12-11, lab 2026-12-14; `tAFPDb` renders 36 rows; the month chart carries 12 points summing to 5,220 and the lab chart 12 points summing to 13,946; `window._RBD` reads cases 11 / afp 5,220 / pend 277 / blind 16; Bajaur scope reads cases 1 / afp 163 / pend 7 against master `c1` 0; the database CSV exports 11 columns x 36 rows; `svDays()` = 345 with `svWin()` at 1.058 per 100k annualised, and a December-only pick narrows to 11 days at 33.18.
+- Screenshot review of the KPI grid and the month chart: six cards un-clipped, all twelve bars labelled, the December bar visibly distinct as the part-month.
+
+### Not published
+
+The payload swap reached all four builds because `refresh.py` writes the const in each. The seven hand-written lines (9242, 9608, 11106, 11116, 25046, 25188, 25323) exist **only in `index.html`** - confirmed by grepping each marker across the builds, all five distinctive strings return 1 in the master and 0 in the other three. Propagating them is `push_master.py`, which is a publish action, and no publish words were typed for this round. The other three builds and the live site therefore still show the pre-fix confirmed-case figure and the `AFP.REC` source names.

@@ -34,12 +34,16 @@
    ],
    "extractor": "extract_afpd.py",
    "label": "AFP case + lab database: EOC master AFP/AFPLAB exports, DBF or Epi Info REC (2026 case, timeliness, dose-history and lab-result aggregates)",
-   "note": "Two files per refresh: AFP is the AFP case master (one row per case, KP only, 2022-2026) and AFPLAB is the polio lab database (one row per stool specimen - cases, contacts and hotcases). Either master format is accepted and the newest file of each slot wins: dBase III .DBF (fixed-width ASCII fields, non-standard type codes, dates YYYYMMDD) or Epi Info .REC (field-definition block then fixed-width records wrapped every 78 bytes with a trailing `!`, dates DD/MM/YYYY). Only dates, geography, dose history and lab-result codes are read - names and addresses stay out of the payload (public GitHub Pages site). Result codes: 1 = positive, 2 = negative, 7 = pending/not done; CLASS 1 = WPV1, 2 = VDPV, 3 = discarded, blank = pending. The master databases are typically a week fresher than the published weekly log, so this payload complements SURVW rather than replacing it. Since 22-Oct-2026 the payload also carries mk (ten indicator keys) and mm (those ten per district, per year, per onset month), which is what the Surveillance tab year / month KPI filter reads; the extractor cross-checks every district-month column against dm, dy and the province y totals and aborts on any drift. 08-Nov-2026 vintage: the 04-Nov REC cut (`AFP.REC` 25,336 rows, `AFPLAB.REC`) replaces the 21-Oct DBF pair - 4,445 KP 2026 cases, 7 WPV1, 291 pending.",
+   "note": "Two files per refresh: AFP is the AFP case master (one row per case, KP only, 2022-2026) and AFPLAB is the polio lab database (one row per stool specimen - cases, contacts and hotcases). Either master format is accepted and the newest file of each slot wins: dBase III .DBF (fixed-width ASCII fields, non-standard type codes, dates YYYYMMDD) or Epi Info .REC (field-definition block then fixed-width records wrapped every 78 bytes with a trailing `!`, dates DD/MM/YYYY). Only dates, geography, dose history and lab-result codes are read - names and addresses stay out of the payload (public GitHub Pages site). Result codes: 1 = positive, 2 = negative, 7 = pending/not done; CLASS 1 = WPV1, 2 = VDPV, 3 = discarded, blank = pending. The master databases are typically a week fresher than the published weekly log, so this payload complements SURVW rather than replacing it. Since 22-Oct-2026 the payload also carries mk (ten indicator keys) and mm (those ten per district, per year, per onset month), which is what the Surveillance tab year / month KPI filter reads; the extractor cross-checks every district-month column against dm, dy and the province y totals and aborts on any drift. 18-Dec-2026 vintage: the 17-Dec DBF cut (`AFP (1).DBF` 26,193,920 bytes and `AFPLAB (1).DBF`, downloaded 18-Dec) replaces the 04-Nov REC pair - 5,220 KP 2026 cases, 10 CLASS-1 WPV1, 277 pending, 105 zero-dose. The 17-Dec REC export inside the same-day zips was extracted separately and reproduces the payload field for field, so the format choice is immaterial; 2022-2025 year totals are byte-identical to the replaced payload, proving the new files are a superset and not a filtered view. The master stays one WPV1 behind the EOC register because Bajour KP/33/26/162 is still CLASS-blank there.",
    "patterns": [
     "AFP.DBF",
     "AFPLAB.DBF",
     "AFP.REC",
-    "AFPLAB.REC"
+    "AFPLAB.REC",
+    "AFP (*).DBF",
+    "AFPLAB (*).DBF",
+    "AFP (*).REC",
+    "AFPLAB (*).REC"
    ],
    "portal": "EOC AFP case database + polio lab database (manual DBF or REC export)",
    "roots": [
