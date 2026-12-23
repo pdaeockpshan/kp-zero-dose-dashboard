@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-23T17:33:46+05:00",
-  "chars": 29161368,
-  "internal_md5": "49a11e916a328a9a71ef95e9ff5cee9f",
-  "master_md5": "16a4d8431b22eb6e9f248b1473c5afc5",
-  "note": "Expand source-supported campaign history across comparison, indicators, monitoring, missed children and synergy insights; refresh December close-out coverage, ICM, SBC and transit reads. Timestamp refresh 23-Dec-2026 17:33 PKT",
-  "stamp": "23-Dec-2026 17:33"
+  "at": "2026-12-23T21:53:02+05:00",
+  "chars": 29163196,
+  "internal_md5": "35566b073989463048fbe760fb089403",
+  "master_md5": "ebc3bae9b9901d0898e0414c603adf38",
+  "note": "Add Bajour/Tali WPV1 case: 11 KP cases in 5 districts; update watch-list metadata and source caveats.. Timestamp refresh 23-Dec-2026 21:52 PKT",
+  "stamp": "23-Dec-2026 21:52"
  },
  "last_run": {
   "at": "2026-12-11T09:25:22+05:00",
