@@ -357,3 +357,4 @@ NID Dec-26 20-Dec reads: control-room triggers re-based to 472 UCs over 36 distr
 Add the NID Dec-2026 market survey round to the campaign data pack (PKX.ms). Timestamp refresh 21-Dec-2026 17:29 PKT
 Expand source-supported campaign history across comparison, indicators, monitoring, missed children and synergy insights; refresh December close-out coverage, ICM, SBC and transit reads. Timestamp refresh 23-Dec-2026 17:33 PKT
 Add Bajour/Tali WPV1 case: 11 KP cases in 5 districts; update watch-list metadata and source caveats.. Timestamp refresh 23-Dec-2026 21:52 PKT
+Watch list re-scored on four evidence domains (26 pts): SBC barrier join wired in, backtest rebuilt on outbreak+background terms only. Timestamp refresh 23-Dec-2026 23:14 PKT

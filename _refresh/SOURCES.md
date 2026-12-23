@@ -136,6 +136,7 @@ python _refresh/refresh.py inject --const ZD --from C:\path\to\zd.json --publish
 | `neoc` | (none - localStorage) | NEOC | In-dashboard import only: paste the table, import a CSV/TSV/HTML export, or run the copied snippet in your own NEOC console. |
 | `trig` | `TRIG` | EOC dashboard > Control Room Trigger Feedback (`https://www.eoc.gov.pk/trigger/feedback/`) | Read from the signed-in portal with **campaign NID DEC 2026, province KP, UC-wise view, all seven compliance triggers selected**. The **05-Nov-2026** read (Day 4 of the round) carries all three tables on the running round; the older caveat - that ICM and admin coverage print zeros before a round starts - no longer applies. **MPQA**: 53 need-improvement + 5 serious = 58 UCs, 58 feedbacked, 19 districts. **ICM**: 319 poorly-covered + 124 missed = 443 flags across **380 distinct UCs** (63 met both), 285 feedbacked (71 missed-area, 249 poorly-covered), 25 districts; the portal's two ICM results are separate triggers, so a snapshot row stores `[poorly, missed, distinct, feedback, both]` and `total` is the distinct count. **Admin coverage**: the page's own **<70% / >115%** threshold (outside 75-115% on Sept-26), 173 low + 45 high = 218 UCs, **no feedback field**, 20 districts. The other three compliance triggers (missed children covered, still NA, still refusal) had no feedback column and were not extracted until 17-Dec-2026, when the portal's own export showed all seven registers in one file and the payload grew to six tables; the NEAP table on the same page is still not read. Chitral Upper has no row on the page (the MPQA export holds it at 0 flags) and the extractor tolerates that. Save the tables to `_refresh/cache/trig_<date>.json` as `{src,asof,note,uc,tables:{mpqa,icm,admin,mcov,stillna,stillref}}` with per-district rows plus `tot` (three tables until 16-Dec, six since the 17-Dec export), then `python _refresh/extract_trig.py` and `refresh.py inject --const TRIG --from _refresh/out/trig.json`. The extractor aborts if a district row does not add up (`a+b==total`; `a+b-both==total` for ICM), feedback exceeds its total, `both` exceeds either flag column, the Total row disagrees with the column sums, a district repeats, or the MPQA table does not match the embedded `MPQA` payload district by district. The round is in progress, so the counts move as monitoring and feedback continue. Counts are UCs only - no child names, no feedback text, and no credentials are read or stored. |
 | `mpqah` | `MPQAH` | EOC dashboard > Campaign > Pre Campaign: **MPQA (NEW)** `https://www.eoc.gov.pk/analysis/mpqa/` for Sept-2026 onward and **MPQA (OLD)** `https://www.eoc.gov.pk/analysis/microplanqualityassessment/` for May-2026 and earlier (Repeat MPQA NEW/OLD and MPQA Validation are different tables and are not read) | One harvest per batch, from the signed-in portal: POST `form.searchform` with `compaignid[]` per round, `province[]` KP, blank `district[]` for all, `dataview=3` for the UC table and `2` for the district summary, and save each round's two tables to `_refresh/cache/mpqa_hist_<date>.json` as `{asof,harvested,src:{new,old},rounds:{<round>:{d,u,a}}}` (`a` is that round's own as-of - a round re-cut from a later export carries the export's date, the rest keep the harvest date) (the 29-Oct-2026 harvest carries 28 rounds, **SNID JAN 2022** to **SNID Nov 2026**, from two passes over the portal - the 11 rounds the plate already showed, then every OLD-page round back to Jan-2022 that still has a table; seven plate rounds in that span are left unharvested and drop the MPQA columns - NID FEB 2024, SNID APR 2024, OBR JUL 2024, SNID NOV (OBR) 2023, SNID JUN 2023 (OBR)-1 and SNID AUG (OBR) 23 return an empty table, and NID AUG 2022 carries data but the portal files that month as SNID Aug 2022 Phase I (the name the ADV payload uses for the Aug-22 round), so it cannot be asserted to be the plate's NID row). The `mpqa_hist_2026-10-30.json` cache leaves those 27 rounds untouched and re-cuts only **NOV-26-1** from the 30-Oct Micro Plan Scoring district/UC pair (27 districts, 402 assigned UCs, 399 reported), so the plate's Nov-26 round and the pre-campaign `MPQA` card are the same cut; then `python _refresh/extract_mpqa_hist.py` (reads the newest cache file) and `refresh.py inject --const MPQAH --from _refresh/out/mpqah.json`. The extractor asserts, per round and district, that planned = UC rows, assessed = Yes + Partial, the three buckets = the portal's own district summary (a reported row with no over-all % bands into serious), UC codes unique and the district sets equal, that the round label exists in `INDIC` (Nov-26 is the one exemption, cross-checked row for row against the embedded `MPQA` instead); it aborts rather than publish a half-reconciled round. Only the nine identity/score columns both formats carry are published - the item columns differ (17 in the NEW UC export, 21 in the OLD one) and the export's header lists 20 checklist questions over its score columns, so no item label can be tied to a column with certainty. Counts only: the district summary's printed percentages are recomputed from them and asserted back against the portal's (0.006 tolerance). `MPQA` stays the single Nov-26 round the Pre-campaign card, the home trigger popover and `extract_trig.py` read; `MPQAH` is what the Campaign indicators plate joins, one round per campaign row. Cache rebuild, not a Downloads pickup - `refresh.py run` cannot find it, so a harvest ends with the extractor and `inject` by hand. |
+| `watch` | *(no const - derived at run time)* | none, by design | The polio watch list has **no payload and no intake**. `watchCalc()` scores every UC of `ZD` from `WPVH`, `ESD`, `riskAll()`, `misUC()`, `ptpRiskSignals()` and `window.SBC` in the browser, so it refreshes whenever those datasets do and can never drift out of date on its own. It is deliberately **not** in `sources.json`: there is no file to drop, and `status` reporting a stale source for it would be false. A UC scoring 0 therefore means "none of the six checks flagged it", never "no data was read for it" - the `nq/6` column is what separates the two. Method, weights and the 23-Dec-2026 rework are in *Polio watch list re-scored on four evidence domains* below. |
 | `lqas` | `LQR`, `LQM` | EOC dashboard > post-campaign LQAS, UC-wise and district summary exports | Download **both** grains of a round into `C:\Users\HD\Downloads`: the UC sheet (`lqas_<date>_<time>.xls`, a header that carries a `UC` column) and its district sibling from the same session (header district-only). Run `python _refresh/extract_lqas.py`, then `refresh.py inject --const LQR --from _refresh/out/lqr.json` and `--const LQM --from _refresh/out/lqm.json` - lots and campaigns are two payloads, so `run` cannot drive them. The `.xls` files are HTML tables: the extractor parses `<tr>/<td>` with `html.unescape`, not `xlrd`/`read_html`. The UC sheet's header is two rows (8 row-spanned identity columns, then the label row at offset 8) and the district summary's is three, so both parsers index from the label row. Before anything is written the two grains must reconcile **lot for lot** - per district lots / pass / intermediate / fail, all seven missed-child reasons and the grand total - every UC row's reasons must re-add to its own Grand Total, the exported Grand Total row must re-add, each row must hold exactly one lot, and the export must carry exactly one round; the build aborts otherwise. The district name set must match on both sides exactly, so a renamed district fails loudly instead of silently dropping lots. A campaign is identified by the round named inside the export, never by the filename. New lots enter at `ci=0`, older rounds shift one campaign down, and rows of a re-exported round replace their own round, so a revised export supersedes rather than appends. **Current source (12-Nov-2026):** `lqas_2026-11-12_03-03-54.xls` (UC, 80 lots) + `lqas_2026-11-12_03-04-02.xls` (district, 16 districts), reconciled exactly - 67 pass / 9 intermediate / 4 fail, 157 missed children (44 child away, 9 refused, 14 not visited, 90 team-missed) - taken as **SNID Nov 2026** and added ahead of the six earlier rounds (Sept-26 120 lots, May-26 128, Apr-26 122, Feb-26 124, Dec-25 129, Oct-25 217). `PKX.lqas` (the E-LQAS card on Campaign overview and Post-campaign analysis) and `CINN` (the Campaign indicators plate) are fed from here by `python _refresh/patch_lqas_views.py [--write]`: both carry a 14-column reason taxonomy (`Pass`/`Intermediate`/`Fail`/`Pass %`/`NT`/`TVBMC`/`NA`/`Asleep`/`Migrated`/`Born`/`REF`/`VBNFM`/`FMwoSV`/`Inacessible`), so the patch maps the portal's seven reasons onto it - NT = team did not visit, TVBMC = team missed the child, NA = away, Migrated/Born/REF pass through, and Asleep/VBNFM/FMwoSV/Inacessible are not in the export and print a dash. The plate's **LQAS Total Missed** column (index 15, immediately before `LQAS_NT`) is the round's missed-child total, not the sum of the two columns beside it: SNID Sept 2026 and SNID Nov 2026 carry the export's own Grand Total (`tt`, 210 and 157, proved equal to its seven reasons), while an earlier round sums every reason its data pack records (NT through Inaccessible; the last three only where the round reports them) and keeps a dash when it reports none. The portal's "others" (`ot`) has no column in either reason table but is 0 in all 920 lot rows of the current export, so no figure is lost by leaving it out. `python _refresh/patch_cin_lqtm.py` builds the column at both grains, resolving a lot to its CIN row by code first and district+UC name second (LORA / PAWA), and asserts the 210 / 157 totals. The mapping is **proved, not assumed**: the same builder is re-run over the SNID Sept 2026 lots and must reproduce the 20 district and 120 UC rows already published in `PKX.lqas` exactly, else nothing is written. The Nov-26 join is 80 lots / 16 districts (67/9/4) at both grains - 16 district rows on the plate, 80 UC rows carrying at least one LQAS figure, and the district and UC grains both re-add to 67 pass; two ABOTABAD UCs (LORA, PAWA) carry portal codes the register does not hold and are matched on district and name. A district the sample did not reach keeps dashes, and the 27-district campaign scope is never implied by the 16-district sample. The district brief's LQAS actions stay pinned to September by name - its pre-campaign wording ("re-draw the September lots") is about that round, and an 80-lot sample over 16 districts is not a stand-in for it. |
 
 `status` lists the newest file it can see for each manual dataset too, so a waiting export
@@ -2542,3 +2543,109 @@ column mapping in this section provable at all.
   A +1477 -> B +1844 -> C +160 -> D +4793 -> E +581 -> E3 +2791 -> F +1478 -> G +3478 -> G2 +69 -> G3 +126 -> G4 +57 -> G5 +701 -> G6 +9 -> G7 +57, summing to +17,621, which equals the shipped file's growth over the pre-stage-A state.
 - Carried forward, not re-derived here: TRIG, CTRAN, MPQA, NDZD, ADV, SBC and NEPD payloads all stand at their
   20-Dec vintages. const NEPD did not move; only the surfaces that called it live were relabelled.
+
+
+## Polio watch list re-scored on four evidence domains (23-Dec-2026)
+
+The `watch` card inside the Surveillance section is **derived at run time** - there is no payload
+and no extractor for it. It reads `WPVH` (case register), `ESD` (sewage), `riskAll()` (EPI/zero-dose
+UC grain), `misUC()` (missed-children register), `ptpRiskSignals()` (transit-point reports) and the
+`SBC` barrier register, and scores every UC in `ZD`. Nothing was fetched for this change; every input
+was already embedded. The scoring code is `index.html` lines 8276-8341 (constants, `wBarRnds`,
+`watchCalc`, `watchRank`, `watchDist`, `watchBT`) with the surfaces at 8357-8416 (`renderWatch`),
+8452 (`collectBrief`) and 8456 (`watchSlide`).
+
+### What the old score got wrong, measured on the 23-Dec payloads
+
+The previous model was 21 points over seven terms (`uc` 4, `th` 3, `ds` 3, `dc` 2, `d5` 3, `es` 3,
+`im` 3) and a top-10% cut. Six defects made it hard to defend in a room:
+
+- **8 of the 21 points were district constants.** `dc` + `d5` + `es` did not vary between UCs in a
+  district, so BANNU contributed 57 of the 142 watch UCs on district membership rather than UC risk.
+- **Only 29 of the 142 listed UCs had a case in the UC itself.** The list was mostly a map of where
+  cases had been *nearby*, which is not what a watch list is for.
+- **`im` was mislabelled and leaked.** It was ⑥ risk points minus the polio-case points divided by
+  `(r.max-5)` - a composite score, not an immunity measure - and because ⑥ uses current-vintage
+  campaign and EPI records, the historical backtest was scoring past cases with future data. That is
+  how the backtest read 22 of 53 (41.5%).
+- **`WKM` was 1.2 on a projection that is 100 units per degree.** Distances were overstated by ~8%.
+- **The 50 km near-case band made `ds` near-universal**, so it ranked rather than discriminated.
+- **The campaign, EPI and SBC evidence already in the dashboard was unused**, and 14 of 37 districts
+  have no sewage site at all, which the old note did not say.
+
+### The model now: 26 points, four domains, capped district term
+
+| Domain | Pts | Terms |
+| --- | --- | --- |
+| ① Outbreak evidence | 8 | `uc` 4/3/2/1 for a case in the UC at <=12 / 13-24 / 25-48 / 49-72 months; `th` 2/1 for 4+ / 1-3 other cases in the tehsil (2 yr); `ds` 2/1 for the nearest other case UC under 10 / 10-25 km |
+| ② Susceptible children | 8 | `p3` 3/2/1 below 60 / 80 / 90%; `cov` 2/1 below 50 / 80%; `mr2` 1 below 80%; `afp` 2 for a zero-dose AFP case in the UC |
+| ③ Children left unreached | 7 | `mis` 2/1 for 5%+ / 3-5% of target still missed; `ref` 2/1 for 1%+ / 0.5-1% still refusing; `bar` 2/1 for a barrier open in 2+ / 1 campaign round; `mv` 1 for a high-yield transit point |
+| ④ District background | 3 | `es` 2/1 for 40%+ sewage positives **on 12+ samples** / any positive; `bg` 1 for 5+ cases in 2 yr or 10+ in 5 yr |
+
+① + ② + ③ are UC-specific and carry 23 of 26 points. ④ is capped at 3 so district membership can
+never decide a ranking on its own. Every term's threshold and its points are shown in the card's
+method table (`WPTS`), so the list can be audited without reading code.
+
+### Selection: top decile, plus every UC that had a case
+
+`watchRank` (8322) sets `td` for the top 10% by score, then `w = td` **or** "a case occurred in this
+UC within 24 months". The forced rows carry `must` and get a red "case" tag in the table. On the
+23-Dec payloads: 1,417 UCs scored, **142 in the decile + 7 forced = 149 watch UCs**, highest score
+18/26. The decile and the forced additions are counted separately everywhere they are stated, so the
+list size is never read as "10% of UCs".
+
+### Data confidence: absence is never safe
+
+`nq` counts how many of six checks exist for the UC (Penta-3, MR-2, zero-dose coverage,
+missed-children register, transit reports, coordinates) and renders as `nq/6`. A missing check scores
+0 and is named in the "Why it scores" cell under `not checked:`, so an unassessed UC looks unassessed,
+never low-risk. 5 watch UCs have 3 or fewer checks; the insight calls them out for a verification
+visit. `Immunity shortfall` is a separate column and now reads from `p3`, `mr2` and `vac` only -
+`cov` was dropped from its basis because zero-dose list coverage is a reporting figure, not immunity.
+Without that change JANI KHEL COLONY (no Penta-3 or MR-2 row at all) displayed `0.0%` shortfall,
+which is data absence rendered as "no gap". 7 watch UCs now read "no data" there.
+
+### Backtest: honest about which half it can test
+
+`watchBT` (8333) rebuilds the list at 1 January of each year with `live=false`, which drops the ② and
+③ terms (EPI, zero-dose, missed-child and barrier records exist only for the current vintage) and
+scores ① + ④ only - `sch`, 11 of 26 points. The catch set is `r.td`, the true top decile, not the
+case-forced rows. Result: **21 of 53 cases (39.6%, about 4.0x chance) fell in that year's top 10% of
+UCs; 29 of 53 (54.7%) fell in the top 6 districts.** The card, the deck slide and the brief all state
+that this measures the outbreak-evidence and background half of the model only.
+
+### The barrier join, and the script-order guard it needed
+
+`wBarRnds(y, mo)` (8285) counts, per UC code, how many **distinct campaign rounds in the trailing 12
+months** have an SBC row for that UC whose status is `Not resolved` or `Partially resolved`. Rounds
+come from `SBC.campaigns` matched on `year`/`month`; the join key is the UC code, and a UC only scores
+if it appears in 1 round (1 pt) or 2+ (2 pts). Resolved-only rows never score.
+
+This exposed a real ordering bug, not a scoring one: the main script block boots at `setTab()` and
+fills the lazy `_WA` cache, but the SBC block assigns `window.SBC` ~7,400 lines later, so on first
+paint the barrier term was silently 0 for all 1,417 UCs - `wBarRnds` returned 280 codes and 279 joined
+the register, none of them used. Line 31676 now invalidates the cache when SBC arrives:
+`window.SBC=SBC;try{_WA=_WD=_WBT=null;render();}catch(e){}`. The `try/catch` is required, not tidiness
+- the same block is present in builds that do not carry the watch module. After the fix, **125 of the
+149 watch UCs score on barriers** and 20 are listed on campaign evidence alone (`!D1 && D3>=2`),
+11 of them with a 2+ round open barrier.
+
+### What was verified before publishing
+
+- Syntax and line-ending gate on the master: 10 inline blocks, 0 failures, `loneLf=0`.
+- Browser probe of the reloaded page: clean console, `watchAll()` = 1,417 rows with `td` 142 /
+  `must` 7 / `w` 149, `watchBT()` = 2024 5/22, 2025 14/20, 2026 2/11.
+- DOM: the watch table renders 149 rows with the four domain columns and `no data` in exactly the 7
+  rows that lack p3/mr2/vac; the home tiles read "Watch-list UCs 149" and "Watch districts 6";
+  `watchBadge()` reads "149 UCs"; `collectBrief('kp','KP').watch` carries A 1,417 / W 149 / D 37 /
+  T {n 53, u 21, d 29}.
+- The map (`hmWatch`) and the deck slide (`watchSlide`) both take their numbers from `watchAll` /
+  `watchBTsum` at call time, so they re-derive rather than reuse the old bands.
+
+### Not claimed
+
+The 26-point weights are a design decision, not a validated risk model; nothing here was fit to
+outcome. The backtest cannot test ② or ③ for past years and is not a sensitivity analysis. Barrier
+scoring is only as complete as the SBC sheet, which is a core-team working register - a UC with no
+row is "no barrier recorded", not "no barrier". The list is a watch list: it says where to look, not
+what will happen.

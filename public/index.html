@@ -528,6 +528,11 @@ body.zregmod .content .topbar{display:none}
 .rkmeth{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 16px;font-size:12px;margin-top:6px}
 .rkmeth div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--color-border-light);padding:2px 0}
 .rkmeth b{color:#9f1239;white-space:nowrap}
+.rkgrp{margin-top:9px}
+.rkgrp .rkhd{display:flex;align-items:baseline;gap:6px;font-size:12px;font-weight:700}
+.rkgrp .rkhd i{width:9px;height:9px;border-radius:2px;flex:none;transform:translateY(-1px)}
+.rkgrp .rkhd small{font-weight:400;color:var(--color-text-secondary)}
+.rkgrp .rkmeth{margin-top:2px}
 .hmsvg .rdot{stroke:#fff;stroke-width:.8;cursor:pointer}
 .hmsvg .rdot:hover{stroke:#0f172a;stroke-width:1.5}
 @media (max-width:900px){.hrtop{max-width:none;margin-left:0}}
@@ -1236,7 +1241,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Jan-2027 is planned for the latter half of January 2027; the official dates are not communicated yet. Click to dismiss this chip — the launch bubble opens from the button below.">NID Jan-2027 · latter half of January · dates awaited</span>
-  <span class="hupd" id="hUpd">Updated 23-Dec-2026 21:52</span>
+  <span class="hupd" id="hUpd">Updated 23-Dec-2026 23:14</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -2099,7 +2104,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <div class="card">
 <div class="tblhdr"><h3 style="margin:0">District watch ranking</h3><span class="cnt" id="cntWD"></span></div>
 <div class="scroll"><table id="tWD"></table></div>
-<div class="cap">District watch score = average of its 5 highest UC scores. The top 6 districts are the watch districts. "No sewage site" means the district has no environmental sampling, so virus could circulate without being seen.</div>
+<div class="cap">District watch score = average of its 5 highest UC scores on the same 26-point scale. The top 6 districts are the watch districts. "On thin data" counts watch UCs with 3 or fewer of the 6 evidence checks available. "No sewage site" means the district has no environmental sampling, so virus could circulate without being seen.</div>
 </div>
 <div class="card">
 <div class="tblhdr"><h3 style="margin:0">UCs ranked by polio risk</h3><div style="display:flex;gap:10px;align-items:center"><span class="cnt" id="cntWU"></span><button class="btn" id="btnWCsv">Download (CSV)</button></div></div>
@@ -5171,7 +5176,7 @@ function renderDeck(P,D){
    note(s,'Points: ZD coverage up to 3 · persistent low 2 · digitized up to 2 · validated up to 2 · Penta-3 up to 3 · MR-2 1 · LQAS up to 4 · still missed 2 · refusals 2 · ZD AFP case 3 · polio case 5.',{x:0.5,y:6.6,w:12.3,h:0.32,fs:8});}}
 
  // 13 Polio risk watch list
- if(D.sel[13]){const s=base('⑦ Polio risk watch list','4338CA','UCs and districts that most need protection: past and nearby cases, sewage samples and immunity gaps'); watchSlide(s,D.watch,'District',{kpis,table,note,F,TXT,RED,n0,p1});}
+ if(D.sel[13]){const s=base('⑦ Polio risk watch list','4338CA','UCs and districts that most need protection: scored on outbreak evidence, susceptible children, children left unreached and district background'); watchSlide(s,D.watch,'District',{kpis,table,note,F,TXT,RED,n0,p1});}
 
  // 14 Critical review
  if(D.sel[14]){const s=base('⑧ Critical review','475569',"Can we trust the numbers? Claims that don't match, data quality and children still to reach"); critSlide(s,D.crit,{kpis,table,note,F,TXT,RED,AMB,n0,p1});}
@@ -6392,7 +6397,7 @@ function renderBrief(P,B){
   note(s,'Points: ZD coverage up to 3 · persistent low 2 · digitized up to 2 · validated up to 2 · Penta-3 up to 3 · MR-2 1 · LQAS up to 4 · still missed 2 · refusals 2 · ZD AFP case 3 · polio case 5.',{x:0.5,y:6.55,w:12.3,h:0.35,fs:8});}
 
  // 10 Polio risk watch list
- if(B.watch){const s=base('⑦ Polio risk watch list','4338CA','UCs and districts that most need protection: past and nearby cases, sewage samples and immunity gaps'); watchSlide(s,B.watch,'District',{kpis,table,note,F,TXT,RED,n0,p1});}
+ if(B.watch){const s=base('⑦ Polio risk watch list','4338CA','UCs and districts that most need protection: scored on outbreak evidence, susceptible children, children left unreached and district background'); watchSlide(s,B.watch,'District',{kpis,table,note,F,TXT,RED,n0,p1});}
 
  // 11 Critical review
  if(B.crit){const s=base('⑧ Critical review','475569',"Can we trust the numbers? Claims that don't match, data quality and children still to reach"); critSlide(s,B.crit,{kpis,table,note,F,TXT,RED,AMB,n0,p1});}
@@ -8267,12 +8272,21 @@ const ESD = {"ABOTABAD": {"2024": [12, 2], "2025": [12, 6], "2026": [11, 0]}, "B
 const WMETA = {"ref": "2026-12-23", "es_asof": "2026-11-30", "es_years": ["2024", "2025", "2026"], "hist_from": "2019-01", "n": 178, "unmatched": 3};
 // EOC WPV register, district x year counts since 2010 (no 2021 column, no line list); shown in renderNSurv.
 const WPVAN = {"src":"EOC register, WPV1 cases from 2010.xlsx","asof":"2026-12-14","yrs":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2022,2023,2024,2025,2026],"rows":[{"d":"BAJOUR","c":[11,2,5,0,0,0,0,0,5,1,0,0,0,0,0,0]},{"d":"BANNU","c":[1,2,0,1,11,0,3,0,0,26,1,0,3,0,3,4]},{"d":"BUNER","c":[0,3,1,0,3,0,0,0,0,0,0,0,0,0,0,0]},{"d":"CHARSADA","c":[1,1,2,0,1,1,0,0,1,1,0,0,0,0,0,0]},{"d":"DIKHAN","c":[0,0,1,0,0,0,1,0,0,4,0,0,0,11,1,0]},{"d":"DIRUPPER","c":[1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"d":"FR BANNU","c":[0,0,0,7,9,0,0,0,0,0,0,0,0,0,0,0]},{"d":"FR DIKHAN","c":[0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0]},{"d":"FR PESHAWAR","c":[0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0]},{"d":"HANGU","c":[5,0,0,0,0,0,1,0,0,2,0,0,0,0,0,0]},{"d":"HARIPUR","c":[0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"d":"KARAK","c":[0,0,1,0,1,0,0,0,0,0,2,0,0,0,0,1]},{"d":"KHYBER","c":[33,25,11,20,76,11,0,0,1,1,0,0,0,0,0,4]},{"d":"KOHAT","c":[2,6,1,1,1,0,0,0,0,0,0,0,0,2,0,0]},{"d":"KOHISTAN","c":[0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0]},{"d":"KOHISTAN LOWER","c":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0]},{"d":"KURRAM","c":[4,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"d":"LAKKIMRWT","c":[3,3,3,0,3,1,0,1,1,32,12,2,0,2,4,0]},{"d":"MALAKAND","c":[0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0]},{"d":"MARDAN","c":[0,0,4,2,5,0,0,0,0,0,0,0,0,0,0,0]},{"d":"MOHMAND","c":[13,4,1,0,0,0,0,0,0,1,0,0,0,1,0,0]},{"d":"NOWSHERA","c":[1,2,0,0,4,1,1,0,0,0,0,0,0,1,0,0]},{"d":"ORAKZAI","c":[3,2,0,0,0,0,0,0,0,0,0,0,1,0,0,0]},{"d":"PESHAWAR","c":[8,6,6,5,29,12,1,0,0,0,1,0,0,0,0,0]},{"d":"SHANGLA","c":[0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0]},{"d":"SWABI","c":[2,1,3,1,0,0,0,0,0,1,0,0,0,0,0,0]},{"d":"SWAT","c":[1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0]},{"d":"TANK","c":[1,3,0,0,7,2,0,0,0,6,4,0,0,5,4,0]},{"d":"TORGHAR","c":[0,2,2,0,1,0,0,0,0,7,0,0,0,0,2,0]},{"d":"WAZIR-N","c":[7,14,1,35,70,1,0,0,0,9,0,17,0,0,5,1]},{"d":"WAZIR-S","c":[1,4,1,2,24,2,2,0,0,1,2,1,0,0,0,0]}]};
-const WKM=1.2, WTOP=0.10, WDTOP=6;
-const WPTS=[['uc','Polio case in the UC: last 12 months 4 · 13–24 months 3 · 25–36 months 2',4],['th','Other cases in the same tehsil, last 24 months: 1 → 1 · 2–3 → 2 · 4+ → 3',3],
- ['ds','Nearest other case UC, last 24 months: under 10 km 3 · 10–25 km 2 · 25–50 km 1',3],['dc','Cases in the district, last 24 months: 1–4 → 1 · 5+ → 2',2],
- ['d5','Cases in the district, last 5 years: 1–9 → 1 · 10+ → 3',3],['es','District sewage samples positive (this and last year): 50%+ 3 · 20–50% 2 · any 1',3],
- ['im','Immunity gap = ⑥ risk score without polio-case points: 50%+ 3 · 35–50% 2 · 20–35% 1',3]];
-function esRate(d,yrs){const m=ESD[d]; if(!m)return null; let t=0,q=0; yrs.forEach(y=>{const v=m[y]; if(v){t+=+v[0]||0;q+=+v[1]||0;}}); return t?q/t*100:null;}
+// UCPT and the #hMap district paths share one space (100 units per degree), so 1 unit = 111.32/100 km.
+const WTOP=0.10, WDTOP=6, WKM=1.1132, WNEAR=25, WKEYS=['uc','th','ds','p3','cov','mr2','afp','mis','ref','bar','mv','es','bg'];
+const WDOM=[['A','① Outbreak evidence','poliovirus seen in or near the UC','#4338ca'],['B','② Susceptible children','immunity gaps in EPI and zero-dose lists','#b45309'],['C','③ Children left unreached','missed, refusing, barriers still open','#0f766e'],['D','④ District background','sewage and case history, not UC-specific','#64748b']];
+const WPTS=[['uc','A','Polio case in the UC: within 12 months 4 · 13–24 months 3 · 25–48 months 2 · 49–72 months 1',4],['th','A','Other cases in the same tehsil, last 24 months: 4+ → 2 · 1–3 → 1',2],
+ ['ds','A','Nearest other case UC, last 24 months: under 10 km 2 · 10–25 km 1',2],['p3','B','Penta-3 coverage: under 60% 3 · 60–80% 2 · 80–90% 1',3],['cov','B','Zero-dose list coverage: under 50% 2 · 50–80% 1',2],['mr2','B','MR-2 coverage under 80%: 1',1],
+ ['afp','B','Zero-dose AFP case in the UC: 2',2],['mis','C','Children still missed after catch-up: 5%+ of target 2 · 3–5% 1',2],['ref','C','Children still refusing: 1%+ of target 2 · 0.5–1% 1',2],['bar','C','Barrier record still open: 2+ rounds in the last 12 months 2 · 1 round 1',2],['mv','C','Transit-point reports finding 75+ zero-dose children per 100 reports: 1',1],['es','D','District sewage positives: 40%+ on 12+ samples 2 · any positive 1',2],['bg','D','District case history: 5+ cases in 2 yr or 10+ in 5 yr: 1',1]];
+const WDMAX={A:0,B:0,C:0,D:0}; WPTS.forEach(x=>WDMAX[x[1]]+=x[3]);
+const WMAX=WPTS.reduce((s,x)=>s+x[3],0), WMAXH=WDMAX.A+WDMAX.D;
+function esWin(d,yrs){const m=ESD[d]; if(!m)return null; let t=0,q=0; yrs.forEach(y=>{const v=m[y]; if(v){t+=+v[0]||0;q+=+v[1]||0;}}); return t?{n:t,p:q,r:q/t*100}:null;}
+function esRate(d,yrs){const x=esWin(d,yrs); return x?x.r:null;}
+function wBarRnds(y,mo){const o={},S=(typeof window!=='undefined')?window.SBC:null; if(!S||!S.rows)return o;
+ const ord=x=>(+x.year)*12+(+x.month), hi=(+y)*12+(+mo), lo=hi-11, cs={};
+ (S.campaigns||[]).forEach(c=>{const v=ord(c); if(v>=lo&&v<=hi)cs[c.id]=1;});
+ const seen={}; S.rows.forEach(r=>{const st=String(r.status||''); if(!r.c||!cs[r.cp]||(st!=='Not resolved'&&st!=='Partially resolved'))return; const k=String(r.c), g=seen[k]=seen[k]||{}; g[r.cp]=1;});
+ Object.keys(seen).forEach(k=>{o[k]=Object.keys(seen[k]).length;}); return o;}
 function watchCalc(ref,live){
  const R=+ref, dy=x=>(R-x)/864e5;
  const H=WPVH.map(x=>({...x,t0:+new Date(x.on+'-15T12:00:00')})).filter(x=>x.t0<R);
@@ -8281,31 +8295,43 @@ function watchCalc(ref,live){
   if(x.c&&(last[x.c]==null||a<last[x.c]))last[x.c]=a;
   if(a<=730){const k=x.d+'|'+x.t; tC[k]=(tC[k]||0)+1; if(x.c)oC[x.c]=(oC[x.c]||0)+1; dC[x.d]=(dC[x.d]||0)+1; if(x.c&&UCPT[x.c])near.push([x.c,UCPT[x.c]]);}
   if(a<=1826)d5[x.d]=(d5[x.d]||0)+1;});
- const ry=new Date(R).getFullYear(), esY=(WMETA.es_years||[]).filter(y=>+y<ry||(live&&+y===ry)).slice(live?-2:-1);
- const imm={}; riskAll().forEach(r=>{imm[r.c]=(r.n4===0&&!r.afp)?null:(r.pts-(r.p.wpv||0))/((r.max-5)||1)*100;});
- return ZD.map(z=>{const c=z.c, P={}, why=[];
-  const la=last[c]; P.uc=la==null?0:la<=365?4:la<=730?3:la<=1095?2:0; if(P.uc)why.push('polio case in UC '+Math.max(1,Math.round(la/30.4))+' months ago');
-  const tn=(tC[z.d+'|'+z.t]||0)-(oC[c]||0); P.th=tn>=4?3:tn>=2?2:tn>=1?1:0; if(P.th)why.push(tn+' other case'+(tn>1?'s':'')+' in tehsil (2 yr)');
-  let dk=null; const pt=UCPT[c]; if(pt)near.forEach(([cc,q])=>{if(cc===c)return; const d=Math.hypot(pt[0]-q[0],pt[1]-q[1])*WKM; if(dk==null||d<dk)dk=d;});
-  P.ds=dk==null?0:dk<10?3:dk<25?2:dk<50?1:0; if(P.ds)why.push('case UC '+Math.round(dk)+' km away');
-  const dn=dC[z.d]||0, n5=d5[z.d]||0; P.dc=dn>=5?2:dn>=1?1:0; P.d5=n5>=10?3:n5>=1?1:0;
-  if(P.dc||P.d5)why.push('district: '+dn+' cases in 2 yr, '+n5+' in 5 yr');
-  const er=esY.length?esRate(z.d,esY):null; P.es=er==null?0:er>=50?3:er>=20?2:er>0?1:0; if(P.es)why.push('sewage '+pc(er)+' positive');
-  const im=imm[c]; P.im=im==null?0:im>=50?3:im>=35?2:im>=20?1:0; if(P.im)why.push('immunity gap '+pc(im));
-  const vir=P.uc+P.th+P.ds+P.dc+P.d5+P.es;
-  return {dv:z.dv,d:z.d,t:z.t,u:z.u,c,sc:vir+P.im,vir,imp:P.im,p:P,la,tn,dk,dn,n5,er,im,noES:!ESD[z.d],blind:!ESD[z.d]||svLowD(z.d),why};});
+ const ry=new Date(R).getFullYear(), rmo=new Date(R).getMonth()+1, esY=(WMETA.es_years||[]).filter(y=>+y<ry||(live&&+y===ry)).slice(live?-2:-1);
+ const EP={},MU=(typeof misUC==='function')?misUC():{},PT=(typeof ptpRiskSignals==='function')?ptpRiskSignals():{u:{},d:{}},BR=live?wBarRnds(ry,rmo):{};
+ if(live)riskAll().forEach(r=>{EP[r.c]=r;});
+ return ZD.map(z=>{const c=z.c, P={}; WKEYS.forEach(k=>{P[k]=0;}); const why=[], miss=[];
+  const la=last[c], case24=la!=null&&la<=730; P.uc=la==null?0:la<=365?4:la<=730?3:la<=1460?2:la<=2190?1:0;
+  if(P.uc)why.push('polio case in the UC '+Math.max(1,Math.round(la/30.4))+' months ago');
+  const tn=(tC[z.d+'|'+z.t]||0)-(oC[c]||0); P.th=tn>=4?2:tn>=1?1:0; if(P.th)why.push(tn+' other case'+(tn>1?'s':'')+' in the tehsil (2 yr)');
+  let dk=null; const pt=UCPT[c]; if(pt)near.forEach(([cc,qq])=>{if(cc===c)return; const d=Math.hypot(pt[0]-qq[0],pt[1]-qq[1])*WKM; if(dk==null||d<dk)dk=d;});
+  P.ds=dk==null?0:dk<10?2:dk<=WNEAR?1:0; if(P.ds)why.push('nearest case UC '+Math.round(dk)+' km away');
+  const dn=dC[z.d]||0, n5=d5[z.d]||0, es=esWin(z.d,esY);
+  P.es=!es?0:(es.r>=40&&es.n>=12?2:es.r>0?1:0); P.bg=(dn>=5||n5>=10)?1:0;
+  if(P.es)why.push('district sewage '+pc(es.r)+' positive'); else if(es&&es.r>0)why.push('district sewage '+pc(es.r)+' positive on only '+es.n+' samples');
+  if(P.bg)why.push('district history: '+dn+' cases in 2 yr, '+n5+' in 5 yr');
+  const e=EP[c]||{}, m=MU[c], nb=BR[String(c)]||0, cl=v=>v==null?null:Math.min(100,v);
+  const ms=[cl(e.p3),cl(e.mr2),cl(e.vac)].filter(v=>v!=null), im=ms.length?100-ms.reduce((a,b)=>a+b,0)/ms.length:null;
+  [[e.p3!=null,'Penta-3'],[e.mr2!=null,'MR-2'],[e.cov!=null,'zero-dose coverage'],[!!(m&&m.tg>0),'missed-children register'],[!!PT.u[c],'transit-point reports'],[!!pt,'UC coordinates']].forEach(x=>{if(!x[0])miss.push(x[1]);});
+  const nq=6-miss.length;
+  if(live){P.p3=e.p3==null?0:(cl(e.p3)<60?3:cl(e.p3)<80?2:cl(e.p3)<90?1:0); P.cov=e.cov==null?0:(cl(e.cov)<50?2:cl(e.cov)<80?1:0); P.mr2=e.mr2==null?0:(cl(e.mr2)<80?1:0); P.afp=e.afp?2:0;
+   P.mis=(m&&m.tg>0)?(m.stp>=5?2:m.stp>=3?1:0):0; P.ref=(m&&m.tg>0)?(m.srp>=1?2:m.srp>=0.5?1:0):0; P.bar=nb>=2?2:nb>=1?1:0; P.mv=(e.p&&e.p.pty)?1:0;
+   if(P.p3)why.push('Penta-3 '+pc(e.p3)); if(P.cov)why.push('zero-dose list covered '+pc(e.cov)); if(P.mr2)why.push('MR-2 '+pc(e.mr2)); if(P.afp)why.push('zero-dose AFP case in the UC');
+   if(P.mis)why.push('still missed '+pc(m.stp)); if(P.ref)why.push(fmt(m.srf)+' still refusing'); if(P.bar)why.push('barrier still open in '+nb+' round'+(nb>1?'s':'')); if(P.mv)why.push('transit reports find many zero-dose children');}
+  const D1=P.uc+P.th+P.ds, D2=P.p3+P.cov+P.mr2+P.afp, D3=P.mis+P.ref+P.bar+P.mv, D4=P.es+P.bg;
+  return {dv:z.dv,d:z.d,t:z.t,u:z.u,c,sc:D1+D2+D3+D4,sch:D1+D4,D1,D2,D3,D4,p:P,la,case24,tn,dk,dn,n5,er:es?es.r:null,esN:es?es.n:null,thin:!!(es&&es.n<12),im,nq,miss,noES:!ESD[z.d],blind:!ESD[z.d]||svLowD(z.d),why};});
 }
-function watchRank(A){const S=A.slice().sort((a,b)=>b.sc-a.sc||(b.im??-1)-(a.im??-1)||(a.dk??1e9)-(b.dk??1e9)||String(a.u).localeCompare(String(b.u)));
- const k=Math.round(A.length*WTOP); S.forEach((r,i)=>{r.rk=i+1; r.w=i<k;}); return A;}
+function watchRank(A){const S=A.slice().sort((a,b)=>b.sc-a.sc||(b.case24?1:0)-(a.case24?1:0)||b.D1-a.D1||b.nq-a.nq||String(a.u).localeCompare(String(b.u)));
+ const k=Math.round(A.length*WTOP); S.forEach((r,i)=>{r.rk=i+1; r.td=i<k; r.w=r.td;});
+ A.forEach(r=>{if(!r.td&&r.case24){r.w=true; r.must=true;}}); return A;}
 function watchDist(A){const G={}; A.forEach(r=>{(G[r.d]=G[r.d]||[]).push(r);});
- const D=Object.entries(G).map(([d,rs])=>{const s=rs.map(r=>r.sc).sort((a,b)=>b-a).slice(0,5), r0=rs.slice().sort((a,b)=>a.rk-b.rk)[0];
-  return {d,dv:r0.dv,ds:s.reduce((a,b)=>a+b,0)/s.length,nw:rs.filter(r=>r.w).length,n:rs.length,dn:r0.dn,n5:r0.n5,er:r0.er,noES:r0.noES,blind:r0.blind,top:r0};}).sort((a,b)=>b.ds-a.ds||b.nw-a.nw||a.d.localeCompare(b.d));
+ const D=Object.entries(G).map(([d,rs])=>{const s=rs.map(r=>r.sc).sort((a,b)=>b-a).slice(0,5), r0=rs.slice().sort((a,b)=>a.rk-b.rk)[0], wu=rs.filter(r=>r.w);
+  return {d,dv:r0.dv,ds:s.reduce((a,b)=>a+b,0)/s.length,nw:wu.length,n:rs.length,dn:r0.dn,n5:r0.n5,er:r0.er,noES:r0.noES,blind:r0.blind,
+   nc:wu.filter(r=>r.case24).length,ns:wu.filter(r=>r.D2>0||r.D3>0).length,nun:wu.filter(r=>r.nq<=4).length,top:r0};}).sort((a,b)=>b.ds-a.ds||b.nw-a.nw||a.d.localeCompare(b.d));
  D.forEach((x,i)=>{x.rk=i+1; x.w=i<WDTOP;}); return D;}
 let _WA=null,_WD=null,_WBT=null,WF='w';
 function watchAll(){if(!_WA){const ref=WMETA.ref?new Date(WMETA.ref+'T12:00:00'):new Date(); _WA=watchRank(watchCalc(ref,true)); _WD=watchDist(_WA);} return _WA;}
 function watchD(){watchAll(); return _WD;}
 function watchBT(){ if(_WBT)return _WBT; const yrs=[...new Set(WPVH.map(x=>+String(x.on).slice(0,4)))].filter(y=>y>=2024).sort();
- _WBT=yrs.map(y=>{const A=watchRank(watchCalc(new Date(y+'-01-01T00:00:00'),false)), D=watchDist(A), W=new Set(A.filter(r=>r.w).map(r=>r.c)), WD=new Set(D.filter(x=>x.w).map(x=>x.d));
+ _WBT=yrs.map(y=>{const A=watchRank(watchCalc(new Date(y+'-01-01T00:00:00'),false)), D=watchDist(A), W=new Set(A.filter(r=>r.td).map(r=>r.c)), WD=new Set(D.filter(x=>x.w).map(x=>x.d));
   const cs=WPVH.filter(x=>+String(x.on).slice(0,4)===y); return {y,n:cs.length,uc:cs.filter(x=>x.c&&W.has(x.c)).length,ds:cs.filter(x=>WD.has(x.d)).length};});
  return _WBT;}
 function watchBTsum(){const B=watchBT(), n=B.reduce((s,x)=>s+x.n,0), u=B.reduce((s,x)=>s+x.uc,0), d=B.reduce((s,x)=>s+x.ds,0);
@@ -8317,35 +8343,39 @@ Object.assign(KX,{wk1:['flag',null,null],wk2:['alert',null,null],wk3:['users',nu
 
 function renderHomeWatch(){
  if(!el('hA8'))return;
- const A=watchAll(), W=A.filter(r=>r.w), D=watchD(), T=watchBTsum(), bl=W.filter(r=>r.blind).length;
- el('hW8n').innerHTML=`<b>${fmt(W.length)}</b><small>watch-list<br>UCs (top 10%)</small>`;
- el('hW8s').textContent='Past cases, nearby cases, sewage and immunity gaps';
+ const A=watchAll(), W=A.filter(r=>r.w), D=watchD(), T=watchBTsum(), bl=W.filter(r=>r.blind).length, mu=A.filter(r=>r.must).length;
+ el('hW8n').innerHTML=`<b>${fmt(W.length)}</b><small>watch-list<br>UCs (top 10% + every UC with a case)</small>`;
+ el('hW8s').textContent='Outbreak signs, susceptible children, children left unreached, district background';
  el('hF8').innerHTML=`<div class="hf"><b>${D.filter(x=>x.w).map(x=>esc(x.d)).join(' · ')}</b>watch districts</div>`+
-  (T.n?`<div class="hf"><b>${T.u} of ${T.n} cases (${pc(T.u/T.n*100)})</b>in ${T.yrs} fell in that year's top-10% UCs (random choice: 10%)</div>`:'');
- el('hW8t').innerHTML='<div class="hrh">Top watch-list UCs</div>'+W.slice().sort((a,b)=>a.rk-b.rk).slice(0,5).map(r=>`<div class="hrt" title="${esc(r.why.join(' · '))}"><i style="background:#4338ca"></i><span>${esc(r.u)} (${esc(r.d)})</span><b style="color:#3730a3">${r.sc} pts</b></div>`).join('');
- hAlarm('hA8','Alarm',[[W.length,'watch-list UCs','Top 10% of UCs by polio risk score','watch'],[D.filter(x=>x.w).length,'watch districts','Top 6 districts by watch score','watch'],
+  (T.n?`<div class="hf"><b>${T.u} of ${T.n} cases (${pc(T.u/T.n*100)})</b>in ${T.yrs} fell in that year's top-10% UCs, scored on case history and sewage only (random choice: 10%)</div>`:'');
+ el('hW8t').innerHTML='<div class="hrh">Top watch-list UCs</div>'+W.slice().sort((a,b)=>a.rk-b.rk).slice(0,5).map(r=>`<div class="hrt" title="${esc(r.why.join(' · '))}"><i style="background:#4338ca"></i><span>${esc(r.u)} (${esc(r.d)})</span><b style="color:#3730a3">${r.sc}/${WMAX}</b></div>`).join('');
+ hAlarm('hA8','Alarm',[[W.length,'watch-list UCs',`Top 10% of KP UCs by the ${WMAX}-point score, plus the ${mu} UCs with a case in the last 2 years`,'watch'],[D.filter(x=>x.w).length,'watch districts','Top 6 districts by watch score','watch'],
   [bl,'watch UCs in surveillance blind spots',`${bl} watch-list UCs are in districts with no sewage site or low AFP reporting`,'watch']]);
 }
 
 function renderWatch(){
  const A=watchAll(), R=A.filter(matchG), D=watchD(), T=watchBTsum(), L=lvlOf();
- const W=R.filter(r=>r.w), kAll=A.filter(r=>r.w).length, ds=new Set(R.map(r=>r.d)), DS=D.filter(x=>ds.has(x.d));
+ const W=R.filter(r=>r.w), kTD=A.filter(r=>r.td).length, kAll=A.filter(r=>r.w).length, ds=new Set(R.map(r=>r.d)), DS=D.filter(x=>ds.has(x.d));
+ const must=A.filter(r=>r.must).length, nqLo=A.filter(r=>r.w&&r.nq<=3).length;
  const scope=fTeh.value?fTeh.value+' tehsil':fDist.value?fDist.value:fDiv.value?fDiv.value+' division':DVSEL?[...DVSEL].join(' + ')+' divisions':'KP';
- el('wHint').innerHTML=`<b>Which UCs and districts most need protection from polio right now.</b> Each UC gets points for signs of virus nearby and for gaps in immunity. The <b>top 10% of KP UCs</b> (${kAll}) form the watch list and the <b>top 6 districts</b> are watch districts. The ranking is province-wide; the filters only change what is shown. The weights were chosen by testing on past years: scoring UCs with data from before each year and checking where that year's cases happened.`+
-  `<div class="rkmeth">${WPTS.map(([k,l,m])=>`<div><span>${esc(l)}</span><b>${m} pts</b></div>`).join('')}</div>`+
-  `<div class="cap" style="margin-top:6px">Sources: EOC WPV case line list plus Bajour technical summary, history since ${esc(String(WMETA.hist_from||'2019').slice(0,4))} (${fmt(WMETA.n||0)} KP cases); EOC environmental surveillance by district (${esc((WMETA.es_years||[]).join(', '))}, up to ${esc(WMETA.es_asof||'')}); immunity gap from section ⑥. Scored on ${esc(WMETA.ref||'')}.</div>`;
- el('wk1').textContent=fmt(W.length); el('wk1s').textContent=scope==='KP'?`top 10% of ${fmt(A.length)} KP UCs`:`of ${kAll} KP watch-list UCs`;
+ el('wHint').innerHTML=`<b>Which UCs and districts most need protection from polio right now.</b> Each UC is scored 0–${WMAX} across four kinds of evidence. The list says where to look and where to act, not what will happen.
+  The <b>top 10% of KP UCs</b> (${kTD}) form the core of the list and <b>every UC with a case in the last 2 years</b> is kept as well (${must} more) — ${kAll} UCs in all. The <b>top 6 districts</b> are watch districts. The ranking is province-wide; the filters only change what is shown.
+  <b>Missing data never scores as safe</b> — a UC with unchecked evidence keeps its ordinary score and its data confidence is shown instead (${nqLo} watch UCs have 3 or fewer of the 6 checks available).`+
+  WDOM.map(([dm,ti,de,co])=>`<div class="rkgrp"><div class="rkhd" style="color:${co}"><i style="background:${co}"></i>${esc(ti)}<small>${WDMAX[dm]} pts · ${esc(de)}</small></div>`+
+   `<div class="rkmeth">${WPTS.filter(x=>x[1]===dm).map(x=>`<div><span>${esc(x[2])}</span><b>${x[3]} pts</b></div>`).join('')}</div></div>`).join('')+
+  `<div class="cap" style="margin-top:8px">Sources: ① EOC WPV case line list plus the Bajour technical summary, cases since ${esc(String(WMETA.hist_from||'2019').slice(0,4))} (${fmt(WMETA.n||0)} KP cases); ② EPI UC coverage (Penta-3, MR-2) and the zero-dose IDIMS list coverage; ③ missed-children register after catch-up, SBC barrier records from campaign rounds in the last 12 months, and PEI transit / spot-survey checks; ④ EOC environmental surveillance by district (${esc((WMETA.es_years||[]).join(', '))}, up to ${esc(WMETA.es_asof||'')}). Scored on ${esc(WMETA.ref||'')}.</div>`;
+ el('wk1').textContent=fmt(W.length); el('wk1s').textContent=scope==='KP'?`top 10% of ${fmt(A.length)} KP UCs, plus ${must} UC${must===1?'':'s'} with a case in the last 2 yr`:`of ${kAll} KP watch-list UCs`;
  const wd=DS.filter(x=>x.w); el('wk2').textContent=fmt(wd.length); el('wk2s').textContent=wd.length?wd.map(x=>x.d).join(', '):'none in this selection';
- const loc=r=>r.p.uc+r.p.th+r.p.ds>0, vs=R.filter(loc).length; el('wk3').textContent=fmt(vs); el('wk3s').textContent=`${pc(R.length?vs/R.length*100:0)} of UCs shown · case in the UC, tehsil or within 50 km (2 yr)`;
- el('wk4').textContent=T.n?pc(T.u/T.n*100):'–'; el('wk4s').textContent=T.n?`${T.u} of ${T.n} cases in ${T.yrs} were in that year's top 10% (vs 10% by chance)`:'';
+ const loc=r=>r.p.uc+r.p.th+r.p.ds>0, vs=R.filter(loc).length; el('wk3').textContent=fmt(vs); el('wk3s').textContent=`${pc(R.length?vs/R.length*100:0)} of UCs shown · case in the UC, in the tehsil or within ${WNEAR} km (2 yr)`;
+ el('wk4').textContent=T.n?pc(T.u/T.n*100):'–'; el('wk4s').textContent=T.n?`${T.u} of ${T.n} cases in ${T.yrs} were in that year's top 10% (vs 10% by chance), scored on ①+④ only`:'';
  const bl=W.filter(r=>r.blind).length; el('wk5').textContent=fmt(bl); el('wk5s').textContent='watch UCs where surveillance is weak (no sewage site or low AFP reporting)';
  // chart 1: backtest
- HC('cw1',{chart:{type:'column'},title:{text:'How well the watch list would have worked'},subtitle:{text:'Scored on 1 January with earlier data only, then compared with that year’s cases'},
+ HC('cw1',{chart:{type:'column'},title:{text:'How well the watch list would have worked'},subtitle:{text:'Scored on 1 January with case history and sewage only (①+④, max '+WMAXH+' pts), then compared with that year’s cases'},
   xAxis:{categories:T.B.map(x=>x.y+(x.y===new Date().getFullYear()?' (to date)':'')+' · '+x.n+' cases')},yAxis:{title:{text:'Cases caught (%)'},max:100},
   plotOptions:{column:{borderRadius:2,dataLabels:{...dl,format:'{y:.0f}%'}}},tooltip:{shared:true,valueDecimals:0,valueSuffix:'%'},
   series:[{name:'In top-10% UCs',color:'#4338ca',data:T.B.map(x=>x.n?x.uc/x.n*100:null)},{name:'In top-6 districts',color:'#a5b4fc',data:T.B.map(x=>x.n?x.ds/x.n*100:null)},
    {type:'line',name:'By chance (10% of UCs)',color:'#94a3b8',dashStyle:'Dash',marker:{enabled:false},dataLabels:{enabled:false},data:T.B.map(()=>10)}]});
- el('capw1').textContent=T.n?`Overall ${T.u} of ${T.n} cases (${pc(T.u/T.n*100)}) were in the top-10% UCs and ${T.d} (${pc(T.d/T.n*100)}) in the top-6 districts. Weakest year: `+T.B.slice().sort((a,b)=>a.uc/a.n-b.uc/b.n)[0].y+', when the virus moved into areas with few recent cases.':'';
+ el('capw1').textContent=T.n?`Overall ${T.u} of ${T.n} cases (${pc(T.u/T.n*100)}) were in the top-10% UCs and ${T.d} (${pc(T.d/T.n*100)}) in the top-6 districts, judged on the outbreak-evidence and district-background domains alone — EPI, zero-dose and campaign records exist only for the current vintage, so earlier years cannot be tested on them. Weakest year: `+T.B.slice().sort((a,b)=>a.uc/a.n-b.uc/b.n)[0].y+', when the virus moved into areas with few recent cases.':'';
  // chart 2: watch UCs by area
  const G={}; W.forEach(r=>G[r[L.key]]=(G[r[L.key]]||0)+1); const g=Object.entries(G).sort((a,b)=>b[1]-a[1]).slice(0,15);
  el('cw2').style.height=Math.max(300,g.length*26+110)+'px';
@@ -8354,33 +8384,40 @@ function renderWatch(){
  el('capw2').textContent=g.length?`${g[0][0]} has the most watch-list UCs (${g[0][1]}).`:'No watch-list UC in this selection.';
  // insights
  const I=[], top=W.slice().sort((a,b)=>a.rk-b.rk);
- if(W.length)I.push(`<b>${W.length} watch-list UCs in ${esc(scope)}.</b> Highest: `+top.slice(0,4).map(r=>`${esc(r.u)} (${esc(r.d)}, ${r.sc} pts)`).join(', ')+'.');
+ if(W.length)I.push(`<b>${W.length} watch-list UCs in ${esc(scope)}</b>, scored out of ${WMAX}. Highest: `+top.slice(0,4).map(r=>`${esc(r.u)} (${esc(r.d)}, ${r.sc}/${WMAX})`).join(', ')+
+  (must?`. ${must} of them are kept because a case occurred in the UC in the last 2 years, whatever their score.`:'. The order is by score alone.'));
  if(wd.length)I.push(`<b>Watch districts:</b> ${wd.map(x=>`${esc(x.d)} (${x.nw} UC${x.nw===1?'':'s'}`+(x.er!=null?`, sewage ${pc(x.er)}`:'')+')').join(', ')}.`);
- const vo=W.filter(r=>r.imp===0).length, io=W.filter(r=>r.vir<=2&&r.imp>=2).length;
- if(W.length)I.push(`${W.length-vo} of the watch-list UCs also have an immunity gap; ${vo} are on the list for virus signals alone. ${io?io+' are listed mainly for weak immunity with little recent virus nearby: keep these on routine and SIA quality focus.':''}`);
+ const d1=W.filter(r=>r.D1>0).length, d2=W.filter(r=>r.D2>0).length, d3=W.filter(r=>r.D3>0).length, bo=W.filter(r=>!r.D1&&r.D3>=2), boB=bo.filter(r=>r.p.bar===2).length;
+ if(W.length)I.push(`<b>What the list is made of:</b> ${d1} UC${d1===1?' has':'s have'} outbreak evidence of their own or next door (①, ${WDMAX.A} pts), ${d2} score for susceptible children in the EPI and zero-dose records (②, ${WDMAX.B} pts), ${d3} for children left unreached by campaigns (③, ${WDMAX.C} pts) and ${W.filter(r=>r.D4>0).length} also carry district background (④, ${WDMAX.D} pts, capped so it cannot decide a ranking on its own).`);
+ if(bo.length)I.push(`<b>${bo.length} UC${bo.length===1?' is':'s are'} listed on campaign evidence alone</b> — no recent case nearby, but missed children, open barriers or field-check findings (③ ≥ 2 pts). ${boB} of them carry an SBC barrier record still unresolved across 2 or more campaign rounds in the last 12 months, a check the watch list did not use before. These need routine-service and SIA-quality follow-up rather than a ring response.`);
+ const nqW=W.filter(r=>r.nq<=3).length;
+ if(nqW)I.push(`<b>Data confidence:</b> ${nqW} watch-list UC${nqW===1?' has':'s have'} 3 or fewer of the 6 checks available (Penta-3, MR-2, zero-dose coverage, missed-children register, transit reports, coordinates). Absence of data is shown as unassessed and never scores as safe — those UCs need a verification visit before the list is acted on.`);
  if(bl)I.push(`<b>Blind spots:</b> ${bl} watch-list UC${bl===1?' is':'s are'} in districts where surveillance is weak: no sewage site or AFP reporting under half the KP median (${[...new Set(W.filter(r=>r.blind).map(r=>r.d))].slice(0,6).map(esc).join(', ')}). Strengthen AFP active search and consider new sewage sites there.`);
- if(T.n)I.push(`Tested on past years, the top 10% of UCs held ${pc(T.u/T.n*100)} of the next year's cases, about ${(T.u/T.n/0.10).toFixed(1)}× better than chance, and the top 6 districts held ${pc(T.d/T.n*100)}. A case can still appear outside the list. (Immunity data are recent, so earlier years are tested mostly on the virus signals.)`);
+ if(T.n)I.push(`<b>Tested on past years</b>, the top 10% of UCs held ${pc(T.u/T.n*100)} of the next year's cases, about ${(T.u/T.n/0.10).toFixed(1)}× better than chance, and the top 6 districts held ${pc(T.d/T.n*100)}. The test uses the outbreak-evidence and district-background domains only (${WMAXH} of ${WMAX} pts), because EPI, zero-dose, missed-child and barrier records exist only for the current vintage — so it measures the part of the score that predicts where the virus is already moving, not the whole model. A case can still appear outside the list.`);
  el('wIns').innerHTML=I.length?I.map(x=>'<li>'+x+'</li>').join(''):'<li>No UCs in this selection.</li>';
  // district table
  const pcN=v=>v==null?'–':pc(v);
  drawTable('tWD',[{k:'rk',l:'Rank',n:1,f:x=>x.w?`<b style="color:#3730a3">${x.rk}</b>`:x.rk},{k:'d',l:'District',f:x=>'<b>'+esc(x.d)+'</b>'+(x.w?' <span class="tag" style="background:#e0e7ff;color:#3730a3">Watch</span>':'')},{k:'ds',l:'Watch score',n:1,f:x=>x.ds.toFixed(1)},
-  {k:'nw',l:'Watch-list UCs',n:1,f:x=>x.nw?'<b>'+x.nw+'</b> of '+x.n:'0 of '+x.n},{k:'dn',l:'Cases 2 yr',n:1,f:x=>x.dn?'<b class="dn">'+x.dn+'</b>':'0'},{k:'n5',l:'Cases 5 yr',n:1},
+  {k:'nw',l:'Watch-list UCs',n:1,f:x=>x.nw?'<b>'+x.nw+'</b> of '+x.n:'0 of '+x.n},{k:'nc',l:'With a case in the UC',n:1,f:x=>x.nc?'<b class="dn">'+x.nc+'</b>':'—'},{k:'ns',l:'With an EPI, zero-dose or campaign gap',n:1,f:x=>x.ns||'—'},{k:'nun',l:'On thin data',n:1,sv:x=>x.nw?x.nun/x.nw:0,f:x=>x.nun?x.nun+' <span class="cnt">of '+x.nw+'</span>':'—'},
+  {k:'dn',l:'Cases 2 yr',n:1,f:x=>x.dn?'<b class="dn">'+x.dn+'</b>':'0'},{k:'n5',l:'Cases 5 yr',n:1},
   {k:'er',l:'Sewage positive',n:1,sv:x=>x.er??-1,f:x=>x.noES?'<span class="cnt">No sewage site</span>':pcN(x.er)},{k:'top',l:'Highest UC',sv:x=>x.top.rk,f:x=>esc(x.top.u)+' <span class="cnt">#'+x.top.rk+'</span>'}],DS,'rk',1);
  el('cntWD').textContent=DS.length+' district'+(DS.length===1?'':'s');
  // UC table
- const PL=[['w','Watch list'],['v','Case nearby'],['all','All UCs']];
- el('wPills').innerHTML=PL.map(([k,l])=>`<button data-f="${k}" class="${WF===k?'on':''}">${l} (${k==='w'?W.length:k==='v'?vs:R.length})</button>`).join('');
+ const PL=[['w','Watch list'],['v','Case nearby'],['n','Thin data'],['all','All UCs']];
+ el('wPills').innerHTML=PL.map(([k,l])=>`<button data-f="${k}" class="${WF===k?'on':''}">${l} (${k==='w'?W.length:k==='v'?vs:k==='n'?W.filter(r=>r.nq<=4).length:R.length})</button>`).join('');
  el('wPills').querySelectorAll('button').forEach(b=>b.onclick=()=>{WF=b.dataset.f;renderWatch();});
- const rows=R.filter(r=>WF==='w'?r.w:WF==='v'?loc(r):true);
- drawTable('tWU',[{k:'rk',l:'KP rank',n:1,f:x=>x.w?`<b style="color:#3730a3">${x.rk}</b>`:x.rk},{k:'d',l:'District',f:x=>'<b>'+esc(x.d)+'</b>'},{k:'t',l:'Tehsil'},{k:'u',l:'UC'},
-  {k:'sc',l:'Score',n:1,f:x=>`<b style="color:${x.w?'#3730a3':'inherit'}">${x.sc}</b>`},{k:'vir',l:'Virus pts',n:1},{k:'imp',l:'Immunity pts',n:1},
-  {k:'la',l:'Last case in UC',n:1,sv:x=>x.la??1e9,f:wMo},{k:'dk',l:'Nearest case',n:1,sv:x=>x.dk??1e9,f:wKm},{k:'tn',l:'Tehsil cases 2 yr',n:1,f:x=>x.tn||''},
-  {k:'er',l:'Sewage +',n:1,sv:x=>x.er??-1,f:x=>x.noES?'<span class="cnt">no site</span>':pcN(x.er)},{k:'im',l:'Immunity gap',n:1,sv:x=>x.im??-1,f:x=>pcN(x.im)},
-  {k:'why',l:'Why it scores',ns:1,f:x=>esc(x.why.join(' · '))}],rows,'rk',1);
+ const rows=R.filter(r=>WF==='w'?r.w:WF==='v'?loc(r):WF==='n'?r.w&&r.nq<=4:true);
+ const nqc=x=>`<span style="color:${x.nq>=5?'#15803d':x.nq>=3?'#b45309':'#b91c1c'}">${x.nq}/6</span>`;
+ drawTable('tWU',[{k:'rk',l:'KP rank',n:1,f:x=>x.w?`<b style="color:#3730a3">${x.rk}</b>`+(x.must?' <span class="tag" style="background:#fee2e2;color:#b91c1c">case</span>':''):x.rk},{k:'d',l:'District',f:x=>'<b>'+esc(x.d)+'</b>'},{k:'t',l:'Tehsil'},{k:'u',l:'UC'},
+  {k:'sc',l:'Score',n:1,f:x=>`<b style="color:${x.w?'#3730a3':'inherit'}">${x.sc}</b><span class="cnt">/${WMAX}</span>`},
+  {k:'D1',l:'① outbreak',n:1,f:x=>x.D1||''},{k:'D2',l:'② susceptible',n:1,f:x=>x.D2||''},{k:'D3',l:'③ unreached',n:1,f:x=>x.D3||''},{k:'D4',l:'④ background',n:1,f:x=>x.D4||''},
+  {k:'nq',l:'Checks',n:1,sv:x=>x.nq,f:nqc},{k:'la',l:'Last case in UC',n:1,sv:x=>x.la??1e9,f:wMo},{k:'dk',l:'Nearest case',n:1,sv:x=>x.dk??1e9,f:wKm},
+  {k:'im',l:'Immunity shortfall',n:1,sv:x=>x.im??-1,f:x=>x.im==null?'<span class="cnt">no data</span>':pcN(x.im)},
+  {k:'why',l:'Why it scores',ns:1,f:x=>esc(x.why.join(' · ')+(x.miss.length?' · not checked: '+x.miss.join(', '):''))}],rows,'rk',1);
  el('cntWU').textContent=rows.length+' UC'+(rows.length===1?'':'s');
  const r1=v=>v==null?'':Math.round(v*10)/10;
- el('btnWCsv').onclick=()=>csvDownload('Polio_watch_list_'+_slug()+'.csv',['KP rank','On watch list','Division','District','Tehsil','UC','UC code','Score','Virus points','Immunity points','Months since last case in UC','Nearest case UC (km)','Other cases in tehsil (2 yr)','District cases (2 yr)','District cases (5 yr)','District sewage positive %','Sewage site','Immunity gap %','Why it scores'],
-  R.slice().sort((a,b)=>a.rk-b.rk).map(x=>[x.rk,x.w?'Yes':'',x.dv,x.d,x.t,x.u,x.c,x.sc,x.vir,x.imp,x.la==null?'':Math.round(x.la/30.4),x.dk==null?'':Math.round(x.dk),x.tn,x.dn,x.n5,r1(x.er),x.noES?'No':'Yes',r1(x.im),x.why.join('; ')]));
+ el('btnWCsv').onclick=()=>csvDownload('Polio_watch_list_'+_slug()+'.csv',['KP rank','On watch list','Added for a case in the UC','Division','District','Tehsil','UC','UC code','Score of '+WMAX,'1 outbreak evidence of '+WDMAX.A,'2 susceptible of '+WDMAX.B,'3 unreached of '+WDMAX.C,'4 background of '+WDMAX.D,'Checks available of 6','Checks missing','Months since last case in UC','Nearest case UC (km)','Other cases in tehsil (2 yr)','District cases (2 yr)','District cases (5 yr)','District sewage positive %','Sewage samples in window','Sewage site','Immunity shortfall %','Why it scores'],
+  R.slice().sort((a,b)=>a.rk-b.rk).map(x=>[x.rk,x.w?'Yes':'',x.must?'Yes':'',x.dv,x.d,x.t,x.u,x.c,x.sc,x.D1,x.D2,x.D3,x.D4,x.nq,x.miss.join('; ')||'all available',x.la==null?'':Math.round(x.la/30.4),x.dk==null?'':Math.round(x.dk),x.tn,x.dn,x.n5,r1(x.er),x.esN==null?'':x.esN,x.noES?'No':'Yes',r1(x.im),x.why.join('; ')]));
 }
 
 // ---------- Home map: watch layer ----------
@@ -8397,9 +8434,9 @@ function hmWatch(){
  rc.forEach(c=>{const pt=UCPT[c], q=document.createElementNS(NS,'circle'); q.setAttribute('cx',pt[0]); q.setAttribute('cy',pt[1]); q.setAttribute('r',5.2); q.setAttribute('class','wcase'); gg.appendChild(q);});
  A.filter(r=>r.w&&UCPT[r.c]).sort((a,b)=>b.rk-a.rk).forEach(r=>{const pt=UCPT[r.c], c=document.createElementNS(NS,'circle');
   c.setAttribute('cx',pt[0]); c.setAttribute('cy',pt[1]); c.setAttribute('r',r.rk<=30?3.6:2.6); c.setAttribute('class','wdot'); c.setAttribute('fill',r.rk<=30?'#1e1b4b':'#6366f1');
-  c.onmousemove=ev=>showTip(ev,`<b>${esc(r.u)}</b> · ${esc(r.d)}<br><span class="v" style="color:#c7d2fe">KP rank ${r.rk} · ${r.sc} pts</span><br>${esc(r.why.slice(0,4).join(' · '))}`); c.onmouseleave=hide; c.onclick=()=>hmGo(r.d); gg.appendChild(c);});
+  c.onmousemove=ev=>showTip(ev,`<b>${esc(r.u)}</b> · ${esc(r.d)}<br><span class="v" style="color:#c7d2fe">KP rank ${r.rk} · ${r.sc}/${WMAX} pts (① ${r.D1} ② ${r.D2} ③ ${r.D3} ④ ${r.D4}, checks ${r.nq}/6)</span><br>${esc(r.why.slice(0,4).join(' · '))}`); c.onmouseleave=hide; c.onclick=()=>hmGo(r.d); gg.appendChild(c);});
  const W=A.filter(r=>r.w);
- el('hMTtl').innerHTML=`Polio risk watch list<small>${W.length} watch-list UCs · dots: dark = top 30 · rings = UCs with a case in the last 2 years</small>`;
+ el('hMTtl').innerHTML=`Polio risk watch list<small>${W.length} watch-list UCs on a ${WMAX}-point score · dots: dark = top 30 · rings = UCs with a case in the last 2 years</small>`;
  const rows=[[4,'11 or more watch-list UCs',11],[3,'6–10',6],[2,'3–5',3],[1,'1–2',1],[0,'None',0]];
  el('hMLeg').innerHTML=rows.map(([k,l,v])=>`<div><i style="background:${col(v)};${k?'':'border:1px solid #cbd5e1'}"></i>${l}<b>${C[k]}</b></div>`).join('')+
   `<div><i style="background:#1e1b4b;border-radius:50%;width:11px;height:11px;margin:0 2px"></i>Top-30 UC<b>${W.filter(r=>r.rk<=30&&UCPT[r.c]).length}</b></div>`+
@@ -8419,17 +8456,17 @@ const watchAction=X=>{if(!X||!X.W.length)return ''; const t=X.W.slice(0,3).map(r
 function watchSlide(s,X,lvlName,K){
  const {kpis,table,note,F,TXT,RED,n0,p1}=K;
  const IND='4338CA', cut=(t,n)=>{t=t==null?'':String(t);return t.length>n?t.slice(0,n-1)+'…':t;}, T=X.T;
- const dsN=X.D.filter(x=>x.w).length, cases=X.D.reduce((a,x)=>a+x.dn,0), es=X.D.filter(x=>x.er!=null);
- kpis(s,[{l:'Watch-list UCs',v:n0(X.W.length),vc:IND,s:'in the KP top 10%'},{l:'Watch districts',v:n0(dsN),vc:IND,s:X.D.length===1?'district rank '+X.D[0].rk+' of '+X.ND:'KP top 6'},
+ const dsN=X.D.filter(x=>x.w).length, cases=X.D.reduce((a,x)=>a+x.dn,0), es=X.D.filter(x=>x.er!=null), gp=X.W.filter(r=>r.D2>0||r.D3>0).length;
+ kpis(s,[{l:'Watch-list UCs',v:n0(X.W.length),vc:IND,s:'KP top 10% + every UC with a case'},{l:'Watch districts',v:n0(dsN),vc:IND,s:X.D.length===1?'district rank '+X.D[0].rk+' of '+X.ND:'KP top 6'},
   {l:'Cases, last 2 yr',v:n0(cases),vc:cases?RED:null,s:'in this area'},{l:'Sewage positive',v:es.length?p1(es.reduce((a,x)=>a+x.er,0)/es.length):'–',s:es.length?'district average':'no sewage site'},
-  {l:'Backtest',v:T.n?p1(T.u/T.n*100):'–',vc:'15803D',s:T.n?T.u+' of '+T.n+' cases caught':''}],IND,1.4);
+  {l:'Backtest',v:T.n?p1(T.u/T.n*100):'–',vc:'15803D',s:T.n?T.u+' of '+T.n+' cases caught on ①+④':''}],IND,1.4);
  const rows=(X.W.length?X.W:X.A.slice().sort((a,b)=>a.rk-b.rk)).slice(0,9);
  s.addText(X.W.length?'Watch-list UCs':'Highest-ranked UCs (none in the KP top 10%)',{x:0.5,y:2.9,w:8.6,h:0.35,fontFace:F,fontSize:12,bold:true,color:TXT});
- table(s,['District','UC','KP rank','Score','Last case','Nearest case','Why it scores'],rows.map(r=>[cut(r.d,13),cut(r.u,20),n0(r.rk),n0(r.sc),wMo(r),wKm(r),cut(r.why.slice(0,2).join('; '),34)]),
+ table(s,['District','UC','KP rank','Score/'+WMAX,'Last case','Nearest case','Why it scores'],rows.map(r=>[cut(r.d,13),cut(r.u,20),n0(r.rk),n0(r.sc),wMo(r),wKm(r),cut(r.why.slice(0,2).join('; '),34)]),
   {x:0.5,y:3.28,w:8.6,colW:[1.2,1.6,0.75,0.65,0.8,0.9,2.7],col:IND,fs:9,rh:0.3,empty:'No UCs in this area.'});
  s.addText('District watch ranking',{x:9.35,y:2.9,w:3.48,h:0.35,fontFace:F,fontSize:12,bold:true,color:TXT});
  table(s,[lvlName||'District','Rank','Watch UCs','Sewage +'],X.D.slice(0,9).map(x=>[cut(x.d,15),n0(x.rk),n0(x.nw),x.noES?'no site':(x.er==null?'–':p1(x.er))]),{x:9.35,y:3.28,w:3.48,colW:[1.35,0.6,0.78,0.75],col:IND,fs:9,rh:0.3});
- note(s,'Watch list, not a prediction: points for past and nearby polio cases, district cases, sewage positives and immunity gaps; top 10% of KP UCs. Tested on '+T.yrs+': '+T.u+' of '+T.n+' cases were in that year\'s top 10%.',{x:0.5,y:6.55,w:12.3,h:0.35,fs:8});
+ note(s,'Watch list, not a prediction: each UC scores 0-'+WMAX+' — '+WDMAX.A+' pts for a polio case in or near the UC (①), '+WDMAX.B+' for susceptible children in EPI and zero-dose records (②), '+WDMAX.C+' for children left unreached by campaigns (③, incl. open SBC barriers) and '+WDMAX.D+' for district sewage and case history (④). '+gp+' of these UCs score on ② or ③. Tested on '+T.yrs+': '+T.u+' of '+T.n+' cases fell in that year\'s top 10%, scored on ①+④ because campaign and EPI records exist only for the current vintage.',{x:0.5,y:6.55,w:12.3,h:0.35,fs:8});
 }
 
 
@@ -20886,7 +20923,7 @@ function hepiStrip(){const R=EPI.filter(matchE), e=aggE(R), lo=R.filter(r=>r.s>0
 
 function hsurvStrip(){const SC=afpdScope(),nf=n=>SC.ds.length?fmt(n):'–',B=afpdSum(SC.ds),inD=d=>SC.ds.includes(d),W=WPV.filter(gm),yr=(WMETA.es_years||[]).slice(-1)[0]||'2026',es=Object.entries(ESD).filter(([d])=>inD(d)).map(([,x])=>x[yr]).filter(Boolean),sS=S_(es,x=>x[0]),sP=S_(es,x=>x[1]);
  const SV=svAll().R.filter(r=>inD(r.d)),wl=watchAll().filter(gm).filter(r=>r.w).length;
- hubStrip('hsurv',[['AFP cases 2026',nf(B.n),SC.ds.length?esc(SC.name)+' · entered to '+esc(AFPD.asof):'Separate master totals are not available for Bar Swat; select Swat for the combined total.'],['Zero-dose AFP',nf(B.zd),(B.n?pc(B.zd/(B.nq||B.n)*100):'–')+' of AFP cases · '+nf(B.zp)+' zero-dose pending'],['Confirmed polio 2026',nf(W.length),'EOC register plus Bajour technical summary, onsets through Dec-2026, read 23-Dec-2026','#b91c1c'],['Sewage samples positive',sS?pc(sP/sS*100):'–',sS?`${fmt(sP)} of ${fmt(sS)} · to ${esc(WMETA.es_asof)}`:'no sewage site'],['Low AFP reporting',nf(SV.filter(r=>r.band==='r').length),'districts under half the KP median'],['Watch-list UCs',fmt(wl),'top 10% polio risk','#4338ca']], 'AFP, polio and sewage totals use the district selection ('+esc(SC.name)+'); tehsil, UC and search filters do not narrow master aggregates. Watch-list UCs follow geography.');}
+ hubStrip('hsurv',[['AFP cases 2026',nf(B.n),SC.ds.length?esc(SC.name)+' · entered to '+esc(AFPD.asof):'Separate master totals are not available for Bar Swat; select Swat for the combined total.'],['Zero-dose AFP',nf(B.zd),(B.n?pc(B.zd/(B.nq||B.n)*100):'–')+' of AFP cases · '+nf(B.zp)+' zero-dose pending'],['Confirmed polio 2026',nf(W.length),'EOC register plus Bajour technical summary, onsets through Dec-2026, read 23-Dec-2026','#b91c1c'],['Sewage samples positive',sS?pc(sP/sS*100):'–',sS?`${fmt(sP)} of ${fmt(sS)} · to ${esc(WMETA.es_asof)}`:'no sewage site'],['Low AFP reporting',nf(SV.filter(r=>r.band==='r').length),'districts under half the KP median'],['Watch-list UCs',fmt(wl),'top 10% by the '+WMAX+'-point score, plus every UC with a case in 2 yr','#4338ca']], 'AFP, polio and sewage totals use the district selection ('+esc(SC.name)+'); tehsil, UC and search filters do not narrow master aggregates. Watch-list UCs follow geography.');}
 function hxStrip(){const R=riskAll().filter(gm), C=critStats(gm,'d',crInD()), AT=atStats(atRows().filter(atScope()));
  hubStrip('hx',[['Very high-risk UCs',fmt(R.filter(r=>r.tier==='vh').length),fmt(R.filter(r=>r.tier==='hi').length)+' high-risk','#9f1239'],['UCs to verify',fmt(C.mm.length),'reported coverage contradicted by another check'],['Data-quality score',C.sc==null?'–':Math.round(C.sc)+'/100','share of UCs without a data problem'],['Open actions',fmt(AT.n-AT.done),fmt(AT.od)+' overdue']]);}
 {const _f=renderHZD; renderHZD=function(){_f(); try{hzdStrip();}catch(e){console.warn('hzd strip',e);}};}
@@ -31636,7 +31673,7 @@ function sbcAgg(o){o=o||{};const live=!!o.live;
 window.SBCAGG=sbcAgg;window.SBCMATCH=sbcMatch;window.SBCDN=SBDN;window.SBCBAR=SBAR;window.SBCST=SST;
 window.SBCCOL={bar:SBARC.slice(),st:SSTC.slice()};window.SBCDTS=sbcDts;
 window.renderSBC=renderSBC;
-window.SBC=SBC;
+window.SBC=SBC;try{_WA=_WD=_WBT=null;render();}catch(e){}
 function openSBC(){const d=typeof DSEL!=='undefined'&&DSEL?[...DSEL]:(fDist.value?[fDist.value]:[]);clearGeo();state.year='';state.cp=campaigns[0].id;state.why='';state.status='';state.q='';$('sbcYear').value='';$('sbcReason').value='';$('sbcStatus').value='';$('sbcSearch').value='';if(d.length)state.dist=new Set(d);else if(typeof DVSEL!=='undefined'&&DVSEL)state.div=new Set(DVSEL);else if(fDiv.value)state.div=new Set([fDiv.value]);fillCampaigns();state.view='overview';setTab('sbc');}
 for(const id of ['p-why','p-cday','p-pdis']){const pane=$(id);if(pane){const b=document.createElement('button');b.type='button';b.className='btn sbc-link noprint';b.innerHTML=icon('users')+' SBC barrier register';b.title='Open the latest SBC snapshot; geography is carried where available, but campaign and outcome measures remain separate';b.onclick=()=>{openSBC();if(id==='p-cday'&&typeof CDY!=='undefined'){clearGeo();if(CDY.div.size)state.div=new Set(CDY.div);if(CDY.dist.size)state.dist=new Set(CDY.dist);renderSBC();}if(id==='p-pdis'){clearGeo();const d=$('pdDist').value;if(d)state.dist=new Set([d]);renderSBC();}};pane.insertBefore(b,pane.firstChild);}}
 const home=$('hhSBC');if(home)home.innerHTML=[[N(rows.filter(r=>r.cp===campaigns[0].id).length),E(campaigns[0].label+' barrier records')],[N(REFC.clusters.length),E('refusal cluster rows · '+REFC.campaigns.length+' rounds')],[N(REFC.pmcs.length),E('still-refusal PMC rows')]].map(([v,l])=>'<span><b>'+v+'</b>'+l+'</span>').join('');
