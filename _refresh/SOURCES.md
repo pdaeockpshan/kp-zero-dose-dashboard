@@ -2793,6 +2793,132 @@ Two guards keep the new option from changing anything anyone already sees:
 - `hmCampDefault('cov')` picks the first campaign that actually has covered rows, so the card still opens on SNID Nov 2026 rather than on the newly-listed round.
 - A Dec-26-only selection cannot draw a coverage map - every district would read 0%, which is an **absence of filing, not a measured nil**. `_hmOne` detects a covered-empty selection and routes it to `hmCovRec()`: the same choropleth as `zrec` but built from `ADV.c[43]`, titled "Zero dose recorded", stating the export date from `ADV.sm`, the share of the round total and the filed/total UC returns in each tooltip, plus the reminder that an unfiled UC writes 0 so every count is a floor. Two or more campaigns keep the existing per-campaign grid, so a recorded cell sits beside the Nov-26 coverage cell instead of being averaged into it.
 
-`hmCovRec()` reads `ADV` while `zrec` reads `NDZD`, so the two routes were reconciled rather than assumed: `ADV.c[43]` and `NDZD` agree on **all 37 districts** and on the KP totals - 50,543 recorded from 1,301 of 1,402 UC returns - which is what makes the fallback honest. `zrec` itself is untouched by the patch (it never calls `hmAdvDist`); `git diff` is 17 inserted / 4 deleted lines, all inside `hmAdvDist`, `hmCampOpts`, `hmCampDefault`, the three new helpers and the `_hmOne` dispatch.
+`hmCovRec()` reads `ADV` while `zrec` reads `NDZD`, so the two routes were reconciled rather than assumed: `ADV.c[43]` and `NDZD` agree on **all 37 districts** and on the KP totals - 50,543 recorded from 1,301 of 1,402 UC returns - which is what makes the fallback honest. `zrec` itself is untouched by that patch (it never calls `hmAdvDist`); **the next round re-points it at ADV, so read that sentence as the state at publish time of this round only**. `git diff` is 17 inserted / 4 deleted lines, all inside `hmAdvDist`, `hmCampOpts`, `hmCampDefault`, the three new helpers and the `_hmOne` dispatch.
 
 Verified on the local build (`http://127.0.0.1:8795/index.html?fix641b=1`, gate `blocks=10 bad=0 crlf=32097 loneLf=0 bytes=29,196,070`): 14 script tags parsed, indicator dropdown 41 options, campaign picker **42 -> 43** with NID Dec 2026 listed and unchecked, default button still "SNID Nov 2026"; Dec-26 alone fills all 37 districts in bands 6 / 10 / 11 / 10 / 0 with top-8 PESHAWAR 10,941 -> KHYBER 1,762 and PESHAWAR's tooltip "10,941 recorded / 21.6% of the round total / 102 of 103 UCs filed" - each figure re-derived from `const ADV` in Python, not read off the page; the Nov-26 + Dec-26 pair renders the 2-cell grid as described. `list_console_messages` is empty, and the tooltip needed a `mouseenter` (a bare `mouseover` sweep returns nothing), so that is a probe detail, not a page defect. **No visual claim**: `take_screenshot` is unavailable in this panel. `preview.html`, `public/index.html` and `Zero_Dose_Digitization_Dashboard.html` were then synced from the master with `push_master.py` (stamp 26-Dec-2026 21:10, all four gated `blocks=10 bad=0 crlf=32097 loneLf 0`; variants byte-identical to the master at md5 `4198e3a85fa458957c86217337690547`, internal `f9b8267f406fc5f079498e32c0f84771`) and published, so the deployed picker lists 43 campaigns. Live post-deploy check recorded separately below.
+
+### "Zero dose recorded" made campaign-driven, so the indicator follows the picker (26-Dec-2026, master only - NOT synced, NOT committed, NOT published)
+
+The owner's follow-up: "in zero dose section there is Zero dose recorded NID Dec-2026, it should be zero dose recorded so that when a campaign is selected and indicator is selected it shows for the same campaign." The option label was welded to one round and the map under it was hard-wired to `NDZD`, so `zrec` could not answer for any other campaign: `hmCampOpts()` returned null for it (no Campaign picker at all) and `HMNEW.zrec()` aggregated `decZdRows()` (the NID Dec-26 tracker read) with a "of the KP total" tooltip and `NDZD.label` in the title. That made the indicator list carry a data vintage as its name, exactly the pattern rejected for every other option.
+
+`_refresh/patch_zrec_by_campaign.py` (C1-C7 exact-string edits + C8 positional block swap) re-points `zrec` at the same ADV register the covered map now uses, which the previous round had already proven against `NDZD`:
+
+- option label `['zrec','Zero dose recorded: '+NDZD.label]` -> `['zrec','Zero dose recorded']`, and the round name moved into the map title where it belongs;
+- `hmCampOpts()` now builds the list for `HMM==='cov'||HMM==='zrec'`, so the Campaign picker appears for `zrec` with the same 43 qualifying rounds; `hmCampDefault` falls through to `[o[0][0]]` = the newest qualifying round = NID Dec 2026, i.e. the default view is the same figures the owner was already shown;
+- `hmCovSel()` reads `HMCamp[HMM]` instead of `HMCamp.cov`, because `HMCamp` is keyed per indicator and both indicators share one renderer;
+- `hmCovRec()` became the one-parameter `hmRecMap(cav)`, with the vintage clause now derived per selection - `ADV.sm[<round>].d` as "export <date>" when a round has a filed summary, else "register as of `ADV.asof`", so a 2022-2025 round is never labelled with a 2026 export date - and `hmCovRec()` kept as a wrapper that passes the covered-empty caveat unchanged, which is why that published string stays byte-identical;
+- `HMNEW.zrec()` is now `zrec(){hmRecMap(...)}`, 8 lines -> 1.
+
+`_refresh/patch_zrec_floor_note.py` then restored one disclosure that the rewrite nearly lost: the published NDZD card ended its subtitle with "an unfiled UC writes 0, so every count is a floor", and a generic route that renders *every* round needs it more, not less - an absent UC contributes nothing to the district sum in any round. The clause now travels with both routes, so the phrase appears twice in the file and the `cov` fallback text is untouched.
+
+`decZdRows()` was deliberately kept: 8 other consumers (the Synergy zero-dose register, the day-wise cards, the deck builders) still read it, and `git grep` proves it - the patch deletes only the map's use of it. `NDZD.label` is still referenced elsewhere, so the tracker const is not orphaned.
+
+Verified against the local build (`http://127.0.0.1:8795/index.html?zrec643c=1#home`, gates `blocks=10 bad=0 crlf=32093 loneLf 0 bytes=29,195,116`, patcher gate `len 29182570 pinnedLabel 0 floor 2`), with every figure re-derived from `const ADV` by `_refresh/probe_zrec_expect_1226.py` rather than read off the page - the page matched on all of them:
+
+| selection | title | bands x/h/m/l/n | top district |
+| --- | --- | --- | --- |
+| NID Dec 2026 (default) | 50,543 from 1,301 of 1,402 UC returns, export 2026-12-20 | 6/10/11/10/0 | PESHAWAR 10,941 |
+| SNID Nov 2026 | 43,484 from 961 of 996, export 2026-12-10 | 5/9/6/7/10 | PESHAWAR 12,184 |
+| NID Feb 26 | 55,868 from 1,337 of 1,418, register as of 2026-12-20 | 7/10/9/10/1 | PESHAWAR 14,075 |
+| Dec 26 + Nov 26 | per-campaign grid, 2 cells of 37 paths, no duplicate ids | each cell its own bands | each cell its own round |
+| Clear | "Zero dose recorded . no campaign selected", 37 grey, empty list | 0/0/0/0/37 | - |
+
+PESHAWAR's tooltip on the Dec-26 selection reads "10,941 recorded / 21.6% of the round total / 102 of 103 UCs filed"; the register gives 10,941 over 103 UC rows with 102 carrying a non-zero figure, so the share is 10,941/50,543. Note the tooltip wording moved from "of the KP total" to "of the round total" - with a picker in play, KP is no longer the denominator's name.
+
+Nothing already published moved: the front page still opens on `cov` / SNID Nov 2026 with bands 5/9/13/10 and the same lowest list (WAZIR-N 0.0%, WAZIR-S Lower 41.5%, PESHAWAR 42.8%), the covered-empty fallback still renders its byte-identical Dec-26 title, all 22 non-EPI indicator options paint districts without throwing, and the console stays empty. `git diff --stat` is 10 inserted / 14 deleted lines in `index.html` alone.
+
+**This round was held back on purpose at the time it was written.** `preview.html`, `public/index.html` and `Zero_Dose_Digitization_Dashboard.html` still carried `e95d9a3` (the 21:10 build whose live byte-proof closed the previous round: Pages serves 29,163,973 bytes, md5 `8c3bd58a4a51862e8b928ef52e647eb2`, exactly the pushed blob, stamp 26-Dec-2026 21:10, 43 campaign options), and no publish words had been typed for this change, so `push_master.py`, the commit and the push all waited. The owner's *"publish all the changes made"* later cleared both held rounds together; see the published paragraph at the end of the AFP master section, which covers this one too.
+
+## The 25-Dec AFP master refresh: eight more days of entry, and the register-vs-master WPV1 gap closes (written 26-Dec-2026 as a master-only round, published the same evening)
+
+The owner's instruction was *"chief you can also check the the c:/downloads for freshly downloaded surveillance files."* That is the sanctioned channel for this round: inventory and extract from local disk, no portal fetch with the owner's session. The sweep found one genuinely fresher surveillance source - the AFP case + lab master pair - and it is now installed in `index.html`. Nothing else surveillance-related moved.
+
+### What arrived, and how it was dated
+
+`AFP (3).ZIP` (2,635,167 B) and `AFPLAB (3).ZIP` (2,889,334 B), both downloaded **26-Dec-2026 21:32**. Each carries the Epi Info `.REC` + `.MDX` pair for the same database, and the masters themselves are stamped a day older than the download - which is precisely what a browser filename cannot show:
+
+- `AFP.REC` 28,121,266 B, md5 `60f8333a9f27e35be3a62724a7723c30`, master dated **25-Dec 10:11** - 26,248 KP AFP cases across onset years 2022-2026.
+- `AFPLAB.REC` 75,918,584 B, md5 `b798c5995528404bb50a70a7fe3288cd`, master dated **25-Dec 10:28**.
+
+Eight days newer than the installed 18-Dec cut, whose own `asof` read 17-Dec-2026. Both were unpacked into `_refresh/tmp/afp_1226/` - scratch, never committed, and these ~104 MB masters must stay out of every commit - and read by the existing `_refresh/extract_afpd.py` **without a single line of change**. Its own cross-check line is the proof the payload is internally consistent before anything touches the page:
+
+> `OK afpd 73780 26248 KP AFP cases 2022-2026, 5357 in 2026 (onset to 2026-12-16, entered to 2026-12-24): adequacy 86.5%, notified <7d 79.7%, investigated <48h 92.8%, 108 zero-dose, 11 WPV1, 261 pending; lab 2026: 14302 specimens, 14347 results (to 2026-12-24), 13 PV1 / 1503 NPEV isolations, median turnaround 15d (31.9% within 14d)`
+
+`_refresh/_afpd_diff_1226.py` ran first as a read-only leaf-delta diff against the embedded const: **741 leaf deltas, no structural change** - same keys, same `k` / `mk` order, same 36 districts, same 5 years. That is what turned the rest of the round into a payload swap rather than a figure-by-figure prose chase, and the prose sweep confirmed it: all 67 `AFPD` references derive their numbers from the const, and the strings `17-Dec-2026`, `AFP.DBF` and `AFPLAB.DBF` occur nowhere outside the const line itself.
+
+### Why this went in through its own patcher, not `refresh.py`
+
+`refresh.py inject` is a **sync**, not a master edit: `cmd_inject` (refresh.py:378) loads all four variants, swaps the const in each, bumps the `Updated` stamp, appends a `version.txt` note and writes state - i.e. running it would perform the propagation the owner has not authorized in typed words. So the round got a single-purpose, master-only patcher.
+
+`_refresh/patch_afpd_1226.py` locates the const with `dashpatch.payload_span`, parses it out of the *written* file with `json.JSONDecoder().raw_decode`, and refuses to proceed unless the embedded text round-trips exactly through `srcutil.dumps(old)` - a format-changing payload swap is how a const silently loses rows. It then requires the new object to be structurally equal (same `keys`, `k`, `mk`, `yrs`, `d`, `dm`, `zm`, `mm`), monotone in every count that can only grow (`n, ad, n7, i48, zd, du, c1, cw, c3, d1, d2, d3, zc, zi`), free to move either way only where a reclassification can move it (`cp, zp`), and **strictly fresher** on `asof`, `onset`, `lcoll`, `lres` - compared as real dates through a month-name map, not lexically, since `%d-%b-%Y` strings sort wrong. `index.html` is written to a temp file and `os.replace`d, and the CRLF count is asserted unchanged. `--dry-run` runs every assert and writes nothing.
+
+### What moved (2026, KP-wide)
+
+| measure | 17-Dec build (published) | 25-Dec master (this round) |
+| --- | --- | --- |
+| source files | `AFP.DBF` / `AFPLAB.DBF` | `AFP.REC` / `AFPLAB.REC` |
+| entered to / latest onset | 17-Dec-2026 / 2026-12-11 | **24-Dec-2026 / 2026-12-16** |
+| lab collection / results as of | 2026-12-14 / 2026-12-14 | **2026-12-21 / 2026-12-24** |
+| AFP cases | 5,220 | **5,357** (+137, +2.6%) |
+| stool adequate | 4,525 (86.7%) | 4,636 (86.5%) |
+| notified within 7 days | 4,186 (80.2%) | 4,271 (79.7%) |
+| investigated within 2 days | 4,858 (93.1%) | 4,969 (92.8%) |
+| dose count blank | 112 | 134 |
+| zero-dose AFP | 105 | 108 |
+| CLASS-1 (WPV1) | 10 | **11** |
+| classified CLASS 1 or 2 | 10 | **11** |
+| pending classification | 277 | **261** |
+| discarded (CLASS 3) | 4,933 | 5,085 |
+| 3+ doses | 4,936 | 5,048 |
+| zero-dose and pending | 5 | 2 |
+| zero-dose and discarded | 99 | 105 |
+| specimens / results | 13,946 / 14,041 | **14,302 / 14,347** |
+| PV1 / NPEV positive records | 12 / 1,472 | **13 / 1,503** |
+| median turnaround / within 14 days | 15 d / 31.6% | 15 d / 31.9% |
+
+Four of the seventeen indicators did not move at all: `d1`, `d2`, `zw` and `zi`. The last two matter for interpretation - the case that newly reached CLASS-1 is **not** a zero-dose child and its stool adequacy status is unchanged, so this round added a confirmed case without altering the zero-dose-AFP story the watch list and the briefs tell.
+
+The same pattern as the 18-Dec round repeats, and the same caution applies: the three timeliness percentages **fell** while every count rose, because the 137 cases entered during that week are notified and investigated slightly less often inside their windows than the year-to-date average. That is the honest read of the new rows, not a regression in the arithmetic. The `mon26` series moved only in its last three months - Oct/Nov/Dec `564 / 482 / 78` -> `567 / 499 / 195` - which is entry lag closing on the right edge, not a December surge. Worth recording: `AFPD.mon26` has **no consumers** in the page (`O.mon26` at 24282-24512 is a deck-local array built from `recs`, not from this const), so the series is carried and kept correct without being displayed.
+
+The footprint was checked position by position rather than assumed. `y` changed **only** in its 2026 row, so 2022-2025 are identical and full-year 2025 still reads 5,411 - no historical caption needed re-basing. In `dy`, all 36 districts are identical for 2022-2025 and 33 changed for 2026. `d` (the 2026 district grid, which is `[n, ad, n7, i48, zd]` per district, not a year series) moved in 31 of 36 rows; `dm` 30 of 37 keys, `mm` 33 of 37 (the 37th being the KP roll-up), `zm` 6 of 36. In `lab`, `sm` and `rm` changed **only at index 11** - December, 444 -> 800 specimens and 614 -> 920 results - so November and every earlier month are byte-identical. Peshawar stays the largest district at 682 cases.
+
+### The 10-against-11 gap closed, and the caption that would have gone stale
+
+The 18-Dec round documented (the section headed *"The 10-against-11 gap, and the fix that followed it"*) that the master held 10 CLASS-1 cases while the EOC WPV register carried 11, and named the cause: Bajour case `KP/33/26/162` (onset 2026-12-05) was present in the master with a blank `CLASS` field. In this drop it carries CLASS 1, so `c1` and `cw` both move 10 -> 11 and **the two sources now agree**. The divergence is closed for now - but it is a divergence of process (the register records confirmation when the classification is made; the master lags by however long data entry takes), so it will reopen on the next new case.
+
+That is exactly why the caption was not simply re-typed. `capAFPD` previously asserted in prose that *"Expert classification in the master lags the EOC register ... because the newest case is entered there but not yet classified"* - a sentence that, left alone, would have printed "11 ... against 11" while explaining a lag that no longer exists. The edit at line 11222 makes it a three-way branch that still derives both numbers at runtime (`AFPD.y['2026'][AFPD.k.indexOf('cw')]` against `WPV.length`), so the caption states whichever relationship is true and cannot go stale against either source:
+
+- master **below** register: the old lag sentence, with its reason;
+- master **equal** to register: "Expert classification in the master now matches the EOC register: 11 CLASS-1 cases for 2026 in the database, the same count the register confirms - confirmed-case counts on this site are read from the register, and this round the two sources no longer disagree.";
+- master **above** register: the master's extra classification is disclosed and the register is still named as the published source.
+
+No confirmed-case *figure* changed anywhere, because none was ever read from the master: `WPVL.length` (9470), `WPV.length` (7971, 19784, 19806, 19808, 20564) and the register-scoped filter in `rbData` are the site's confirmed counts, per the rule set in the 18-Dec round. The new `_cwM` local was swept against the single-file name-collision trap - it appears on 2 lines only, both inside this statement.
+
+### One structural fact about the card, found while verifying
+
+`cntAFPD`, `kAFPD`, `capafpdM`, `capafpdL`, `capAFPD`, `tAFPDb` and `btnAFPD` are written by `renderSurDB()` (11200), whose **only call site is 13496** - `renderSurvW();renderSurDB();` inside the Surveillance renderer. On the `afp` tab the router (7669) calls `renderAFP()` (7982) -> `renderAFPMaster()` (7941) for the case-database views and never reaches `renderSurDB`. So those elements read empty *and hidden* on `afp` by design; a probe that lands on `afp` and finds a blank caption is testing the wrong tab, not a broken card. Each id occurs exactly once in the file, and the card populates correctly once the `surv` tab is active, so verification for this round drives `surv`.
+
+### Checked, and deliberately not moved
+
+- `AFPUC` - still `asof 2026-11-12`, `src "LineList-2023-2024-2025-2026 (2).xlsx"`, 20,874 rows. The UC-grain line list is a different export of a different view, no fresher copy exists in `Downloads`, and the page already labels it as the older snapshot.
+- `AMETA` - `ZD List.xlsx`, asof 2026-10-08, Jan-Sep 2026. Same reason.
+- `SURVW` - the published weekly log's newest row is still 02-Dec-2026 and no newer weekly export is on disk, so the MSRM captions stay where they are. The master running a week ahead of the weekly log is the documented division of labour between the two payloads, not a discrepancy to reconcile.
+- `SOPS`, `WPV`, `WPVH`, `WPVAN` - different sources. The register is where an 11th confirmed case would have to arrive and it already holds 11.
+- `WMETA.ref` = 2026-12-23 postdates the new newest onset (2026-12-16), so the watch-list vintage set still holds and the scoring needed no re-base.
+
+### A discovery blind spot this round exposed
+
+`python _refresh/refresh.py status` reported **`afpd up to date`** while a week-newer master sat in `Downloads`. The cause is narrow and belongs in a deliberate fix, not a mid-round change: the `auto.afpd` `patterns` list accepts `AFP.DBF`, `AFPLAB.DBF`, `AFP.REC`, `AFPLAB.REC` and each with a ` (*)` dedup suffix, but **not `.ZIP`**, and `extract_afpd.py` contains no `zipfile` handling at all (other one-off scripts such as `_icm_cmp_1217d.py` do unpack zips, so the gap is specific to this slot rather than a repo-wide absence). Portal surveillance drops arrive as a zip holding `.REC` + `.MDX`, so discovery can only ever see an already-unpacked copy. Until the slot gains zip awareness, an AFP/AFPLAB drop must be unpacked first, and freshness judged on the master file's own timestamp rather than the download time. The `sources.json` note now states that, and corrects the stale lag sentence.
+
+### What was verified, and what is not claimed
+
+- Gate on the patched master: `blocks=10 bad=0 crlf=32,094 loneLf=0 bytes=29,195,697` (29,183,147 chars), with the `Updated 26-Dec-2026 21:10` stamp deliberately left alone at that point because the patch itself does not sync; the stamp moved to 22:41 only when the publish ran.
+- The const line grew 73,766 -> 73,794 chars (+28), matching the extractor's reported 73,780 payload body chars.
+- Browser probe of the reloaded master at `http://127.0.0.1:8795/index.html?afpd1226c=1`, **`surv` tab**: caption reads "master cases entered to 24-Dec-2026"; KPI grid 5,357 cases, onset to 2026-12-16, full-year 2025 5,411, adequacy 86.5% (4,636), notified within 7 days 79.7% (4,271), investigated within 48h 92.8% (4,969), 108 zero-dose; lab caption 14,302 specimens to 2026-12-21 and 14,347 results to 2026-12-24, median 15 days, 31.9% within 14, 13 PV1, 1,503 NPEV; `svHint` "5,357 AFP cases, 108 zero-dose, 261 pending"; and the **match** branch of `capAFPD` rendering "Expert classification in the master now matches the EOC register: 11 CLASS-1 cases ...". Console clean. `take_screenshot` remains unavailable in this Browser panel, so this is DOM-state verification and carries **no visual or rendering claim**.
+- Also proven before the swap: `AFPD.asofm` exists in **neither** the old nor the new payload, and all six readers (11216, 13471, 13487, 13492, 13645, 13650) use `(AFPD.asofm||AFPD.asof)`, so the absent field falls back safely instead of printing `undefined`.
+
+### Published
+
+The owner typed *"publish all the changes made"* on 26-Dec-2026, which covers this payload together with the `zrec`-by-campaign round above. `push_master.py --dry-run` first re-proved that the internal build regenerates byte-for-byte from the master plus its own `VCH`/`AFP`/`WPV` payloads, and reported master 29,183,516 -> 29,183,147 chars (-369 against the previous copy). Before overwriting anything, a line-level `preview.html` against `index.html` diff returned **exactly 10 opcode groups**, each attributable to one of the two rounds - the `AFPD` const, `hmCampOpts`, the two-line conditional `capAFPD`, the `HMOPT` label, the one-line `zrec()`, `hmCovSel`, the `hmCovRec` -> `hmRecMap(cav)` rewrite, the map title and its `vin` clause, the title tail, and the restored `hmCovRec` wrapper - so the sync could not silently drop a hand-built view.
+
+Then `python _refresh/push_master.py` wrote all four files: `index.html` at 29,195,697 bytes, `preview.html` and `public/index.html` byte-identical behind it at the same md5 `456253291ba6d4bdb22928e880cfbaae`, and `Zero_Dose_Digitization_Dashboard.html` at 29,365,669 bytes / md5 `286b1134c8b44fb7e197c8cadcd916b1` because it keeps the unsanitised registers. The stamp moved 26-Dec-2026 21:10 -> **22:41**. All four then gated `blocks=10 bad=0 crlf=32,094 loneLf=0` and each carries every intended marker exactly once (`"asof":"24-Dec-2026"`, `"src":"AFP.REC"`, `['zrec','Zero dose recorded']`, `HMM==='cov'||HMM==='zrec'`, `function hmRecMap(`, `const _cwM=AFPD.y['2026']`, `now matches the EOC register`), with `an unfiled UC writes 0` legitimately twice - once on the campaign-driven `zrec` title and once on the covered-empty fallback. Stale-marker sweep across all four: `AFP.DBF` 0, `17-Dec-2026` 0, `Zero dose recorded: NID` 0. In each build `AFPD.y['2026'][cw]` is 11 against `WPV.length` 11, so the caption takes the **match** branch everywhere, not only in the master. The commit carrying this file sits on top of `e95d9a3` on `main` and is the pushed blob that Pages then serves.

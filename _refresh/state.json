@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-26T21:10:59+05:00",
-  "chars": 29183516,
-  "internal_md5": "f9b8267f406fc5f079498e32c0f84771",
-  "master_md5": "4198e3a85fa458957c86217337690547",
-  "note": "Add NID Dec 2026 to the front-page District map campaign picker, with a recorded-count map for the round that has no covered filing yet. Timestamp refresh 26-Dec-2026 21:10 PKT",
-  "stamp": "26-Dec-2026 21:10"
+  "at": "2026-12-26T22:41:50+05:00",
+  "chars": 29183147,
+  "internal_md5": "286b1134c8b44fb7e197c8cadcd916b1",
+  "master_md5": "456253291ba6d4bdb22928e880cfbaae",
+  "note": "Pushed the hand-edited index.html master to preview / public / internal builds (-369 chars). Timestamp refresh 26-Dec-2026 22:41 PKT",
+  "stamp": "26-Dec-2026 22:41"
  },
  "last_run": {
   "at": "2026-12-23T23:35:09+05:00",
