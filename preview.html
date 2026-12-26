@@ -1241,7 +1241,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Jan-2027 is planned for the latter half of January 2027; the official dates are not communicated yet. Click to dismiss this chip — the launch bubble opens from the button below.">NID Jan-2027 · latter half of January · dates awaited</span>
-  <span class="hupd" id="hUpd">Updated 26-Dec-2026 18:29</span>
+  <span class="hupd" id="hUpd">Updated 26-Dec-2026 21:10</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -7685,7 +7685,7 @@ const HMDEF={cov:{l:'ZD children covered',ty:'cov',go:'zov'},dig:{l:'Linelist di
 const hmBand=(ty,p)=>{if(p==null)return 'n';const t=RT[ty];if(p>110)return 'o';return p>=t[0]?'g':p>=t[1]?'a':'r';};
 const _hmAdvG={};
 function hmAdvDist(ci){if(_hmAdvG[ci])return _hmAdvG[ci];const g={},rows=ADV.r[ci]||[];
- rows.forEach(x=>{if(x[2]==null)return;const d=ADV.ds[ADV.u[x[0]][0]];const t=g[d]||(g[d]={r:0,c:0,u:0});t.c+=x[2]||0;t.r+=x[1]||0;t.u++;});
+ rows.forEach(x=>{const d=ADV.ds[ADV.u[x[0]][0]];if(!d)return;const t=g[d]||(g[d]={r:0,c:0,u:0,rn:0,un:0,f:0});if(x[2]!=null){t.c+=x[2];t.r+=x[1]||0;t.u++;}if(x[1]!=null||x[2]!=null){t.rn+=x[1]||0;t.un++;if(x[1])t.f++;}});
  _hmAdvG[ci]=g;return g;}
 function hmCampName(k){if(/^c[0-9]+$/.test(k)){const c=ADV.c[+k.slice(1)];return c?c.n:k;}return CAMP[k]||k;}
 function hmData(m){
@@ -7702,10 +7702,11 @@ function hmData(m){
  else {const a=EAGK[HMA]||EAG[0]; if(a)groupE(EPI,'d').forEach(x=>{o[x.k]={p:x['p_'+a.k],s:`${fmt(x[a.k])} doses of ${fmt(eTg(x,a))} ${a.t==='n'?'newborns':'surviving infants'} \u00b7 ${EPER}`};});}
  return o;
 }
-function hmCampOpts(){if(HMM==='cov'){const o=[];for(let i=ADV.c.length-1;i>=0;i--){const g=hmAdvDist(i),ks=Object.keys(g);if(!ks.length)continue;let rp=0;ks.forEach(k=>rp+=g[k].r);if(!rp)continue;const c=ADV.c[i];o.push(['c'+i,c.n,String(c.y)]);}return o;}if(HMM==='dig'){const o=[['S',CAMP.S]];if(DATA.some(r=>r.rp!=null))o.push(['M',CAMP.M]);return o;}if(HMM==='vac'){return VCAMP.map(c=>[c.l,c.l]);}return null;}
+function hmCampOpts(){if(HMM==='cov'){const o=[];for(let i=ADV.c.length-1;i>=0;i--){const g=hmAdvDist(i),ks=Object.keys(g);if(!ks.length)continue;let rp=0;ks.forEach(k=>rp+=(g[k].rn!=null?g[k].rn:g[k].r));if(!rp)continue;const c=ADV.c[i];o.push(['c'+i,c.n,String(c.y)]);}return o;}if(HMM==='dig'){const o=[['S',CAMP.S]];if(DATA.some(r=>r.rp!=null))o.push(['M',CAMP.M]);return o;}if(HMM==='vac'){return VCAMP.map(c=>[c.l,c.l]);}return null;}
 function hmCampDefault(m){const o=hmCampOpts();if(!o||!o.length)return null;const cur=HMCamp[m];
  if(Array.isArray(cur)&&cur.every(k=>o.some(x=>x[0]===k)))return cur.slice();
- if(m==='cov')return [o[0][0]];if(m==='dig')return ['S'];if(m==='vac')return [o[o.length-1][0]];return [o[0][0]];}
+ if(m==='cov'){const cv=o.filter(x=>Object.values(hmAdvDist(+x[0].slice(1))).some(t=>t.u>0));
+  return [(cv[0]||o[0])[0]];}if(m==='dig')return ['S'];if(m==='vac')return [o[o.length-1][0]];return [o[0][0]];}
 function hmCampLabelText(k,o){if(!Array.isArray(k)||!k.length)return 'None selected';const m=HMM;
  if(o&&o.length>1&&k.length===o.length)return 'All campaigns';
  const names=k.map(hmCampName);
@@ -19899,8 +19900,20 @@ function hmCampGridRender(){const grid=el('hmGrid'),body=el('hmBody');if(!grid||
   cs.appendChild(svg);cell.appendChild(hd);cell.appendChild(cs);cell.appendChild(lg);grid.appendChild(cell);});
  HMM=keep.m;HMA=keep.a;if(el('hMF'))el('hMF').value=keep.f;HMCamp[HMM]=keys;
  renderHMC();if(_hmOne)_hmOne();hmSelSync();hmLabels();}
+function hmCovSel(){const s=Array.isArray(HMCamp.cov)?HMCamp.cov:[];return s.filter(k=>/^c[0-9]+$/.test(k)).map(k=>+k.slice(1));}
+function hmCovCn(){let n=0;hmCovSel().forEach(i=>Object.values(hmAdvDist(i)).forEach(t=>n+=(t.u||0)));return n;}
+function hmCovRec(){const G={},ids=hmCovSel(),N=ids.map(i=>hmCampName('c'+i));
+ ids.forEach(i=>Object.entries(hmAdvDist(i)).forEach(([d,t])=>{const x=G[d]||(G[d]={r:0,u:0,f:0});x.r+=t.rn||0;x.u+=t.un||0;x.f+=t.f||0;}));
+ const K=Object.keys(G), T=K.reduce((n,d)=>n+G[d].r,0), U=K.reduce((n,d)=>n+G[d].u,0), F=K.reduce((n,d)=>n+G[d].f,0);
+ const sm=ids.length===1?(ADV.sm[N[0]]||{}):{}, nm=esc(N.join(' + '));
+ const bk=x=>!x||!x.r?'n':x.r>=2000?'x':x.r>=1000?'h':x.r>=500?'m':'l';
+ hmGen({go:'hzd',cols:{x:'#7f1d1d',h:'#dc2626',m:'#f87171',l:'#fecaca',n:'#d1d5db'},val:d=>G[d],band:bk,
+  tip:(d,x)=>x&&x.r?`<span class="v" style="color:#fca5a5">${fmt(x.r)} recorded</span><br>${pc(x.r/T*100)} of the round total \u00b7 ${fmt(x.f)} of ${fmt(x.u)} UCs filed`:'No UC returns in this read',
+  title:`Zero dose recorded \u00b7 ${nm}<small>${fmt(T)} children from ${fmt(F)} of ${fmt(U)} UC returns${sm.d?' \u00b7 export '+esc(sm.d):''} \u00b7 no covered figures are filed for this round yet, so the map counts recorded children \u00b7 an unfiled UC writes 0, so every count is a floor</small>`,
+  legend:[['x','2,000 or more recorded'],['h','1,000\u20131,999'],['m','500\u2013999'],['l','Under 500'],['n','No UC returns']],listTitle:'Most recorded zero dose',
+  list:K.filter(d=>G[d].r).sort((a,b)=>G[b].r-G[a].r).map(d=>[d,fmt(G[d].r),bk(G[d])])});}
 {const _rhm=renderHomeMap;
- _hmOne=()=>{if(HMNEW[HMM]){const g0=el('hMap').querySelector('#hMk');if(g0)g0.remove();try{el('hMAw').classList.remove('on');el('hMFw').classList.remove('on');}catch(e){}HMNEW[HMM]();}else _rhm();};
+ _hmOne=()=>{if(HMM==='cov'&&!hmCovCn()){const k0=el('hMap').querySelector('#hMk');if(k0)k0.remove();try{el('hMAw').classList.remove('on');el('hMFw').classList.remove('on');}catch(e){}hmCovRec();return;}if(HMNEW[HMM]){const g0=el('hMap').querySelector('#hMk');if(g0)g0.remove();try{el('hMAw').classList.remove('on');el('hMFw').classList.remove('on');}catch(e){}HMNEW[HMM]();}else _rhm();};
  renderHomeMap=function(){if(!el('hMap'))return;hmSelInit();renderHMC();hmCmpInit();
   if(HMCmp.length>1){hmGridRender();return;}
   if(hmCampGrid()){hmCampGridRender();return;}
