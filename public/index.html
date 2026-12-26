@@ -1241,7 +1241,7 @@ body.navopen .navtog .car{transform:rotate(180deg)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Jan-2027 is planned for the latter half of January 2027; the official dates are not communicated yet. Click to dismiss this chip — the launch bubble opens from the button below.">NID Jan-2027 · latter half of January · dates awaited</span>
-  <span class="hupd" id="hUpd">Updated 26-Dec-2026 17:16</span>
+  <span class="hupd" id="hUpd">Updated 26-Dec-2026 18:29</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -19808,7 +19808,7 @@ function hubBadges(){ try{ const S=cqSum(cqDist(CQI).R), bs=(id,t)=>{const e=el(
 {const _rd=render; render=function(){_rd(); hubBadges();};}
 
 // ---------- Map: indicator dropdown, district names, PNG download ----------
-const HMOPT=()=>[['Immunity gap',[['gap','Immunity gap: priority UCs (gap + polio risk)'],['gapn','Susceptible children: still missed + zero-dose not covered'],['gapr','Children who never received Penta-1 (routine)'],['why','Why children are missed: stand-out cause'],['closed','Has the gap closed? Share of UCs closed']]],['Zero dose',[['cov','ZD children covered'],['dig','Linelist digitized in IDIMS'],['vac','Validated as vaccinated']]],
+const HMOPT=()=>[['Immunity gap',[['gap','Immunity gap: priority UCs (gap + polio risk)'],['gapn','Susceptible children: still missed + zero-dose not covered'],['gapr','Children who never received Penta-1 (routine)'],['why','Why children are missed: stand-out cause'],['closed','Has the gap closed? Share of UCs closed']]],['Zero dose',[['cov','ZD children covered'],['dig','Linelist digitized in IDIMS'],['vac','Validated as vaccinated'],['zrec','Zero dose recorded: '+NDZD.label]]],
  ['Routine EPI',EAG.map(a=>['epi:'+a.k,a.l+' coverage'])],
  ['Campaigns',[['perf','Campaign performance (good / average / poor / needs focus)'],['pre','Pre-campaign readiness'],['icm','ICM recall coverage'],['lq','LQAS lots passed'],['mis','Children still missed after the campaign'],['ref','Children still refusing']]],
  ['Surveillance',[['afp:n','Zero-dose AFP cases (number)'],['afp:p','Zero-dose share of all AFP cases'],['surv','AFP surveillance sensitivity'],['es','Sewage samples positive'],['watch','Polio risk watch list']]],
@@ -19849,7 +19849,15 @@ const HMNEW={
  es(){const yr=(WMETA.es_years||[]).slice(-1)[0]||'2026', E=d=>(ESD[d]||{})[yr]||null;
   hmGen({go:'surv',cols:HMG,val:d=>E(d==='BAR SWAT'?'SWAT':d),band:x=>!x||!x[0]?'n':x[1]===0?'g':x[1]/x[0]<0.2?'a':'r',tip:(d,x)=>x&&x[0]?`<span class="v" style="color:#fca5a5">${x[1]} of ${x[0]} samples positive</span><br>${pc(x[1]/x[0]*100)} · ${yr}`:'No sewage site',
    title:`Sewage samples positive for poliovirus · ${yr}<small>Environmental surveillance, district sites · as of ${esc(WMETA.es_asof||'')}</small>`,legend:[['g','No positive sample'],['a','Under 20% positive'],['r','20% or more positive'],['n','No sewage site']],listTitle:'Most positive samples',
-   list:Object.keys(ESD).filter(d=>E(d)&&E(d)[0]).sort((a,b)=>E(b)[1]/E(b)[0]-E(a)[1]/E(a)[0]).map(d=>{const x=E(d);return [d,x[1]+'/'+x[0],x[1]===0?'g':x[1]/x[0]<0.2?'a':'r'];})});}
+   list:Object.keys(ESD).filter(d=>E(d)&&E(d)[0]).sort((a,b)=>E(b)[1]/E(b)[0]-E(a)[1]/E(a)[0]).map(d=>{const x=E(d);return [d,x[1]+'/'+x[0],x[1]===0?'g':x[1]/x[0]<0.2?'a':'r'];})});},
+ zrec(){const G={},R=decZdRows();R.forEach(x=>{const g=G[x.d]=G[x.d]||{n:0,f:0,r:0};g.n++;if(x.rD){g.f++;g.r+=x.rD;}});
+  const K=Object.keys(G), T=K.reduce((n,d)=>n+G[d].r,0), FI=K.reduce((n,d)=>n+G[d].f,0);
+  const bk=g=>!g?'n':g.r>=2000?'x':g.r>=1000?'h':g.r>=500?'m':'l';
+  hmGen({go:'hzd',cols:{x:'#7f1d1d',h:'#dc2626',m:'#f87171',l:'#fecaca',n:'#d1d5db'},val:d=>G[d],band:bk,
+   tip:(d,g)=>g?`<span class="v" style="color:#fca5a5">${fmt(g.r)} recorded</span><br>${pc(g.r/T*100)} of the KP total · ${fmt(g.f)} of ${fmt(g.n)} UCs filed`+(g.n>g.f?`<br><b style="color:#fbbf24">${fmt(g.n-g.f)} UC return${g.n-g.f===1?'':'s'} still to file</b>`:''):'No UC in this read',
+   title:`Zero dose recorded · ${esc(NDZD.label)}<small>${fmt(T)} children from ${fmt(FI)} of ${fmt(R.length)} UC returns · campaign Day ${NDZD.day} (${esc(NDZD.asof)}) · an unfiled UC writes 0, so every count is a floor</small>`,
+   legend:[['x','2,000 or more recorded'],['h','1,000–1,999'],['m','500–999'],['l','Under 500'],['n','No UC returns']],listTitle:'Most recorded zero dose',
+   list:K.filter(d=>G[d].r).sort((a,b)=>G[b].r-G[a].r).map(d=>[d,fmt(G[d].r),bk(G[d])])});}
 };
 let HMCmp=[], _hmOne=null;
 function hmApplyKey(k){if(k.indexOf('epi:')===0){HMM='epi';HMA=k.slice(4);}else if(k.indexOf('afp:')===0){HMM='afp';if(el('hMF'))el('hMF').value=k.slice(4);}else HMM=k;}
