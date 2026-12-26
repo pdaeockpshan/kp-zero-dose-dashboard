@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-23T23:56:32+05:00",
-  "chars": 29172221,
-  "internal_md5": "5554d25eabf8d66bd59ac33417d31411",
-  "master_md5": "62cdc260b743b737628f71380e42a443",
-  "note": "Surveillance sync: 18-Dec AFP/AFPLAB master plus the register-scoped confirmed-case fix pushed to preview / public / internal builds.. Timestamp refresh 23-Dec-2026 23:56 PKT",
-  "stamp": "23-Dec-2026 23:56"
+  "at": "2026-12-26T17:16:46+05:00",
+  "chars": 29180324,
+  "internal_md5": "7365619249e171204b4756c60bd845f9",
+  "master_md5": "81273725fef68eddec3dfa299c0a915d",
+  "note": "Register the 26-Dec-2026 round: NID Dec-26 LQAS (104 lots), the round's first PCM export (district grain) and the new reported-form DQA card with NOV-26-1/SEP-26-1 backfilled. Timestamp refresh 26-Dec-2026 17:16 PKT",
+  "stamp": "26-Dec-2026 17:16"
  },
  "last_run": {
   "at": "2026-12-23T23:35:09+05:00",
