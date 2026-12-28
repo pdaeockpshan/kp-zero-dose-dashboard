@@ -1,0 +1,3722 @@
+{
+ "meta": {
+  "district": "Hangu",
+  "district_key": "HANGU",
+  "division": "KOHAT",
+  "uc_category": "Rest of KP",
+  "afghan_bordering_councils": 0,
+  "prepared_for": "Coordinator EOC, district Hangu deep-dive",
+  "prepared_on": "2026-12-28",
+  "source_build": {
+   "repo": "kp-zero-dose-dashboard",
+   "head": "d9f2e0e",
+   "updated_stamp": "",
+   "live": "https://pdaeockpshan.github.io/kp-zero-dose-dashboard/",
+   "note": "Deployed build proven byte-equal to repo master; every figure below was read from that build on 28-Dec-2026 or recomputed in Python from its embedded payloads."
+  },
+  "scope_decision": "Campaign-shaped measures use the six most recent campaigns (NID Feb-26, NID Apr-26, SNID May-26, SNID Sept-26, SNID Nov-26, NID Dec-26), which spans Feb-Dec 2026. Monthly registers use the six most recent complete EPI-MIS months (Jun-Nov 2026) with Jan-Nov 2026 as the year-to-date denominator. Dec-2026 EPI is not yet reported - the last complete month in the register is Nov 2026. The two windows differ and are stated separately.",
+  "pii": "Aggregates only. No child, household or monitor names anywhere in this pack."
+ },
+ "campaign_quality": {
+  "indicator_set": [
+   [
+    "rd",
+    "Readiness",
+    95,
+    85,
+    1
+   ],
+   [
+    "rec",
+    "ICM recall",
+    95,
+    90,
+    1
+   ],
+   [
+    "fmp",
+    "Finger-marked",
+    95,
+    90,
+    1
+   ],
+   [
+    "lqp",
+    "LQAS passed",
+    90,
+    80,
+    1
+   ],
+   [
+    "stp",
+    "Still missed",
+    2,
+    4,
+    0
+   ],
+   [
+    "srp",
+    "Still refusing",
+    0.5,
+    1,
+    0
+   ],
+   [
+    "zc",
+    "ZD covered",
+    90,
+    80,
+    1
+   ]
+  ],
+  "classes": {
+   "g": "Good",
+   "a": "Average",
+   "r": "Poor",
+   "f": "Needs focus",
+   "n": "Not enough data"
+  },
+  "rounds": [
+   {
+    "campaign": "NID Dec 26",
+    "campaign_id": "DEC-26-1",
+    "historical_aggregate": false,
+    "readiness_source": "NEPD",
+    "admin_coverage_source": "Campaign coverage summary",
+    "score": 83.33,
+    "class": "g",
+    "indicators_scored": 6.0,
+    "bands": {
+     "rd": "g",
+     "rec": "a",
+     "fmp": "g",
+     "lqp": "a",
+     "stp": "g",
+     "srp": "g",
+     "zc": null
+    },
+    "flags": [],
+    "measures": {
+     "readiness_pct": 100.0,
+     "icm_recall_pct": 92.16046145778711,
+     "finger_marked_pct": 98.86141834743006,
+     "lqas_lots_passed_pct": 83.33333333333334,
+     "admin_coverage_pct": 99.8350525044141,
+     "still_missed_pct": 1.313771954279342,
+     "still_refusing_pct": 0.027878449958182325,
+     "zd_recorded": null,
+     "zd_covered_pct": null
+    },
+    "raw": {
+     "readiness": {
+      "dpec": 100.0,
+      "dc": 100.0,
+      "dho": 100.0,
+      "must": 100.0,
+      "ucmo": 100.0,
+      "ucsec": 100.0,
+      "aic": 100.0,
+      "trn": 100.0,
+      "mpv": 100.0,
+      "adult": 100.0,
+      "loc": 79.7,
+      "gov": 49.7,
+      "fem": 45.7,
+      "inacc": 0.0
+     },
+     "icm": {
+      "tuc": 19.0,
+      "ruc": 19.0,
+      "cl": 210.0,
+      "hh": 1470.0,
+      "door": 1421.0,
+      "nr": 92.0,
+      "dw": 17.0,
+      "rc": 3814.0,
+      "rv": 3515.0,
+      "mi": 299.0,
+      "tdn": 2.0,
+      "tm": 18.0,
+      "na": 279.0,
+      "rf": 0.0,
+      "gr": 101.0,
+      "gv": 92.0,
+      "seen": 3074.0,
+      "fm": 3039.0,
+      "nvfm": 0.0,
+      "epi": 59.0,
+      "unv": 0.0,
+      "pca": 4.0,
+      "ma": 1.0,
+      "op": 6.69,
+      "sv": [
+       97.01,
+       96.41,
+       98.2,
+       97.01,
+       98.8,
+       97.6,
+       100.0,
+       99.4,
+       94.61,
+       99.4
+      ]
+     },
+     "lqas": {
+      "n": 6,
+      "P": 5,
+      "I": 1,
+      "F": 0,
+      "aw": 3,
+      "nb": 0,
+      "mg": 0,
+      "rf": 2,
+      "dn": 1,
+      "tm": 4,
+      "ot": 0,
+      "tt": 10
+     },
+     "admin": {
+      "tg": 86088.0,
+      "vc": 85946.0,
+      "st": 1131.0,
+      "sna": 1107.0,
+      "srf": 24.0,
+      "slo": 0.0,
+      "n": 1,
+      "adm": true,
+      "th": 86088.0,
+      "hp": 55205.0,
+      "hv": 55237.0,
+      "cov": 99.84,
+      "mob": 8050.0,
+      "ws": 6.98
+     },
+     "zd": null,
+     "wpv1_cases_in_district": 0,
+     "sewage_sites": 11,
+     "sewage_positive": 0
+    },
+    "mpqa_uc_counts": [
+     8,
+     8,
+     8,
+     0,
+     0
+    ],
+    "mpqa_state": "new",
+    "mpqa_thresholds": [
+     90,
+     70
+    ]
+   },
+   {
+    "campaign": "SNID Nov 2026",
+    "campaign_id": "NOV-26-1",
+    "historical_aggregate": false,
+    "readiness_source": "NEAP",
+    "admin_coverage_source": "Campaign coverage summary",
+    "score": 91.67,
+    "class": "g",
+    "indicators_scored": 6.0,
+    "bands": {
+     "rd": "g",
+     "rec": "a",
+     "fmp": "g",
+     "lqp": "g",
+     "stp": "g",
+     "srp": "g",
+     "zc": null
+    },
+    "flags": [],
+    "measures": {
+     "readiness_pct": 100.0,
+     "icm_recall_pct": 90.48817312531455,
+     "finger_marked_pct": 97.4243399871217,
+     "lqas_lots_passed_pct": 100.0,
+     "admin_coverage_pct": 99.07114670112847,
+     "still_missed_pct": 1.368472065169732,
+     "still_refusing_pct": 0.049615766275125185,
+     "zd_recorded": null,
+     "zd_covered_pct": null
+    },
+    "raw": {
+     "readiness": {
+      "dpec": 100.0,
+      "dc": 100.0,
+      "dho": 100.0,
+      "must": 100.0,
+      "ucmo": 100.0,
+      "ucsec": 100.0,
+      "aic": 100.0,
+      "trn": 100.0,
+      "mpv": 100.0,
+      "adult": 100.0,
+      "loc": 78.1,
+      "gov": 45.2,
+      "fem": 45.9,
+      "inacc": 0.0
+     },
+     "icm": {
+      "tuc": 19,
+      "ruc": 19,
+      "cl": 227,
+      "hh": 1589,
+      "door": 1524,
+      "nr": 73,
+      "dw": 2,
+      "rc": 3974,
+      "rv": 3596,
+      "mi": 378,
+      "tdn": 11,
+      "tm": 40,
+      "na": 326,
+      "rf": 1,
+      "gr": 139,
+      "gv": 135,
+      "seen": 3106,
+      "fm": 3026,
+      "nvfm": 2,
+      "unv": 1,
+      "pca": 20,
+      "ma": 3,
+      "op": 13.49,
+      "sv": [
+       95.56,
+       95.56,
+       99.26,
+       95.56,
+       94.81,
+       8.89,
+       100.0,
+       95.56,
+       94.81,
+       98.52
+      ]
+     },
+     "lqas": {
+      "n": 6,
+      "P": 6,
+      "I": 0,
+      "F": 0,
+      "aw": 1,
+      "nb": 0,
+      "mg": 0,
+      "rf": 0,
+      "dn": 0,
+      "tm": 2,
+      "ot": 0,
+      "tt": 3
+     },
+     "admin": {
+      "tg": 86666,
+      "vc": 85861,
+      "st": 1186,
+      "sna": 1143,
+      "srf": 43,
+      "slo": 0,
+      "n": 1,
+      "adm": true,
+      "th": 86666,
+      "hp": 54751,
+      "hv": 54742,
+      "cov": 99.07,
+      "mob": 7977,
+      "ws": 6.05
+     },
+     "zd": null,
+     "wpv1_cases_in_district": 0,
+     "sewage_sites": 11,
+     "sewage_positive": 0
+    },
+    "mpqa_uc_counts": [
+     8,
+     7,
+     7,
+     0,
+     0
+    ],
+    "mpqa_state": "new",
+    "mpqa_thresholds": [
+     90,
+     70
+    ]
+   },
+   {
+    "campaign": "SNID Sept 2026",
+    "campaign_id": "SEP-26-1",
+    "historical_aggregate": false,
+    "readiness_source": "Pre-campaign table",
+    "admin_coverage_source": "MIS register (district grain via UC join)",
+    "score": 64.29,
+    "class": "a",
+    "indicators_scored": 7.0,
+    "bands": {
+     "rd": "g",
+     "rec": "a",
+     "fmp": "g",
+     "lqp": "r",
+     "stp": "g",
+     "srp": "g",
+     "zc": "r"
+    },
+    "flags": [
+     [
+      "Ready on paper (readiness 100.0%) but only 25.0% of LQAS lots passed",
+      "r"
+     ],
+     [
+      "LQAS: 88.0% of missed children were team misses or houses not visited",
+      "a"
+     ]
+    ],
+    "measures": {
+     "readiness_pct": 100.0,
+     "icm_recall_pct": 91.4572864321608,
+     "finger_marked_pct": 95.87534372135656,
+     "lqas_lots_passed_pct": 25.0,
+     "admin_coverage_pct": 96.57227849955493,
+     "still_missed_pct": 1.0558103372508367,
+     "still_refusing_pct": 0.02478957035167386,
+     "zd_recorded": 942,
+     "zd_covered_pct": 56.90021231422505
+    },
+    "raw": {
+     "readiness": {
+      "dpec": 100.0,
+      "dc": 100.0,
+      "dho": 100.0,
+      "must": 100.0,
+      "ucmo": 100.0,
+      "ucsec": 100.0,
+      "aic": 100.0,
+      "trn": 100.0,
+      "mpv": 100.0,
+      "adult": 100.0,
+      "loc": 78.4,
+      "gov": 55.8,
+      "fem": 46.5,
+      "inacc": 0.0
+     },
+     "icm": {
+      "tuc": 19.0,
+      "ruc": 19.0,
+      "cl": 161.0,
+      "hh": 1127.0,
+      "door": 1091.0,
+      "nr": 2.0,
+      "dw": 0.0,
+      "rc": 2786.0,
+      "rv": 2548.0,
+      "mi": 238.0,
+      "tdn": 19.0,
+      "tm": 40.0,
+      "na": 178.0,
+      "rf": 1.0,
+      "gr": 89.0,
+      "gv": 81.0,
+      "seen": 2182.0,
+      "fm": 2092.0,
+      "nvfm": 0.0,
+      "unv": 4.0,
+      "pca": 8.0,
+      "ma": 4.0
+     },
+     "lqas": {
+      "n": 4,
+      "P": 1,
+      "I": 2,
+      "F": 1,
+      "aw": 2,
+      "nb": 0,
+      "mg": 0,
+      "rf": 1,
+      "dn": 3,
+      "tm": 19,
+      "ot": 0,
+      "tt": 25
+     },
+     "admin": {
+      "tg": 88747,
+      "vc": 85705,
+      "st": 937,
+      "sna": 915,
+      "srf": 22,
+      "slo": 0,
+      "n": 19
+     },
+     "zd": {
+      "r": 942,
+      "c": 536,
+      "hc": true
+     },
+     "wpv1_cases_in_district": 0,
+     "sewage_sites": 11,
+     "sewage_positive": 0
+    },
+    "mpqa_uc_counts": [
+     5,
+     5,
+     4,
+     1,
+     0
+    ],
+    "mpqa_state": "new",
+    "mpqa_thresholds": [
+     90,
+     70
+    ]
+   },
+   {
+    "campaign": "SNID May 2026",
+    "campaign_id": "MAY-26-1",
+    "historical_aggregate": false,
+    "readiness_source": "Pre-campaign table",
+    "admin_coverage_source": "MIS register (district grain via UC join)",
+    "score": 64.29,
+    "class": "a",
+    "indicators_scored": 7.0,
+    "bands": {
+     "rd": "g",
+     "rec": "a",
+     "fmp": "g",
+     "lqp": "r",
+     "stp": "g",
+     "srp": "g",
+     "zc": "r"
+    },
+    "flags": [
+     [
+      "Ready on paper (readiness 100.0%) but only 50.0% of LQAS lots passed",
+      "r"
+     ],
+     [
+      "LQAS: 84.2% of missed children were team misses or houses not visited",
+      "a"
+     ]
+    ],
+    "measures": {
+     "readiness_pct": 100.0,
+     "icm_recall_pct": 90.8222975053896,
+     "finger_marked_pct": 96.12220916568742,
+     "lqas_lots_passed_pct": 50.0,
+     "admin_coverage_pct": 95.96800643256911,
+     "still_missed_pct": 1.3775008199409644,
+     "still_refusing_pct": 0.005289941704842412,
+     "zd_recorded": 721,
+     "zd_covered_pct": 74.34119278779472
+    },
+    "raw": {
+     "readiness": {
+      "dpec": 100.0,
+      "dc": 100.0,
+      "dho": 100.0,
+      "must": 100.0,
+      "ucmo": 100.0,
+      "ucsec": 100.0,
+      "aic": 100.0,
+      "trn": 100.0,
+      "mpv": 100.0,
+      "adult": 100.0,
+      "loc": 73.8,
+      "gov": 45.8,
+      "fem": 46.6,
+      "inacc": 0.0
+     },
+     "icm": {
+      "tuc": 19.0,
+      "ruc": 18.0,
+      "cl": 186.0,
+      "hh": 1302.0,
+      "door": 1258.0,
+      "nr": 1.0,
+      "dw": 0.0,
+      "rc": 3247.0,
+      "rv": 2949.0,
+      "mi": 298.0,
+      "tdn": 0.0,
+      "tm": 30.0,
+      "na": 264.0,
+      "rf": 4.0,
+      "gr": 61.0,
+      "gv": 48.0,
+      "seen": 2553.0,
+      "fm": 2454.0,
+      "nvfm": 1.0,
+      "unv": 0.0,
+      "pca": 8.0,
+      "ma": 0.0
+     },
+     "lqas": {
+      "n": 4,
+      "P": 2,
+      "I": 1,
+      "F": 1,
+      "aw": 3,
+      "nb": 0,
+      "mg": 0,
+      "rf": 0,
+      "dn": 8,
+      "tm": 8,
+      "ot": 0,
+      "tt": 19
+     },
+     "admin": {
+      "tg": 94519,
+      "vc": 90708,
+      "st": 1302,
+      "sna": 748,
+      "srf": 5,
+      "slo": 549,
+      "n": 19
+     },
+     "zd": {
+      "r": 721,
+      "c": 536,
+      "hc": true
+     },
+     "wpv1_cases_in_district": 0,
+     "sewage_sites": 11,
+     "sewage_positive": 0
+    },
+    "mpqa_uc_counts": [
+     5,
+     5,
+     5,
+     0,
+     0
+    ],
+    "mpqa_state": "old",
+    "mpqa_thresholds": [
+     90,
+     70
+    ]
+   },
+   {
+    "campaign": "NID Apr 26",
+    "campaign_id": "APR-26-1",
+    "historical_aggregate": false,
+    "readiness_source": "Pre-campaign table",
+    "admin_coverage_source": "MIS register (district grain via UC join)",
+    "score": 78.57,
+    "class": "g",
+    "indicators_scored": 7.0,
+    "bands": {
+     "rd": "g",
+     "rec": "a",
+     "fmp": "g",
+     "lqp": "g",
+     "stp": "g",
+     "srp": "g",
+     "zc": "r"
+    },
+    "flags": [],
+    "measures": {
+     "readiness_pct": 100.0,
+     "icm_recall_pct": 91.29129129129129,
+     "finger_marked_pct": 96.79783950617285,
+     "lqas_lots_passed_pct": 100.0,
+     "admin_coverage_pct": 97.28806410797132,
+     "still_missed_pct": 1.7576971741881064,
+     "still_refusing_pct": 0.002108814846056516,
+     "zd_recorded": 1234,
+     "zd_covered_pct": 46.19124797406807
+    },
+    "raw": {
+     "readiness": {
+      "dpec": 100.0,
+      "dc": 100.0,
+      "dho": 100.0,
+      "must": 100.0,
+      "ucmo": 100.0,
+      "ucsec": 84.2,
+      "aic": 100.0,
+      "trn": 100.0,
+      "mpv": 100.0,
+      "adult": 100.0,
+      "loc": 73.0,
+      "gov": 47.1,
+      "fem": 45.1,
+      "inacc": 0.0
+     },
+     "icm": {
+      "tuc": 19.0,
+      "ruc": 19.0,
+      "cl": 181.0,
+      "hh": 1267.0,
+      "door": 1222.0,
+      "nr": 17.0,
+      "dw": 0.0,
+      "rc": 3330.0,
+      "rv": 3040.0,
+      "mi": 290.0,
+      "tdn": 0.0,
+      "tm": 19.0,
+      "na": 264.0,
+      "rf": 7.0,
+      "gr": 78.0,
+      "gv": 70.0,
+      "seen": 2592.0,
+      "fm": 2509.0,
+      "nvfm": 0.0,
+      "unv": 0.0,
+      "pca": 9.0,
+      "ma": 0.0
+     },
+     "lqas": {
+      "n": 4,
+      "P": 4,
+      "I": 0,
+      "F": 0,
+      "aw": 3,
+      "nb": 0,
+      "mg": 0,
+      "rf": 0,
+      "dn": 0,
+      "tm": 3,
+      "ot": 0,
+      "tt": 6
+     },
+     "admin": {
+      "tg": 94840,
+      "vc": 92268,
+      "st": 1667,
+      "sna": 1116,
+      "srf": 2,
+      "slo": 549,
+      "n": 19
+     },
+     "zd": {
+      "r": 1234,
+      "c": 570,
+      "hc": true
+     },
+     "wpv1_cases_in_district": 0,
+     "sewage_sites": 11,
+     "sewage_positive": 0
+    },
+    "mpqa_uc_counts": [
+     10,
+     10,
+     9,
+     1,
+     0
+    ],
+    "mpqa_state": "old",
+    "mpqa_thresholds": [
+     90,
+     70
+    ]
+   },
+   {
+    "campaign": "NID FEB 2026",
+    "campaign_id": "HIST-5",
+    "historical_aggregate": true,
+    "readiness_source": "none",
+    "admin_coverage_source": "Campaign coverage summary",
+    "score": 62.5,
+    "class": "a",
+    "indicators_scored": 4.0,
+    "bands": {
+     "rd": null,
+     "rec": "a",
+     "fmp": null,
+     "lqp": "r",
+     "stp": "g",
+     "srp": "g",
+     "zc": null
+    },
+    "flags": [],
+    "measures": {
+     "readiness_pct": null,
+     "icm_recall_pct": 91.09989373007438,
+     "finger_marked_pct": null,
+     "lqas_lots_passed_pct": 50.0,
+     "admin_coverage_pct": 97.57345417336647,
+     "still_missed_pct": 1.6705995364086286,
+     "still_refusing_pct": 0.00730887297178775,
+     "zd_recorded": null,
+     "zd_covered_pct": null
+    },
+    "raw": {
+     "readiness": null,
+     "icm": {
+      "cl": 200,
+      "rc": 3764,
+      "rv": 3429,
+      "mi": 335,
+      "tdn": 0,
+      "tm": 32,
+      "na": 300,
+      "rf": 3,
+      "seen": null,
+      "fm": null,
+      "pca": 9,
+      "ma": 0,
+      "gr": 144,
+      "gv": 136,
+      "op": 9.55223880597015
+     },
+     "lqas": {
+      "n": 2,
+      "P": 1,
+      "I": 1,
+      "F": 0,
+      "dn": 2,
+      "tm": 6,
+      "aw": 1,
+      "rf": 0,
+      "mg": 0,
+      "nb": 0,
+      "ot": null,
+      "tt": 9
+     },
+     "admin": {
+      "tg": 95774,
+      "vc": 93450,
+      "st": 1600,
+      "sna": 1161,
+      "srf": 7,
+      "slo": 432,
+      "n": 1,
+      "adm": true,
+      "th": 95774,
+      "hp": null,
+      "hv": null,
+      "cov": 97.1,
+      "mob": 14348,
+      "ws": null
+     },
+     "zd": null,
+     "wpv1_cases_in_district": 0,
+     "sewage_sites": null,
+     "sewage_positive": null
+    },
+    "mpqa_uc_counts": null,
+    "mpqa_state": null,
+    "mpqa_thresholds": [
+     90,
+     70
+    ]
+   }
+  ],
+  "lqas_camp_labels": [
+   "NID DEC 26",
+   "SNID Nov 2026",
+   "SNID Sept 2026",
+   "SNID May 2026",
+   "NID Apr 26",
+   "NID Feb 26",
+   "NID DEC 2025",
+   "NID OCT 25"
+  ],
+  "missed_register_camp_labels": [
+   "SNID Sept-26",
+   "SNID May-26",
+   "NID Apr-26"
+  ],
+  "lqas_reason_labels": [
+   [
+    "tm",
+    "Team missed child"
+   ],
+   [
+    "aw",
+    "Child away"
+   ],
+   [
+    "dn",
+    "Team did not visit"
+   ],
+   [
+    "rf",
+    "Refused"
+   ],
+   [
+    "nb",
+    "Newborn"
+   ],
+   [
+    "mg",
+    "Newly arrived / migrant"
+   ],
+   [
+    "ot",
+    "Others"
+   ],
+   [
+    "tt",
+    "Total missed in the district lots"
+   ]
+  ],
+  "lqas_result_labels": [
+   [
+    "P",
+    "Pass"
+   ],
+   [
+    "I",
+    "Intermediate"
+   ],
+   [
+    "F",
+    "Fail"
+   ],
+   [
+    "n",
+    "Lots assessed in the district"
+   ]
+  ],
+  "lqas_label_src": "index.html:8224 MR[] map, read 28-Dec-2026",
+  "mpqa_columns": [
+   "planned_uc",
+   "scored_uc",
+   "pass_ge90",
+   "needs_improvement_70_89",
+   "serious_lt70"
+  ],
+  "mpqa_band_labels": [
+   ">=90 Pass",
+   "70-89 Needs improvement",
+   "<70 Serious issues"
+  ],
+  "mpqa_thresholds": [
+   90,
+   70
+  ],
+  "mpqa_asof": "2026-12-12",
+  "mpqa_source_note": "MPQAH rows are per-district MPQA micro-plan audit tallies at the council grain: [planned UCs, scored UCs, Pass >=90, Needs improvement 70-89, Serious <70]. The three band columns sum to the SCORED count, not the planned count, and scored is never larger than planned - SNID Nov-26 is the one Hangu round where they differ (8 planned, 7 scored). MPQA is a sample, not a census: Hangu has 19 councils but only 5-10 are audited in a round, so a Pass count never describes all 19.",
+  "zd_campaign_keys": {
+   "A": "NID Apr-26",
+   "M": "SNID May-26",
+   "S": "SNID Sept-26"
+  }
+ },
+ "risk": {
+  "model": "six independent evidence channels, never averaged; tier from the count of failing channels",
+  "channels": [
+   [
+    "hra",
+    "HRA risk"
+   ],
+   [
+    "camp",
+    "Last 3 rounds"
+   ],
+   [
+    "rdy",
+    "Readiness (last filed NEAP)"
+   ],
+   [
+    "mon",
+    "Monitoring"
+   ],
+   [
+    "epi",
+    "Routine EPI"
+   ],
+   [
+    "exp",
+    "Exposure"
+   ]
+  ],
+  "thresholds": {
+   "camp": "coverage <90% or still missed >=3% or leftover >=5%",
+   "rdy": "readiness <95% or micro-plan reviews outstanding or a microplan scored under 70",
+   "mon": "ICM recall <90% or LQAS lots passed <80% or the round classed Poor/Needs focus",
+   "epi": "OPV-3 <80%",
+   "exp": "UC category <=3 or any Afghan-bordering council or a polio case / positive sewage / watch flag",
+   "hra": "any council scored High Risk"
+  },
+  "tier_rule": "A = 5+ channels (or HRA fail + 3+); B = 4 channels (or HRA fail + 1+); C = 2-3; D = 0-1",
+  "Hangu": {
+   "tier": "D",
+   "channels_failing": 0,
+   "channels_with_no_data": 0,
+   "channel_flags": {
+    "hra": 0,
+    "camp": 0,
+    "rdy": 0,
+    "mon": 0,
+    "epi": 0,
+    "exp": 0
+   },
+   "why_text": [],
+   "inputs": {
+    "coverage_last_concluded_round_pct": 96.57227849955493,
+    "still_missed_pct": 1.0558103372508367,
+    "leftover_pct": 0,
+    "zd_covered_pct": 56.90021231422505,
+    "zd_gap_children": 406,
+    "epi_opv3_pct": 100.11711316059142,
+    "readiness_last_filed_pct": 100.0,
+    "mpqa_uc_counts": [
+     8,
+     8,
+     8,
+     0,
+     0
+    ],
+    "mpqa_outstanding": 0,
+    "mpqa_serious": 0,
+    "hra_marks_achieved_pct": 77.70609318996415,
+    "uc_category": 4,
+    "afghan_bordering_councils": 0
+   },
+   "roll_up_basis": "coverage/still-missed/leftover/ZD columns roll up the last concluded round, SNID Sept-26, at council grain; labelled \"Last 3 rounds\" by the model"
+  },
+  "province_tier_distribution": {
+   "A": 11,
+   "B": 1,
+   "C": 5,
+   "D": 20,
+   "districts": 37
+  },
+  "hra_rollup": {
+   "councils": 19,
+   "low": 7,
+   "medium": 12,
+   "high": 0,
+   "excluded": 0,
+   "marks_achieved": 1084,
+   "marks_possible": 1395,
+   "marks_pct": 77.71,
+   "vintages": {
+    "0": 19
+   },
+   "province_bands": {
+    "low": 783,
+    "medium": 517,
+    "high": 71,
+    "excluded": 31,
+    "scored": 1371
+   },
+   "medium_share_district_pct": 63.2,
+   "medium_share_province_pct": 37.7,
+   "hra_asof": "2026-09-30",
+   "hra_label": "Sep 2026",
+   "hra_gen": "25-Nov-2026 10:46",
+   "hra_src": [
+    "HRA compiled.xlsx [Sep26, May26] 2026-11-25"
+   ],
+   "hra_thresholds": [
+    79.0,
+    60.0
+   ],
+   "hra_bands": [
+    "Low Risk",
+    "Medium Risk",
+    "High Risk"
+   ],
+   "hra_excluded_label": "Excluded",
+   "hra_uc_total": 1402
+  },
+  "hra_trend": {
+   "may": {
+    "label": "May 2026",
+    "asof": "2026-05-31",
+    "ucs": 19,
+    "low": 15,
+    "medium": 4,
+    "high": 0,
+    "excluded": 0,
+    "marks_achieved": 1170,
+    "marks_possible": 1389,
+    "marks_pct": 84.23,
+    "province_bands": {
+     "0": 931,
+     "1": 397,
+     "2": 87,
+     "3": 0
+    },
+    "province_excluded": 0
+   },
+   "sep": {
+    "label": "Sep 2026",
+    "asof": "2026-09-30",
+    "ucs": 19,
+    "low": 7,
+    "medium": 12,
+    "high": 0,
+    "excluded": 0,
+    "marks_achieved": 1084,
+    "marks_possible": 1395,
+    "marks_pct": 77.71,
+    "province_bands": {
+     "1": 517,
+     "0": 783,
+     "2": 71,
+     "3": 31
+    }
+   },
+   "marks_pct_delta": -6.53,
+   "medium_delta_councils": 8,
+   "province_medium_delta": 120,
+   "migrations": [
+    {
+     "uc": "BILYAMINA",
+     "from_band": 0,
+     "to_band": 1,
+     "from_pct": 80.6,
+     "to_pct": 77.8,
+     "delta_pct": -2.8
+    },
+    {
+     "uc": "HANGU GANJIANO KALE",
+     "from_band": 0,
+     "to_band": 1,
+     "from_pct": 82.1,
+     "to_pct": 71.8,
+     "delta_pct": -10.3
+    },
+    {
+     "uc": "KAHI",
+     "from_band": 0,
+     "to_band": 1,
+     "from_pct": 88.9,
+     "to_pct": 76.0,
+     "delta_pct": -12.9
+    },
+    {
+     "uc": "KARBOGHA",
+     "from_band": 0,
+     "to_band": 1,
+     "from_pct": 88.4,
+     "to_pct": 76.4,
+     "delta_pct": -12.0
+    },
+    {
+     "uc": "MOHAMMAD KHWAJA",
+     "from_band": 0,
+     "to_band": 1,
+     "from_pct": 84.7,
+     "to_pct": 69.3,
+     "delta_pct": -15.4
+    },
+    {
+     "uc": "NARYAB",
+     "from_band": 1,
+     "to_band": 0,
+     "from_pct": 78.3,
+     "to_pct": 87.0,
+     "delta_pct": 8.7
+    },
+    {
+     "uc": "RAISAN",
+     "from_band": 0,
+     "to_band": 1,
+     "from_pct": 80.0,
+     "to_pct": 73.3,
+     "delta_pct": -6.7
+    },
+    {
+     "uc": "SAROZAI",
+     "from_band": 0,
+     "to_band": 1,
+     "from_pct": 85.3,
+     "to_pct": 66.7,
+     "delta_pct": -18.6
+    },
+    {
+     "uc": "THALL URBAN",
+     "from_band": 0,
+     "to_band": 1,
+     "from_pct": 80.6,
+     "to_pct": 69.3,
+     "delta_pct": -11.3
+    },
+    {
+     "uc": "TOGH SARAI",
+     "from_band": 0,
+     "to_band": 1,
+     "from_pct": 92.0,
+     "to_pct": 78.7,
+     "delta_pct": -13.3
+    }
+   ],
+   "band_names": {
+    "0": "Low",
+    "1": "Medium",
+    "2": "High",
+    "3": "Excluded"
+   },
+   "same_council_grain": "both rounds carry 19 Hangu councils (May 1,415 / Sep 1,402 province-wide), so the district marks percentages are comparable without re-basing",
+   "src": [
+    "HRA compiled.xlsx [Sep26, May26] 2026-11-25"
+   ],
+   "gen": "25-Nov-2026 10:46"
+  },
+  "councils": [
+   {
+    "uc": "BILYAMINA",
+    "code": "35401001",
+    "ach": 56,
+    "pos": 72,
+    "pct": 77.8,
+    "band": 1,
+    "version": 0,
+    "hp": 77.77777777777779,
+    "failing": [
+     "Epidemiology & Surveillance · % of stool adequate last 12 months",
+     "Epidemiology & Surveillance · NPEV isolation rate last 12 months",
+     "SIA Operations · FFM in last 3 SIAs",
+     "SIA Operations · % of still missed children among recorded missed (last campaign)"
+    ],
+    "failing_ix": [
+     [
+      12,
+      "Epidemiology & Surveillance · % of stool adequate last 12 months"
+     ],
+     [
+      13,
+      "Epidemiology & Surveillance · NPEV isolation rate last 12 months"
+     ],
+     [
+      16,
+      "SIA Operations · FFM in last 3 SIAs"
+     ],
+     [
+      20,
+      "SIA Operations · % of still missed children among recorded missed (last campaign)"
+     ]
+    ],
+    "not_scored": [
+     "Isolation of cVDPVs/WPV in Env: sample in previous 6 months (If applicable) else leave blank",
+     "% of LQAS lots passed in last 3 SIAs (If applicable) else leave blank"
+    ]
+   },
+   {
+    "uc": "DARBAND",
+    "code": "35401002",
+    "ach": 51,
+    "pos": 72,
+    "pct": 70.8,
+    "band": 1,
+    "version": 0,
+    "hp": 70.83333333333334,
+    "failing": [
+     "SIA Operations · % of MPQA passed in last 3 SIAs (If applicable) else leave blank",
+     "SIA Operations · Still Missed % Of Target including leftover (avg in last 3 SIAs)",
+     "SIA Operations · % of still missed children among recorded missed (last campaign)",
+     "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months"
+    ],
+    "failing_ix": [
+     [
+      15,
+      "SIA Operations · % of MPQA passed in last 3 SIAs (If applicable) else leave blank"
+     ],
+     [
+      18,
+      "SIA Operations · Still Missed % Of Target including leftover (avg in last 3 SIAs)"
+     ],
+     [
+      20,
+      "SIA Operations · % of still missed children among recorded missed (last campaign)"
+     ],
+     [
+      23,
+      "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months"
+     ],
+     [
+      24,
+      "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months"
+     ],
+     [
+      25,
+      "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months"
+     ]
+    ],
+    "not_scored": [
+     "Isolation of cVDPVs/WPV in Env: sample in previous 6 months (If applicable) else leave blank",
+     "% of LQAS lots passed in last 3 SIAs (If applicable) else leave blank"
+    ]
+   },
+   {
+    "uc": "HANGU GANJIANO KALE",
+    "code": "35401003",
+    "ach": 56,
+    "pos": 78,
+    "pct": 71.8,
+    "band": 1,
+    "version": 0,
+    "hp": 71.7948717948718,
+    "failing": [
+     "Epidemiology & Surveillance · % of stool adequate last 12 months",
+     "Epidemiology & Surveillance · NPEV isolation rate last 12 months",
+     "SIA Operations · % of MPQA passed in last 3 SIAs (If applicable) else leave blank",
+     "SIA Operations · % of still missed children among recorded missed (last campaign)",
+     "SIA Operations · % UC with > 5% of target as HRMP",
+     "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · Sentinal events{Outbreak of VDPs (e.g Measles, diphtheria etc) or diseases with person to person transmission mode just like Polio (Cholera, Typhoid etc)} last 12 months"
+    ],
+    "failing_ix": [
+     [
+      12,
+      "Epidemiology & Surveillance · % of stool adequate last 12 months"
+     ],
+     [
+      13,
+      "Epidemiology & Surveillance · NPEV isolation rate last 12 months"
+     ],
+     [
+      15,
+      "SIA Operations · % of MPQA passed in last 3 SIAs (If applicable) else leave blank"
+     ],
+     [
+      20,
+      "SIA Operations · % of still missed children among recorded missed (last campaign)"
+     ],
+     [
+      21,
+      "SIA Operations · % UC with > 5% of target as HRMP"
+     ],
+     [
+      24,
+      "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months"
+     ],
+     [
+      26,
+      "Essential Immuization/ EPI-PEI Synergy · Sentinal events{Outbreak of VDPs (e.g Measles, diphtheria etc) or diseases with person to person transmission mode just like Polio (Cholera, Typhoid etc)} last 12 months"
+     ]
+    ],
+    "not_scored": []
+   },
+   {
+    "uc": "KACH",
+    "code": "35401005",
+    "ach": 58,
+    "pos": 75,
+    "pct": 77.3,
+    "band": 1,
+    "version": 0,
+    "hp": 77.33333333333333,
+    "failing": [
+     "SIA Operations · % Operational Issues in Total Missed (ICM + LQAS+PCHS) in last 3 SIAs",
+     "SIA Operations · % of LQAS lots passed in last 3 SIAs (If applicable) else leave blank",
+     "SIA Operations · % of still missed children among recorded missed (last campaign)",
+     "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months"
+    ],
+    "failing_ix": [
+     [
+      17,
+      "SIA Operations · % Operational Issues in Total Missed (ICM + LQAS+PCHS) in last 3 SIAs"
+     ],
+     [
+      19,
+      "SIA Operations · % of LQAS lots passed in last 3 SIAs (If applicable) else leave blank"
+     ],
+     [
+      20,
+      "SIA Operations · % of still missed children among recorded missed (last campaign)"
+     ],
+     [
+      23,
+      "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months"
+     ],
+     [
+      24,
+      "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months"
+     ],
+     [
+      25,
+      "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months"
+     ]
+    ],
+    "not_scored": [
+     "Isolation of cVDPVs/WPV in Env: sample in previous 6 months (If applicable) else leave blank"
+    ]
+   },
+   {
+    "uc": "KAHI",
+    "code": "35401006",
+    "ach": 57,
+    "pos": 75,
+    "pct": 76.0,
+    "band": 1,
+    "version": 0,
+    "hp": 76.0,
+    "failing": [
+     "Epidemiology & Surveillance · NPEV isolation rate last 12 months",
+     "SIA Operations · % Operational Issues in Total Missed (ICM + LQAS+PCHS) in last 3 SIAs",
+     "SIA Operations · % of LQAS lots passed in last 3 SIAs (If applicable) else leave blank",
+     "SIA Operations · % of still missed children among recorded missed (last campaign)"
+    ],
+    "failing_ix": [
+     [
+      13,
+      "Epidemiology & Surveillance · NPEV isolation rate last 12 months"
+     ],
+     [
+      17,
+      "SIA Operations · % Operational Issues in Total Missed (ICM + LQAS+PCHS) in last 3 SIAs"
+     ],
+     [
+      19,
+      "SIA Operations · % of LQAS lots passed in last 3 SIAs (If applicable) else leave blank"
+     ],
+     [
+      20,
+      "SIA Operations · % of still missed children among recorded missed (last campaign)"
+     ]
+    ],
+    "not_scored": [
+     "Isolation of cVDPVs/WPV in Env: sample in previous 6 months (If applicable) else leave blank"
+    ]
+   },
+   {
+    "uc": "KARBOGHA",
+    "code": "35402003",
+    "ach": 55,
+    "pos": 72,
+    "pct": 76.4,
+    "band": 1,
+    "version": 0,
+    "hp": 76.38888888888889,
+    "failing": [
+     "Epidemiology & Surveillance · % NPAFP cases with ≥7 doses of OPV (6-59) last 12 months (SIAs Doses)",
+     "Epidemiology & Surveillance · NPEV isolation rate last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months"
+    ],
+    "failing_ix": [
+     [
+      9,
+      "Epidemiology & Surveillance · % NPAFP cases with ≥7 doses of OPV (6-59) last 12 months (SIAs Doses)"
+     ],
+     [
+      13,
+      "Epidemiology & Surveillance · NPEV isolation rate last 12 months"
+     ],
+     [
+      23,
+      "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months"
+     ],
+     [
+      24,
+      "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months"
+     ],
+     [
+      25,
+      "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months"
+     ]
+    ],
+    "not_scored": [
+     "Isolation of cVDPVs/WPV in Env: sample in previous 6 months (If applicable) else leave blank",
+     "% of LQAS lots passed in last 3 SIAs (If applicable) else leave blank"
+    ]
+   },
+   {
+    "uc": "MOHAMMAD KHWAJA",
+    "code": "35401008",
+    "ach": 52,
+    "pos": 75,
+    "pct": 69.3,
+    "band": 1,
+    "version": 0,
+    "hp": 69.33333333333334,
+    "failing": [
+     "Epidemiology & Surveillance · % NPAFP cases with ≥7 doses of OPV (6-59) last 12 months (SIAs Doses)",
+     "Epidemiology & Surveillance · % of stool adequate last 12 months",
+     "SIA Operations · % Operational Issues in Total Missed (ICM + LQAS+PCHS) in last 3 SIAs",
+     "SIA Operations · % of LQAS lots passed in last 3 SIAs (If applicable) else leave blank",
+     "SIA Operations · % of still missed children among recorded missed (last campaign)",
+     "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months"
+    ],
+    "failing_ix": [
+     [
+      9,
+      "Epidemiology & Surveillance · % NPAFP cases with ≥7 doses of OPV (6-59) last 12 months (SIAs Doses)"
+     ],
+     [
+      12,
+      "Epidemiology & Surveillance · % of stool adequate last 12 months"
+     ],
+     [
+      17,
+      "SIA Operations · % Operational Issues in Total Missed (ICM + LQAS+PCHS) in last 3 SIAs"
+     ],
+     [
+      19,
+      "SIA Operations · % of LQAS lots passed in last 3 SIAs (If applicable) else leave blank"
+     ],
+     [
+      20,
+      "SIA Operations · % of still missed children among recorded missed (last campaign)"
+     ],
+     [
+      23,
+      "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months"
+     ],
+     [
+      24,
+      "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months"
+     ],
+     [
+      25,
+      "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months"
+     ]
+    ],
+    "not_scored": [
+     "Isolation of cVDPVs/WPV in Env: sample in previous 6 months (If applicable) else leave blank"
+    ]
+   },
+   {
+    "uc": "RAISAN",
+    "code": "35401009",
+    "ach": 55,
+    "pos": 75,
+    "pct": 73.3,
+    "band": 1,
+    "version": 0,
+    "hp": 73.33333333333333,
+    "failing": [
+     "Epidemiology & Surveillance · % of stool adequate last 12 months",
+     "Epidemiology & Surveillance · NPEV isolation rate last 12 months",
+     "SIA Operations · % of still missed children among recorded missed (last campaign)",
+     "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months"
+    ],
+    "failing_ix": [
+     [
+      12,
+      "Epidemiology & Surveillance · % of stool adequate last 12 months"
+     ],
+     [
+      13,
+      "Epidemiology & Surveillance · NPEV isolation rate last 12 months"
+     ],
+     [
+      20,
+      "SIA Operations · % of still missed children among recorded missed (last campaign)"
+     ],
+     [
+      23,
+      "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months"
+     ],
+     [
+      25,
+      "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months"
+     ]
+    ],
+    "not_scored": [
+     "Isolation of cVDPVs/WPV in Env: sample in previous 6 months (If applicable) else leave blank"
+    ]
+   },
+   {
+    "uc": "SAROZAI",
+    "code": "35402005",
+    "ach": 50,
+    "pos": 75,
+    "pct": 66.7,
+    "band": 1,
+    "version": 0,
+    "hp": 66.66666666666666,
+    "failing": [
+     "Epidemiology & Surveillance · % of stool adequate last 12 months",
+     "Epidemiology & Surveillance · NPEV isolation rate last 12 months",
+     "SIA Operations · % of still missed children among recorded missed (last campaign)",
+     "SIA Operations · % UC with > 5% of target as HRMP",
+     "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months"
+    ],
+    "failing_ix": [
+     [
+      12,
+      "Epidemiology & Surveillance · % of stool adequate last 12 months"
+     ],
+     [
+      13,
+      "Epidemiology & Surveillance · NPEV isolation rate last 12 months"
+     ],
+     [
+      20,
+      "SIA Operations · % of still missed children among recorded missed (last campaign)"
+     ],
+     [
+      21,
+      "SIA Operations · % UC with > 5% of target as HRMP"
+     ],
+     [
+      23,
+      "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months"
+     ],
+     [
+      24,
+      "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months"
+     ],
+     [
+      25,
+      "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months"
+     ]
+    ],
+    "not_scored": [
+     "Isolation of cVDPVs/WPV in Env: sample in previous 6 months (If applicable) else leave blank"
+    ]
+   },
+   {
+    "uc": "THALL RURAL",
+    "code": "35402006",
+    "ach": 55,
+    "pos": 75,
+    "pct": 73.3,
+    "band": 1,
+    "version": 0,
+    "hp": 73.33333333333333,
+    "failing": [
+     "SIA Operations · % Operational Issues in Total Missed (ICM + LQAS+PCHS) in last 3 SIAs",
+     "SIA Operations · % of still missed children among recorded missed (last campaign)",
+     "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months",
+     "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months"
+    ],
+    "failing_ix": [
+     [
+      17,
+      "SIA Operations · % Operational Issues in Total Missed (ICM + LQAS+PCHS) in last 3 SIAs"
+     ],
+     [
+      20,
+      "SIA Operations · % of still missed children among recorded missed (last campaign)"
+     ],
+     [
+      23,
+      "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months"
+     ],
+     [
+      24,
+      "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months"
+     ],
+     [
+      25,
+      "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months"
+     ]
+    ],
+    "not_scored": [
+     "Isolation of cVDPVs/WPV in Env: sample in previous 6 months (If applicable) else leave blank"
+    ]
+   },
+   {
+    "uc": "THALL URBAN",
+    "code": "35402007",
+    "ach": 52,
+    "pos": 75,
+    "pct": 69.3,
+    "band": 1,
+    "version": 0,
+    "hp": 69.33333333333334,
+    "failing": [
+     "Epidemiology & Surveillance · % NPAFP cases with ≥7 doses of OPV (6-59) last 12 months (SIAs Doses)",
+     "Epidemiology & Surveillance · NPEV isolation rate last 12 months",
+     "SIA Operations · % Operational Issues in Total Missed (ICM + LQAS+PCHS) in last 3 SIAs",
+     "SIA Operations · % of LQAS lots passed in last 3 SIAs (If applicable) else leave blank",
+     "SIA Operations · % of still missed children among recorded missed (last campaign)",
+     "SIA Operations · % UC with > 5% of target as HRMP",
+     "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months"
+    ],
+    "failing_ix": [
+     [
+      9,
+      "Epidemiology & Surveillance · % NPAFP cases with ≥7 doses of OPV (6-59) last 12 months (SIAs Doses)"
+     ],
+     [
+      13,
+      "Epidemiology & Surveillance · NPEV isolation rate last 12 months"
+     ],
+     [
+      17,
+      "SIA Operations · % Operational Issues in Total Missed (ICM + LQAS+PCHS) in last 3 SIAs"
+     ],
+     [
+      19,
+      "SIA Operations · % of LQAS lots passed in last 3 SIAs (If applicable) else leave blank"
+     ],
+     [
+      20,
+      "SIA Operations · % of still missed children among recorded missed (last campaign)"
+     ],
+     [
+      21,
+      "SIA Operations · % UC with > 5% of target as HRMP"
+     ],
+     [
+      24,
+      "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months"
+     ]
+    ],
+    "not_scored": [
+     "Isolation of cVDPVs/WPV in Env: sample in previous 6 months (If applicable) else leave blank"
+    ]
+   },
+   {
+    "uc": "TOGH SARAI",
+    "code": "35401010",
+    "ach": 59,
+    "pos": 75,
+    "pct": 78.7,
+    "band": 1,
+    "version": 0,
+    "hp": 78.66666666666666,
+    "failing": [
+     "SIA Operations · % Operational Issues in Total Missed (ICM + LQAS+PCHS) in last 3 SIAs",
+     "SIA Operations · % of still missed children among recorded missed (last campaign)",
+     "Essential Immuization/ EPI-PEI Synergy · Sentinal events{Outbreak of VDPs (e.g Measles, diphtheria etc) or diseases with person to person transmission mode just like Polio (Cholera, Typhoid etc)} last 12 months"
+    ],
+    "failing_ix": [
+     [
+      17,
+      "SIA Operations · % Operational Issues in Total Missed (ICM + LQAS+PCHS) in last 3 SIAs"
+     ],
+     [
+      20,
+      "SIA Operations · % of still missed children among recorded missed (last campaign)"
+     ],
+     [
+      26,
+      "Essential Immuization/ EPI-PEI Synergy · Sentinal events{Outbreak of VDPs (e.g Measles, diphtheria etc) or diseases with person to person transmission mode just like Polio (Cholera, Typhoid etc)} last 12 months"
+     ]
+    ],
+    "not_scored": [
+     "Isolation of cVDPVs/WPV in Env: sample in previous 6 months (If applicable) else leave blank"
+    ]
+   }
+  ],
+  "indicator_tally": [
+   [
+    "SIA Operations · % of still missed children among recorded missed (last campaign)",
+    11
+   ],
+   [
+    "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months",
+    8
+   ],
+   [
+    "Epidemiology & Surveillance · NPEV isolation rate last 12 months",
+    7
+   ],
+   [
+    "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months",
+    7
+   ],
+   [
+    "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months",
+    7
+   ],
+   [
+    "SIA Operations · % Operational Issues in Total Missed (ICM + LQAS+PCHS) in last 3 SIAs",
+    6
+   ],
+   [
+    "Epidemiology & Surveillance · % of stool adequate last 12 months",
+    5
+   ],
+   [
+    "SIA Operations · % of LQAS lots passed in last 3 SIAs (If applicable) else leave blank",
+    4
+   ],
+   [
+    "SIA Operations · % UC with > 5% of target as HRMP",
+    3
+   ],
+   [
+    "Epidemiology & Surveillance · % NPAFP cases with ≥7 doses of OPV (6-59) last 12 months (SIAs Doses)",
+    3
+   ],
+   [
+    "SIA Operations · % of MPQA passed in last 3 SIAs (If applicable) else leave blank",
+    2
+   ],
+   [
+    "Essential Immuization/ EPI-PEI Synergy · Sentinal events{Outbreak of VDPs (e.g Measles, diphtheria etc) or diseases with person to person transmission mode just like Polio (Cholera, Typhoid etc)} last 12 months",
+    2
+   ],
+   [
+    "SIA Operations · FFM in last 3 SIAs",
+    1
+   ],
+   [
+    "SIA Operations · Still Missed % Of Target including leftover (avg in last 3 SIAs)",
+    1
+   ]
+  ],
+  "province_indicator_base_rate_pct": {
+   "Geographic Terrain and Security Access · Access Status (Green. Red, COMVI, Black)": 1.9,
+   "Geographic Terrain and Security Access · UC Bordering to Afghanistan/core reservoir": 4.9,
+   "Epidemiology & Surveillance · confirmed Polio cases (last 12 months)": 0.5,
+   "Epidemiology & Surveillance · Polio compatible cases (last 12 months)": 0.1,
+   "Epidemiology & Surveillance · Detecting an orphan virus (Env or human) last 12 months": 0.1,
+   "Epidemiology & Surveillance · Zero-dose (both EI and SIAs) NPAFP case reported during last 12 months": 3.1,
+   "Epidemiology & Surveillance · % NPAFP cases with ≥7 doses of OPV (6-59) last 12 months (SIAs Doses)": 37.2,
+   "Epidemiology & Surveillance · Annualized NPAFP rate last 12 months": 14.5,
+   "Epidemiology & Surveillance · % of stool adequate last 12 months": 34.0,
+   "Epidemiology & Surveillance · NPEV isolation rate last 12 months": 67.0,
+   "Epidemiology & Surveillance · Is this a silent Ucs (Last 36 Months)": 2.0,
+   "SIA Operations · % of MPQA passed in last 3 SIAs (If applicable) else leave blank": 4.8,
+   "SIA Operations · FFM in last 3 SIAs": 4.2,
+   "SIA Operations · % Operational Issues in Total Missed (ICM + LQAS+PCHS) in last 3 SIAs": 30.7,
+   "SIA Operations · Still Missed % Of Target including leftover (avg in last 3 SIAs)": 11.0,
+   "SIA Operations · % of LQAS lots passed in last 3 SIAs (If applicable) else leave blank": 4.2,
+   "SIA Operations · % of still missed children among recorded missed (last campaign)": 76.5,
+   "SIA Operations · % UC with > 5% of target as HRMP": 29.2,
+   "Essential Immuization/ EPI-PEI Synergy · EPI UC Category": 14.7,
+   "Essential Immuization/ EPI-PEI Synergy · Administrative EI coverage Pent 3/ OPV3 in last 12 months": 33.0,
+   "Essential Immuization/ EPI-PEI Synergy · % of children received IPV as part of EI last 12 months": 36.8,
+   "Essential Immuization/ EPI-PEI Synergy · ≥90% OPV3 coverage as part of EI last 12 months": 34.1,
+   "Essential Immuization/ EPI-PEI Synergy · Sentinal events{Outbreak of VDPs (e.g Measles, diphtheria etc) or diseases with person to person transmission mode just like Polio (Cholera, Typhoid etc)} last 12 months": 20.1
+  },
+  "watch": {
+   "d": "HANGU",
+   "dv": "KOHAT",
+   "ucs_in_district": 19,
+   "domain_score": 3.6,
+   "on_watch_list": false,
+   "province_rank_of_37": 27,
+   "district_cases_2024": 0,
+   "district_cases_5yr": 0,
+   "environmental_risk_pct": 0,
+   "top_council": {
+    "division": "KOHAT",
+    "district": "HANGU",
+    "tehsil": "THALL",
+    "uc": "DALLAN",
+    "code": "35402001",
+    "score": 4,
+    "rank_in_province": 412,
+    "why": [
+     "nearest case UC 21 km away",
+     "Penta-3 89.6%",
+     "MR-2 48.8%",
+     "barrier still open in 1 round"
+    ],
+    "missing_evidence": [
+     "transit-point reports"
+    ]
+   },
+   "source": "watchD() / watchAll() read from the deployed build 28-Dec-2026"
+  }
+ },
+ "zero_dose": {
+  "adv_asof": "2026-12-20",
+  "by_campaign": {
+   "NID FEB 2026": {
+    "recorded": 940,
+    "covered": 663,
+    "ucs": 19,
+    "ucs_reporting_nonzero": 19,
+    "ci": 38,
+    "y": 2026,
+    "m": 2,
+    "t": "NID"
+   },
+   "NID APR 2026": {
+    "recorded": 1234,
+    "covered": 570,
+    "ucs": 19,
+    "ucs_reporting_nonzero": 19,
+    "ci": 39,
+    "y": 2026,
+    "m": 4,
+    "t": "NID"
+   },
+   "SNID May 2026": {
+    "recorded": 721,
+    "covered": 536,
+    "ucs": 19,
+    "ucs_reporting_nonzero": 18,
+    "ci": 40,
+    "y": 2026,
+    "m": 5,
+    "t": "SNID"
+   },
+   "SNID Sept 2026": {
+    "recorded": 942,
+    "covered": 536,
+    "ucs": 19,
+    "ucs_reporting_nonzero": 19,
+    "ci": 41,
+    "y": 2026,
+    "m": 9,
+    "t": "SNID"
+   },
+   "SNID Nov 2026": {
+    "recorded": 1144,
+    "covered": 911,
+    "ucs": 19,
+    "ucs_reporting_nonzero": 19,
+    "ci": 42,
+    "y": 2026,
+    "m": 11,
+    "t": "SNID"
+   },
+   "NID DEC 2026": {
+    "recorded": 961,
+    "covered": 194,
+    "ucs": 19,
+    "ucs_reporting_nonzero": 19,
+    "ci": 43,
+    "y": 2026,
+    "m": 12,
+    "t": "NID"
+   }
+  },
+  "adv_grain": "District roll-up reconstructed with the build's own hmAdvDist(): ADV.r[ci] -> ADV.u[pos][0] -> ADV.ds. The Hangu district row spans {\"HANGU\": 10, \"THALL\": 9}; filtering on tehsil HANGU alone would return only 10 of the 19 councils, so every zero-dose figure here is district grain.",
+  "adv_sources": {
+   "SNID Nov 2026": {
+    "f": "summary_SNID Nov 2026_2026-12-10_115807.xls",
+    "d": "2026-12-10",
+    "n": 996
+   },
+   "NID Dec 2026": {
+    "f": "summary_NID DEC 26_2026-12-20_085400.xls",
+    "d": "2026-12-20",
+    "n": 1402
+   }
+  },
+  "nid_dec26_tracker": {
+   "label": "NID Dec 2026",
+   "day": 9,
+   "asof": "20-Dec-2026",
+   "read": "20-Dec-2026 20:54-20:55 PKT",
+   "HANGU_uc_rows": 19,
+   "recorded": 961,
+   "covered": 194
+  },
+  "recorded_zero_disclosure": "NDZD rows reading 0 recorded are UCs whose returns were not filed at read time, so the covered figure is a floor, not a measured zero-coverage rate.",
+  "digitization_register": "DATA carries 0 Hangu rows in the 09-Dec digitization payload — district-level ZD digitization tracking is unavailable for Hangu.",
+  "cross_source_check": "The ZD register (concluded-round UC-wise exports) and the ADV advance report are two separate source files. Reconstructed independently at district grain from each payload, they agree exactly on recorded and covered children for NID Apr-26 (1,234 / 570), SNID May-26 (721 / 536) and SNID Sept-26 (942 / 536) - asserted above. Feb/Nov/Dec 2026 carry ADV figures only."
+ },
+ "triggers": {
+  "asof": "2026-12-20",
+  "src": "EOC portal - Control Room Trigger Feedback (https://www.eoc.gov.pk/trigger/feedback/)",
+  "day": 1,
+  "uc_rows": 472,
+  "scope_note": "Portal Day 1 selection only. Days 2-9 of the NID DEC 26 window were not queried on 20-Dec; this does not establish zero triggers on those days.",
+  "HANGU": {
+   "mpqa": {
+    "label": "MPQA trigger",
+    "rule": "UC microplan score below 90%",
+    "cols": [
+     "Need improvement",
+     "Serious issues"
+    ],
+    "kp": [
+     48,
+     7,
+     55,
+     55
+    ],
+    "HANGU": null
+   },
+   "icm": {
+    "label": "ICM trigger",
+    "rule": "Poorly covered or missed area flagged by the monitors",
+    "cols": [
+     "Poorly covered area",
+     "Missed area"
+    ],
+    "kp": [
+     325,
+     106,
+     375,
+     368
+    ],
+    "HANGU": [
+     4,
+     1,
+     5,
+     5
+    ]
+   },
+   "admin": {
+    "label": "Admin coverage trigger",
+    "rule": "UC coverage below 70% or above 115%",
+    "cols": [
+     "Coverage < 70%",
+     "Coverage > 115%"
+    ],
+    "kp": [
+     57,
+     58,
+     115,
+     0
+    ],
+    "HANGU": [
+     2,
+     0,
+     2,
+     0
+    ]
+   },
+   "mcov": {
+    "label": "Missed children covered trigger",
+    "rule": "UC covered below 25% of its identified missed children",
+    "cols": [
+     "Covered < 15%",
+     "Covered 15-25%"
+    ],
+    "kp": [
+     3,
+     3,
+     6,
+     0
+    ],
+    "HANGU": null
+   },
+   "stillna": {
+    "label": "Still NA trigger",
+    "rule": "UC with 10% or more of its tracked children still Not Available",
+    "cols": [
+     "Still NA 10-12%",
+     "Still NA >=12%"
+    ],
+    "kp": [
+     2,
+     2,
+     4,
+     0
+    ],
+    "HANGU": null
+   },
+   "stillref": {
+    "label": "Still refusal trigger",
+    "rule": "UC with 5% or more of its tracked children still refusing",
+    "cols": [
+     "Still refusal 5-6%",
+     "Still refusal >=6%"
+    ],
+    "kp": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "HANGU": null
+   }
+  }
+ },
+ "epi": {
+  "meta": {
+   "src": "epi_months_2023-01_2026-11 (47 monthly exports: 34 UC-wise, 13 district-level)",
+   "period": "Jan 2023 – Nov 2026",
+   "last_full": "Nov 2026",
+   "antigen_denominators": {
+    "bcg": {
+     "label": "BCG",
+     "denominator": "target newborns"
+    },
+    "opv0": {
+     "label": "OPV-0",
+     "denominator": "target newborns"
+    },
+    "opv1": {
+     "label": "OPV-1",
+     "denominator": "target surviving infants"
+    },
+    "opv2": {
+     "label": "OPV-2",
+     "denominator": "target surviving infants"
+    },
+    "opv3": {
+     "label": "OPV-3",
+     "denominator": "target surviving infants"
+    },
+    "p1": {
+     "label": "Penta-1",
+     "denominator": "target surviving infants"
+    },
+    "p2": {
+     "label": "Penta-2",
+     "denominator": "target surviving infants"
+    },
+    "p3": {
+     "label": "Penta-3",
+     "denominator": "target surviving infants"
+    },
+    "pcv1": {
+     "label": "PCV-1",
+     "denominator": "target surviving infants"
+    },
+    "pcv2": {
+     "label": "PCV-2",
+     "denominator": "target surviving infants"
+    },
+    "pcv3": {
+     "label": "PCV-3",
+     "denominator": "target surviving infants"
+    },
+    "ipv1": {
+     "label": "IPV-1",
+     "denominator": "target surviving infants"
+    },
+    "ipv2": {
+     "label": "IPV-2",
+     "denominator": "target surviving infants"
+    },
+    "rota1": {
+     "label": "Rota-1",
+     "denominator": "target surviving infants"
+    },
+    "rota2": {
+     "label": "Rota-2",
+     "denominator": "target surviving infants"
+    },
+    "mr1": {
+     "label": "MR-1",
+     "denominator": "target surviving infants"
+    },
+    "mr2": {
+     "label": "MR-2",
+     "denominator": "target surviving infants"
+    },
+    "tcv": {
+     "label": "TCV",
+     "denominator": "target surviving infants"
+    },
+    "fi": {
+     "label": "Fully immunized",
+     "denominator": "target surviving infants"
+    }
+   },
+   "ytd_label_from_build": "Jan 2026 - Nov 2026"
+  },
+  "blocks": {
+   "HANGU|h6": {
+    "window": "Jun-Nov 2026 (6 monthly EPI-MIS files)",
+    "scope": "Hangu district",
+    "target_newborns": 7860,
+    "target_surviving_infants": 7458,
+    "epim_rows": 6,
+    "coverage_pct": {
+     "bcg": 101.3,
+     "opv0": 14.6,
+     "opv1": 114.2,
+     "opv2": 104.1,
+     "opv3": 103.1,
+     "p1": 114.2,
+     "p2": 104.2,
+     "p3": 103.1,
+     "pcv1": 112.7,
+     "pcv2": 103.0,
+     "pcv3": 100.4,
+     "ipv1": 107.4,
+     "ipv2": 82.8,
+     "rota1": 112.5,
+     "rota2": 102.4,
+     "mr1": 95.3,
+     "mr2": 67.8,
+     "tcv": 92.4,
+     "fi": 90.3
+    },
+    "doses": {
+     "bcg": 7962,
+     "opv0": 1151,
+     "opv1": 8519,
+     "opv2": 7766,
+     "opv3": 7690,
+     "p1": 8516,
+     "p2": 7768,
+     "p3": 7686,
+     "pcv1": 8403,
+     "pcv2": 7683,
+     "pcv3": 7486,
+     "ipv1": 8011,
+     "ipv2": 6176,
+     "rota1": 8391,
+     "rota2": 7639,
+     "mr1": 7111,
+     "mr2": 5057,
+     "tcv": 6889,
+     "fi": 6733
+    },
+    "dropout_p1_p3_pct": 9.75,
+    "dropout_mr1_mr2_pct": 28.88
+   },
+   "HANGU|h5": {
+    "window": "Jun-Nov 2025 (6 monthly EPI-MIS files)",
+    "scope": "Hangu district",
+    "target_newborns": 8844,
+    "target_surviving_infants": 8394,
+    "epim_rows": 6,
+    "coverage_pct": {
+     "bcg": 92.7,
+     "opv0": 21.9,
+     "opv1": 116.5,
+     "opv2": 114.9,
+     "opv3": 112.6,
+     "p1": 116.5,
+     "p2": 115.0,
+     "p3": 112.7,
+     "pcv1": 116.0,
+     "pcv2": 107.1,
+     "pcv3": 100.0,
+     "ipv1": 124.2,
+     "ipv2": 95.4,
+     "rota1": 109.8,
+     "rota2": 104.7,
+     "mr1": 103.6,
+     "mr2": 91.5,
+     "tcv": 96.1,
+     "fi": 93.1
+    },
+    "doses": {
+     "bcg": 8194,
+     "opv0": 1941,
+     "opv1": 9783,
+     "opv2": 9644,
+     "opv3": 9455,
+     "p1": 9779,
+     "p2": 9649,
+     "p3": 9464,
+     "pcv1": 9737,
+     "pcv2": 8990,
+     "pcv3": 8397,
+     "ipv1": 10427,
+     "ipv2": 8011,
+     "rota1": 9219,
+     "rota2": 8789,
+     "mr1": 8699,
+     "mr2": 7683,
+     "tcv": 8065,
+     "fi": 7816
+    },
+    "dropout_p1_p3_pct": 3.22,
+    "dropout_mr1_mr2_pct": 11.68
+   },
+   "HANGU|ytd": {
+    "window": "Jan-Nov 2026 (2026 year to date)",
+    "scope": "Hangu district",
+    "target_newborns": 14410,
+    "target_surviving_infants": 13673,
+    "epim_rows": 11,
+    "coverage_pct": {
+     "bcg": 105.3,
+     "opv0": 17.1,
+     "opv1": 115.0,
+     "opv2": 104.6,
+     "opv3": 100.0,
+     "p1": 114.9,
+     "p2": 104.7,
+     "p3": 100.1,
+     "pcv1": 114.0,
+     "pcv2": 104.0,
+     "pcv3": 98.4,
+     "ipv1": 106.3,
+     "ipv2": 84.3,
+     "rota1": 113.2,
+     "rota2": 102.8,
+     "mr1": 98.8,
+     "mr2": 68.9,
+     "tcv": 96.6,
+     "fi": 92.5
+    },
+    "doses": {
+     "bcg": 15178,
+     "opv0": 2463,
+     "opv1": 15718,
+     "opv2": 14305,
+     "opv3": 13678,
+     "p1": 15711,
+     "p2": 14309,
+     "p3": 13681,
+     "pcv1": 15594,
+     "pcv2": 14215,
+     "pcv3": 13450,
+     "ipv1": 14530,
+     "ipv2": 11523,
+     "rota1": 15475,
+     "rota2": 14062,
+     "mr1": 13505,
+     "mr2": 9425,
+     "tcv": 13206,
+     "fi": 12648
+    },
+    "dropout_p1_p3_pct": 12.92,
+    "dropout_mr1_mr2_pct": 30.21
+   },
+   "HANGU|ytd25": {
+    "window": "Jan-Nov 2025 (prior-year comparison)",
+    "scope": "Hangu district",
+    "target_newborns": 16214,
+    "target_surviving_infants": 15389,
+    "epim_rows": 11,
+    "coverage_pct": {
+     "bcg": 94.8,
+     "opv0": 26.4,
+     "opv1": 116.6,
+     "opv2": 112.1,
+     "opv3": 107.3,
+     "p1": 116.5,
+     "p2": 112.6,
+     "p3": 107.4,
+     "pcv1": 116.2,
+     "pcv2": 104.4,
+     "pcv3": 98.2,
+     "ipv1": 119.7,
+     "ipv2": 98.0,
+     "rota1": 109.0,
+     "rota2": 102.2,
+     "mr1": 108.2,
+     "mr2": 89.6,
+     "tcv": 100.0,
+     "fi": 89.3
+    },
+    "doses": {
+     "bcg": 15375,
+     "opv0": 4275,
+     "opv1": 17946,
+     "opv2": 17252,
+     "opv3": 16512,
+     "p1": 17935,
+     "p2": 17334,
+     "p3": 16535,
+     "pcv1": 17884,
+     "pcv2": 16059,
+     "pcv3": 15117,
+     "ipv1": 18415,
+     "ipv2": 15074,
+     "rota1": 16774,
+     "rota2": 15728,
+     "mr1": 16647,
+     "mr2": 13789,
+     "tcv": 15385,
+     "fi": 13735
+    },
+    "dropout_p1_p3_pct": 7.81,
+    "dropout_mr1_mr2_pct": 17.17
+   },
+   "KOHAT-DIV|h6": {
+    "window": "Jun-Nov 2026 (6 monthly EPI-MIS files)",
+    "scope": "Kohat division",
+    "target_newborns": 49422,
+    "target_surviving_infants": 46836,
+    "epim_rows": 36,
+    "coverage_pct": {
+     "bcg": 94.8,
+     "opv0": 42.2,
+     "opv1": 104.5,
+     "opv2": 98.7,
+     "opv3": 100.3,
+     "p1": 104.3,
+     "p2": 98.6,
+     "p3": 99.9,
+     "pcv1": 103.8,
+     "pcv2": 97.6,
+     "pcv3": 97.5,
+     "ipv1": 103.9,
+     "ipv2": 86.3,
+     "rota1": 101.5,
+     "rota2": 95.0,
+     "mr1": 92.7,
+     "mr2": 71.9,
+     "tcv": 84.8,
+     "fi": 77.6
+    },
+    "doses": {
+     "bcg": 46831,
+     "opv0": 20864,
+     "opv1": 48949,
+     "opv2": 46205,
+     "opv3": 46985,
+     "p1": 48845,
+     "p2": 46159,
+     "p3": 46776,
+     "pcv1": 48632,
+     "pcv2": 45699,
+     "pcv3": 45669,
+     "ipv1": 48676,
+     "ipv2": 40438,
+     "rota1": 47542,
+     "rota2": 44503,
+     "mr1": 43424,
+     "mr2": 33664,
+     "tcv": 39733,
+     "fi": 36344
+    },
+    "dropout_p1_p3_pct": 4.24,
+    "dropout_mr1_mr2_pct": 22.48
+   },
+   "KOHAT-DIV|ytd": {
+    "window": "Jan-Nov 2026 (2026 year to date)",
+    "scope": "Kohat division",
+    "target_newborns": 90607,
+    "target_surviving_infants": 85866,
+    "epim_rows": 66,
+    "coverage_pct": {
+     "bcg": 96.9,
+     "opv0": 47.2,
+     "opv1": 104.5,
+     "opv2": 95.6,
+     "opv3": 94.5,
+     "p1": 104.2,
+     "p2": 95.6,
+     "p3": 94.2,
+     "pcv1": 103.9,
+     "pcv2": 94.8,
+     "pcv3": 92.3,
+     "ipv1": 99.3,
+     "ipv2": 85.1,
+     "rota1": 101.8,
+     "rota2": 92.4,
+     "mr1": 91.4,
+     "mr2": 70.8,
+     "tcv": 86.2,
+     "fi": 75.5
+    },
+    "doses": {
+     "bcg": 87755,
+     "opv0": 42810,
+     "opv1": 89693,
+     "opv2": 82122,
+     "opv3": 81145,
+     "p1": 89491,
+     "p2": 82056,
+     "p3": 80923,
+     "pcv1": 89179,
+     "pcv2": 81382,
+     "pcv3": 79268,
+     "ipv1": 85282,
+     "ipv2": 73051,
+     "rota1": 87407,
+     "rota2": 79369,
+     "mr1": 78517,
+     "mr2": 60809,
+     "tcv": 74006,
+     "fi": 64836
+    },
+    "dropout_p1_p3_pct": 9.57,
+    "dropout_mr1_mr2_pct": 22.55
+   },
+   "KP|h6": {
+    "window": "Jun-Nov 2026 (6 monthly EPI-MIS files)",
+    "scope": "Khyber Pakhtunkhwa province",
+    "target_newborns": 616680,
+    "target_surviving_infants": 583974,
+    "epim_rows": 222,
+    "coverage_pct": {
+     "bcg": 94.8,
+     "opv0": 73.7,
+     "opv1": 98.8,
+     "opv2": 93.3,
+     "opv3": 95.6,
+     "p1": 99.1,
+     "p2": 93.6,
+     "p3": 95.8,
+     "pcv1": 98.5,
+     "pcv2": 92.7,
+     "pcv3": 93.7,
+     "ipv1": 98.9,
+     "ipv2": 90.7,
+     "rota1": 97.7,
+     "rota2": 92.1,
+     "mr1": 94.4,
+     "mr2": 77.0,
+     "tcv": 86.8,
+     "fi": 80.4
+    },
+    "doses": {
+     "bcg": 584794,
+     "opv0": 454581,
+     "opv1": 576921,
+     "opv2": 544969,
+     "opv3": 558207,
+     "p1": 578784,
+     "p2": 546853,
+     "p3": 559296,
+     "pcv1": 574932,
+     "pcv2": 541367,
+     "pcv3": 547333,
+     "ipv1": 577282,
+     "ipv2": 529931,
+     "rota1": 570696,
+     "rota2": 537556,
+     "mr1": 551148,
+     "mr2": 449834,
+     "tcv": 506916,
+     "fi": 469710
+    },
+    "dropout_p1_p3_pct": 3.37,
+    "dropout_mr1_mr2_pct": 18.38
+   },
+   "KP|ytd": {
+    "window": "Jan-Nov 2026 (2026 year to date)",
+    "scope": "Khyber Pakhtunkhwa province",
+    "target_newborns": 1130580,
+    "target_surviving_infants": 1070619,
+    "epim_rows": 407,
+    "coverage_pct": {
+     "bcg": 95.6,
+     "opv0": 75.1,
+     "opv1": 99.8,
+     "opv2": 92.4,
+     "opv3": 92.5,
+     "p1": 100.2,
+     "p2": 92.8,
+     "p3": 92.6,
+     "pcv1": 99.4,
+     "pcv2": 91.7,
+     "pcv3": 90.7,
+     "ipv1": 96.8,
+     "ipv2": 89.2,
+     "rota1": 98.8,
+     "rota2": 91.0,
+     "mr1": 94.2,
+     "mr2": 77.7,
+     "tcv": 87.7,
+     "fi": 78.6
+    },
+    "doses": {
+     "bcg": 1081388,
+     "opv0": 849000,
+     "opv1": 1068644,
+     "opv2": 989657,
+     "opv3": 989983,
+     "p1": 1073215,
+     "p2": 993334,
+     "p3": 991496,
+     "pcv1": 1064281,
+     "pcv2": 981426,
+     "pcv3": 971186,
+     "ipv1": 1036390,
+     "ipv2": 954690,
+     "rota1": 1057713,
+     "rota2": 974724,
+     "mr1": 1008427,
+     "mr2": 831939,
+     "tcv": 939458,
+     "fi": 841340
+    },
+    "dropout_p1_p3_pct": 7.61,
+    "dropout_mr1_mr2_pct": 17.5
+   }
+  },
+  "monthly_HANGU_2026": [
+   {
+    "mo": "2026-01",
+    "n": 1310,
+    "s": 1243,
+    "opv3": 93.4,
+    "p3": 93.4,
+    "mr1": 100.2,
+    "mr2": 68.7,
+    "fi": 89.7,
+    "bcg": 97.3,
+    "opv0": 22.1
+   },
+   {
+    "mo": "2026-02",
+    "n": 1310,
+    "s": 1243,
+    "opv3": 88.4,
+    "p3": 88.7,
+    "mr1": 101.6,
+    "mr2": 63.3,
+    "fi": 98.0,
+    "bcg": 110.7,
+    "opv0": 21.6
+   },
+   {
+    "mo": "2026-03",
+    "n": 1310,
+    "s": 1243,
+    "opv3": 103.3,
+    "p3": 103.5,
+    "mr1": 106.6,
+    "mr2": 76.3,
+    "fi": 98.7,
+    "bcg": 106.5,
+    "opv0": 18.4
+   },
+   {
+    "mo": "2026-04",
+    "n": 1310,
+    "s": 1243,
+    "opv3": 105.7,
+    "p3": 105.8,
+    "mr1": 126.4,
+    "mr2": 86.3,
+    "fi": 112.1,
+    "bcg": 140.6,
+    "opv0": 24.0
+   },
+   {
+    "mo": "2026-05",
+    "n": 1310,
+    "s": 1243,
+    "opv3": 90.9,
+    "p3": 90.9,
+    "mr1": 79.6,
+    "mr2": 56.8,
+    "fi": 77.3,
+    "bcg": 95.8,
+    "opv0": 14.0
+   },
+   {
+    "mo": "2026-06",
+    "n": 1310,
+    "s": 1243,
+    "opv3": 103.0,
+    "p3": 103.0,
+    "mr1": 86.7,
+    "mr2": 63.4,
+    "fi": 86.2,
+    "bcg": 102.8,
+    "opv0": 13.5
+   },
+   {
+    "mo": "2026-07",
+    "n": 1310,
+    "s": 1243,
+    "opv3": 113.9,
+    "p3": 113.8,
+    "mr1": 99.0,
+    "mr2": 85.9,
+    "fi": 101.9,
+    "bcg": 102.7,
+    "opv0": 15.5
+   },
+   {
+    "mo": "2026-08",
+    "n": 1310,
+    "s": 1243,
+    "opv3": 103.5,
+    "p3": 103.5,
+    "mr1": 87.0,
+    "mr2": 65.8,
+    "fi": 82.5,
+    "bcg": 98.7,
+    "opv0": 15.1
+   },
+   {
+    "mo": "2026-09",
+    "n": 1310,
+    "s": 1243,
+    "opv3": 93.9,
+    "p3": 93.9,
+    "mr1": 86.8,
+    "mr2": 60.3,
+    "fi": 79.0,
+    "bcg": 98.1,
+    "opv0": 14.7
+   },
+   {
+    "mo": "2026-10",
+    "n": 1310,
+    "s": 1243,
+    "opv3": 106.8,
+    "p3": 106.9,
+    "mr1": 110.5,
+    "mr2": 67.1,
+    "fi": 100.5,
+    "bcg": 101.5,
+    "opv0": 14.8
+   },
+   {
+    "mo": "2026-11",
+    "n": 1310,
+    "s": 1243,
+    "opv3": 97.5,
+    "p3": 97.3,
+    "mr1": 102.0,
+    "mr2": 64.4,
+    "fi": 91.5,
+    "bcg": 104.0,
+    "opv0": 14.3
+   }
+  ],
+  "dropouts": {
+   "window": "Dropout register period Nov 2026 - Nov 2026 (single month), source Dropouts_Report (7).xls, as of 2026-12-11, read 11-Dec-2026 15:41",
+   "grain": "district (EPI-MIS label) — 37 district rows, Hangu appears once",
+   "measures": [
+    {
+     "key": "p1m1",
+     "label": "Penta-1 → MR-1",
+     "combined_pct": 5,
+     "split": {
+      "Male": -2,
+      "Female": 11
+     },
+     "kp_combined_pct": 8,
+     "kp_split": {
+      "Male": 8,
+      "Female": 9
+     }
+    },
+    {
+     "key": "p1p3",
+     "label": "Penta-1 → Penta-3",
+     "combined_pct": 10,
+     "split": {
+      "Male": 7,
+      "Female": 12
+     },
+     "kp_combined_pct": 9,
+     "kp_split": {
+      "Male": 9,
+      "Female": 10
+     }
+    },
+    {
+     "key": "mr12",
+     "label": "MR-1 → MR-2",
+     "combined_pct": 36,
+     "split": {
+      "Male": 35,
+      "Female": 38
+     },
+     "kp_combined_pct": 24,
+     "kp_split": {
+      "Male": 24,
+      "Female": 23
+     }
+    },
+    {
+     "key": "tt12",
+     "label": "TT-1 → TT-2",
+     "combined_pct": 27,
+     "split": {
+      "Pregnant women": 30,
+      "CBA teams": -64
+     },
+     "kp_combined_pct": 20,
+     "kp_split": {
+      "Pregnant women": 17,
+      "CBA teams": 41
+     }
+    },
+    {
+     "key": "ipv",
+     "label": "IPV-1 → IPV-2",
+     "combined_pct": 22,
+     "split": {
+      "Male": 22,
+      "Female": 23
+     },
+     "kp_combined_pct": 6,
+     "kp_split": {
+      "Male": 6,
+      "Female": 6
+     }
+    }
+   ],
+   "kp": {}
+  },
+  "uc_grain_note": "EPIUC carries 1,459 UC series without a district key in the payload, so UC-level EPI percentages are not quoted here; UC-level EPI shortfall is taken from the HRA indicator failures instead (≥90% OPV-3, IPV share, administrative Pent-3/OPV-3)."
+ },
+ "surveillance": {
+  "afp_weekly": {
+   "asof": "02-Dec-2026",
+   "src": "Surv. Weekly Updates Log 2-Dec-2026.xlsx",
+   "line_list_src": "LineList-2023-2024-2025-2026 (3).xlsx",
+   "line_list_asof": "2026-11-26",
+   "last_epid": "KP/54/26/083",
+   "grain": "district-level row from the weekly surveillance log",
+   "labels": [
+    "NP-AFP rate",
+    "Stool adequacy %",
+    "Notified <7 days %",
+    "Investigated <48 h %",
+    "EV isolation %",
+    "SL isolation %",
+    "True AFP rate",
+    "GBS rate",
+    "Weekly AS visits %",
+    "Zero-report timeliness %"
+   ],
+   "keys": [
+    "np",
+    "sa",
+    "n7",
+    "i48",
+    "ev",
+    "sl",
+    "ta",
+    "gbs",
+    "as",
+    "zr"
+   ],
+   "HANGU": {
+    "np": 34.7985,
+    "sa": 90.3614,
+    "n7": 83.9506,
+    "i48": 98.7654,
+    "ev": 16.8675,
+    "sl": 3.5088,
+    "ta": 4.6118,
+    "gbs": 2.5156,
+    "as": 98.9796,
+    "zr": 94.415
+   },
+   "KOHAT_DISTRICT": {
+    "np": 33.1013,
+    "sa": 82.9412,
+    "n7": 78.3951,
+    "i48": 96.9136,
+    "ev": 13.0031,
+    "sl": 3.0928,
+    "ta": 6.4255,
+    "gbs": 2.3366,
+    "as": 96.7347,
+    "zr": 94.2808
+   },
+   "KP": {
+    "np": 30.3739,
+    "sa": 86.589,
+    "n7": 81.8999,
+    "i48": 97.2421,
+    "ev": 13.5651,
+    "sl": 3.4367,
+    "ta": 8.592,
+    "gbs": 2.2319,
+    "as": 92.5979,
+    "zr": 92.9146
+   },
+   "pen_asof": "02-Dec-2026",
+   "pen_labels": [
+    "Investigation (Complete)",
+    "FUP  (Inadequate)",
+    "ERC"
+   ],
+   "pen_HANGU": [
+    2.0,
+    null,
+    null
+   ],
+   "pen_grain": "district rows, pendency position at the surveillance as-of date",
+   "ll_rows_note": "line-list vintage: SURVW.ll holds 36 district rows as of 2026-11-26 while SURVW.sm was refreshed from Surv. Weekly Updates Log 2-Dec-2026.xlsx as of 02-Dec-2026; the two are separate reads"
+  },
+  "afp_master": {
+   "src": "AFP.REC",
+   "asof": "24-Dec-2026",
+   "onset_cut": "2026-12-16",
+   "lab_src": "AFPLAB.REC",
+   "lab_collected": "2026-12-21",
+   "lab_result": "2026-12-24",
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "k": [
+    "n",
+    "ad",
+    "n7",
+    "i48",
+    "zd",
+    "du",
+    "c1",
+    "cw",
+    "cp",
+    "c3",
+    "d1",
+    "d2",
+    "d3",
+    "zp",
+    "zc",
+    "zw",
+    "zi"
+   ],
+   "labels": {
+    "sm": [
+     1056,
+     1082,
+     839,
+     1298,
+     1140,
+     1045,
+     1381,
+     1269,
+     1512,
+     1431,
+     1449,
+     800
+    ],
+    "rm": [
+     984,
+     1080,
+     993,
+     1001,
+     1350,
+     1049,
+     1151,
+     1368,
+     1213,
+     1768,
+     1470,
+     920
+    ],
+    "sp": 14302,
+    "rs": 14347,
+    "pv1": 13,
+    "npev": 1503,
+    "tt": 15,
+    "t14": 31.9
+   },
+   "grain": "district rows in the AFP master database",
+   "column_note": "The AFP case master carries 17 measures for each district-year. This pack quotes the first five of them - notified AFP cases, adequate stool samples, notification within 7 days, investigation within 48 hours and zero-dose cases - and the province comparator is the 2026 slice of the same district table.",
+   "HANGU_by_year": {
+    "2022": {
+     "cases": 68,
+     "stool_adequate": 54,
+     "notified_lt7d": 50,
+     "investigated_lt48h": 66,
+     "zero_dose_cases": 4,
+     "stool_adequate_pct": 79.41,
+     "notified_lt7d_pct": 73.53,
+     "investigated_lt48h_pct": 97.06
+    },
+    "2023": {
+     "cases": 90,
+     "stool_adequate": 78,
+     "notified_lt7d": 75,
+     "investigated_lt48h": 86,
+     "zero_dose_cases": 4,
+     "stool_adequate_pct": 86.67,
+     "notified_lt7d_pct": 83.33,
+     "investigated_lt48h_pct": 95.56
+    },
+    "2024": {
+     "cases": 106,
+     "stool_adequate": 92,
+     "notified_lt7d": 87,
+     "investigated_lt48h": 103,
+     "zero_dose_cases": 1,
+     "stool_adequate_pct": 86.79,
+     "notified_lt7d_pct": 82.08,
+     "investigated_lt48h_pct": 97.17
+    },
+    "2025": {
+     "cases": 109,
+     "stool_adequate": 100,
+     "notified_lt7d": 97,
+     "investigated_lt48h": 108,
+     "zero_dose_cases": 0,
+     "stool_adequate_pct": 91.74,
+     "notified_lt7d_pct": 88.99,
+     "investigated_lt48h_pct": 99.08
+    },
+    "2026": {
+     "cases": 90,
+     "stool_adequate": 82,
+     "notified_lt7d": 77,
+     "investigated_lt48h": 88,
+     "zero_dose_cases": 1,
+     "stool_adequate_pct": 91.11,
+     "notified_lt7d_pct": 85.56,
+     "investigated_lt48h_pct": 97.78
+    }
+   },
+   "HANGU_2026_comparators": {
+    "KOHAT_DISTRICT": {
+     "cases": 185,
+     "stool_adequate": 155,
+     "notified_lt7d": 140,
+     "investigated_lt48h": 170,
+     "zero_dose_cases": 6,
+     "stool_adequate_pct": 83.78,
+     "notified_lt7d_pct": 75.68,
+     "investigated_lt48h_pct": 91.89
+    },
+    "KP_PROVINCE": {
+     "cases": 5357,
+     "stool_adequate": 4636,
+     "notified_lt7d": 4271,
+     "investigated_lt48h": 4969,
+     "zero_dose_cases": 108,
+     "stool_adequate_pct": 86.54,
+     "notified_lt7d_pct": 79.73,
+     "investigated_lt48h_pct": 92.76
+    }
+   }
+  },
+  "environmental": {
+   "esd_HANGU": {
+    "2024": [
+     12,
+     1
+    ],
+    "2025": [
+     12,
+     0
+    ],
+    "2026": [
+     11,
+     0
+    ]
+   },
+   "esd_yrs_note": "entries are [sites sampled, sites WPV-positive] per year, from the environmental surveillance register",
+   "wpv1_2026_KP_cases": 11,
+   "wpv1_KP_total_rows": 11,
+   "wpv1_HANGU_rows": 0,
+   "wpvan_src": "EOC register, WPV1 cases from 2010.xlsx",
+   "wpvan_asof": "2026-12-14",
+   "wpvan_yrs": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "HANGU_by_year": {
+    "2010": 5,
+    "2011": 0,
+    "2012": 0,
+    "2013": 0,
+    "2014": 0,
+    "2015": 0,
+    "2016": 1,
+    "2017": 0,
+    "2018": 0,
+    "2019": 2,
+    "2020": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   }
+  }
+ },
+ "gaps": [
+  "The pre-campaign table carries no row for NID Dec-26 or SNID Nov-26; readiness for those two rounds is read from NEPD (NEAP (91).xls, as of 12-Dec-2026) and NEAP exactly as the deployed build does, and is labelled with that source.",
+  "The missed-children register covers only SNID Sept-26, SNID May-26 and NID Apr-26. For Dec-26, Nov-26 and Feb-26 the still-missed / still-refusing percentages come from the campaign coverage summary at the same district grain, not from the register (which stops at May-26).",
+  "The ZD register (UC-wise concluded-round exports) carries columns for only NID Apr-26, SNID May-26 and SNID Sept-26, so no ZD-register covered % exists for Feb/Nov-26. Those rounds are shown from the ADV advance report at district grain instead, and Dec-26 from the children-tracking dashboard read (20-Dec-2026, day 9: 961 recorded, 194 covered across 19 councils).",
+  "NID Feb-26 is a historical aggregate round (HIST-5): readiness and finger-marking are legitimately absent, so its quality score is over 4 indicators, not 6 or 7.",
+  "The district risk model reads Hangu as tier D with 0 of 6 channels failing. That is the current-round snapshot: the campaign channels that stay green are computed on the last concluded round and the latest ICM/LQAS reading, which is why the Sept-26 and May-26 LQAS collapses appear in the campaign-quality section and not in the tier.",
+  "EPIDROP is a single-month official dropout report (Nov 2026), not a six-month roll-up, and its split values include negatives (-2% male Penta-1 to MR-1, -64% CBA teams TT-1 to TT-2) exactly as reported in the source; combined values are the displayed figures.",
+  "The weekly surveillance updates log is district-keyed (36 districts). The Kohat comparator in this pack is Kohat DISTRICT, not Kohat division; the division-level EPI comparator is genuine because EPIM rows carry a division field.",
+  "DATA (zero-dose digitization comparison) has no Hangu rows, so no digitization percentage is quoted for Hangu.",
+  "TRIG is a Day-1 portal selection only (read 20-Dec-2026, 472 UC rows). Days 2-9 were not queried, so a blank Hangu cell on four of the six triggers does not establish zero triggers.",
+  "No WPV1 environmental or AFP-derived polio case is recorded for Hangu in 2026; the province carries 11 WPV1 rows in the register, none in Hangu.",
+  "December 2026 EPI is not yet reported - the last complete month in the register is Nov 2026 - so the EPI six-month window ends in November while the campaign window ends in December.",
+  "HRA is read as two compiled rounds in one workbook (HRA compiled.xlsx [Sep26, May26], compiled 25-Nov-2026): May-2026 as of 31-May and Sep-2026 as of 30-Sep. Both carry 19 Hangu councils, so the district marks percentage is a genuine trend, not a single snapshot. 31 councils province-wide carry the Excluded band in the Sep round, which the model deliberately keeps out of the marks ratio.",
+  "NDZD (the Dec-26 children-tracking read) holds 101 province-wide councils with 0 recorded, but none of them is in Hangu - all 19 Hangu councils filed a non-zero recorded figure at the 20-Dec read. The floor caveat applies to the province total, not to the Hangu row.",
+  "Pendency in the weekly updates log is a position, not a rate: at 02-Dec-2026 Hangu carries 2 cases against Investigation (Complete) and no open row against FUP (Inadequate) or ERC. The two empty categories are absent source values - a dash in the log, n/a in this pack - and must not be read as zero.",
+  "MPQA is a sample, not a census: MPQAH carries 5-10 Hangu councils per round against 19 councils in the district, and planned UCs and scored UCs are separate columns - the Pass / Needs improvement / Serious split sums to the SCORED count, not the planned count. SNID Nov-26 is the only Hangu round where the two differ (8 planned, 7 scored). A Pass count therefore describes the audited sample only and is never written as \"all 19 councils passed\". The MPQA register is as of 12-Dec-2026.",
+  "AFP evidence comes from two sources at two vintages: the weekly surveillance updates log (as of 02-Dec-2026, district-keyed percentages) and the AFP case master (as of 24-Dec-2026 with a 16-Dec-2026 onset cut, counted cases). The 2026 case-derived rates in this pack are computed from the case-master counts and therefore differ slightly from the weekly-log percentages; both are labelled with their own source and date."
+ ],
+ "_verification": {
+  "all_checks_passed": true,
+  "checks": [
+   {
+    "check": "cmInit replay appends HIST rounds",
+    "ok": true,
+    "detail": "CQ.camps 5 -> 91"
+   },
+   {
+    "check": "cmInit replay slot 5 is NID FEB 2026",
+    "ok": true,
+    "detail": "HIST-5 / NID FEB 2026"
+   },
+   {
+    "check": "HIST-5 carries a Hangu admin row",
+    "ok": true,
+    "detail": "target=95774 vacc=93450 missed=1600"
+   },
+   {
+    "check": "HIST-5 carries a Hangu ICM row",
+    "ok": true,
+    "detail": "rc=3764 rv=3429"
+   },
+   {
+    "check": "HIST-5 carries a Hangu LQAS lot set",
+    "ok": true,
+    "detail": "{\"n\": 2, \"P\": 1, \"I\": 1, \"F\": 0, \"dn\": 2, \"tm\": 6, \"aw\": 1, \"rf\": 0, \"mg\": 0, \"nb\": 0, \"ot\": null, \"tt\": 9}"
+   },
+   {
+    "check": "cqDist port ci=0 ratios+score",
+    "ok": true,
+    "detail": "cls=g sc=83.33"
+   },
+   {
+    "check": "cqDist port ci=0 triangulations",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "ci=0 campaign label + indexes",
+    "ok": true,
+    "detail": "NID Dec 26 / DEC-26-1 lqi=0 mi=-1 zk=None"
+   },
+   {
+    "check": "cqDist port ci=1 ratios+score",
+    "ok": true,
+    "detail": "cls=g sc=91.67"
+   },
+   {
+    "check": "cqDist port ci=1 triangulations",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "ci=1 campaign label + indexes",
+    "ok": true,
+    "detail": "SNID Nov 2026 / NOV-26-1 lqi=1 mi=-1 zk=None"
+   },
+   {
+    "check": "cqDist port ci=2 ratios+score",
+    "ok": true,
+    "detail": "cls=a sc=64.29"
+   },
+   {
+    "check": "cqDist port ci=2 triangulations",
+    "ok": true,
+    "detail": "Ready on paper (readiness 100.0%) but only 25.0% of LQAS lots passed | LQAS: 88.0% of missed children were team misses or houses not visited"
+   },
+   {
+    "check": "ci=2 campaign label + indexes",
+    "ok": true,
+    "detail": "SNID Sept 2026 / SEP-26-1 lqi=2 mi=0 zk=S"
+   },
+   {
+    "check": "cqDist port ci=3 ratios+score",
+    "ok": true,
+    "detail": "cls=a sc=64.29"
+   },
+   {
+    "check": "cqDist port ci=3 triangulations",
+    "ok": true,
+    "detail": "Ready on paper (readiness 100.0%) but only 50.0% of LQAS lots passed | LQAS: 84.2% of missed children were team misses or houses not visited"
+   },
+   {
+    "check": "ci=3 campaign label + indexes",
+    "ok": true,
+    "detail": "SNID May 2026 / MAY-26-1 lqi=3 mi=1 zk=M"
+   },
+   {
+    "check": "cqDist port ci=4 ratios+score",
+    "ok": true,
+    "detail": "cls=g sc=78.57"
+   },
+   {
+    "check": "cqDist port ci=4 triangulations",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "ci=4 campaign label + indexes",
+    "ok": true,
+    "detail": "NID Apr 26 / APR-26-1 lqi=4 mi=2 zk=A"
+   },
+   {
+    "check": "cqDist port ci=5 ratios+score",
+    "ok": true,
+    "detail": "cls=a sc=62.5"
+   },
+   {
+    "check": "cqDist port ci=5 triangulations",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "ci=5 campaign label + indexes",
+    "ok": true,
+    "detail": "NID FEB 2026 / HIST-5 lqi=5 mi=-1 zk=None"
+   },
+   {
+    "check": "ADV campaign NID FEB 2026 resolves by name",
+    "ok": true,
+    "detail": "ci=38 name=NID Feb 26"
+   },
+   {
+    "check": "ADV Hangu NID FEB 2026 recorded / covered / councils",
+    "ok": true,
+    "detail": "python=940/663/19 expected=940/663/19"
+   },
+   {
+    "check": "ADV Hangu NID FEB 2026 covered comes from ADV rows",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "ADV campaign NID APR 2026 resolves by name",
+    "ok": true,
+    "detail": "ci=39 name=NID Apr 26"
+   },
+   {
+    "check": "ADV Hangu NID APR 2026 recorded / covered / councils",
+    "ok": true,
+    "detail": "python=1234/570/19 expected=1234/570/19"
+   },
+   {
+    "check": "ADV Hangu NID APR 2026 covered comes from ADV rows",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "ADV campaign SNID May 2026 resolves by name",
+    "ok": true,
+    "detail": "ci=40 name=SNID May 2026"
+   },
+   {
+    "check": "ADV Hangu SNID May 2026 recorded / covered / councils",
+    "ok": true,
+    "detail": "python=721/536/19 expected=721/536/19"
+   },
+   {
+    "check": "ADV Hangu SNID May 2026 covered comes from ADV rows",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "ADV campaign SNID Sept 2026 resolves by name",
+    "ok": true,
+    "detail": "ci=41 name=SNID Sept 2026"
+   },
+   {
+    "check": "ADV Hangu SNID Sept 2026 recorded / covered / councils",
+    "ok": true,
+    "detail": "python=942/536/19 expected=942/536/19"
+   },
+   {
+    "check": "ADV Hangu SNID Sept 2026 covered comes from ADV rows",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "ADV campaign SNID Nov 2026 resolves by name",
+    "ok": true,
+    "detail": "ci=42 name=SNID Nov 2026"
+   },
+   {
+    "check": "ADV Hangu SNID Nov 2026 recorded / covered / councils",
+    "ok": true,
+    "detail": "python=1144/911/19 expected=1144/911/19"
+   },
+   {
+    "check": "ADV Hangu SNID Nov 2026 covered comes from ADV rows",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "ADV campaign NID DEC 2026 resolves by name",
+    "ok": true,
+    "detail": "ci=43 name=NID Dec 2026"
+   },
+   {
+    "check": "ADV Hangu NID DEC 2026 recorded / covered / councils",
+    "ok": true,
+    "detail": "python=961/194/19 expected=961/194/19"
+   },
+   {
+    "check": "ADV Hangu NID DEC 2026 covered comes from NDZD day read",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "ADV asof",
+    "ok": true,
+    "detail": "2026-12-20"
+   },
+   {
+    "check": "ADV district roster is 37 with Hangu at index 12 (Kohat division)",
+    "ok": true,
+    "detail": "ds=37 ds[12]=HANGU dv[12]=KOHAT"
+   },
+   {
+    "check": "ADV Hangu district grain is 19 councils across 2 tehsils",
+    "ok": true,
+    "detail": "{\"HANGU\": 10, \"THALL\": 9}"
+   },
+   {
+    "check": "ZD vs ADV recorded SNID Sept 2026",
+    "ok": true,
+    "detail": "ZD=942 ADV=942"
+   },
+   {
+    "check": "ZD vs ADV covered SNID Sept 2026",
+    "ok": true,
+    "detail": "ZD=536 ADV=536"
+   },
+   {
+    "check": "ZD vs ADV recorded SNID May 2026",
+    "ok": true,
+    "detail": "ZD=721 ADV=721"
+   },
+   {
+    "check": "ZD vs ADV covered SNID May 2026",
+    "ok": true,
+    "detail": "ZD=536 ADV=536"
+   },
+   {
+    "check": "ZD vs ADV recorded NID APR 2026",
+    "ok": true,
+    "detail": "ZD=1234 ADV=1234"
+   },
+   {
+    "check": "ZD vs ADV covered NID APR 2026",
+    "ok": true,
+    "detail": "ZD=570 ADV=570"
+   },
+   {
+    "check": "NDZD Hangu rows",
+    "ok": true,
+    "detail": "rows=19"
+   },
+   {
+    "check": "MPQAH Hangu DEC-26-1",
+    "ok": true,
+    "detail": "[8, 8, 8, 0, 0] vs [8, 8, 8, 0, 0]"
+   },
+   {
+    "check": "MPQAH DEC-26-1 band split sums to SCORED UCs",
+    "ok": true,
+    "detail": "[8, 8, 8, 0, 0]"
+   },
+   {
+    "check": "MPQAH DEC-26-1 scored never exceeds planned",
+    "ok": true,
+    "detail": "[8, 8, 8, 0, 0]"
+   },
+   {
+    "check": "MPQAH Hangu NOV-26-1",
+    "ok": true,
+    "detail": "[8, 7, 7, 0, 0] vs [8, 7, 7, 0, 0]"
+   },
+   {
+    "check": "MPQAH NOV-26-1 band split sums to SCORED UCs",
+    "ok": true,
+    "detail": "[8, 7, 7, 0, 0]"
+   },
+   {
+    "check": "MPQAH NOV-26-1 scored never exceeds planned",
+    "ok": true,
+    "detail": "[8, 7, 7, 0, 0]"
+   },
+   {
+    "check": "MPQAH Hangu SEP-26-1",
+    "ok": true,
+    "detail": "[5, 5, 4, 1, 0] vs [5, 5, 4, 1, 0]"
+   },
+   {
+    "check": "MPQAH SEP-26-1 band split sums to SCORED UCs",
+    "ok": true,
+    "detail": "[5, 5, 4, 1, 0]"
+   },
+   {
+    "check": "MPQAH SEP-26-1 scored never exceeds planned",
+    "ok": true,
+    "detail": "[5, 5, 4, 1, 0]"
+   },
+   {
+    "check": "MPQAH Hangu MAY-26-1",
+    "ok": true,
+    "detail": "[5, 5, 5, 0, 0] vs [5, 5, 5, 0, 0]"
+   },
+   {
+    "check": "MPQAH MAY-26-1 band split sums to SCORED UCs",
+    "ok": true,
+    "detail": "[5, 5, 5, 0, 0]"
+   },
+   {
+    "check": "MPQAH MAY-26-1 scored never exceeds planned",
+    "ok": true,
+    "detail": "[5, 5, 5, 0, 0]"
+   },
+   {
+    "check": "MPQAH Hangu APR-26-1",
+    "ok": true,
+    "detail": "[10, 10, 9, 1, 0] vs [10, 10, 9, 1, 0]"
+   },
+   {
+    "check": "MPQAH APR-26-1 band split sums to SCORED UCs",
+    "ok": true,
+    "detail": "[10, 10, 9, 1, 0]"
+   },
+   {
+    "check": "MPQAH APR-26-1 scored never exceeds planned",
+    "ok": true,
+    "detail": "[10, 10, 9, 1, 0]"
+   },
+   {
+    "check": "MPQAH Hangu FEB-26-1",
+    "ok": true,
+    "detail": "[10, 10, 8, 2, 0] vs [10, 10, 8, 2, 0]"
+   },
+   {
+    "check": "MPQAH FEB-26-1 band split sums to SCORED UCs",
+    "ok": true,
+    "detail": "[10, 10, 8, 2, 0]"
+   },
+   {
+    "check": "MPQAH FEB-26-1 scored never exceeds planned",
+    "ok": true,
+    "detail": "[10, 10, 8, 2, 0]"
+   },
+   {
+    "check": "SNID Nov-26 is the only Hangu round where planned != scored",
+    "ok": true,
+    "detail": "['NOV-26-1']"
+   },
+   {
+    "check": "MPQAH band labels match the column order",
+    "ok": true,
+    "detail": "['>=90 Pass', '70-89 Needs improvement', '<70 Serious issues']"
+   },
+   {
+    "check": "MPQAH DEC-26-1 is a sample of the 19 councils",
+    "ok": true,
+    "detail": "scored 8 of 19"
+   },
+   {
+    "check": "MPQAH NOV-26-1 is a sample of the 19 councils",
+    "ok": true,
+    "detail": "scored 7 of 19"
+   },
+   {
+    "check": "MPQAH SEP-26-1 is a sample of the 19 councils",
+    "ok": true,
+    "detail": "scored 5 of 19"
+   },
+   {
+    "check": "MPQAH MAY-26-1 is a sample of the 19 councils",
+    "ok": true,
+    "detail": "scored 5 of 19"
+   },
+   {
+    "check": "MPQAH APR-26-1 is a sample of the 19 councils",
+    "ok": true,
+    "detail": "scored 10 of 19"
+   },
+   {
+    "check": "MPQAH FEB-26-1 is a sample of the 19 councils",
+    "ok": true,
+    "detail": "scored 10 of 19"
+   },
+   {
+    "check": "TRIG Hangu icm",
+    "ok": true,
+    "detail": "[4, 1, 5, 5]"
+   },
+   {
+    "check": "TRIG Hangu admin",
+    "ok": true,
+    "detail": "[2, 0, 2, 0]"
+   },
+   {
+    "check": "TRIG scope day",
+    "ok": true,
+    "detail": "day=1 uc=472"
+   },
+   {
+    "check": "HRA.d index for HANGU",
+    "ok": true,
+    "detail": "[12]"
+   },
+   {
+    "check": "hrdHRA port counts",
+    "ok": true,
+    "detail": "{\"n\": 19, \"lo\": 7, \"me\": 12, \"hi\": 0, \"ex\": 0, \"ach\": 1084, \"pos\": 1395}"
+   },
+   {
+    "check": "hrdHRA port medium/high list",
+    "ok": true,
+    "detail": "BILYAMINA,DARBAND,HANGU GANJIANO KALE,KACH,KAHI,KARBOGHA,MOHAMMAD KHWAJA,RAISAN,SAROZAI,THALL RURAL,THALL URBAN,TOGH SAR"
+   },
+   {
+    "check": "hrdHRA per-UC percentage",
+    "ok": true,
+    "detail": "all 12 councils match the build"
+   },
+   {
+    "check": "HRA indicator tally vs build",
+    "ok": true,
+    "detail": "{\"9\": 3, \"12\": 5, \"13\": 7, \"15\": 2, \"16\": 1, \"17\": 6, \"18\": 1, \"19\": 4, \"20\": 11, \"21\": 3, \"23\": 7, \"24\": 8, \"25\": 7, \"26\": 2}"
+   },
+   {
+    "check": "HRA province bands",
+    "ok": true,
+    "detail": "{\"1\": 517, \"0\": 783, \"2\": 71, \"3\": 31}"
+   },
+   {
+    "check": "HRA May-2026 Hangu roll-up",
+    "ok": true,
+    "detail": "{\"n\": 19, \"lo\": 15, \"me\": 4, \"hi\": 0, \"ex\": 0, \"ach\": 1170, \"pos\": 1389}"
+   },
+   {
+    "check": "HRA May province bands match the payload band vector",
+    "ok": true,
+    "detail": "python=[931, 397, 87, 0] payload=[931, 397, 87, 0]"
+   },
+   {
+    "check": "HRA May->Sep Hangu band migrations: 9 worse, 1 better",
+    "ok": true,
+    "detail": "9 worse / 1 better; NARYAB improved Medium->Low"
+   },
+   {
+    "check": "risk inputs: cg ratios from counts",
+    "ok": true,
+    "detail": "zgap=406"
+   },
+   {
+    "check": "risk inputs: build figures match the recomputed Sept-26 port",
+    "ok": true,
+    "detail": "vp=96.5723 stp=1.0558 zpc=56.9002 zr=942"
+   },
+   {
+    "check": "risk inputs: hp from HRA marks",
+    "ok": true,
+    "detail": "1084/1395 -> 77.7061%"
+   },
+   {
+    "check": "risk inputs: owe/ser from MPQA.d",
+    "ok": true,
+    "detail": "mq=[8, 8, 8, 0, 0]"
+   },
+   {
+    "check": "MPQA.d HANGU matches MPQAH DEC-26-1 row",
+    "ok": true,
+    "detail": "[8, 8, 8, 0, 0]"
+   },
+   {
+    "check": "hrdEPI port HANGU",
+    "ok": true,
+    "detail": "{\"s\": 13662, \"o3\": 13678, \"n\": 19}"
+   },
+   {
+    "check": "hrdEPI port OPV-3 %% equals build ep",
+    "ok": true,
+    "detail": "100.117113"
+   },
+   {
+    "check": "hrdNE readiness port equals build rdn",
+    "ok": true,
+    "detail": "python=100.0 build=100"
+   },
+   {
+    "check": "UCC.d HANGU category",
+    "ok": true,
+    "detail": "cat=4 label=Rest of KP"
+   },
+   {
+    "check": "UCC.a Afghan-bordering councils HANGU",
+    "ok": true,
+    "detail": "n=0"
+   },
+   {
+    "check": "six-channel flags port vs build",
+    "ok": true,
+    "detail": "{\"hra\": 0, \"camp\": 0, \"rdy\": 0, \"mon\": 0, \"epi\": 0, \"exp\": 0}"
+   },
+   {
+    "check": "tier rule port vs build",
+    "ok": true,
+    "detail": "n=0 tier=D"
+   },
+   {
+    "check": "build tier distribution",
+    "ok": true,
+    "detail": "A=11 B=1 C=5 D=20 of 37 districts (read from build)"
+   },
+   {
+    "check": "EPI aggE HANGU h6 counts",
+    "ok": true,
+    "detail": "n=7860 s=7458 u=6 (build n=7860 s=7458 u=6)"
+   },
+   {
+    "check": "EPI aggE HANGU h6 coverage+dropout",
+    "ok": true,
+    "detail": "OPV3=103.1 MR2=67.8 FI=90.3 OPV0=14.6 d13=9.75 dmr=28.88"
+   },
+   {
+    "check": "EPI aggE HANGU h5 counts",
+    "ok": true,
+    "detail": "n=8844 s=8394 u=6 (build n=8844 s=8394 u=6)"
+   },
+   {
+    "check": "EPI aggE HANGU h5 coverage+dropout",
+    "ok": true,
+    "detail": "OPV3=112.6 MR2=91.5 FI=93.1 OPV0=21.9 d13=3.22 dmr=11.68"
+   },
+   {
+    "check": "EPI aggE HANGU ytd counts",
+    "ok": true,
+    "detail": "n=14410 s=13673 u=11 (build n=14410 s=13673 u=11)"
+   },
+   {
+    "check": "EPI aggE HANGU ytd coverage+dropout",
+    "ok": true,
+    "detail": "OPV3=100.0 MR2=68.9 FI=92.5 OPV0=17.1 d13=12.92 dmr=30.21"
+   },
+   {
+    "check": "EPI aggE HANGU ytd25 counts",
+    "ok": true,
+    "detail": "n=16214 s=15389 u=11 (build n=16214 s=15389 u=11)"
+   },
+   {
+    "check": "EPI aggE HANGU ytd25 coverage+dropout",
+    "ok": true,
+    "detail": "OPV3=107.3 MR2=89.6 FI=89.3 OPV0=26.4 d13=7.81 dmr=17.17"
+   },
+   {
+    "check": "EPI aggE KOHAT-DIV h6 counts",
+    "ok": true,
+    "detail": "n=49422 s=46836 u=36 (build n=49422 s=46836 u=36)"
+   },
+   {
+    "check": "EPI aggE KOHAT-DIV h6 coverage+dropout",
+    "ok": true,
+    "detail": "OPV3=100.3 MR2=71.9 FI=77.6 OPV0=42.2 d13=4.24 dmr=22.48"
+   },
+   {
+    "check": "EPI aggE KOHAT-DIV ytd counts",
+    "ok": true,
+    "detail": "n=90607 s=85866 u=66 (build n=90607 s=85866 u=66)"
+   },
+   {
+    "check": "EPI aggE KOHAT-DIV ytd coverage+dropout",
+    "ok": true,
+    "detail": "OPV3=94.5 MR2=70.8 FI=75.5 OPV0=47.2 d13=9.57 dmr=22.55"
+   },
+   {
+    "check": "EPI aggE KP h6 counts",
+    "ok": true,
+    "detail": "n=616680 s=583974 u=222 (build n=616680 s=583974 u=222)"
+   },
+   {
+    "check": "EPI aggE KP h6 coverage+dropout",
+    "ok": true,
+    "detail": "OPV3=95.6 MR2=77.0 FI=80.4 OPV0=73.7 d13=3.37 dmr=18.38"
+   },
+   {
+    "check": "EPI aggE KP ytd counts",
+    "ok": true,
+    "detail": "n=1130580 s=1070619 u=407 (build n=1130580 s=1070619 u=407)"
+   },
+   {
+    "check": "EPI aggE KP ytd coverage+dropout",
+    "ok": true,
+    "detail": "OPV3=92.5 MR2=77.7 FI=78.6 OPV0=75.1 d13=7.61 dmr=17.50"
+   },
+   {
+    "check": "EPI monthly Hangu 2026-06",
+    "ok": true,
+    "detail": "(103.0, 63.4, 86.2) vs (103.0, 63.4, 86.2)"
+   },
+   {
+    "check": "EPI monthly Hangu 2026-07",
+    "ok": true,
+    "detail": "(113.9, 85.9, 101.9) vs (113.9, 85.9, 101.9)"
+   },
+   {
+    "check": "EPI monthly Hangu 2026-08",
+    "ok": true,
+    "detail": "(103.5, 65.8, 82.5) vs (103.5, 65.8, 82.5)"
+   },
+   {
+    "check": "EPI monthly Hangu 2026-09",
+    "ok": true,
+    "detail": "(93.9, 60.3, 79.0) vs (93.9, 60.3, 79.0)"
+   },
+   {
+    "check": "EPI monthly Hangu 2026-10",
+    "ok": true,
+    "detail": "(106.8, 67.1, 100.5) vs (106.8, 67.1, 100.5)"
+   },
+   {
+    "check": "EPI monthly Hangu 2026-11",
+    "ok": true,
+    "detail": "(97.5, 64.4, 91.5) vs (97.5, 64.4, 91.5)"
+   },
+   {
+    "check": "EPIDROP Hangu row present",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "EPIDROP Hangu values",
+    "ok": true,
+    "detail": "[5, 10, 36, 27, 22]"
+   },
+   {
+    "check": "EPIDROP KP values",
+    "ok": true,
+    "detail": "[8, 9, 24, 20, 6]"
+   },
+   {
+    "check": "SURVW Hangu row",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "SURVW district grain (36 keys, no division rows)",
+    "ok": true,
+    "detail": "sm.d keys=36; Kohat entry is the DISTRICT, not the division"
+   },
+   {
+    "check": "SURVW.pen Hangu row = [2, null, null] at 02-Dec-2026",
+    "ok": true,
+    "detail": "[2.0, null, null]"
+   },
+   {
+    "check": "SURVW.pen is district-keyed with 36 rows and nulls preserved",
+    "ok": true,
+    "detail": "rows=36 districts_with_nulls=23"
+   },
+   {
+    "check": "AFPD Hangu present",
+    "ok": true,
+    "detail": "districts=36"
+   },
+   {
+    "check": "AFPD.d is the 2026 slice of the Hangu dy row",
+    "ok": true,
+    "detail": "[90, 82, 77, 88, 1]"
+   },
+   {
+    "check": "AFPD.d sums to the province 2026 row",
+    "ok": true,
+    "detail": "[5357, 4636, 4271, 4969, 108]"
+   },
+   {
+    "check": "AFPD Hangu 2026 row",
+    "ok": true,
+    "detail": "{\"cases\": 90, \"stool_adequate\": 82, \"notified_lt7d\": 77, \"investigated_lt48h\": 88, \"zero_dose_cases\": 1, \"stool_adequate_pct\": 91.11, \"notified_lt7d_pct\": 85.56, \"investigated_lt48h_pct\": 97.78}"
+   },
+   {
+    "check": "AFPD Hangu 2025 had no zero-dose AFP case",
+    "ok": true,
+    "detail": "{\"cases\": 109, \"stool_adequate\": 100, \"notified_lt7d\": 97, \"investigated_lt48h\": 108, \"zero_dose_cases\": 0, \"stool_adequate_pct\": 91.74, \"notified_lt7d_pct\": 88.99, \"investigated_lt48h_pct\": 99.08}"
+   },
+   {
+    "check": "WPV register: no Hangu case",
+    "ok": true,
+    "detail": "KP WPV1 rows=11"
+   },
+   {
+    "check": "ESD Hangu years",
+    "ok": true,
+    "detail": "{\"2024\": [12, 1], \"2025\": [12, 0], \"2026\": [11, 0]}"
+   },
+   {
+    "check": "WPVAN Hangu row by district name",
+    "ok": true,
+    "detail": "rows=31 hit=[5, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0]"
+   },
+   {
+    "check": "watch district row from build",
+    "ok": true,
+    "detail": ""
+   }
+  ]
+ }
+}
