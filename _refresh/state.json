@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-29T15:36:53+05:00",
-  "chars": 29306818,
-  "internal_md5": "1db29bde4f5e6be7e2fb9dae51f1333b",
-  "master_md5": "77eb669d91c58f9f219a6741fbf6f7af",
-  "note": "Pushed the hand-edited index.html master to preview / public / internal builds (+20200 chars). Timestamp refresh 29-Dec-2026 15:36 PKT",
-  "stamp": "29-Dec-2026 15:36"
+  "at": "2026-12-29T20:24:14+05:00",
+  "chars": 29360875,
+  "internal_md5": "58114c4367e7abbf1907d9d59ee4d6ae",
+  "master_md5": "c66016d8d00e68ddcaa7a93aa8cb07d9",
+  "note": "Added the WPV1 case line-list card at council grain from the 29-Dec workbook, refreshed AFPD from the 29-Dec AFP masters, and recorded the 29-Dec control-room re-download as checked and held. Timestamp refresh 29-Dec-2026 20:24 PKT",
+  "stamp": "29-Dec-2026 20:24"
  },
  "last_run": {
   "at": "2026-12-23T23:35:09+05:00",
