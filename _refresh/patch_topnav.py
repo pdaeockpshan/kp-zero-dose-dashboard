@@ -1,7 +1,9 @@
-"""Prototype: replace the 272px left rail with a sticky top navigation bar.
+"""Replace the 272px left rail with a sticky top navigation bar.
 
-Applies to preview.html ONLY. index.html, public/index.html and
-Zero_Dose_Digitization_Dashboard.html stay untouched until the owner approves.
+Applies to index.html, the master; _refresh/push_master.py carries it to
+preview.html, public/index.html and the internal build. The owner approved the
+look on 29-Dec-2026, so what first shipped as a preview.html prototype is now the
+shipped navigation.
 
 Mechanism: the 54 existing <button class="tab" data-tab=...> nodes are *moved* at
 boot from the rail into dropdown columns built from TNM, so every badge id
@@ -17,7 +19,8 @@ import re
 import shutil
 import sys
 
-TARGET = 'preview.html'
+TARGET = 'index.html'
+BACKUP = '_refresh/_bak_index_pre_topnav.html'
 ANCHOR = '<div class="layout">'
 RAIL = '<nav class="sidenav" aria-label="Dashboard sections">'
 RAIL_NEW = '<nav class="sidenav navsrc" aria-label="Dashboard sections">'
@@ -268,12 +271,12 @@ try{tnInit()}catch(e){console.warn('topnav prototype disabled:',e)}
 
 
 def build(txt):
+    if 'id="topnav"' in txt or 'tnScript' in txt:
+        raise SystemExit('already patched')
     if txt.count(ANCHOR) != 1:
         raise SystemExit('anchor <div class="layout"> count=%d (want 1)' % txt.count(ANCHOR))
     if txt.count(RAIL) != 1:
         raise SystemExit('rail anchor count=%d (want 1)' % txt.count(RAIL))
-    if 'id="topnav"' in txt or 'tnScript' in txt:
-        raise SystemExit('already patched')
 
     crlf = '\r\n' in txt
 
@@ -324,7 +327,7 @@ def main():
           % (len(tabs), len(mapped), JS.count("{h:'"), crlf, len(raw), len(payload),
              len(payload) - len(raw)))
     if '--apply' in sys.argv:
-        shutil.copyfile(TARGET, '_refresh/_bak_preview_pre_topnav.html')
+        shutil.copyfile(TARGET, BACKUP)
         os.replace(tmp, TARGET)
         print('APPLIED md5 %s -> %s' % (md5_before[:10], hashlib.md5(payload).hexdigest()[:10]))
     else:
