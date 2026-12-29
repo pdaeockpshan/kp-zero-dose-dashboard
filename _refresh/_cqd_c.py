@@ -3,7 +3,7 @@
 
 Owner instruction: remove the NID Dec sticker from the front page and replace it with NID Jan 2027,
 without mentioning a date, because the January dates are not communicated yet; the round is planned for
-the latter half of January 2027. The Dec countdown keeps running on the concluded NID page itself.
+the second half of January 2027. The Dec countdown keeps running on the concluded NID page itself.
 """
 import os
 import sys
@@ -28,14 +28,14 @@ ed('hNdChip markup',
    '  <span id="hNdChip" style="cursor:pointer" title="NID Dec-2026 countdown ' + chr(8212) + ' click to dismiss. '
    'The countdown and the district map stay available from the NID Dec-2026 button below and on the NID page.">'
    'NID Dec-2026 ' + chr(183) + ' starts 12 Dec ' + chr(183) + ' 8.16M children</span>',
-   '  <span id="hNdChip" style="cursor:pointer" title="NID Jan-2027 is planned for the latter half of January 2027; '
+   '  <span id="hNdChip" style="cursor:pointer" title="NID Jan-2027 is planned for the second half of January 2027; '
    'the official dates are not communicated yet. Click to dismiss this chip ' + chr(8212) + ' the launch bubble opens from the button below.">'
-   'NID Jan-2027 ' + chr(183) + ' latter half of January ' + chr(183) + ' dates awaited</span>')
+   'NID Jan-2027 ' + chr(183) + ' second half of January ' + chr(183) + ' dates awaited</span>')
 
 ed('hNdPop button',
    '    <button class="hgo2" id="hNdPop" type="button" title="Countdown to NID Dec-2026 and a map of the 37 districts in scope">'
    '<span class="hi" data-ic="clock"></span>NID Dec-2026 countdown &amp; map</button>',
-   '    <button class="hgo2" id="hNdPop" type="button" title="NID Jan-2027 ' + chr(8212) + ' planned for the latter half of January 2027, dates awaited. '
+   '    <button class="hgo2" id="hNdPop" type="button" title="NID Jan-2027 ' + chr(8212) + ' planned for the second half of January 2027, dates awaited. '
    'Opens the launch bubble, which also carries the concluded NID Dec-2026 plan as reference.">'
    '<span class="hi" data-ic="cal"></span>NID Jan-2027 ' + chr(183) + ' dates awaited</button>')
 
@@ -50,7 +50,7 @@ ed('ndTitle markup',
 
 ed('ndCd static',
    '  <div class="sncd" id="ndCd"></div>',
-   '  <div class="sncd" id="ndCd"><div class="cd wide"><b>Dates awaited</b><span>NID Jan-2027 is planned for the latter half of '
+   '  <div class="sncd" id="ndCd"><div class="cd wide"><b>Dates awaited</b><span>NID Jan-2027 is planned for the second half of '
    'January 2027. The official notification has not been shared, so no countdown is shown.</span></div></div>'
    + NL +
    '  <div class="cap" style="margin:0 0 8px"><b>Reference below:</b> the concluded NID Dec-2026 plan as filed '
@@ -102,7 +102,7 @@ ed('ndSub JS', NL.join([
    "  ?'Starts <b>'+esc(nidStartLbl())+'</b> at midnight PKT and runs <b>'+ndDays()+' days</b> to 18-Dec " + chr(183) + " <b>'+R.length+' districts</b>, '"
    "+fmt(U)+' union councils and '+fmt(T)+' children are in the plan.'",
    "  :'Starts <b>'+esc(nidStartLbl())+'</b> at midnight PKT " + chr(183) + " the resource micro-plan has not been shared yet, so the scope figures are awaited.';"]),
-   " el('ndSub').innerHTML='Planned for the <b>latter half of January 2027</b>. The official dates are not communicated yet, "
+   " el('ndSub').innerHTML='Planned for the <b>second half of January 2027</b>. The official dates are not communicated yet, "
    "so this bubble carries no countdown; scope, targets and team counts fill in here once the notification and resource micro-plan are shared.';")
 
 ed('ndKpis first label',
@@ -144,7 +144,7 @@ ed('nidStLbl JS',
 
 GONE = ['NID Dec-2026 countdown', 'campaign countdown', 'NID Dec-2026 is the next round',
         'Days to start', 'nidStartLbl', '8.16M children', "paint('ndCd'", 'all 37 KP districts', 'let h,b,chip', "'+chip;"]
-STAY = ['NID Jan-2027 ' + chr(183) + ' latter half of January ' + chr(183) + ' dates awaited',
+STAY = ['NID Jan-2027 ' + chr(183) + ' second half of January ' + chr(183) + ' dates awaited',
         'NID Jan-2027 ' + chr(183) + ' dates awaited',
         'NID Jan-2027 ' + chr(8212) + ' upcoming round',
         'Open the concluded NID Dec-2026 page',
