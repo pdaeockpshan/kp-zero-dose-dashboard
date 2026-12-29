@@ -3362,3 +3362,164 @@ removed once the payload was installed. Nothing was lost by it: each member was 
 owner's own zip first and proved byte-identical to the copy on disk (`AFP.REC` md5 297749074d6c,
 `AFPLAB.REC` md5 5386f558c8c7, both archives passing a CRC test), so re-extracting from Downloads
 reproduces the masters whenever the extractor needs them again.
+
+## The 29-Dec compliance round: month grain, per-table scope and CSV + Excel on all four EPI compliance tables
+
+The owner asked, in one message: *"add months in compliance tables in EPI section and download options
+as CVS and excel tables and custom selection for months if anyone wants to add more than one month. Also
+i want you to add divisions dropdown and district dropdown with each compliance tables , also update the
+Outreach, fixed and mobile and RCA tables if not updated. i will download fixed and mobile as well for
+november and december 2026"*. Four asks, so four pieces of work: the payloads behind the Outreach,
+fixed-site, mobile and RCA tables were rebuilt from the 29-Dec monthly exports; each of the four tables
+got its own scope bar; each got a real CSV **and** a real Excel download; and the month picker takes any
+number of months at once. `patch_erc1229.py` is the installer and `_refresh/_gate_erc1229.py` is this
+round's gate.
+
+### What the rebuild moved
+
+Both exports the owner downloaded on 29-Dec cover months the site had never seen: the outreach checklist
+run now reaches **Dec-2026** and the RCA run reaches **Dec-2026** too, and the October that had arrived
+part-filed is now complete.
+
+| register | committed before this round | now | what changed |
+| --- | --- | --- | --- |
+| `ESUP.rows` | 825 district-months, through Nov-2026 | **862**, 2024-08 - 2026-12, `asof` 2026-12-29 | Dec-2026 entered (37 districts, 3,068 fixed + 3,845 outreach + 90 mobile); Nov-2026 +10 fixed / +7 outreach |
+| `ESUP` visits | 109,407 (23-Nov note) | **118,277** = 70,181 fixed + 47,943 outreach + **153 mobile** | the mobile stream is now a column of its own on every compliance table |
+| `ERCA.rows` | 781 district-months, `to` = Nov 2026 | **819**, `from` Feb 2025 `to` **Dec 2026**, 120,152 visits / 1,111,628 children | Oct-2026 completed (**1,649 → 3,315** visits) and Dec-2026 entered (3,530 / 35,300) |
+| `ERCA.u` | 1,406 union-council rows | **1,408** (1,375 distinct spellings) | +2 councils |
+| `ERCA.um` | *absent* | **23,476** UC × month rows, `mos` = 23 months | new grain: it is what lets a UC table honour a month selection instead of only a whole-period figure |
+
+`_refresh/_shrink_1229.py` reads the previous payloads out of `git show HEAD:index.html` and diffs them
+month by month, district by district and indicator by indicator. **Nothing went down**: every ESUP month
+and district is equal or larger, all 16 checklist indicators gained denominator (e.g. `sk` 107,973 →
+114,782 sites seen), and every ERCA month is equal or larger. Against the 23-Nov per-file cache no
+checklist export name that fed the earlier build is missing (all 55 old names present, 41 new), so the
+file count in the old note (137) was a different counting basis rather than 36 lost sources; the rebuilt
+note now states what the current cache holds (101 reads over 96 names, 5 of them present in both roots).
+
+### The scope bar on each table
+
+`ecBar()` writes one bar per table (`ecRVB`, `ecAGB`, `ecDGB`, `ecRFB`), all seven controls carrying an
+icon: **Division** (`pin`), **District** (`map`, cascaded off the division, its title stating how many
+districts are in the list), **Months** (`cal`, a checkbox popover grouped by year with All / None / Last 3
+/ Last 6 shortcuts), **Rows** (`layers`, `<first column>` vs `<first column> × month`), **CSV**
+(`download`), **Excel** (`table`), **Reset** (`swap`). `ECSC` holds each table's own `{dv, ed, mo[], by}`,
+so four tables can be scoped four different ways at once, and the chart above each pane keeps following the
+pane-wide selection - which the caption says out loud.
+
+A table-local pick **replaces** the matching top-bar pick rather than narrowing on top of it (`ecOk`,
+`ecUcOk`): if both applied, a district chosen in the header would silently veto the district chosen on the
+table and every row would disappear. With no local pick the table follows the pane exactly as before, so
+the shipped default is unchanged - this round is additive.
+
+The month popover drives `ERCA.um` on the RCA table: selecting months re-sums the councils out of the UC ×
+month grain rather than splitting a whole-period figure, and the row label and caption both restate the
+period through one function (`ecPer`, so a total can never carry a subset's label) as
+`Feb 2025 – Dec 2026 (23 months combined)`-style text.
+
+### Downloads that are what they say
+
+`ecDL()` binds both buttons to the **same** row set and header the table is drawing (`csvRaw` for CSV,
+`xlsxDownload` → ExcelJS for the workbook), so a download is the view, not a summary const. Both take the
+`.csv` stem: `xlsxDownload` swaps it to `.xlsx`, and if the CDN never delivers ExcelJS it falls back to
+`csvRaw` **on that same name** - which is why a library miss cannot write CSV bytes into a workbook
+extension. Filenames come from `ecFile()` and state their own scope: `EPIFM_Kohat_202610_by_month.csv`,
+`EPIZC_KPwide_allmonths.csv`, the geography segment falling back through district → division → header pick
+→ `KPwide`, and the period segment through single month → `Nmonths_from_X_to_Y` → the pane month →
+`allmonths` (the RCA table naming `ERCA.from`–`ERCA.to` instead, since it has no month bound until one is
+picked).
+
+Two buttons already on the chart headers and labelled **"Download (Excel)"** emitted CSV bytes into a
+`.xlsx` name. They are retired rather than relabelled: `btnAGcsv`, `btnDGcsv`, `btnRFcsv` are proved
+absent by `_refresh/_gate_erc1229.py`, and the compliance bars replace them.
+
+### Proved against the payloads, twice
+
+`_refresh/_xcheck_erc1229.py` re-derives every on-screen cell from `ERCA` / `ESUP` in Python and compares
+it with what the page renders: 37 payload groups = 37 rows on screen, unique labels, every cell equal to
+its payload sum. **XCHECK PASSED.**
+
+`_refresh/_xcheck2_erc1229.py` is the harder one: four CSVs and one workbook were captured out of the
+running page by hooking the `Blob` constructor, so what it parses is the byte stream the buttons hand the
+browser. Header order, one row per district/label/council, every cell, the `TOTAL ·` rows and their
+roll-up-level labels, cross-table equality (organisation total = role total = district-table
+fixed+outreach+mobile = **118,277**), the workbook as a real OOXML package (16 parts, sheet tab *Field
+monitoring by district*, header row frozen, autofilter, counts as numeric cells under built-in `numFmtId
+3`, percentages under a custom `0.0"%"` numFmt, header fill `5B21B6`) - all of it. **DOWNLOAD CROSS-CHECK
+PASSED.**
+
+That verifier also turned a hand-wave into a derived fact. The UC grain sums to 120,131 visits /
+1,111,473 children while the district grain says 120,152 / 1,111,628, so the two CSVs differ by exactly
+**21 visits / 155 children**. Comparing `rows` against `um` cell by cell locates all of it in **3
+month-district cells whose UC register is thinner than the district register** - 2025-02 Kohat
+(1,133/7,433 vs 1,122/7,378), 2025-02 SW Mehsud Belt (200/1,757 vs 196/1,717) and 2025-07 SW Mehsud Belt
+(335/3,271 vs 329/3,211) - and proves no cell runs the other way, so the shortfall is thin reporting at
+council level, not a roll-up loss. The assertion is pinned at `(21, 155)`.
+
+### Reading the tables honestly
+
+`IPV-1` is non-zero in only **6 of 819** district-month rows (50 doses across 1.1m children checked:
+Feb-2025 Khyber 7 / Mardan 7 / Swat 10, Jul-2025 Mohmand 6 / North Waziristan 11, May-2026 Mardan 9), so
+on any antigen column it reads as *not recorded at RCA visits*, not as zero coverage. HepB-BD is blank in
+51 rows, OPV-0 in 2 (both Mar-2025 Swat belts) and Rota-2 in 1. **41 UC-month rows report visits with 0
+children checked** - 39 of them in March 2026 - which is why the UC table keeps a council out of its
+percentages until its own `k` is non-zero. There are no pre-2025-02 RCA exports and no pre-2024-08
+checklist exports at all, so an empty month on either axis is absence of source, never a 0%.
+
+Union councils are named as monitors recorded them: 1,375 distinct spellings fill 1,408 district-council
+rows, 30 spellings appear in two or more districts, and 446 month × name cells are carried by two or more
+rows, so one council can split and the same name can mean two places. The table says so in its own caption
+and the download keeps `UC (as recorded)` as the header rather than pretending to an authority the export
+does not have. Kurram arrives as two export districts that share the site key `KURRAM` and stays that way.
+
+### The Nov/Dec fixed + mobile files the owner still owes
+
+No code is waiting on them. `extract_esup.py` reads every `Supervisory_Checklist_Report*.xls*` under
+`D:\AMAZON DATA` and `C:\Users\HD\Downloads`, newest file wins per month × district × site type, and the
+per-file cache is `_refresh/cache/esumon2.pkl`; re-running it and then the installer is the whole route.
+Mobile is currently filed only in Nov-2026 (63 visits / 23 districts) and Dec-2026 (90 / 21), so those two
+columns will grow and no new grain is needed. Monitor names and CNICs never enter the payload, and both
+the gate and the second verifier assert that on both consts.
+
+### Gates on this build
+
+14 inline script blocks, all clean under Electron-as-node `--check`; pure CRLF (34,350 newline pairs, 0
+bare LF); master 29,946,081 B, md5 `cfd8652e43ea57fa8aff18c31e4df7ae` after the stamp (`960974e376720c487b7616fc0a3f4690`
+before it, the build the browser was verified on), **+572,428 chars** against the build
+the variants carry (mostly the new `um` grain) - that is the count `push_master.py` prints and writes into
+`version.txt`, measured disk-to-disk. Two other bases exist for the same edit and must not be mixed with it:
+against `HEAD:index.html` *as committed* the delta is 572,219 chars, because the blob is LF-normalised while
+the disk files are CRLF, and the newline pairs differ by 209 (34,350 now vs 34,141 at HEAD); quoting a disk
+char count against a blob char count inflates the delta by that whole 34,141. See
+[crlf-variant-hazard]: compare chars only with the tool's own numbers.
+`_refresh/_gate_erc1229.py` additionally proves the retired buttons are gone,
+`ECIDS.forEach(ecRender)` and `function ecDrawUC(){` are present, all four bar ids exist, the UC × month
+keys are unique and in range, `um` re-sums to `u` with 0 mismatches, and neither payload carries a
+person-level field. In the browser the patched pane drew all four tables and their bars with no console
+error or warning; the captured downloads never reached `C:\Users\HD\Downloads` because the anchor click was
+suppressed during capture.
+
+### Published on the owner's words
+
+The owner typed "publish the changes please" on 29-Dec-2026, which for this project is the whole chain.
+`push_master.py` ran dry-run first, then the real sync: stamp `29-Dec-2026 20:24` -> `29-Dec-2026 23:31`,
+and the same sentence written once into `version.txt` and `public/version.txt` (the script appends its own
+`Timestamp refresh ... PKT` clause, so the note deliberately does not carry one). After the sync all four
+builds were re-measured rather than trusted from the script receipt: `index.html`, `preview.html` and
+`public/index.html` byte-identical at 29,946,081 B / md5 `cfd8652e43ea57fa8aff18c31e4df7ae`, the internal
+build 30,116,053 B / md5 `735d85e65449365f5d7d7d0438ee1ea6` (+170k for its own VCH / AFP / WPV payloads,
+which is what the dry-run proof line asserts), one stamp per file, CR count == LF count in each, 14 inline
+blocks each clean under `--check`, and in each of the four: `ESUP` 862 rows summing 70,181 fixed + 47,943
+outreach + 153 mobile = 118,277 with the designation `[fixed, outreach, mobile]` triples re-adding to the
+same 118,277, and `ERCA` 819 rows / 120,152 visits / 1,111,628 children / 1,408 `u` / 23,476 `um` / 23
+months. The retired ids `btnAGcsv`, `btnDGcsv`, `btnRFcsv` are absent from all four; `function ecBar(`,
+the four bar ids, `function ecDL(`, `csvRaw(f,H,rows)` and `xlsxDownload(f,H,rows)` are present in all four.
+
+Staging stays explicit: `index.html`, `preview.html`, `public/index.html`,
+`Zero_Dose_Digitization_Dashboard.html`, `version.txt`, `public/version.txt`, `_refresh/state.json`,
+`_refresh/sources.json`, `_refresh/SOURCES.md`, `_refresh/extract_rca.py`, the installer
+`_refresh/patch_erc1229.py`, and the round evidence `_refresh/_gate_erc1229.py`,
+`_refresh/_xcheck_erc1229.py`, `_refresh/_xcheck2_erc1229.py`, `_refresh/_shrink_1229.py`. No `_bak_*`
+dump, no `*.bak_*` copy, no log (`_refresh/neap_auto.log`, `hyperd.log`) and no file from
+`C:\Users\HD\Downloads` enters the commit.
+

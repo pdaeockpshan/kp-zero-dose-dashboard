@@ -193,7 +193,8 @@ def build(cfg):
         raise SystemExit('ERR %s no rows parsed' % DS)
 
     out_rows = []
-    uc_all = {}  # (district_lower, uc_lower) -> [visits, k, bcg, p3, mr1, disp, mo0, mo1]
+    uc_all = {}  # (district_lower, uc_lower) -> [visits, k, bcg, p3, mr1, display_name, mo0, mo1]
+    um_all = {}  # (month, district_lower, uc_lower) -> [visits, k, bcg, p3, mr1]
     for (mo, dn) in sorted(by):
         v = by[(mo, dn)]
         ed = next(k for k in edm if k.lower() == dn)
@@ -209,12 +210,30 @@ def build(cfg):
             g[2] += u[2]
             g[3] += u[3]
             g[4] += u[4]
+            um_all.setdefault((mo, dn, ucl), list(u[:5]))
             if mo < g[6]:
                 g[6] = mo
             if mo > g[7]:
                 g[7] = mo
-    u_rows = [[edm_of(edm, dn), g[5], g[0], g[1], g[2], g[3], g[4], g[6], g[7]]
-              for (dn, ucl), g in sorted(uc_all.items(), key=lambda kv: (kv[0][0], kv[1][5].lower()))]
+    # The UC table carries no month column of its own, so the month grain rides beside it as
+    # (month, index-into-u) pairs. A tick on the month picker can then re-sum the UC rows
+    # instead of leaving whole-period percentages standing in for one month. The sums are
+    # checked against the u rows themselves, so a dropped UC or a double-count fails the build.
+    u_sorted = sorted(uc_all.items(), key=lambda kv: (kv[0][0], kv[1][5].lower()))
+    u_rows = [[edm_of(edm, dn), g[5], g[0], g[1], g[2], g[3], g[4], g[6], g[7]] for (dn, ucl), g in u_sorted]
+    uix = {(dn, ucl): i for i, ((dn, ucl), _) in enumerate(u_sorted)}
+    mos = sorted({mo for mo, _, _ in um_all})
+    mix = {m: i for i, m in enumerate(mos)}
+    um_rows = [[mix[mo], uix[(dn, ucl)]] + vv
+               for (mo, dn, ucl), vv in sorted(um_all.items(), key=lambda kv: (kv[0][0], uix[(kv[0][1], kv[0][2])]))]
+    chk = [[0] * 5 for _ in u_rows]
+    for r in um_rows:
+        for i in range(5):
+            chk[r[1]][i] += r[2 + i]
+    for i, g in enumerate(chk):
+        if g != u_rows[i][2:7]:
+            raise SystemExit('ERR %s month grain for UC %r sums to %s, whole period says %s'
+                             % (DS, u_rows[i][1], g, u_rows[i][2:7]))
     nv = sum(r['v'] for r in out_rows)
     nk = sum(r['k'] for r in out_rows)
     asof = None
@@ -227,14 +246,14 @@ def build(cfg):
         asof = datetime.date.fromtimestamp(files[0]['mtime']).isoformat()
     molab = lambda mo: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug',
                         'Sep', 'Oct', 'Nov', 'Dec'][int(mo[5:7]) - 1] + ' ' + mo[:4]
-    summary = ('%d visits, %s children checked, %d districts, %d orgs, %d UCs, '
+    summary = ('%d visits, %s children checked, %d districts, %d orgs, %d UCs x months, %d UCs, '
                '%s..%s (%d files: %s)'
                % (nv, format(nk, ','), len({r['ed'] for r in out_rows}),
-                  len({o for r in out_rows for o in r['og']}), len(u_rows),
+                  len({o for r in out_rows for o in r['og']}), len(um_rows), len(u_rows),
                   out_rows[0]['mo'], out_rows[-1]['mo'], len(used), used[0]))
     out = {'src': 'EPI-MIS RCA reports (%d files: %s)' % (len(used), ', '.join(used)),
            'asof': asof, 'from': molab(out_rows[0]['mo']), 'to': molab(out_rows[-1]['mo']),
-           'ag': list(AGS), 'rows': out_rows, 'u': u_rows}
+           'ag': list(AGS), 'rows': out_rows, 'u': u_rows, 'mos': mos, 'um': um_rows}
     return out, summary
 
 

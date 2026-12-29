@@ -576,12 +576,12 @@
   }
  },
  "last_push": {
-  "at": "2026-12-29T20:24:14+05:00",
-  "chars": 29360875,
-  "internal_md5": "58114c4367e7abbf1907d9d59ee4d6ae",
-  "master_md5": "c66016d8d00e68ddcaa7a93aa8cb07d9",
-  "note": "Added the WPV1 case line-list card at council grain from the 29-Dec workbook, refreshed AFPD from the 29-Dec AFP masters, and recorded the 29-Dec control-room re-download as checked and held. Timestamp refresh 29-Dec-2026 20:24 PKT",
-  "stamp": "29-Dec-2026 20:24"
+  "at": "2026-12-29T23:31:35+05:00",
+  "chars": 29933303,
+  "internal_md5": "735d85e65449365f5d7d7d0438ee1ea6",
+  "master_md5": "cfd8652e43ea57fa8aff18c31e4df7ae",
+  "note": "Added month grain, per-table division/district/month pickers and CSV + Excel downloads to all four EPI compliance tables; rebuilt ESUP (862 district-months, 118,277 visits) and ERCA (819 district-months, 1,408 UCs, 23,476 UC-months) from the 29-Dec monthly outreach + RCA exports. Timestamp refresh 29-Dec-2026 23:31 PKT",
+  "stamp": "29-Dec-2026 23:31"
  },
  "last_run": {
   "at": "2026-12-23T23:35:09+05:00",
