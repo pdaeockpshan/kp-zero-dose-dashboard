@@ -72,7 +72,7 @@ Applied through `_apply_1223_data.py` and the scoped `_patch_1223_campaigns.py`,
 | `icm` | `ICMD` | `C:\Users\HD\Downloads\ICM Sheet*.xlsx` (also `D:\AMAZON DATA`) | `Sheet0` | `config.asof = null` keeps the as-of date already embedded; set it to `YYYY-MM-DD` when a new monitoring round is loaded. |
 | `adv` | `ADV` | `advance_reports_*.xls*` + `summary_*.xls*` in `D:\AMAZON DATA` + `C:\Users\HD\Downloads` | (HTML table or UC-wise workbook, first sheet) | **Every** matching file is loaded, newest export wins per campaign (so D:-drive and Downloads copies of the same file are harmless). Some 2026-10 re-exports are small `.xls` shells whose table sits in a sibling `<name>_files/sheet001.htm` - read from there; the newest layout carries explicit ZERO DOSE REPORTED / ZERO DOSE COVERED columns, and shell HTML pads names with doubled spaces (collapsed on read). 43 campaigns 2022-2026, 35 239 UC rows; rendered on its own "Recorded & Covered 2022-26" page under PEI SYNERGY. District-level (no-UC) exports and unreadable fragments are skipped with a WARN. Where the export leaves the reported column empty, the campaigns also tracked on the ZD reported & covered page (NID Apr 26, SNID May 2026, SNID Sept 2026) are filled from the dashboard's own `ZD` payload instead (incl. UCs missing from the export rows); other such campaigns keep the tracked children as reported with coverage unknown (shown as `-`). A campaign newer than the newest advance report is taken from the portal's UC-wise summary export `summary_<campaign>_<date>_<time>.xls` instead: its zero-routine reported column is the same per-UC figure the advance report carries (proved on SNID Sept 2026, 62 128 on both), while its covered column is the NEXT round's, so the round keeps **recorded only** and covered stays a dash - **SNID Nov 2026, 42 653 recorded, 996 UCs, export 2026-11-06** is the first such round, and the register divides coverage by the recorded children of the rounds that do report covered, so a recorded-only round never enters a denominator as uncovered and earlier percentages do not move. District/province roll-ups of the summary are refused (no Tehsil / UC Code) and the UC rows are mapped onto the existing ADV geography; the workbook totals row must re-add from its own rows. A campaign name without a readable month/year aborts the extract - add it to `sources.json → auto.adv.config.campaigns`. |
 | `novf` | `NOVF` | `coverage_*NOV*.xls` / `coverage_*Nov*.xls` plus the older `summary_*NOV*.xls` / `summary_*Nov*.xls` in `C:\Users\HD\Downloads` (+ `D:\AMAZON DATA`) | (HTML table, district grain) | SNID Nov-26 final coverage at **district grain** - the district layer of the Campaign-section coverage, plan-versus-scope and triangulation reads. The 10-Nov-2026 close-out carries 27 district rows plus a totals row, no Tehsil / UC columns and no ICM or LQAS figures; the extractor re-adds the totals row from the district rows and aborts otherwise. It supersedes only the district layer - the UC rows of the same round stay at their last UC-wise read (`NOVUC`, portal table read 11-Nov-2026 16:01). **13-Nov-2026 re-read:** the owner's fresh `coverage_SNID Nov 2026_*.xls` pair (district and UC grain) is byte-equivalent to the embedded payloads - every district and UC figure matches `NOVF` / `NOVUC` exactly (4,183,183 target, 996 UCs, 4,071,582 vaccinated, 97.33% of target) - so nothing was re-injected and the only change is the widened pattern list, which now recognises the `coverage_*` filename. Unfiltered summary-coverage exports yield the KP row only; a district-grain file is required. |
-| `pcm` | `PCM` | `PCHS Data*.xlsx` + `POST CAMPAIGN MONITORING*.xlsx` in `D:\AMAZON DATA`, plus the ICM/LQAS/coverage columns of the `chd` spotting workbook (reuses its cache) | see below | One payload, rendered on the "Monitoring analysis" tab under Campaigns. Sources: ICM mark-checks during the round (2017-2026 trend), PCHS household checks Jan-Aug 2026, PCM Sept-2026 onward, LQAS lots + missed-children reasons (72 campaigns since Sep 2017) and administrative campaign coverage (85 campaigns) from the spotting workbook DATA sheet. 88 campaign x-slots; same-month campaigns get distinguishing labels (`CR Jul 2019 · BANNU`/`· NORTH`) and the case-variant NIDApr19 pair is merged. Payload shape: `tr` trend rows carry the ICM recall columns `rc`/`rv` (recall-checked / verified, ICM only); `cv` carries the coverage register chain per campaign - target, vaccinated, zero-dose subset, recorded missed, still missed, recorded NA, still NA (8 columns, 85 campaigns); `ad` joins the ADV advance-report zero-dose chain where campaign/month/year match (35 slots, 2022+, `cov` null when every covered cell is blank) - it reads `_refresh/out/adv.json`, so run `--only adv` before `--only pcm` or the chain reflects the previous ADV extract. Per-UC rows take their UC code from the dashboard's own `ZD` payload (`zd_codes`); it is parsed as JSON because `refresh.py` rewrites `ZD` compactly, and a `"d": "..."`-style pattern silently matches nothing. The Sept-26 PCM file has a two-row header (merged group row + real names) - the extractor prefers row 1. Surveyor name/designation columns are **never** extracted (public site). Same-day NA coverage is not collected in any of these sources - the dashboard shows NA recovery by round end instead. Staleness tracks the newest matching file only - drop a new PCHS or PCM file into `D:\AMAZON DATA` and run `--only pcm --force`. **SNID Nov-2026 (read 16-Nov-2026):** `PCM - SNID Nov 2026.xlsx`, sheet `PCM`, 82 UCs over 8 districts - 4 921 children checked, 4 728 finger-marked (96.1 %), 193 not marked (45 no visit, 68 team missed, 50 away, 30 refused). The Nov-26 workbook has no `# of PCM MS` and no spot-check columns, so those print a dash rather than 0. The pack and the payload are written together by `python _refresh/patch_ms_pcm_pack.py --write`: it swaps `const PCM` from the same extractor output that fills `PKX.pcm`, so the Monitoring tab and the Campaign-section table cannot drift apart, and it proves the Nov-26 rows district for district against `_refresh/out/pcm.json` before writing. Run `--only pcm` first so that file exists. **NID Dec-2026 (read 26-Dec-2026):** `PCM_Cluster_Analytics (1).xls` (exported 10:38, an HTML table) is a **district-grain** PCM export - 4 district rows (Waziristan North, Dikhani, Tank, Waziristan South Upper) plus the workbook's own Total - so it went in through the one-shot `python _refresh/extract_pcm_dec26.py` → `python _refresh/_apply_1226_data.py` route, not `refresh.py run --only pcm`: that run rebuilds the whole payload from its own file patterns and would drop the Nov-26 UC rows this export cannot supply. 1 977 children checked, 1 852 finger-marked (93.68 %), 125 not marked (54 no visit, 42 team missed, 23 away, 6 refused - the four reasons re-add to the missed count, which itself re-adds to checked less marked, and the extractor asserts both). The new `PCM.ds` entry carries `grain:'district'` and a read label of `2026-12-26 · 4 of 37 districts`, so the Monitoring tab names its own grain and scope instead of implying a province-wide read; the picker shows 1 of 4 UC-grain datasets, and no `cv` coverage chain or `ad` ADV join is fabricated for the round, because the export holds neither. `PCM.tr` gains the trend row (campaign slot 91, `after-campaign`, 1 977 / 1 852 / 125) and `PCM.lq` the round's LQAS roll-up derived from `out/lqr.json`, never typed. **Not in `PKX.pcm`** - see the `ms` row. |
+| `pcm` | `PCM` | `PCHS Data*.xlsx` + `POST CAMPAIGN MONITORING*.xlsx` in `D:\AMAZON DATA`, plus the ICM/LQAS/coverage columns of the `chd` spotting workbook (reuses its cache) | see below | One payload, rendered on the "Monitoring analysis" tab under Campaigns. Sources: ICM mark-checks during the round (2017-2026 trend), PCHS household checks Jan-Aug 2026, PCM Sept-2026 onward, LQAS lots + missed-children reasons (72 campaigns since Sep 2017) and administrative campaign coverage (85 campaigns) from the spotting workbook DATA sheet. 88 campaign x-slots; same-month campaigns get distinguishing labels (`CR Jul 2019 · BANNU`/`· NORTH`) and the case-variant NIDApr19 pair is merged. Payload shape: `tr` trend rows carry the ICM recall columns `rc`/`rv` (recall-checked / verified, ICM only); `cv` carries the coverage register chain per campaign - target, vaccinated, zero-dose subset, recorded missed, still missed, recorded NA, still NA (8 columns, 85 campaigns); `ad` joins the ADV advance-report zero-dose chain where campaign/month/year match (35 slots, 2022+, `cov` null when every covered cell is blank) - it reads `_refresh/out/adv.json`, so run `--only adv` before `--only pcm` or the chain reflects the previous ADV extract. Per-UC rows take their UC code from the dashboard's own `ZD` payload (`zd_codes`); it is parsed as JSON because `refresh.py` rewrites `ZD` compactly, and a `"d": "..."`-style pattern silently matches nothing. The Sept-26 PCM file has a two-row header (merged group row + real names) - the extractor prefers row 1. Surveyor name/designation columns are **never** extracted (public site). Same-day NA coverage is not collected in any of these sources - the dashboard shows NA recovery by round end instead. Staleness tracks the newest matching file only - drop a new PCHS or PCM file into `D:\AMAZON DATA` and run `--only pcm --force`. **SNID Nov-2026 (read 16-Nov-2026):** `PCM - SNID Nov 2026.xlsx`, sheet `PCM`, 82 UCs over 8 districts - 4 921 children checked, 4 728 finger-marked (96.1 %), 193 not marked (45 no visit, 68 team missed, 50 away, 30 refused). The Nov-26 workbook has no `# of PCM MS` and no spot-check columns, so those print a dash rather than 0. The pack and the payload are written together by `python _refresh/patch_ms_pcm_pack.py --write`: it swaps `const PCM` from the same extractor output that fills `PKX.pcm`, so the Monitoring tab and the Campaign-section table cannot drift apart, and it proves the Nov-26 rows district for district against `_refresh/out/pcm.json` before writing. Run `--only pcm` first so that file exists. **NID Dec-2026 (read 26-Dec-2026):** `PCM_Cluster_Analytics (1).xls` (exported 10:38, an HTML table) is a **district-grain** PCM export - 4 district rows (Waziristan North, Dikhani, Tank, Waziristan South Upper) plus the workbook's own Total - so it went in through the one-shot `python _refresh/extract_pcm_dec26.py` → `python _refresh/_apply_1226_data.py` route, not `refresh.py run --only pcm`: that run rebuilds the whole payload from its own file patterns and would drop the Nov-26 UC rows this export cannot supply. 1 977 children checked, 1 852 finger-marked (93.68 %), 125 not marked (54 no visit, 42 team missed, 23 away, 6 refused - the four reasons re-add to the missed count, which itself re-adds to checked less marked, and the extractor asserts both). The new `PCM.ds` entry carries `grain:'district'` and a read label of `2026-12-26 · 4 of 37 districts`, so the Monitoring tab names its own grain and scope instead of implying a province-wide read; the picker shows 1 of 4 UC-grain datasets, and no `cv` coverage chain or `ad` ADV join is fabricated for the round, because the export holds neither. `PCM.tr` gains the trend row (campaign slot 91, `after-campaign`, 1 977 / 1 852 / 125) and `PCM.lq` the round's LQAS roll-up derived from `out/lqr.json`, never typed. **Not in `PKX.pcm`** - see the `ms` row. **NID Dec-2026 re-filed at UC grain (read 30-Dec-2026):** `Downloads/PCM.xlsx` (sheet `PCM`, exported 10:32, md5 `9784b4858735d2819d41016f44324bd4`) carries the same post-campaign read as 38 per-UC rows in those same 4 districts - DIKHAN 16, WAZIR-N 14, TANK 3, WAZIR-S Upper 5 - with no Total row, installed by `python _refresh/patch_pcm_uc1230.py --write`. It is a **grain upgrade, not a numeric refresh**: the script refuses to write unless the 38 rows re-add to the four district rows on all seven measures and to `PCM.tr`'s Dec-26 after-campaign row, so 1 977 / 1 852 / 125 and the 93.68 % stand exactly where the 26-Dec read left them. The `ds` entry drops `grain:'district'` and reads `2026-12-30 · 38 UCs in 4 districts`, which is what unlocks the Tehsil and UC filters on the Monitoring tab (`monCollect()` no longer sets `blocked`), the picker's `UCs` suffix, the deck's `UC grain` label, the UC branch of the CSV header, and - newly - the WPV1 case profile, whose join keys on `a[4]` and saw `''` in every district row. `PCM.r` goes 6,707 → 6,741 rows, `PCM.ds` stays 15 entries, and `tc` / `tr` / `lq` / `cv` / `ad` are untouched. **Still not in `PKX.pcm`**, and for a new reason: the export files only the seven after-campaign count columns, so the pack's cluster / household / spot-check measures are absent and their 15 joined cells are stored `null` (dash, never 0). See *The 30-Dec PCM round* below. |
 | `ms` | `PKX.ms` | `MS.xlsx` (EOC market-survey export, UC wise) in `C:\Users\HD\Downloads` | `Sheet0` | Market survey on Campaigns → Campaign overview / Post-campaign (the "Market survey" card) and on slide 13 of the Last-3-campaigns deck. One row per UC carrying that UC’s survey count; district rows are the sum of those UC rows and their percentages are recomputed from the counts (`ud: 1` on the pack entry, so the table caption says so). **Not an auto source** - the pack is written by `python _refresh/patch_ms_pcm_pack.py --write`, which also refreshes `PKX.pcm` from the PCM workbook in the same run; there is no `extract_ms.py` and `refresh.py` cannot drive it. **SNID Nov-2026 (read 16-Nov-2026):** 85 UC rows, 25 districts, 103 surveys, 6 739 children checked, 6 205 verified (92.1 %), 534 missed - the export’s four named reasons (284 no team visit, 131 team visited but missed the child, 98 away, 21 refused) plus its "Other" bucket (21) re-add to the 534, so the missed total includes children the export files under "Other". It has no child-asleep column and its two trailing reason columns (mark washed away, mark not applied - both 0) sit outside the compiled 11-column series, so `MS Child Asleep` and `VBNFM` print a dash; the note on the table names every dash. The build asserts 85 / 25 / 103 / 6 739 / 6 205 / 534 against the workbook before writing. **NID Dec-2026 (read 21-Dec-2026):** the round's portal market-survey export (`MS Result NID Dec 2026.xlsx`, UC wise) was added by `python _refresh/patch_ms_dec26.py --write` as the first `PKX.ms` entry (the pack picker default); the SNID Nov-2026 entry is kept underneath. 1 402 UC rows across 37 districts (91 UCs reporting, 32 districts), 106 surveys, 6 805 children checked, 6 430 verified (94.5 %), 375 missed - 57 no team visit, 93 team visited but missed the child, 169 away, 34 refused, plus the export's "Other" bucket (22) which re-adds to the 375. The export's four other-reason columns (finger mark washed away, vaccinated but no finger mark applied, family refused finger marking, any other - all 0) sit outside the compiled 11-column series, so `MS Child Asleep` and `VBNFM` print a dash and the note on the table names every dash. The build asserts 1 402 / 37 / 106 / 6 805 / 6 430 / 375 against the workbook and that the same 1 402 UC codes equal `NDZD` (NID Dec 2026); rows whose UC name repeats inside a district are placed by the export's Tehsil. At that read no NID Dec-2026 PCM workbook existed. One arrived on 26-Dec-2026 and went into `const PCM` only (district grain, 4 of 37 districts - see the `pcm` row above and *The 26-Dec round* below); `PKX.pcm` still carries only SNID Nov-2026, because the pack card is UC-grain and the Dec-26 export has no UC rows to put there. |
 | `epm` | `EMETA` | `Consolidated_Facility_Wise_Vaccination*.xls*` single-month exports under `D:\AMAZON DATA` (+ `C:\Users\HD\Downloads`) | (HTML table) | EPI month index. 46 complete months, Jan 2023 – Oct 2026, plus **Nov 2026 flagged in progress** (entry `{mo:'2026-11', pt:true, prog:true, rep:2, nd:37}`, appended 01-Dec-2026 by the one-off `epi_nov_part` route in MANUAL) - the picker offers it and the part-report machinery greys it, but `from`/`to`/`per`/`last_full` stay at the complete span (2026-10). Every month comes from its own single-month export (2024 district-level - `Distcode`, no `Uncode`; 2023, 2025 and 2026 UC-wise; period header `<h5>YYYY-MM - YYYY-MM</h5>` must name one month); a month with no on-disk export keeps whatever the embedded `EMETA` already carries, and the newest file wins for a month exported twice. A part-report flag left by an earlier build is cleared once the month's own export lands - Sep 2026 lost `pt`/`partial`/`partial_pct` on 28-Oct-2026 when its complete UC-wise export arrived (103,339 BCG against the 58,135 part-report), the Oct 2026 export arrived on 05-Nov-2026 and `last_full` therefore now reaches Oct 2026. Parse results cache per file in `_refresh/cache/epi25mon.pkl` (bad old-shape Downloads copies are cached as errors and WARN-skipped - delete the pkl to reparse). `EMETA.ag` (the dose panel the whole EPI section reads) is regenerated from the shared spec `_refresh/epi_ag.py`, so adding a dose means editing one table; cached months carry that panel as an `agv` signature and entries parsed under an older panel are ignored rather than trusted. |
 | `epim` | `EPIM` | same single-month exports as `epm` | (HTML table) | District x month routine-coverage rows. Every month with an export on disk is rebuilt from it (2024 district-level, 2023/2025/2026 UC-wise; the shared cache filters on `Uncode` or `Distcode`), so 37 districts x 46 complete months **plus the 2 Nov-2026 rows whose districts had already filed** (1 704 rows in all; the 35 districts that had not filed are left absent, not zero-filled), and every one of them carries the full 19-dose `epi_ag` panel. **Do not run `--only epm` / `--only epim` before the compiled November export lands:** the 01-Dec-2026 target-only file (70 BCG doses from 2 districts) would rebuild November as 37 rows with 35 zeros. `extract_emeta` keeps an existing month entry and clears only `pt`, so when the compiled month arrives the `prog`/`rep`/`nd` keys must be removed by hand or the month stays labelled "in progress". Before 28-Oct-2026 the 2026 months were kept verbatim from an older build - eleven core doses only and a partial September - which made them disagree with their own monthly exports; that freeze is gone, and a month with no on-disk export is the only case that still keeps its embedded rows. **Which copy wins (23-Nov-2026):** a month exported twice (the October 2026 UC-wise pull, then the complete facility-wise one) is settled on volume, not on shape - the copy with the larger BCG total wins and a UC-wise copy only overrides a district-level one when the two agree within 1%; the earlier "UC-wise always wins" rule was keeping a mid-month part-report (BCG 48,269) over the complete October file (BCG 100,728). Unknown district names abort the extract. **Oct 2026 re-download (01-Dec-2026):** the owner re-exported a complete UC-wise October file carrying late-filing revisions (Mansehra +407 BCG / +470 Penta-1, Dir Lower +22 / +28); `patch_epi_oct_uc.py` re-adopted the 37 October rows on volume (BCG 101,157 > 100,728) and asserted every district's UC sums match, so `EPIM` and `EPIUC` October stay in lock-step. |
@@ -138,7 +138,7 @@ python _refresh/refresh.py inject --const ZD --from C:\path\to\zd.json --publish
 | `mpqah` | `MPQAH` | EOC dashboard > Campaign > Pre Campaign: **MPQA (NEW)** `https://www.eoc.gov.pk/analysis/mpqa/` for Sept-2026 onward and **MPQA (OLD)** `https://www.eoc.gov.pk/analysis/microplanqualityassessment/` for May-2026 and earlier (Repeat MPQA NEW/OLD and MPQA Validation are different tables and are not read) | One harvest per batch, from the signed-in portal: POST `form.searchform` with `compaignid[]` per round, `province[]` KP, blank `district[]` for all, `dataview=3` for the UC table and `2` for the district summary, and save each round's two tables to `_refresh/cache/mpqa_hist_<date>.json` as `{asof,harvested,src:{new,old},rounds:{<round>:{d,u,a}}}` (`a` is that round's own as-of - a round re-cut from a later export carries the export's date, the rest keep the harvest date) (the 29-Oct-2026 harvest carries 28 rounds, **SNID JAN 2022** to **SNID Nov 2026**, from two passes over the portal - the 11 rounds the plate already showed, then every OLD-page round back to Jan-2022 that still has a table; seven plate rounds in that span are left unharvested and drop the MPQA columns - NID FEB 2024, SNID APR 2024, OBR JUL 2024, SNID NOV (OBR) 2023, SNID JUN 2023 (OBR)-1 and SNID AUG (OBR) 23 return an empty table, and NID AUG 2022 carries data but the portal files that month as SNID Aug 2022 Phase I (the name the ADV payload uses for the Aug-22 round), so it cannot be asserted to be the plate's NID row). The `mpqa_hist_2026-10-30.json` cache leaves those 27 rounds untouched and re-cuts only **NOV-26-1** from the 30-Oct Micro Plan Scoring district/UC pair (27 districts, 402 assigned UCs, 399 reported), so the plate's Nov-26 round and the pre-campaign `MPQA` card are the same cut; then `python _refresh/extract_mpqa_hist.py` (reads the newest cache file) and `refresh.py inject --const MPQAH --from _refresh/out/mpqah.json`. The extractor asserts, per round and district, that planned = UC rows, assessed = Yes + Partial, the three buckets = the portal's own district summary (a reported row with no over-all % bands into serious), UC codes unique and the district sets equal, that the round label exists in `INDIC` (Nov-26 is the one exemption, cross-checked row for row against the embedded `MPQA` instead); it aborts rather than publish a half-reconciled round. Only the nine identity/score columns both formats carry are published - the item columns differ (17 in the NEW UC export, 21 in the OLD one) and the export's header lists 20 checklist questions over its score columns, so no item label can be tied to a column with certainty. Counts only: the district summary's printed percentages are recomputed from them and asserted back against the portal's (0.006 tolerance). `MPQA` stays the single Nov-26 round the Pre-campaign card, the home trigger popover and `extract_trig.py` read; `MPQAH` is what the Campaign indicators plate joins, one round per campaign row. Cache rebuild, not a Downloads pickup - `refresh.py run` cannot find it, so a harvest ends with the extractor and `inject` by hand. |
 | `dqa` | `DQA` | EOC dashboard > Campaign > Post Campaign: DQA (`https://www.eoc.gov.pk/analysis/dqareport/`) | Reported-form data quality: how far the team tally sheet, Form 2A, the district Form 2B, the DEOC's copy and the IDIMS entry agree. Two grains of intake, deliberately kept apart in `DQA.read`: **DEC-26-1** from the pair of portal score exports (`icm_zero_zero_2026-12-26_10-39-14.xls` = UC grain, `icm_zero_zero_2026-12-26_10-39-21.xls` = district grain, both HTML tables), and **NOV-26-1 / SEP-26-1** harvested from the same-day `/analysis/dqareport/` page read into `_refresh/dqa_harvest_1226.json` - the two older rounds had no export on disk, and the page still lists them, so they were read, not re-exported. Route: `python _refresh/extract_dqa.py` (writes `_refresh/out/dqa.json`, reconciling the UC rows into the district rows before anything is written), then `python _refresh/_patch_1226_dqa.py`, which installs the const, the markup, the renderer and the deck source row and proves every new element id occurs exactly once and that the payload round-trips. It is a single const, so `refresh.py run` cannot drive it and `inject` is the only generic step available; the dataset is registered as `manual.dqa`. **Shape:** `u` rows `[round, district, tehsil, UC, UC code, block1..block4, overall]` (56 rows over 3 rounds), `d` rows `[round, district, UCs, n0..n3, p0..p3]` (25), `rounds` carries each round's own per-item count, UC and district totals and intake kind. Band cuts are the portal's own (`dqaBand`: 100 / 95-<100 / 90-<95 / <90 → Excellent / Satisfactory / Need improvement / Poor-flagged) and the district band counts are proved to reconcile with the UC rows at full scope - DEC-26-1 24 UCs in 12 districts banding 2 / 9 / 4 / 9, NOV-26-1 20 in 9 at 0 / 8 / 7 / 5, SEP-26-1 12 in 4 at 1 / 6 / 5 / 0 - so the district table is a roll-up, never a re-score. **What stays out:** the 14 per-item accuracy percentages behind each of the four blocks (56 cells per UC) are excluded on purpose, because the portal publishes no item-level audit trail a reader could cross-check; and the overall score is the portal's weighted figure - **not** the mean of the four blocks - so it is printed exactly as reported. A dash means no score was returned for that block, never a zero (SEP-26-1 carries the overall only). `noqa` names the portal rounds that returned no DQA for KP (DEC-26-2, SP-26-59/62/64) and `outofscope` the two outside KP on that page (SP-26-60/61), so an absent round is visible rather than implied. No child-level field is read: the exports are aggregate score tables, and nothing below UC grain is kept. The card sits on Monitoring analysis sub-view **b** and is called from the end of `renderPCM`, so the shared Division / District / Tehsil / UC scope bar drives it; `DQA.asof` is the read date, not a portal update date. |
 | `watch` | *(no const - derived at run time)* | none, by design | The polio watch list has **no payload and no intake**. `watchCalc()` scores every UC of `ZD` from `WPVH`, `ESD`, `riskAll()`, `misUC()`, `ptpRiskSignals()` and `window.SBC` in the browser, so it refreshes whenever those datasets do and can never drift out of date on its own. It is deliberately **not** in `sources.json`: there is no file to drop, and `status` reporting a stale source for it would be false. A UC scoring 0 therefore means "none of the six checks flagged it", never "no data was read for it" - the `nq/6` column is what separates the two. Method, weights and the 23-Dec-2026 rework are in *Polio watch list re-scored on four evidence domains* below. |
-| `lqas` | `LQR`, `LQM` | EOC dashboard > post-campaign LQAS, UC-wise and district summary exports | Download **both** grains of a round into `C:\Users\HD\Downloads`: the UC sheet (`lqas_<date>_<time>.xls`, a header that carries a `UC` column) and its district sibling from the same session (header district-only). Run `python _refresh/extract_lqas.py`, then `refresh.py inject --const LQR --from _refresh/out/lqr.json` and `--const LQM --from _refresh/out/lqm.json` - lots and campaigns are two payloads, so `run` cannot drive them. The `.xls` files are HTML tables: the extractor parses `<tr>/<td>` with `html.unescape`, not `xlrd`/`read_html`. The UC sheet's header is two rows (8 row-spanned identity columns, then the label row at offset 8) and the district summary's is three, so both parsers index from the label row. Before anything is written the two grains must reconcile **lot for lot** - per district lots / pass / intermediate / fail, all seven missed-child reasons and the grand total - every UC row's reasons must re-add to its own Grand Total, the exported Grand Total row must re-add, each row must hold exactly one lot, and the export must carry exactly one round; the build aborts otherwise. The district name set must match on both sides exactly, so a renamed district fails loudly instead of silently dropping lots. A campaign is identified by the round named inside the export, never by the filename. New lots enter at `ci=0`, older rounds shift one campaign down, and rows of a re-exported round replace their own round, so a revised export supersedes rather than appends. **Current source (26-Dec-2026):** `lqas_2026-12-26_10-38-18.xls` (UC, 104 lots) + `lqas_2026-12-26_10-38-25.xls` (district, 20 districts) from the same session, reconciled lot for lot - 89 pass / 13 intermediate / 2 fail, 160 missed children (21 team did not visit, 75 team visited but missed the child, 55 child away, 9 refused) - taken as **NID DEC 26** and placed ahead of the seven earlier rounds (`LQM.camps` = NID DEC 26, SNID Nov 2026, SNID Sept 2026, SNID May 2026, NID Apr 26, NID Feb 26, NID DEC 2025, NID OCT 25; 104 / 80 / 120 / 128 / 122 / 124 / 129 / 217 lots = **1 024 rows**). Because the round enters at `ci=0`, every older round shifts one campaign down, so `python _refresh/_apply_1226_data.py` proves the shift is lossless before writing: the 920 rows read at `ci-1` in the old file must equal the 1 024-row file's `ci>0` rows cell for cell across all fourteen identity/reason keys, and the Nov-26 lots must still re-add to the `PCM.lq` row published for them (80 lots, 67/9/4, 157 missed, 14 not-visited, 90 team-missed, 44 away, 9 refused) after the re-index. **Previous read (12-Nov-2026):** `lqas_2026-11-12_03-03-54.xls` (UC, 80 lots) + `lqas_2026-11-12_03-04-02.xls` (district, 16 districts) - 67 pass / 9 intermediate / 4 fail, 157 missed children (44 child away, 9 refused, 14 not visited, 90 team-missed) - the round the plate's Nov-26 rows still carry. `PKX.lqas` (the E-LQAS card on Campaign overview and Post-campaign analysis) and `CINN` (the Campaign indicators plate) are fed from here by `python _refresh/patch_lqas_views.py [--write]`: both carry a 14-column reason taxonomy (`Pass`/`Intermediate`/`Fail`/`Pass %`/`NT`/`TVBMC`/`NA`/`Asleep`/`Migrated`/`Born`/`REF`/`VBNFM`/`FMwoSV`/`Inacessible`), so the patch maps the portal's seven reasons onto it - NT = team did not visit, TVBMC = team missed the child, NA = away, Migrated/Born/REF pass through, and Asleep/VBNFM/FMwoSV/Inacessible are not in the export and print a dash. The plate's **LQAS Total Missed** column (index 15, immediately before `LQAS_NT`) is the round's missed-child total, not the sum of the two columns beside it: NID Dec 2026, SNID Sept 2026 and SNID Nov 2026 carry the export's own Grand Total (`tt`, 160, 210 and 157, each proved equal to its seven reasons), while an earlier round sums every reason its data pack records (NT through Inaccessible; the last three only where the round reports them) and keeps a dash when it reports none. The portal's "others" (`ot`) has no column in either reason table but is 0 in all 1 024 lot rows of the current export, so no figure is lost by leaving it out. `python _refresh/patch_cin_lqtm.py` builds the column at both grains, resolving a lot to its CIN row by code first and district+UC name second (LORA / PAWA), and asserts the 210 / 157 totals. The mapping is **proved, not assumed**: the same builder is re-run over the SNID Sept 2026 lots and must reproduce the 20 district and 120 UC rows already published in `PKX.lqas` exactly, else nothing is written. The Nov-26 join is 80 lots / 16 districts (67/9/4) at both grains - 16 district rows on the plate, 80 UC rows carrying at least one LQAS figure, and the district and UC grains both re-add to 67 pass; two ABOTABAD UCs (LORA, PAWA) carry portal codes the register does not hold and are matched on district and name. A district the sample did not reach keeps dashes, and the 27-district campaign scope is never implied by the 16-district sample. The district brief's LQAS actions stay pinned to September by name - its pre-campaign wording ("re-draw the September lots") is about that round, and an 80-lot sample over 16 districts is not a stand-in for it. **NID Dec 2026 (read 26-Dec-2026) reaches the plate live, not through the pack.** `PKX.lqas` still holds only SNID Nov-2026 (16 district rows) and SNID Sept-2026 (20), because the E-LQAS card is UC-grain and is fed from the Indicators CSV, for which no Dec-26 export exists; `patch_lqas_views.py` and `patch_cin_lqtm.py` were not re-run and their assertions still describe the rounds they wrote. The plate's Dec-26 LQAS columns are instead rolled up from `LQR` at the round's own `ci` inside `cmInit()` (`decLq`, keyed on `INDIC.dn`), so no second copy of the lot figures can drift: the 14 slots follow the pack's own layout (Pass / Intermediate / Fail / Pass % / NT / TVBMC / NA / Asleep / Migrated / Born / REF / VBNFM / FMwoSV / Inacessible) with the four reasons the lot export does not carry held at -1, so they print a dash rather than 0, and a district outside the 20-district sample keeps dashes across the whole LQAS band. `CINEX[ci]` is filled through the same `cinMerge` used by the older rounds, and the caption names the round, its read date and the lot/district counts instead of claiming province scope. Verified at the Total row: 89/13/2 = 104 lots, 85.6 % pass, NT 21, TVBMC 75, NA 55, REF 9, LQAS Total Missed 160. The Monitoring tab's LQAS card and the Last-3-campaigns deck need no per-round edit - both read `LQM.camps` / `PCM.lq`, so the new round appears at its head with its own read date. |
+| `lqas` | `LQR`, `LQM` | EOC dashboard > post-campaign LQAS, UC-wise and district summary exports | Download **both** grains of a round into `C:\Users\HD\Downloads`: the UC sheet (`lqas_<date>_<time>.xls`, a header that carries a `UC` column) and its district sibling from the same session (header district-only). Run `python _refresh/extract_lqas.py`, then `refresh.py inject --const LQR --from _refresh/out/lqr.json` and `--const LQM --from _refresh/out/lqm.json` - lots and campaigns are two payloads, so `run` cannot drive them. The `.xls` files are HTML tables: the extractor parses `<tr>/<td>` with `html.unescape`, not `xlrd`/`read_html`. The UC sheet's header is two rows (8 row-spanned identity columns, then the label row at offset 8) and the district summary's is three, so both parsers index from the label row. Before anything is written the two grains must reconcile **lot for lot** - per district lots / pass / intermediate / fail, all seven missed-child reasons and the grand total - every UC row's reasons must re-add to its own Grand Total, the exported Grand Total row must re-add, each row must hold exactly one lot, and the export must carry exactly one round; the build aborts otherwise. The district name set must match on both sides exactly, so a renamed district fails loudly instead of silently dropping lots. A campaign is identified by the round named inside the export, never by the filename. New lots enter at `ci=0`, older rounds shift one campaign down, and rows of a re-exported round replace their own round, so a revised export supersedes rather than appends. **Current source (26-Dec-2026):** `lqas_2026-12-26_10-38-18.xls` (UC, 104 lots) + `lqas_2026-12-26_10-38-25.xls` (district, 20 districts) from the same session, reconciled lot for lot - 89 pass / 13 intermediate / 2 fail, 160 missed children (21 team did not visit, 75 team visited but missed the child, 55 child away, 9 refused) - taken as **NID DEC 26** and placed ahead of the seven earlier rounds (`LQM.camps` = NID DEC 26, SNID Nov 2026, SNID Sept 2026, SNID May 2026, NID Apr 26, NID Feb 26, NID DEC 2025, NID OCT 25; 104 / 80 / 120 / 128 / 122 / 124 / 129 / 217 lots = **1 024 rows**). Because the round enters at `ci=0`, every older round shifts one campaign down, so `python _refresh/_apply_1226_data.py` proves the shift is lossless before writing: the 920 rows read at `ci-1` in the old file must equal the 1 024-row file's `ci>0` rows cell for cell across all fourteen identity/reason keys, and the Nov-26 lots must still re-add to the `PCM.lq` row published for them (80 lots, 67/9/4, 157 missed, 14 not-visited, 90 team-missed, 44 away, 9 refused) after the re-index. **Previous read (12-Nov-2026):** `lqas_2026-11-12_03-03-54.xls` (UC, 80 lots) + `lqas_2026-11-12_03-04-02.xls` (district, 16 districts) - 67 pass / 9 intermediate / 4 fail, 157 missed children (44 child away, 9 refused, 14 not visited, 90 team-missed) - the round the plate's Nov-26 rows still carry. `PKX.lqas` (the E-LQAS card on Campaign overview and Post-campaign analysis) and `CINN` (the Campaign indicators plate) are fed from here by `python _refresh/patch_lqas_views.py [--write]`: both carry a 14-column reason taxonomy (`Pass`/`Intermediate`/`Fail`/`Pass %`/`NT`/`TVBMC`/`NA`/`Asleep`/`Migrated`/`Born`/`REF`/`VBNFM`/`FMwoSV`/`Inacessible`), so the patch maps the portal's seven reasons onto it - NT = team did not visit, TVBMC = team missed the child, NA = away, Migrated/Born/REF pass through, and Asleep/VBNFM/FMwoSV/Inacessible are not in the export and print a dash. The plate's **LQAS Total Missed** column (index 15, immediately before `LQAS_NT`) is the round's missed-child total, not the sum of the two columns beside it: NID Dec 2026, SNID Sept 2026 and SNID Nov 2026 carry the export's own Grand Total (`tt`, 160, 210 and 157, each proved equal to its seven reasons), while an earlier round sums every reason its data pack records (NT through Inaccessible; the last three only where the round reports them) and keeps a dash when it reports none. The portal's "others" (`ot`) has no column in either reason table but is 0 in all 1 024 lot rows of the current export, so no figure is lost by leaving it out. `python _refresh/patch_cin_lqtm.py` builds the column at both grains, resolving a lot to its CIN row by code first and district+UC name second (LORA / PAWA), and asserts the 210 / 157 totals. The mapping is **proved, not assumed**: the same builder is re-run over the SNID Sept 2026 lots and must reproduce the 20 district and 120 UC rows already published in `PKX.lqas` exactly, else nothing is written. The Nov-26 join is 80 lots / 16 districts (67/9/4) at both grains - 16 district rows on the plate, 80 UC rows carrying at least one LQAS figure, and the district and UC grains both re-add to 67 pass; two ABOTABAD UCs (LORA, PAWA) carry portal codes the register does not hold and are matched on district and name. A district the sample did not reach keeps dashes, and the 27-district campaign scope is never implied by the 16-district sample. The district brief's LQAS actions stay pinned to September by name - its pre-campaign wording ("re-draw the September lots") is about that round, and an 80-lot sample over 16 districts is not a stand-in for it. **NID Dec 2026 (read 26-Dec-2026) reaches the plate live, not through the pack.** `PKX.lqas` still holds only SNID Nov-2026 (16 district rows) and SNID Sept-2026 (20), because the E-LQAS card is UC-grain and is fed from the Indicators CSV, for which no Dec-26 export exists; `patch_lqas_views.py` and `patch_cin_lqtm.py` were not re-run and their assertions still describe the rounds they wrote. The plate's Dec-26 LQAS columns are instead rolled up from `LQR` at the round's own `ci` inside `cmInit()` (`decLq`, keyed on `INDIC.dn`), so no second copy of the lot figures can drift: the 14 slots follow the pack's own layout (Pass / Intermediate / Fail / Pass % / NT / TVBMC / NA / Asleep / Migrated / Born / REF / VBNFM / FMwoSV / Inacessible) with the four reasons the lot export does not carry held at -1, so they print a dash rather than 0, and a district outside the 20-district sample keeps dashes across the whole LQAS band. `CINEX[ci]` is filled through the same `cinMerge` used by the older rounds, and the caption names the round, its read date and the lot/district counts instead of claiming province scope. Verified at the Total row: 89/13/2 = 104 lots, 85.6 % pass, NT 21, TVBMC 75, NA 55, REF 9, LQAS Total Missed 160. The Monitoring tab's LQAS card and the Last-3-campaigns deck need no per-round edit - both read `LQM.camps` / `PCM.lq`, so the new round appears at its head with its own read date. **30-Dec-2026 re-download moved nothing:** `lqas_2026-12-30_10-26-22.xls` (167 290 B) is byte-identical to the installed `lqas_2026-12-26_10-38-18.xls` (both md5 `f2eef8cd097edad93684e6fd618bc296`) and no district summary newer than `lqas_2026-12-26_10-38-25.xls` is on disk, so `LQR` / `LQM` were left alone and the published LQAS figures stand. |
 
 `status` lists the newest file it can see for each manual dataset too, so a waiting export
 is obvious even when the refresh itself has to be done by hand.
@@ -2778,7 +2778,7 @@ Registered as `manual.dqa` in `sources.json` and as a `dqa` row in the MANUAL ta
 
 ### Still open after this round
 
-- UC-grain NID Dec-2026 coverage is not compiled, so the round cannot enter `NOVUC`-style UC views; the DQA card shows only the sampled UCs; and the PCM read covers 4 of 37 districts. A December UC-grain export would let `PKX.pcm`, `PKX.lqas` and the plate carry the round the way November does.
+- UC-grain NID Dec-2026 coverage is not compiled, so the round cannot enter `NOVUC`-style UC views; the DQA card shows only the sampled UCs. The PCM read is UC-grain since 30-Dec-2026 (38 UCs) but still covers 4 of 37 districts, and it files only the seven after-campaign count columns, so `PKX.pcm`, `PKX.lqas` and the plate still carry November rather than December - a December export with the cluster/household/spot-check columns would close that.
 - DQA per-item block detail (14 percentages × 4 blocks per UC) remains excluded by choice, not by lack of data - it is on the portal page, but with no item-level audit trail it is not publishable as a figure a reader could check.
 - `NDZD` waits on a signed-in tracker tab; `ZDLIVE` on a live funnel read.
 
@@ -3523,3 +3523,414 @@ Staging stays explicit: `index.html`, `preview.html`, `public/index.html`,
 dump, no `*.bak_*` copy, no log (`_refresh/neap_auto.log`, `hyperd.log`) and no file from
 `C:\Users\HD\Downloads` enters the commit.
 
+## The 30-Dec detailed-analysis round: a Word report for every scope, and four export defects (2026-12-30)
+
+The owner asked for four things on the Decision support / Detailed analysis tab and the EPI section: a Word report
+like the hand-built Hangu one of 29-Dec-2026 but for every other district and division; the Gaps sheet in the
+workbook formatted rather than ugly; the ES table to link into the Surveillance section's year-wise detail; and the
+antigen-wise coverage download to stop losing its colours. Four patch modules went into the master only —
+`patch_da4_1230.py`, `patch_da5_1230.py`, `patch_da6_1230.py`, `patch_da7_1230.py`, plus `patch_da8_1230.py` on the
+same thread — and no stamp moved, so this whole round is still master-only.
+
+**This section also covers the 29-Dec tab itself.** Commit `a7d4d5b` landed the Detailed analysis module with six
+lines added to this file, all of which belong to the `zrec`-by-campaign round above, so the tab had no passage here
+until now.
+
+### What the module is
+
+`<section id="p-pdax">` and a script block delimited by `<script id="pdax-app">` … `<!-- PDAXJS:END -->`. A scope is
+a province read, one division, one district, or a ticked custom set; `daFacts(keys)` assembles the figures and
+`daSheet(F)` renders the pane the owner sees. `daSheets(F)` returns the 21-sheet workbook, `daDeck(PptxGenJS,F)` the
+slide deck, and `daWordBytes(F,title)` the report. Campaign-shaped measures hold to the six rounds NID Feb-26 → NID
+Dec-26; monthly registers to Jun-Nov 2026 plus the Jan-Nov 2026 YTD; every figure states its own window, roll-up
+level and source vintage in its own caption.
+
+**There is no new payload const.** Nothing in this tab is a stored dataset — every number is derived at click time
+from the consts the other tabs already read. That is the whole reason the Word route was built the way it was:
+adding a second fact engine in Python (as the 29-Dec Hangu pack did) would put a second source of truth in the
+build, and the two would drift the first time a payload refreshed.
+
+### The Word report walks the markup, it does not re-derive the facts
+
+`daWordRoot(F)` sets `d.innerHTML = daSheet(F)` on a detached `div` and walks the resulting nodes — section headers,
+paragraphs, notes, tables — into WordprocessingML. The `.docx` therefore says exactly what the pane says, because it
+is built from the same HTML the pane was built from. Seven parts are written by hand and packed by `dxZip`:
+`[Content_Types].xml`, `_rels/.rels`, `docProps/core.xml`, `word/document.xml`, `word/_rels/document.xml.rels`,
+`word/styles.xml`, `word/footer1.xml`.
+
+The typographic language is the one the 29-Dec Hangu report was praised for: Calibri throughout, ink `1F3B57`,
+grey `5A6672`, red `B01E1E`, green `1E6B34`, amber `8A6300`, band `F2F5F8`, rule `C9D4DE`; 13 pt numbered H1 with a
+bottom rule and `outlineLvl 0` so the Word navigation pane lists the sections; 10.5 pt H2 at `outlineLvl 1`; white
+on ink header rows with `tblHeader` so they repeat across pages; 8 pt italic grey notes; A4 portrait with a
+10,092 dxa text column, percentage table widths and `tblLayout fixed`. The footer part carries the privacy line and
+a real `PAGE` field, so the page number updates in Word rather than being baked in.
+
+Two buttons: `#daWordBtn` (Word report) writes the current scope, `#daWordAll` (Word pack · all areas) writes the
+province, all 7 divisions and all 37 districts plus an `index.csv`, in folders, into one archive.
+
+### Three defects the browser pass found in the first working version
+
+`patch_da6_1230.py` produced a valid, openable report immediately. Driving it showed up:
+
+**A. The headings swallowed their own sub-lines.** `sect()` emits `<h3>TITLE<small>sub</small></h3>`, and the walker
+read `txt(h3)` whole, so every section heading read *"1. Campaign performance, the last six roundscounts pooled
+across…"*. The walker now takes only the h3's own text nodes; the `<small>` still gets its own italic line below.
+
+**B. The file name named districts on a province roll-up.** `daFileName` used `scopeSlug()`, which for the province
+prints three district names plus `plus34`. The level belongs in the name: province → `KP`, division → the division,
+district or custom set → the existing slug. Live proof, all three at Kohat division scope (5 districts) and province
+scope (37): `detailed_analysis_division_KOHAT_through_Nov2026_2026-12-30.docx` / `.xlsx` / `.pptx` and
+`detailed_analysis_province_KP_through_Nov2026_2026-12-30.xlsx`.
+
+**C. The archive was stored, not compressed, and the XML was redundant.** The province `document.xml` is 1,880,505
+chars across 7,104 runs, and every run repeated `rFonts` plus an `sz` pair. Fixed twice over: `dxRPr` now emits only
+what differs from the styles.xml `docDefaults` (Calibri 10 pt — no `rFonts` at all, no `sz`/`szCs` at 20 half-points,
+and nothing at all when a run is plain body text), and `dxZip` deflates with `CompressionStream('deflate-raw')`
+where the browser has it, falling back to stored method 0 when not.
+
+| download | stored build | deflated build |
+| --- | --- | --- |
+| province `.docx` | 2,326,986 B | **47,815 B** |
+| Hangu district `.docx` | 36,337 B | **15,164 B** |
+| Kohat division `.docx` | — | **21,457 B** |
+| all-areas pack (45 reports + `index.csv`) | ~20 MB projected | **732,117 B, 46 entries** |
+
+The province body alone packs 1,880,505 → 45,165 bytes. Both archive shapes are legal ZIPs: the deflate path and the
+store path (exercised by deleting `CompressionStream` before the build) each return `None` from
+`zipfile.testzip()` and parse in `python-docx`.
+
+`patch_da8_1230.py` then closed the naming thread: `daFileName` had exactly one caller, because the workbook and the
+deck each rebuilt the same string inline over `scopeSlug()`. Both now call `daFileName(F,ext)`, so the three files
+describing one view arrive under one name at every level.
+
+### The pack's own index is checked, not assumed
+
+`index.csv` carries 45 rows — 1 province, 7 division, 37 district — and the figures on it re-add: province UCs
+1,417 equals the sum of the district rows, the division district-counts sum to 37, tiers are varied rather than flat
+(D 20, A 17, C 6, B 2), and the rounds column reads 3-6 because not every district was in every campaign. Each total
+is labelled with the level it was summed at.
+
+### What the comparison with the owner's 29-Dec Hangu pack showed
+
+The 29-Dec report was built by `hangu_pack.py` from a Python fact base; the new one is built in the page from the
+rendered pane. Old: 929 paragraphs, 15 tables, 152 rows, 10 numbered sections plus a provenance block, no outline
+levels. New: 665 paragraphs, 17 tables, 93 rows, 8 numbered H1 + 11 H2, navigable in the Word pane, and 12
+scope-derived caveats where the old report had hand-written notes. Same analytical coverage, richer caveats, fewer
+rows per table — because the per-table row counts are the DA page's own top-N limit. The full grids stay where they
+belong: in the workbook.
+
+### The other three asks
+
+**Gaps sheet (ask 2).** The sheet printed one long sentence per row into a 46-char unwrapped column, which reads as
+clipped junk. It wraps now.
+
+**The workbook never wrote at all** — found while fixing the Gaps sheet. `daSheets()` ships its own *Read me* sheet
+and `xlWrite(fn,sh,true)` calls `xlMeta()` which adds a second one; ExcelJS rejected the duplicate worksheet name,
+the catch branch fired the CSV fallback, and the owner got 21 loose files including the unformatted Gaps sheet they
+had just complained about. The call is now `xlWrite(fn,sh,false)`.
+
+**ES link (ask 3).** `patch_da4_1230.py` added a year-wise sewage card to Surveillance quality — the only place the
+`ESD` register can be read district by district — and a `#daESJump` button on the ES table in the report. The jump
+initially switched tab and tagged the card but never landed on it: `setTab()` ends with its own animated scroll to
+the top of the pane, which cancels a smooth `scrollIntoView`, and a smooth scroll does not run at all in a background
+tab. `patch_da5_1230.py` lands instantly, measured against the live sticky nav, then re-lands once `setTab` settles.
+
+**Antigen bands (ask 4) — and what they are not.** `xlSheet` gained opt-in `band` / `delta` / `wrap` switches and the
+three coverage call sites turned them on, so every other download is byte-identical. The colours land as **static
+per-cell fills computed from the same thresholds the screen uses**, not as Excel `conditionalFormatting` rules: the
+file has 5 solid fills (`5B21B6` header, `EAFBF0` green, `FEF4E0` amber, `FDEDED` red, `F3EEFF` the >100% doses band)
+and zero `<conditionalFormatting>` blocks. Proof from `EPI_Antigen_Coverage_by_Year_HANGU.xlsx` (sheet
+`EPI Antigen Coverage by Year HA`, A1:K21): green on 50 cells reading 95.9 / 95.7 / 95.1, red on 7 cells reading 41.6
+/ 36.9 / 25.9 / 17.1, amber on 6 cells at 85.4 / 84.3, lavender on 13 cells at 115 / 114.3. Consequence a reader
+should know: edit a cell in Excel and it keeps the colour it was exported with — it does not re-band. Native rules
+would be a different change and were not asked for.
+
+### Nothing person-level, proven on the real download
+
+The footer on every report reads *"<scope> · detailed analysis · dashboard snapshot <stamp> · aggregates only, no
+child, household or monitor identifier"*. On the downloaded province and Hangu files: 588 runs of 8+ consecutive
+digits, every one an 8-digit union-council code, and no match anywhere for cnic, phone, guardian, gps or passport.
+Council grain is the finest grain any of these exports can reach.
+
+### Gates on this build
+
+`_refresh/gate_js.py`: 14 inline blocks, 0 failed, 27,818,203 chars. Master 29,979,823 B, md5
+`3277a7f3efdf5cc66be73bcd26940a1c`, pure CRLF (34,867 newline pairs, 0 bare LF), stamp still **Updated 29-Dec-2026
+23:31** — no stamp move in this round. `function dxZip(` appears once, `function dxCmp(` once, `daFileName` has three
+callers and one definition, and `'detailed_analysis_'+F.meta.level` survives in exactly one place (inside
+`daFileName` itself). Against `HEAD:index.html` the working diff is +535/−18 lines.
+
+Offline proof of the byte-level parts is `_refresh/_da6_zip_test.js`, run with Electron-as-node: it extracts the
+live word block out of `index.html` by its `/* ===== word report ===== */` … `/* ===== wiring ===== */` delimiters,
+so it tests the shipped code rather than a copy, builds a body from the same primitives the walker emits (including a
+synthetic 600-run block to exercise deflate), writes both archive shapes and prints the derived file names.
+`_da6_check_pre-da7.js` is the pre-fix snapshot it no longer reads, kept only so the diff against the shipped block
+is available.
+
+The downloads were driven in the built-in browser over `file:///`, with `HTMLAnchorElement.prototype.click` hooked
+so the names could be read without filling Downloads: division scope returned all three names and
+`word report downloaded` with 8 sections rendered; province scope returned the `KP` workbook name.
+Regression-checked on the same load: `daBook` → *workbook downloaded*, `daDeckBtn` → *deck downloaded*, division
+scope renders its 8 sections.
+
+One Chrome artefact worth recording so nobody chases it: files written by the page sat in
+`C:\Users\HD\Downloads` as `<guid>.tmp` for a few minutes (safe-browsing scan) before renaming. All 15 cleared; the
+bytes were validated from the `.tmp` names meanwhile and match the renamed files.
+
+### Figures on the sheet, in the print, in the Word report (`patch_da9_1230.py`)
+
+The owner read the first 30-Dec reports and asked for maps and charts in them. The sheet was all tables and KPI
+pills: every number was present, no shape was, so a division reader had to build the comparison in their head.
+
+Nine builders live in a registry keyed by section number — `DA_TOP={2:daFigMap}` over the `KPGEO` boundary
+geometry, `DA_FIG={1:daFigRounds, 2:tier+hra, 3:daFigZero, 4:daFigEpi, 5:afp+es, 6:daFigTrig}` — and `sect()` emits
+them through `daFigHead(n)` before the body and `daFigTail(n)` after it. `sect()` is the single place a section
+heading is written, so no section builder needed editing and no new numbered badge was invented: `.da-sn` renders
+as a filled pill, so a figure could not have been introduced as "section 9". Each figure is one inline `<svg>`
+drawn from the same `F` the tables beside it read, which is what keeps the pane, the A4 print and the workbook
+from ever disagreeing. Word cannot hold an inline svg in a hand-written document part, so `daWordFigs(root)`
+rasterises each figure through `dxRaster` to a 1,120-px PNG and embeds it as a real image part; a figure that will
+not rasterise keeps its caption plus the reason instead of disappearing.
+
+Two data defects the figures forced into the open, closed in the same round:
+
+  * the `TRIG` arrays are `[band-1 flags, band-2 flags, distinct UCs, UCs with feedback]` — proved by `pendTrig`
+    and by the payload's own `cols` names — but the sheet, the workbook and the deck labelled them
+    Open / Answered / Raised / Closed. "Raised" is the distinct-UC tally and "Closed" is a feedback count; neither
+    is a state of a trigger. All three now name each table's own two bands and say "UCs flagged" / "Feedback filed".
+  * only MPQA and ICM carry a portal feedback field (`TRIGFB`). Every other table printed 0 there, which reads as
+    "nobody filed feedback"; it reads "no feedback field" now.
+
+`daCampaign` had no province comparator for the round chart to sit beside. It is the same `daBandSet` arithmetic
+summed over every district in the build — never an average of the district scores — and is used only as a
+comparator column.
+
+Seven of the nine builders shipped broken (`patch_da9b_1230.py`): the gate reported `FAIL block 10 (136195 chars)
+SyntaxError: Unexpected token ')'`. Two closers were `…});` and seven had dropped the brace, so `daFig({` stayed
+open. Each of the seven caption tails is a string appearing exactly once in both `da_figs.js` and the master, so the
+anchor is the tail text itself, not a line number — and because it contains no newline, one byte-level replace
+lands on the LF source and the CRLF master with no normalisation. Re-running `patch_da9_1230.py` was not an option
+(it asserts `var DX_FSS=2` is absent, so it refuses its own output) and un-applying its 20 anchors would have put
+four modules that share the `renderSurv` anchor at risk.
+
+### An AFP block that had been empty in every report (`patch_da10` / `patch_da11_1230.py`)
+
+Section 5's new AFP chart did not appear on the province sheet. `daSurv` builds the per-year rows with
+`afpdSum(SC.keys, y)` inside a per-year `try/catch`, and `afpdSum` indexes `AFPD.dy` by the master's own spelling
+("WAZIR-S Lower", "WAZIR-S Upper", no "BAR SWAT" at all) while the detailed-analysis scope keys are upper case.
+Three of 37 districts threw, which killed every year, which left `F.surv.afp.years = []` — so the pane table, the
+workbook "AFP master" sheet, the deck surveillance slide and the figure all rendered nothing. Proven live, not
+inferred: `afpdSum(["WAZIR-S LOWER"],2026)` throws `Cannot read properties of undefined (reading '4')` while
+`AFPD.dy["WAZIR-S Lower"]` holds all five year rows. Fixed at the facts layer so all four consumers recover from
+one change: match on the upper-case form, keep `BAR SWAT` out of the sum because the master genuinely has no row
+for it, and carry `nd` / `nScope` / `absent` so the total says 36 of 37.
+
+`patch_da11_1230.py` closed the mirror case the first patch missed. Selecting Bar Swat alone left the key set empty,
+and `afpdSum([],y)` does not throw — it returns a row of zeros — so the sheet printed five year rows of "0 AFP
+cases / 0 zero-dose cases" for a district the master has no record of, which is exactly what an absent register
+must never look like. Now the year rows are not built at all when no district in scope is carried, so
+`daFigAfp`'s `Y.length<2` guard drops the figure and the workbook sheet and deck slide fall back to their no-row
+branches on their own; the gaps register states the absent-register case in its own sentence instead of "summed
+across 0 of the 1 district"; and the caption agrees in number.
+
+### The same defect in the trigger register — and it stated something false (`patch_da12` / `patch_da12b_1230.py`)
+
+Worse than the AFP one, because the AFP failure only emptied a block while this one asserted a clean report.
+`daTrig` built the scope column with `x.d[d]` using the upper-case detailed-analysis key, but `TRIG` keys districts
+on the portal spelling. "WAZIR-N" survives by luck; the two Subaya districts never match, so their rows dropped out
+of all six tables and nothing downstream noticed. Measured from the `TRIG` const in this build (Dikhan division =
+DIKHAN + WAZIR-S Lower + WAZIR-S Upper):
+
+| table | scope column printed | register carries |
+| --- | --- | --- |
+| mpqa | 3 flags on 3 UCs | 11 flags on 11 UCs |
+| icm | 35 flags on 32 UCs | 106 flags on 86 UCs |
+| admin | 0 | 33 flags on 33 UCs |
+| mcov | 0 | 1 flag on 1 UC |
+| stillna | 0 | 2 flags on 2 UCs |
+
+So the Dikhan division report understated five of its six registers, and selecting Waziristan (Lower) or (Upper)
+alone put *"No trigger of any type fires inside this scope on this snapshot"* on a sheet a reader hands a DC —
+against 11 MPQA + 43 ICM flags in the lower district and 28 ICM + 23 admin + 2 still-NA in the upper one.
+`patch_da12_1230.py` matched the keys at the facts layer, carried which districts in scope appear in no table at
+all (Chitral Lower left the portal page on the 29-Dec re-read), and stopped the no-flags line claiming a clean
+round: the portal lists only councils that met a rule, so a district absent from all six tables is either genuinely
+clear or was never queued and the payload cannot tell them apart.
+
+Two defects survived that patch, both found by driving the pane afterwards, and
+`patch_da12b_1230.py` closed them. The gaps sentence pluralised backwards — the province read printed "summed over
+the 36 district in scope that appears on the page" — and the six scope columns still printed 0 for a scope no
+district of which appears on the read: Chitral Lower alone produced six rows of "0 / 0 / 0" above a paragraph
+saying it appears in none of the six tables. The columns are dashed for one condition only, `nOn===0`; a district
+missing from one table while present in another was queued and simply had nothing to report, so Dikhan's
+still-refusing row keeps a genuine 0. Applied to all three re-emission sites — the pane table, the workbook
+"Triggers" sheet and the deck slide — and the Word report scrapes the rendered pane, so it recovers with the first.
+
+### Measured on the rebuilt pack
+
+Driven in the built-in browser over `file:///…index.html#pdax`, cell level, in all three re-emission sites and the
+Word layer:
+
+  * province: 36 of 37 districts with `off=CHITRALLOWER`, and the plural branch — *"carries a flagged council for
+    36 of the 37 districts in scope"*, *"summed over the 36 districts in scope that appear on the page"*.
+  * Malakand division: 9 of 10.
+  * Chitral Lower alone (`nOn=0`): 20 of 24 scope cells dashed, the other 4 reading "no feedback field", workbook
+    cells empty rather than 0, deck slide reading "not on this read", the gaps paragraph in its own branch, and the
+    trigger figure absent — the report embeds 8 PNGs where a scope with a carried district embeds 9.
+  * Dikhan division: the still-refusal row keeps 0/0/0, proving the dash is scoped to `nOn===0` and has not
+    swallowed real zeros.
+  * custom CHITRALLOWER + SWAT: the singular branch, previously untested — "summed over the 1 district in scope
+    that appears on the page".
+  * figures: nine scope-aware inline SVGs render in the live pane, are carried by `daSheet(F)`, and rasterise to
+    1,120-px PNGs with 8.6–41.3 % ink and no black frames. In the pack every `r:embed` resolves and `png` is
+    declared in `[Content_Types].xml`.
+
+The 45-document pack rebuilt after the repair is 19,470,638 B (45 `.docx` + `index.csv`), replacing the 15:33
+build at 19,346,016 B. Chrome had still not renamed it out of `<guid>.tmp` when the archive was tested, so the
+bytes were validated from the `.tmp` name as before.
+
+### Gates on the figures + scope build
+
+`index.html` 30,023,032 B, md5 `b2462d3133ef35cb0fc4e6a784fc9fe1`, pure CRLF (35,563 newline pairs, 0 bare LF),
+`_refresh/gate_js.py` 14 inline blocks 0 failed, `TRIG asof 2026-12-29 uc 472 tables 6 totals match`, **GATE PASS**.
+The photo guard counts `data:image/jpeg;base64,` at 10, not the loose `base64,`: the marker would read 11 on this
+build because `dxRaster`, installed by `patch_da9_1230.py`, carries an `indexOf('base64,')` in its own source.
+
+### Not synced, not published
+
+This section was written while the round sat master-only: the owner had not yet typed the publish words. It shipped on 30-Dec-2026 in the push that carried the NID Dec-26 PCM UC-grain read (*The 30-Dec PCM round* below), which is the round those words arrived for. So the detailed-analysis work and the PCM ingest went out together on one master file, and that was said to the owner before the push rather than after it.
+
+No Word or LibreOffice render was inspected: validity was proven by unzipping and parsing the parts, and by
+`python-docx` reading the tables, rows, headings and the footer field back out. **Whether the report looks right on
+the page is still the owner's eye.**
+
+
+## The 30-Dec PCM round: the same December read at UC grain, and an LQAS re-download that moved nothing (2026-12-30)
+
+The owner's ask was open-ended - *"check PCM and LQAS files downloaded in C:/downloads for NID
+DEC-2026 kindly incorporate it and publish changes"*. Two files arrived on 30-Dec-2026:
+`PCM.xlsx` (12 430 B, mtime 10:32) and `lqas_2026-12-30_10-26-22.xls` (167 290 B, mtime 10:29).
+They went in differently, and the difference is the whole round.
+
+### LQAS: identical bytes, so nothing to incorporate
+
+`certutil -hashfile` puts both 30-Dec LQAS reads and the 26-Dec one already installed on the same
+digest - `f2eef8cd097edad93684e6fd618bc296` at 167 290 B - and the round's district partner on disk
+is still `lqas_2026-12-26_10-38-25.xls`. `extract_lqas.py` was therefore not re-run: the payload
+cannot be refreshed from a file the page already holds, and re-running it would only add a second
+read date over the same 104 lots. **The published LQAS figures stand unchanged** (89 pass /
+13 intermediate / 2 fail, 160 missed children, 85.6 % pass), and that was said plainly rather than
+letting a PCM-only diff imply the whole post-campaign block had moved.
+
+### PCM: a grain upgrade, checked as one
+
+`PCM.xlsx` is not fresher data. It is the same post-campaign monitoring read the 26-Dec
+`PCM_Cluster_Analytics (1).xls` carried, exported at the level underneath: 38 UC rows instead of
+4 district rows plus the workbook's own Total. Because "nothing moved numerically" is a claim the
+build has to prove rather than a hope, `patch_pcm_uc1230.py` reads the page's own payload out of
+`index.html` (`json.JSONDecoder().raw_decode`, never a regex) and aborts unless:
+
+- all 38 rows carry `NID DEC 26` in `Camp Name` and `KP` in `Province`;
+- every row satisfies both identities - `fm + ms == chk` and `nt + tv + na + rf == ms`;
+- each district's UC rows re-add to the row the page already prints on all seven measures
+  (WAZIR-N 638/539/99/51/35/11/2, DIKHAN 973/963/10/0/3/6/1, TANK 169/166/3/0/2/0/1,
+  WAZIR-S Upper 197/184/13/3/2/6/2), and the whole file re-adds to `PCM.tr`'s Dec-26
+  after-campaign row - **1 977 checked / 1 852 finger-marked / 125 missed, 93.7 % FM**;
+- all 38 UC names resolve to a `const ZD` code with no duplicate and no miss, the division agrees
+  with the register on every row, and the export's tehsil matches the register's.
+
+Only then does it rewrite `PCM.ds[14]` - dropping `grain:'district'`, reading
+`2026-12-30 · 38 UCs in 4 districts` - and swap the 4 tail rows for 38 UC rows
+(`PCM.r` 6,707 → 6,741, `PCM.ds` still 15 entries). `tc`, `tr`, `lq`, `cv` and `ad` stay byte-for-byte.
+
+### What the finer grain actually unlocks on the page
+
+The grain flag is load-bearing, not cosmetic, and each surface was read before writing:
+
+- `monCollect()` sets `blocked = district && !!(fTeh.value || fUC.value || UCSEL)`, so a district-grain
+  December dataset **empty the whole card** under any Tehsil or UC pick. At UC grain the filters work.
+- the picker suffix, the deck label and the CSV header all branch on
+  `d.grain === 'district'` - three places that described a 4-row file and now describe a 38-row one.
+- the WPV1 case profile joins PCM on `String(a[4]) !== String(code)`, and `a[4]` was `''` in every
+  district row, so December could never reach a UC's profile.
+- **the tehsil spelling is a silent filter.** `fTeh`/`ucOK()` test against the register, so the rows
+  carry the register's own label. 5 of 38 rows needed it (LADHA/SARAROGHA/SARWEKAI →
+  Ladha/Sararogha/Sarwekai) - all case-only, proved by normalising both sides - because the register
+  keeps `WAZIR-S Upper` in mixed case while the portal export shouts.
+
+### The defect this exposed before publishing: an unmeasured column drawn as 0
+
+The Dec-26 export files seven of the 22 measure columns. The other 15 are stored `null`, which is how
+`F()` and `PC()` are built to render them - a dash. But the WPV1 case-profile join read them as
+`cl:a[5]||0`, so the first rows in the payload that are UC-grain **and** blank were December's: the
+profile table, its Excel sheet and its fact rows would have published `Clusters 0 / HH 0 / ZD found 0`.
+
+That is the owner's standing rule - an absent register reads as a dash or as no rows, never as a zero -
+so the fix shipped with the data rather than after it. `patch_pcm_profile.py` replaces the 15 `||0`
+coercions with a `pmNum` helper and recomputes the ratios only where the numerator exists:
+`fmp`/`msp` still come from `chk`/`fm`/`ms` the export does file, `rcp` returns null with no
+numerator. Proven before it was called a fix: of the 14 UC-grain datasets already in `PCM.r`, exactly
+0 rows carry a null in any of the 15 joined cells; all 38 nulls per column are `di=14`. So this is a
+latent defect the new rows would have been the first to reach, not a published figure being rewritten.
+### The one way this block disappears by itself
+
+The December read lives **only** in `index.html`, not in the PCM extractor's output. Measured on
+this build: `_refresh/out/pcm.json` carries 14 datasets / 6 703 rows; the page carries 15 / 6 741,
+and `ds[14]` - the 38 UC rows - is the only entry the extractor file does not have. That is expected,
+because the source file names decide it: `PCM.xlsx` matches neither `PCM - *.xlsx` nor `PCM *.xlsx`
+(both require something after `PCM`), and `PCM_Cluster_Analytics (1).xls` matches none of them, so
+`refresh.py run --only pcm` never sees either December export.
+
+The hazard is `patch_ms_pcm_pack.py`. It loads `out/pcm.json` and, at index time, does
+`if old_pcm != pay: swap_const(t, 'PCM', pay)` - a wholesale write, not a merge. So the next time
+anyone runs it for a future PCM round, `const PCM` silently returns to 14 datasets, the December
+card loses all 38 rows, and nothing in that script complains, because the December block is not
+part of its world. `patch_pcm_uc1230.py` is not the reinstaller either: it asserts the
+district-grain entry it replaced (`grain:'district'`, `u == 4`, four tail rows), so it is a
+one-shot and now refuses to run.
+
+Recorded here rather than fixed here: the round the owner asked for is the ingest, not a refactor of
+the pack patcher. The options, in the order that keeps the assertions honest, are to teach
+`extract_pcm.py` the December layout so `out/pcm.json` carries the block, or to re-apply a
+December-install step after every `patch_ms_pcm_pack.py` run.
+
+
+### Verified on the patched master
+
+Browser probes on the reloaded `file:///…/index.html`, one re-rendering action per call:
+
+- Monitoring tab (`c3Sub('b')` first - `fPCM` lives in the hidden `#c3B` pane, and driving it while it
+  is display:none is why an earlier round saw `PMS:-1` with 0 options): the picker lists
+  `NID Dec 2026 · PCM · after campaign · UC detail` at 38 UCs with **no** duplicate district-grain
+  December entry; a Tehsil and then a UC pick return rows instead of the "District-grain monitoring is
+  excluded" notice; the ranking table carries the UC code, the register's tehsil spelling and the UC
+  criteria; the Total row is labelled at its own roll-up level; the CSV header comes from the UC branch
+  with the unmeasured columns **blank, not 0**; the deck reports `UC grain` and `district:false`.
+- Campaign-level figures unchanged, as they must be: `S` = 1 977 / 1 852 / 125 / 54 / 42 / 23 / 6,
+  FM 93.7 %, trend points `Dec 26 → 93.7` (fm1) and `Dec 26 → 91` (rec_tr).
+- WPV1 case profile, WAZIR-S Upper / Sararogha / Bangi Wala (code 36603008): the post-campaign table
+  prints dashes for Clusters, Households, Recall % and Zero-dose found with `48` checked, `83.3 %` FM
+  and `16.7 %` missed at that UC. `csvDownload` and `xlWrite` were stubbed to capture the payloads
+  without writing files - the Monitoring rows are `""`/`null`, never `0` - and the deck builder ran to
+  12 slides with an empty console.
+- Gate: `index.html 30,028,362 bytes md5 7c40bb58ac LF 35,565 CRLF 35,565 / blocks 14 failures 0 /
+  TRIG asof 2026-12-29 uc 472 tables 6 totals match / GATE PASS`.
+
+### Carried by the same push
+
+The detailed-analysis round (*The 30-Dec detailed-analysis round* above) was already sitting in this
+same `index.html` when the PCM ingest was written, so one master file means one push: the owner's
+"publish changes" clears both. That was stated to the owner before the push, not discovered in the
+diff afterwards, and the detailed-analysis section's *Not synced, not published* note was rewritten to
+record where it actually landed.
+
+### Still open after this round
+
+- December PCM is UC-grain but only for 38 UCs in 4 of 37 districts, and it files seven measure
+  columns. The cluster / household / spot-check / recall measures stay dashes, so `PKX.pcm`,
+  `PKX.lqas` and the Campaign indicators plate still show November as the December-comparable round.
+- UC-grain NID Dec-2026 coverage is still not compiled, so the round cannot enter `NOVUC`-style UC
+  views and the DQA card stays limited to the sampled UCs.
+- Two pre-existing wording slips found while verifying and deliberately left alone: `pcmNote` prints
+  "1 districts" / "1 UCs" for a single-value scope, and the profile deck's bullet calls `O.pm[0]`
+  "Latest" although `pm` is pushed in `PCM.r` order. Both are labels, not figures; they move on request.

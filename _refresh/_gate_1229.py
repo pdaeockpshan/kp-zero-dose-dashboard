@@ -19,7 +19,9 @@ DEC = json.JSONDecoder()
 DEFAULT = ['index.html']
 MARKERS = {'id="hdStyle"': 1, 'id="tnColor"': 1, 'id="galStyle"': 1, 'id="galScript"': 1,
            'id="hpGal"': 1, 'id="hpGalBtn"': 1, "photos:'": 1, 'galopen': 0,
-           'base64,': 10, '.tnb.on .ti': 4, '.tnb.act .ti': 2}
+           # count the photos, not the string "base64,": the Word-figure rasterizer installed by
+           # patch_da9_1230.py carries an indexOf('base64,') in its own source, so the loose marker reads 11
+           'data:image/jpeg;base64,': 10, '.tnb.on .ti': 4, '.tnb.act .ti': 2}
 TRIG_TOT = {'mpqa': [48, 7, 55, 55], 'icm': [325, 106, 375, 368], 'admin': [57, 58, 115, 0],
             'mcov': [3, 3, 6, 0], 'stillna': [2, 2, 4, 0], 'stillref': [0, 1, 1, 0]}
 
