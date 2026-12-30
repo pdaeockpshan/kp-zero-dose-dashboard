@@ -953,6 +953,10 @@ body.zregmod .content .topbar{display:none}
 .hubchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .hubchips button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:20px;background:#fff;border:1px solid color-mix(in srgb,var(--tc) 40%,#e5e7eb);color:var(--tc)}
 .hubchips button:hover,.hubchips button:focus-visible{background:color-mix(in srgb,var(--tc) 10%,#fff)}
+.hubchips .hcg{align-self:center;font:700 9.5px var(--font-mono);letter-spacing:.06em;
+ text-transform:uppercase;color:var(--tc,#c2410c);opacity:.72;padding:0 2px 0 8px;
+ border-left:1px dashed color-mix(in srgb,var(--tc,#c2410c) 38%,#e5e7eb)}
+.hubchips .hcg:first-child{border-left:0;padding-left:0}
 .hubpane .hgrid,.hubpane .hgrid2{margin-bottom:16px}
 .cqbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:13px}
 .cqbar select{font:13px var(--font-sans);padding:5px 8px;border-radius:8px;border:1px solid var(--color-border);background:#fff}
@@ -1371,22 +1375,28 @@ body.tnmode .content>.topbar{top:var(--tnh,56px)}
    <button class="tab" data-tab="closed"><span class="tl" data-q="3">Has the gap closed?</span><span class="badge" id="bIGC">–</span></button>
   </div>
   <div class="ngrp hc"><div class="nhd">Campaigns</div>
+   <div class="nsub">Overview</div>
    <button class="tab" data-tab="hcamp"><span class="tl">Campaign overview</span><span class="badge" id="bHC">–</span></button>
    <button class="tab" data-tab="cind"><span class="tl">Campaign indicators</span><span class="badge">District &amp; UC</span></button>
+   <div class="nsub">Approved resource &amp; micro plan</div>
+   <button class="tab" data-tab="nid"><span class="tl">NID Dec-26 micro-plan</span><span class="badge" id="bNID">12 Dec</span></button>
+   <div class="nsub">Pre-campaign</div>
    <button class="tab" data-tab="cpre"><span class="tl">Pre-campaign</span><span class="badge" id="bCP">–</span></button>
    <button class="tab" data-tab="pcra"><span class="tl">Pre-campaign readiness</span><span class="badge" id="bPRA">all rounds</span></button>
+   <button class="tab" data-tab="fipv"><span class="tl">fIPV Peshawar &amp; Khyber</span><span class="badge" id="bFI">1.18M target</span></button>
+   <div class="nsub">Intra-campaign</div>
    <button class="tab" data-tab="cicm"><span class="tl">Intra-campaign ops</span><span class="badge" id="bCI">–</span></button>
+   <button class="tab" data-tab="mdep"><span class="tl">Morning deployment</span><span class="badge" id="bMD">Day 1</span></button>
+   <button class="tab" data-tab="cday"><span class="tl">Daily analysis</span><span class="badge" id="bCD">Days 1–5</span></button>
+   <button class="tab" data-tab="er"><span class="tl">Evening review</span><span class="badge" id="bER">Day 1</span></button>
+   <div class="nsub">Post-campaign</div>
    <button class="tab" data-tab="cpost"><span class="tl">Post-campaign analysis</span><span class="badge" id="bCL">–</span></button>
    <button class="tab" data-tab="c3"><span class="tl">Comparison &amp; monitoring</span><span class="badge" id="bC3">–</span></button>
+   <div class="nsub">Risk &amp; records</div>
    <button class="tab" data-tab="hrd"><span class="tl">High-risk district focus</span><span class="badge" id="bHRD">–</span></button>
    <button class="tab" data-tab="hrat"><span class="tl">HRA compilation</span><span class="badge" id="bHRT">–</span></button>
    <button class="tab" data-tab="mis"><span class="tl">Missed children &amp; refusals</span><span class="badge" id="bM1">–</span></button>
    <button class="tab" data-tab="ch"><span class="tl">Campaign history</span><span class="badge" id="bCH">2017–26</span></button>
-   <button class="tab" data-tab="nid"><span class="tl">NID Dec-26 micro-plan</span><span class="badge" id="bNID">12 Dec</span></button>
-   <button class="tab" data-tab="fipv"><span class="tl">fIPV Peshawar &amp; Khyber</span><span class="badge" id="bFI">1.18M target</span></button>
-   <button class="tab" data-tab="mdep"><span class="tl">Morning deployment</span><span class="badge" id="bMD">Day 1</span></button>
-   <button class="tab" data-tab="cday"><span class="tl">Daily analysis</span><span class="badge" id="bCD">Days 1–5</span></button>
-   <button class="tab" data-tab="er"><span class="tl">Evening review</span><span class="badge" id="bER">Day 1</span></button>
   </div>
   <div class="ngrp" style="--tc:#5b4284"><div class="nhd">SBC</div>
    <button class="tab" data-tab="sbc"><span class="tl">Social &amp; Behavioral Change</span><span class="badge" id="bSBC">New</span></button>
@@ -1460,7 +1470,7 @@ body.tnmode .content>.topbar{top:var(--tnh,56px)}
 <section class="pane on" id="p-home">
  <div class="hero">
   <span id="hNdChip" style="cursor:pointer" title="NID Jan-2027 is planned for the second half of January 2027; the official dates are not communicated yet. Click to dismiss this chip — the launch bubble opens from the button below.">NID Jan-2027 · second half of January · dates awaited</span>
-  <span class="hupd" id="hUpd">Updated 30-Dec-2026 18:32</span>
+  <span class="hupd" id="hUpd">Updated 30-Dec-2026 20:58</span>
   <div class="htxt">
    <div class="hk">Khyber Pakhtunkhwa · Polio &amp; EPI</div>
    <h1>Every child <span>counts</span></h1>
@@ -3151,7 +3161,7 @@ stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin=
 </section>
 <!-- ================= HUB: Campaigns ================= -->
 <section class="pane hubpane" id="p-hcamp">
-<div class="hubhd"><div><h2>Campaigns</h2><p>Pre-campaign readiness, intra-campaign monitoring and post-campaign results for one campaign, with each district classed as <b>good, average, poor or needs focus</b> and a cross-check of where the sources disagree. The page opens on the latest round; a table that round has not posted yet says so and names the round it is showing instead. Tables follow the division / district filter.</p><div class="hubchips"><button data-hl="cind">Campaign indicators (one plate)</button><button data-hl="hrd">High-risk district focus</button><button data-hl="hrat">HRA compilation</button><button data-hl="cpre">Pre-campaign</button><button data-hl="cicm">Intra-campaign ops</button><button data-hl="mdep">Morning deployment</button><button data-hl="cpost">Post-campaign analysis</button><button data-hl="mis">Missed children & refusals</button><button data-hl="present">▶ Post-campaign review presentation</button></div></div></div>
+<div class="hubhd"><div><h2>Campaigns</h2><p>Pre-campaign readiness, intra-campaign monitoring and post-campaign results for one campaign, with each district classed as <b>good, average, poor or needs focus</b> and a cross-check of where the sources disagree. The page opens on the latest round; a table that round has not posted yet says so and names the round it is showing instead. Tables follow the division / district filter.</p><div class="hubchips"><span class="hcg">Overview</span><button data-hl="cind">Campaign indicators (one plate)</button><span class="hcg">Approved resource & micro plan</span><button data-hl="nid">NID Dec-26 resource micro-plan</button><span class="hcg">Pre-campaign</span><button data-hl="cpre">Pre-campaign (as filed)</button><button data-hl="pcra">Pre-campaign readiness (all rounds)</button><button data-hl="fipv">fIPV Peshawar &amp; Khyber</button><span class="hcg">Intra-campaign</span><button data-hl="cicm">Intra-campaign ops</button><button data-hl="mdep">Morning deployment</button><button data-hl="cday">Daily analysis</button><button data-hl="er">Evening review</button><span class="hcg">Post-campaign</span><button data-hl="cpost">Post-campaign analysis</button><button data-hl="c3">Comparison &amp; monitoring</button><span class="hcg">Risk & records</span><button data-hl="hrd">High-risk district focus</button><button data-hl="hrat">HRA compilation</button><button data-hl="mis">Missed children &amp; refusals</button><button data-hl="ch">Campaign history 2017&ndash;26</button><span class="hcg">Presentations</span><button data-hl="present">▶ Post-campaign review presentation</button></div></div></div>
 <div class="cqbar"><b>Campaign</b><select class="cqsel" aria-label="Campaign"></select><span class="cnt cqnote"></span></div>
 <div class="kpis"><div class="card"><div class="kl">Pre-campaign readiness</div><div class="kv" id="hc1">–</div><div class="ks" id="hc1s"></div></div><div class="card"><div class="kl">ICM recall coverage</div><div class="kv" id="hc2">–</div><div class="ks" id="hc2s"></div></div><div class="card"><div class="kl">LQAS lots passed</div><div class="kv" id="hc3">–</div><div class="ks" id="hc3s"></div></div><div class="card"><div class="kl">Children still missed</div><div class="kv" id="hc4" style="color:#c2410c">–</div><div class="ks" id="hc4s"></div></div><div class="card"><div class="kl">Children still refusing</div><div class="kv" id="hc5" style="color:#b91c1c">–</div><div class="ks" id="hc5s"></div></div></div>
 <div class="card"><div class="tblhdr"><h3 style="margin:0">District performance in this campaign</h3><span style="flex:1"></span><button class="btn" id="btnPerfCSV">Download (CSV)</button><button class="btn pri" id="btnPCR2">▶ Post-campaign review (PPTX)</button></div>
@@ -7017,7 +7027,7 @@ const ICO={
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
  table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
  photos:'<rect x="2.5" y="6.5" width="19" height="13.5" rx="3.2"/><path d="M8.2 6.5 9.9 4h4.2l1.7 2.5"/><circle cx="12" cy="13.2" r="3.6"/>'};
-const TABICO={home:'home',afp:'alert',risk:'flag',watch:'alert',crit:'list',surv:'shield',mis:'users',act:'check',summary:'dash',export:'download',present:'present',zov:'shield',zcmp:'trend',zperf:'bars',zins:'bulb',overview:'keyboard',compare:'swap',followup:'flag',notes:'note',vsum:'clip',vfu:'search',eov:'syringe',efu:'flag',c3:'layers',pcm:'search',ch:'history',sn:'target',fipv:'syringe',er:'moon',adv:'list',erv:'map',ptp:'map',rbrief:'doc',pdis:'pin',cind:'sliders',mdep:'sun',cday:'sliders',sbc:'users',ucreg:'table',zreg:'table'};
+const TABICO={home:'home',afp:'alert',risk:'flag',watch:'alert',crit:'list',surv:'shield',mis:'users',act:'check',summary:'dash',export:'download',present:'present',zov:'shield',zcmp:'trend',zperf:'bars',zins:'bulb',overview:'keyboard',compare:'swap',followup:'flag',notes:'note',vsum:'clip',vfu:'search',eov:'syringe',efu:'flag',c3:'layers',pcm:'search',ch:'history',sn:'target',fipv:'syringe',er:'moon',adv:'list',erv:'map',ptp:'map',rbrief:'doc',pdis:'pin',cind:'sliders',hcamp:'flag',cpre:'clock',pcra:'check',cicm:'play',cpost:'trend',hrd:'alert',hrat:'shield',mdep:'sun',cday:'sliders',sbc:'users',ucreg:'table',zreg:'table'};
 // ring types: [target, warning level]
 const RT={ri:[90,80],cov:[90,80],dig:[95,80],vac:[98,95],reg:[95,90],epi:[95,90],share:[null,null]};
 // card value id -> [icon, ring type or null, tab to open on click]
@@ -35365,8 +35375,11 @@ var TNM=[
  {k:'dec',ic:'target',lb:'Decision support',c:'#2f7d6d',cols:[
   {h:'Briefs & decks',g:'hr',ids:['rbrief','pdis','pdax']}]},
  {k:'camp',ic:'flag',lb:'Campaign',c:'#c2410c',cols:[
-  {h:'Plan & prepare',g:'hc',ids:['hcamp','cind','cpre','pcra','nid','fipv']},
-  {h:'Run & review',g:'hc',ids:['cicm','mdep','cday','er','cpost','c3']},
+  {h:'Overview',g:'hc',ids:['hcamp','cind']},
+  {h:'Approved resource & micro plan',g:'hc',ids:['nid']},
+  {h:'Pre-campaign',g:'hc',ids:['cpre','pcra','fipv']},
+  {h:'Intra-campaign',g:'hc',ids:['cicm','mdep','cday','er']},
+  {h:'Post-campaign',g:'hc',ids:['cpost','c3']},
   {h:'Risk & records',g:'hc',ids:['hrd','hrat','mis','ch']}]},
  {k:'surv',ic:'shield',lb:'Surveillance',c:'#b91c1c',cols:[
   {h:'AFP, quality & risk',g:'hs',ids:['hsurv','afp','surv','watch']}]},
