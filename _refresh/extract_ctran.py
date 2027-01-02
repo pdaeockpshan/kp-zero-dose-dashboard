@@ -201,6 +201,20 @@ def aligned(r):
     return (r[0], r[2], r[4], r[5])
 
 
+def same_row(a, b):
+    """True when row b still sits where row a sat.
+
+    Besides an unchanged identity, a district filling a blank UC code or correcting a
+    spot-type label leaves the same spot name in the same district on the same row -
+    that is enrichment of a row, not a moved row, and must not disable the repair.
+    """
+    if aligned(a) == aligned(b) or (a[0] == b[0] and a[3] == b[3]):
+        return True
+    # A row the previous read held without a UC code can be relabelled (name and type)
+    # alongside the code being filled; district, UC and team count still pin it in place.
+    return not a[2] and bool(b[2]) and a[0] == b[0] and a[1] == b[1] and a[5] == b[5]
+
+
 def day(row, k):
     """The figure a row filed for day index k, or None when it never filed that day."""
     return row[6][k] if k < len(row[6]) else None
@@ -256,8 +270,8 @@ def repair(spots, prev, audit):
     Returns (spots, [notes]). Index alignment is only safe while the tab holds the same spot in the
     same place, so a row added or removed anywhere leaves every district reported as untested.
     """
-    if len(prev) != len(spots) or any(aligned(a) != aligned(b) for a, b in zip(prev, spots)):
-        diff = next((i for i in range(min(len(prev), len(spots))) if aligned(prev[i]) != aligned(spots[i])), None)
+    if len(prev) != len(spots) or any(not same_row(a, b) for a, b in zip(prev, spots)):
+        diff = next((i for i in range(min(len(prev), len(spots))) if not same_row(prev[i], spots[i])), None)
         audit['repair_untested'].append('tab rows or spot identities changed (%d against %d rows%s), so no '
                                         'row-index continuity exists to test'
                                         % (len(spots), len(prev), '' if diff is None else ' at row %d' % diff))
